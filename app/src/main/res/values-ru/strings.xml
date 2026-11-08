@@ -24,6 +24,7 @@
     <string name="common_experimental">Экспериментально</string>
     <string name="common_required_mark">%1$s *</string>
     <string name="common_error_detail">%1$s: %2$s</string>
+    <string name="common_error_unknown">неизвестная ошибка</string>
     <string name="unit_kg">кг</string>
     <string name="unit_kcal">ккал</string>
     <string name="unit_percent" formatted="false">%</string>
@@ -4138,7 +4139,7 @@
     <string name="notice_ciqual">Пищевая ценность продуктов из списка: Anses, французская таблица состава продуктов Ciqual, по лицензии Licence Ouverte / Etalab 2.0.</string>
     <string name="notice_food_model_name">Модель распознавания еды Fortia</string>
     <string name="notice_food_model_license">Собственная модель (см. её карточку) · AGPL-3.0 · food_model.tflite: AGPL-3.0 / CC BY-SA 4.0</string>
-    <string name="notice_food_model">Наши собственные модели на основе MobileNetV4 (timm, Apache-2.0) и Ultralytics YOLO11n (AGPL-3.0), обученные на изображениях из Open Images (CC BY 2.0), Wikimedia Commons (свободные лицензии) и MyFoodRepo (CC BY 4.0); оценка веса откалибрована по данным Nutrition5k (CC BY 4.0). Список изображений и их авторов опубликован вместе с исходным кодом.</string>
+    <string name="notice_food_model">Наши собственные модели на основе MobileNetV4 (timm, Apache-2.0) и Ultralytics YOLO11n (AGPL-3.0), обученные на изображениях из Open Images (CC BY 2.0), Wikimedia Commons (свободные лицензии), MyFoodRepo (CC BY 4.0) и SNAPMe (CC BY-SA 4.0), а также на нескольких изображениях, созданных с помощью FLUX.2 [klein] 4B (Apache-2.0); оценка веса откалибрована по данным Nutrition5k (CC BY 4.0). Список изображений и их авторов опубликован вместе с исходным кодом.</string>
     <string name="unit_mg">мг</string>
     <string name="unit_ug">мкг</string>
     <string name="value_mg">%1$s мг</string>
@@ -4240,6 +4241,12 @@
     <string name="foodlog_pack_private">Текст читается на телефоне; в Open Food Facts для поиска отправляются только слова из поля.</string>
     <string name="foodlog_pack_barcode_photo">Фото штрихкода</string>
     <string name="notice_mlkit">Читает слова на фото упаковки прямо на телефоне (сервисы Google Play).</string>
+    <plurals name="foodlog_plate_split">
+        <item quantity="one">Разделить на %1$d продукт</item>
+        <item quantity="few">Разделить на %1$d продукта</item>
+        <item quantity="many">Разделить на %1$d продуктов</item>
+        <item quantity="other">Разделить на %1$d продукта</item>
+    </plurals>
     <string name="music_title">Музыка на сегодня</string>
     <string name="music_attribution">Плейлисты Spotify</string>
     <string name="music_open">Открыть в Spotify</string>

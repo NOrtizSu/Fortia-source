@@ -20,7 +20,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onStart() {
         super.onStart()
-        // The 24-hour clock setting may have changed while the app was in the background.
+        // The 24-hour clock setting or the app language may have changed while the app was in the background.
         Fmt.init(this)
         // So may the notification permission or the language; a swiped-away workout notification comes back.
         (application as GlobalFitnessApp).container.workoutNotifications.refresh()

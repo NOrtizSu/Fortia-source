@@ -48,7 +48,7 @@ dragon_fruit | fruit | g | 1 | fdc:2344729 |  | 150 | unit:150 | Dragon fruit | 
 persimmon | fruit | g | 1 | ciqual:13066 |  | 180 | unit:180 | Persimmon | Caqui | Persimmon, flesh and skin, raw |
 lychee | fruit | g | 1 | ciqual:13023 |  | 10 | unit:10 handful:100 | Lychee | Lichi | Lithchi, flesh without skin, pitted, flesh without skin, raw |
 passion_fruit | fruit | g | 1 | ciqual:13016 |  | 20 | unit:20 | Passion fruit | Maracuyá | Passion fruit, flesh without skin, with seeds, raw | pulp of one fruit
-kumquat | fruit | g | 0 | fdc:168154 |  | 20 | unit:20 | Kumquat | Kumquat | Kumquats, raw |
+kumquat | fruit | g | 1 | fdc:168154 |  | 20 | unit:20 | Kumquat | Kumquat | Kumquats, raw |
 jackfruit | fruit | g | 1 | fdc:174687 | zero=vit_d | 150 | serving:150 | Jackfruit | Yaca | Jackfruit, raw |
 durian | fruit | g | 1 | fdc:168192 |  | 150 | serving:150 | Durian | Durián | Durian, raw or frozen |
 cherimoya | fruit | g | 0 | ciqual:13056 |  | 200 | unit:200 | Cherimoya | Chirimoya | Cherimoya, flesh without skin, raw |
@@ -73,7 +73,7 @@ arugula | vegetables | g | 0 | ciqual:20217 | variant_of=lettuce | 30 | handful:
 spinach | vegetables | g | 1 | ciqual:20027 |  | 150 | small_plate:150 | Spinach | Espinacas | Spinach, cooked | cooked
 chard | vegetables | g | 1 | fdc:170401 |  | 200 | small_plate:200 | Chard | Acelgas | Chard, swiss, cooked, boiled, drained, without salt | boiled, no salt
 cabbage | vegetables | g | 1 | ciqual:20015 |  | 150 | small_plate:150 | Cabbage | Col o repollo | Green cabbage, cooked | cooked
-kale | vegetables | g | 0 | ciqual:20218 |  | 50 | handful:50 small_plate:100 | Kale | Kale (col rizada) | Curly kale, raw | raw
+kale | vegetables | g | 1 | ciqual:20218 |  | 50 | handful:50 small_plate:100 | Kale | Kale (col rizada) | Curly kale, raw | raw
 bell_pepper | vegetables | g | 1 | ciqual:20041 | zero=vit_b12 | 150 | unit:150 | Sweet pepper | Pimiento | Sweet pepper, green, yellow or red, raw | raw, green/red/yellow average
 green_pepper | vegetables | g | 0 | ciqual:20085 | variant_of=bell_pepper | 150 | unit:150 | Green pepper | Pimiento verde | Sweet pepper, green, raw | raw
 red_pepper | vegetables | g | 0 | ciqual:20087 | variant_of=bell_pepper | 200 | unit:200 | Red pepper | Pimiento rojo | Sweet pepper, red, raw | raw
@@ -93,14 +93,14 @@ corn | vegetables | g | 1 | ciqual:20049 |  | 150 | unit:150 | Corn on the cob |
 sweet_corn | vegetables | g | 0 | ciqual:20066 |  | 50 | serving:50 tbsp:15 can:140 | Sweetcorn | Maíz dulce | Corn, sweet, canned, drained | canned, drained
 mushrooms | vegetables | g | 1 | ciqual:20102 |  | 150 | small_plate:150 | Mushrooms | Champiñones o setas | Button mushroom or cultivated mushroom, boiled/cooked in water | cooked, no fat
 asparagus | vegetables | g | 1 | ciqual:20299 | zero=cholesterol,vit_d,vit_b12 | 150 | small_plate:150 unit:15 | Asparagus | Espárragos trigueros | Asparagus, green, boiled/cooked in water | green, cooked
-white_asparagus | vegetables | g | 0 | ciqual:20076 |  | 125 | small_plate:125 unit:25 | White asparagus | Espárragos blancos | Asparagus, canned, drained | canned, drained
+white_asparagus | vegetables | g | 1 | ciqual:20076 |  | 125 | small_plate:125 unit:25 | White asparagus | Espárragos blancos | Asparagus, canned, drained | canned, drained
 green_beans | vegetables | g | 1 | ciqual:20030 |  | 200 | plate:200 small_plate:150 | Green beans | Judías verdes | French bean, cooked | cooked
 peas | vegetables | g | 1 | ciqual:20037 |  | 100 | small_plate:100 | Peas | Guisantes | Garden peas, cooked | cooked
 artichoke | vegetables | g | 1 | ciqual:20000 |  | 150 | small_plate:150 unit:50 | Artichoke | Alcachofa | Artichoke, globe, cooked | cooked; unit = edible part of one
 brussels_sprouts | vegetables | g | 1 | ciqual:20309 | zero=cholesterol,vit_d,vit_b12 | 150 | small_plate:150 | Brussels sprouts | Coles de Bruselas | Brussels sprout, boiled/cooked in water | boiled
 beetroot | vegetables | g | 1 | ciqual:20003 |  | 80 | serving:80 | Beetroot | Remolacha | Beetroot, cooked | cooked
 radish | vegetables | g | 1 | ciqual:20045 |  | 10 | unit:10 | Radish | Rábano | Radish, raw |
-celery | vegetables | g | 0 | ciqual:20023 |  | 40 | unit:40 | Celery | Apio | Celery stalk, raw | one stalk
+celery | vegetables | g | 1 | ciqual:20023 |  | 40 | unit:40 | Celery | Apio | Celery stalk, raw | one stalk
 endive | vegetables | g | 1 | ciqual:20026 |  | 80 | unit:80 | Endive | Endibia | Chicory, raw | Belgian endive (CIQUAL "endive")
 sauerkraut | vegetables | g | 1 | fdc:169279 |  | 100 | serving:100 | Sauerkraut | Chucrut | Sauerkraut, canned, solids and liquids |
 pickles | vegetables | g | 1 | ciqual:11004 |  | 10 | unit:10 serving:50 | Pickles | Encurtidos (pepinillos) | Gherkin, pickled in vinegar | gherkins in vinegar
@@ -178,7 +178,7 @@ rice_cakes | grains | g | 0 | ciqual:7352 | zero=vit_d,vit_b12 | 8 | unit:8 | Ri
 breadcrumbs | grains | g | 0 | ciqual:7500 |  | 10 | tbsp:10 | Breadcrumbs | Pan rallado | Breadcrumbs |
 corn_starch | grains | g | 0 | ciqual:9510 |  | 10 | tbsp:10 | Cornflour | Almidón de maíz (maicena) | Maize/corn starch | corn starch
 puff_pastry | grains | g | 0 | ciqual:23424 | fill=recipe | 100 | serving:100 | Puff pastry, raw | Masa de hojaldre (en crudo) | Puff pastry, pure butter, prepacked, raw | butter puff pastry; the nutrients CIQUAL lacks come from its typical recipe
-polenta | grains | g | 0 | ciqual:9615 | zero=vit_d | 250 | plate:250 small_plate:150 | Polenta | Polenta | Polenta or maize/corn semolina, cooked, no added salt | cooked, plain
+polenta | grains | g | 1 | ciqual:9615 | zero=vit_d | 250 | plate:250 small_plate:150 | Polenta | Polenta | Polenta or maize/corn semolina, cooked, no added salt | cooked, plain
 
 # --- Rice and pasta dishes ---
 paella | dishes | g | 1 | recipe |  | 350 | plate:350 | Paella | Paella | Paella mixta: rice with chicken, prawns, squid, mussels, pepper, tomato and olive oil | Spanish paella mixta (recipe); CIQUAL home-made paella is leaner (135 kcal)
@@ -216,7 +216,7 @@ omelette | eggs | g | 1 | ciqual:22500 |  | 110 | unit:110 | Omelette | Tortilla
 spanish_omelette | eggs | g | 1 | recipe |  | 156 | slice:156 unit:1250 | Spanish omelette | Tortilla de patatas | Spanish potato omelette: potato and onion confit in olive oil, eggs | unit = one whole tortilla of the recipe (1 kg potatoes, 6 eggs: ~1.25 kg); slice = 1/8
 poached_egg | eggs | g | 1 | ciqual:22011 |  | 50 | unit:50 | Poached egg | Huevo poché | Egg, poached |
 eggs_benedict | dishes | g | 1 | fdc:2342655 |  | 155 | unit:155 serving:310 | Eggs Benedict | Huevos Benedict | Egg, Benedict | unit = one muffin half with ham, egg and hollandaise (155 g, FNDDS)
-deviled_eggs | eggs | g | 0 | fdc:2342656 |  | 60 | unit:30 serving:60 | Deviled eggs | Huevos rellenos | Egg, deviled | unit = one half
+deviled_eggs | eggs | g | 1 | fdc:2342656 |  | 60 | unit:30 serving:60 | Deviled eggs | Huevos rellenos | Egg, deviled | unit = one half
 egg_whites | eggs | g | 0 | ciqual:22008 |  | 33 | unit:33 | Egg whites | Claras de huevo | Egg white, cooked | cooked; unit = one white
 egg_yolk | eggs | g | 0 | ciqual:22002 |  | 18 | unit:18 | Egg yolk | Yema de huevo | Egg yolk, raw | raw; unit = one yolk
 omelette_ham_cheese | eggs | g | 0 | recipe | variant_of=omelette | 150 | unit:150 | Ham and cheese omelette | Tortilla francesa de jamón y queso | Two-egg omelette filled with cooked ham and cheese | two eggs
@@ -285,7 +285,7 @@ salted_pork_belly | meat | g | 0 | ciqual:28550 | fill=fdc:167812 | 50 | serving
 black_pudding_raw | meat | g | 0 | ciqual:8703 | fill=fdc:171618 | 100 | unit:100 | Black pudding, uncooked | Morcilla (en crudo) | Black pudding, to cook | for stews
 back_bacon | meat | g | 0 | ciqual:28727 |  | 25 | slice:25 | Back bacon | Bacon de lomo | Bacon, back | lean cured loin rasher; streaky bacon is bacon
 tripe | meat | g | 0 | fdc:174769 |  | 150 | serving:150 | Beef tripe, cooked | Callos de ternera (cocidos) | Beef, variety meats and by-products, tripe, cooked, simmered | simmered, plain
-sobrasada | meat | g | 0 | recipe |  | 20 | serving:20 tbsp:15 | Sobrasada | Sobrasada | Sobrasada, estimated: lean pork and pork fat cured with paprika and salt | estimate (no open data): cured pork with pork fat and paprika
+sobrasada | meat | g | 1 | recipe |  | 20 | serving:20 tbsp:15 | Sobrasada | Sobrasada | Sobrasada, estimated: lean pork and pork fat cured with paprika and salt | estimate (no open data): cured pork with pork fat and paprika
 veal_escalope_raw | meat | g | 0 | ciqual:6521 |  | 120 | unit:120 | Veal escalope, raw | Filete de ternera (en crudo) | Veal, escalope, raw | lean escalope, to weigh before cooking
 
 # --- Fish and seafood (cooked weights, edible part) ---
@@ -373,7 +373,7 @@ almonds | fats_nuts | g | 1 | ciqual:15000 |  | 25 | handful:25 | Almonds | Alme
 walnuts | fats_nuts | g | 1 | ciqual:15005 |  | 25 | handful:25 unit:5 | Walnuts | Nueces | Walnut, kernel, dried | kernels
 peanuts | fats_nuts | g | 1 | ciqual:15002 |  | 30 | handful:30 | Peanuts | Cacahuetes | Peanut, grilled, salted | roasted, salted
 cashews | fats_nuts | g | 1 | ciqual:15054 | zero=vit_b12 | 25 | handful:25 | Cashews | Anacardos | Cashew nut, grilled, no added salt | roasted, no salt
-pistachios | fats_nuts | g | 0 | ciqual:15009 | variant_of=nuts | 30 | handful:30 | Pistachios | Pistachos | Pistachio nut, grilled, salted | roasted, salted, shelled weight
+pistachios | fats_nuts | g | 1 | ciqual:15009 |  | 30 | handful:30 | Pistachios | Pistachos | Pistachio nut, grilled, salted | roasted, salted, shelled weight
 hazelnuts | fats_nuts | g | 1 | ciqual:15004 |  | 25 | handful:25 | Hazelnuts | Avellanas | Hazelnut, no added salt |
 chestnuts | fats_nuts | g | 1 | ciqual:15021 |  | 100 | serving:100 unit:10 | Chestnuts | Castañas | Chestnut, grilled | roasted, peeled
 sunflower_seeds | fats_nuts | g | 0 | ciqual:15045 | replace=fdc:169418:zinc | 30 | handful:30 | Sunflower seeds | Pipas de girasol | Sunflower seed, grilled, salted | roasted, salted, shelled weight; zinc from USDA (CIQUAL's 36 mg is ~7x every other source)
@@ -482,7 +482,7 @@ spring_rolls | snacks | g | 1 | ciqual:25674 |  | 60 | unit:60 | Spring rolls | 
 falafel | snacks | g | 1 | ciqual:25571 | zero=vit_b12 | 100 | serving:100 unit:20 | Falafel | Falafel | Falafel, from take-away |
 onion_rings | snacks | g | 1 | fdc:2345582 |  | 100 | serving:100 | Onion rings | Aros de cebolla | Fried onion rings |
 pakora | snacks | g | 1 | recipe |  | 100 | serving:100 | Pakora | Pakora | Pakora: onion and spinach fritters in chickpea batter, deep-fried | onion and spinach in chickpea batter, deep-fried (FNDDS pakora, 125 kcal, was too lean for a fried food)
-arancini | snacks | g | 0 | recipe |  | 100 | unit:100 | Arancini | Arancini | Arancini: rice balls with mozzarella and tomato, breaded and fried |
+arancini | snacks | g | 1 | recipe |  | 100 | unit:100 | Arancini | Arancini | Arancini: rice balls with mozzarella and tomato, breaded and fried |
 pizza_margherita | fast_food | g | 0 | fdc:2344100 | variant_of=pizza | 110 | slice:110 unit:440 | Pizza margherita | Pizza margarita | Pizza, cheese, from restaurant or fast food, medium crust | restaurant, medium crust (FNDDS)
 pizza_pepperoni | fast_food | g | 0 | fdc:2344124 | variant_of=pizza | 115 | slice:115 unit:460 | Pepperoni pizza | Pizza de pepperoni | Pizza with pepperoni, from restaurant or fast food,  medium crust | restaurant, medium crust (FNDDS)
 pizza_four_cheese | fast_food | g | 0 | recipe | variant_of=pizza | 115 | slice:115 unit:460 | Four-cheese pizza | Pizza cuatro quesos | Four-cheese pizza: margherita with blue cheese, emmental and parmesan | margherita with blue cheese, emmental and parmesan
@@ -502,7 +502,7 @@ samosa | snacks | g | 1 | ciqual:25108 |  | 60 | unit:60 serving:120 | Samosa | 
 # --- Dishes (as served) ---
 gazpacho | dishes | g | 1 | recipe |  | 250 | bowl:250 glass:200 | Gazpacho | Gazpacho | Gazpacho: tomato, pepper, cucumber, onion, garlic, bread, olive oil, vinegar |
 salmorejo | dishes | g | 0 | recipe | variant_of=gazpacho | 200 | bowl:200 | Salmorejo | Salmorejo | Salmorejo: tomato, bread, olive oil, garlic; topped with ham and egg | with ham and egg on top
-cocido | dishes | g | 0 | recipe |  | 450 | plate:450 | Cocido | Cocido madrileño | Cocido madrileño (chickpeas, meats and vegetables, without the soup) | chickpeas, meats and vegetables; the soup is separate
+cocido | dishes | g | 1 | recipe |  | 450 | plate:450 | Cocido (chickpea stew) | Cocido madrileño | Cocido madrileño (chickpeas, meats and vegetables, without the soup) | chickpeas, meats and vegetables; the soup is separate
 migas | dishes | g | 0 | recipe |  | 250 | plate:250 | Migas | Migas | Migas: fried breadcrumbs with garlic, chorizo, pork belly and peppers |
 patatas_bravas | dishes | g | 1 | recipe |  | 200 | serving:200 | Patatas bravas | Patatas bravas | Patatas bravas: fried potato cubes with spicy tomato sauce | serving = bar ración
 ratatouille | dishes | g | 1 | recipe |  | 200 | small_plate:200 | Ratatouille | Pisto | Pisto: zucchini, peppers, onion and tomato slowly fried in olive oil | Spanish pisto
@@ -531,15 +531,15 @@ sopa_de_ajo | dishes | g | 0 | recipe | variant_of=soup | 300 | bowl:300 | Garli
 cream_soup | dishes | g | 1 | recipe |  | 300 | bowl:300 | Cream soup | Crema de verduras | Zucchini cream soup: zucchini, potato, onion, olive oil, cheese portions | zucchini cream recipe
 tomato_soup | dishes | g | 1 | ciqual:25914 |  | 300 | bowl:300 | Tomato soup | Sopa de tomate | Soup, tomato, prepacked, to be reheated |
 chicken_soup | dishes | g | 1 | fdc:2344639 |  | 300 | bowl:300 | Chicken soup | Sopa de pollo | Chicken or turkey noodle soup, home recipe | chicken noodle soup, home recipe
-minestrone | dishes | g | 0 | ciqual:25916 | fill=fdc:171550 | 300 | bowl:300 | Minestrone | Minestrone | Soup, minestrone, prepacked, to be reheated |
-french_onion_soup | dishes | g | 0 | ciqual:25910 |  | 300 | bowl:300 | Onion soup | Sopa de cebolla | Soup, onion, prepacked, to be reheated |
+minestrone | dishes | g | 1 | ciqual:25916 | fill=fdc:171550 | 300 | bowl:300 | Minestrone | Minestrone | Soup, minestrone, prepacked, to be reheated |
+french_onion_soup | dishes | g | 1 | ciqual:25910 |  | 300 | bowl:300 | Onion soup | Sopa de cebolla | Soup, onion, prepacked, to be reheated |
 miso_soup | dishes | g | 1 | fdc:2342931 |  | 250 | bowl:250 | Miso soup | Sopa de miso | Soybean soup, miso broth |
 clam_chowder | dishes | g | 1 | fdc:2342606 |  | 300 | bowl:300 | Clam chowder | Crema de almejas | Clam chowder, New England, prepared with milk | New England style
 fish_soup | dishes | g | 1 | ciqual:25904 |  | 300 | bowl:300 | Fish soup | Sopa de pescado | Soup, fish and/or crustacean, prepacked, to be reheated |
 stew | dishes | g | 1 | recipe |  | 350 | plate:350 | Meat stew | Estofado de ternera | Beef stew (estofado): beef, potatoes, carrot, onion, peas and tomato | beef with potatoes and vegetables
 chili_con_carne | dishes | g | 1 | ciqual:25111 |  | 300 | plate:300 | Chili con carne | Chili con carne | Chili con carne, prepacked |
 curry | dishes | g | 1 | fdc:2341861 |  | 300 | plate:300 | Curry | Curry | Chicken curry | chicken curry, without rice
-moussaka | dishes | g | 0 | ciqual:25123 | fill=recipe | 300 | plate:300 | Moussaka | Musaka | Moussaka, prepacked |
+moussaka | dishes | g | 1 | ciqual:25123 | fill=recipe | 300 | plate:300 | Moussaka | Musaka | Moussaka, prepacked |
 quiche | dishes | g | 1 | ciqual:25405 |  | 150 | slice:150 | Quiche | Quiche | Quiche Lorraine (eggs and lardoons quiche), prepacked | lorraine
 pot_pie | dishes | g | 1 | fdc:2342137 |  | 250 | unit:250 | Chicken pot pie | Pastel de pollo (pot pie) | Pot pie, chicken | chicken pot pie
 shepherds_pie | dishes | g | 0 | ciqual:25009 |  | 300 | plate:300 | Shepherd's pie | Pastel de carne y puré | Shepherd's pie or cottage pie with meat, prepacked |
@@ -585,7 +585,7 @@ milkshake | drinks | ml | 1 | ciqual:39001 | density=1.05 | 300 | glass:300 | Mi
 soy_drink | drinks | ml | 0 | ciqual:18113 | density=1.03; variant_of=milk | 250 | glass:250 | Soy drink | Bebida de soja | Soy drink, prepacked (average) |
 oat_drink | drinks | ml | 0 | ciqual:18899 | density=1.03; zero=vit_b12; variant_of=milk | 250 | glass:250 | Oat drink | Bebida de avena | Oat drink, plain, no added sugar, not fortified, prepacked | no added sugar
 almond_drink | drinks | ml | 0 | ciqual:18107 | density=1.02; zero=vit_b12; variant_of=milk | 250 | glass:250 | Almond drink | Bebida de almendras | Almond drink, plain, no added sugars, not fortified, prepacked | plain, no added sugar
-horchata | drinks | ml | 0 | fdc:2346178 | density=1.04 | 250 | glass:250 | Horchata | Horchata | Horchata beverage, made with water | USDA horchata (rice-based); no open data for tiger-nut horchata
+horchata | drinks | ml | 1 | fdc:2346178 | density=1.04 | 250 | glass:250 | Horchata | Horchata | Horchata beverage, made with water | USDA horchata (rice-based); no open data for tiger-nut horchata
 cola | drinks | ml | 1 | ciqual:18018 | density=1.04 | 330 | can:330 glass:250 bottle:500 | Cola | Refresco de cola | Cola, with sugar(s) |
 cola_zero | drinks | ml | 0 | ciqual:18060 | variant_of=cola | 330 | can:330 glass:250 bottle:500 | Diet cola | Refresco de cola zero | Cola, without added sugars and with sweetener(s) | sweeteners
 soft_drink | drinks | ml | 1 | ciqual:18049 | density=1.04; fill=fdc:174854 | 330 | can:330 glass:250 | Soft drink | Refresco | Carbonated beverage or fruit soft drink, fruit content < 10% , with sugar(s) | fruit-flavoured (orange, lemon), with sugar
@@ -601,7 +601,7 @@ rose_wine | drinks | ml | 1 | ciqual:5216 | density=0.99 | 150 | glass:150 bottl
 sparkling_wine | drinks | ml | 1 | ciqual:5201 | density=0.99 | 120 | glass:120 bottle:750 | Sparkling wine | Cava o champán | Wine, white, sparkling |
 sangria | drinks | ml | 1 | ciqual:1017 | density=1.03 | 200 | glass:200 | Sangria | Sangría | Sangria | also kalimotxo
 tinto_de_verano | drinks | ml | 0 | recipe | density=1.01; variant_of=sangria | 250 | glass:250 | Tinto de verano | Tinto de verano | Tinto de verano: red wine + lemon soda (1 : 1) | red wine with lemon soda 1:1
-cider | drinks | ml | 0 | ciqual:5003 | density=1.01; zero=vit_d,vit_b12 | 200 | glass:200 bottle:700 | Cider | Sidra | Cider (average) |
+cider | drinks | ml | 1 | ciqual:5003 | density=1.01; zero=vit_d,vit_b12 | 200 | glass:200 bottle:700 | Cider | Sidra | Cider (average) |
 vermouth | drinks | ml | 1 | ciqual:1007 | density=1.04; zero=vit_c | 100 | glass:100 | Vermouth | Vermut | Wine-based aperitif |
 spirits | drinks | ml | 1 | ciqual:1005 | density=0.95 | 50 | glass:50 | Spirits | Destilados (whisky, ron, ginebra) | Whisky | whisky values (37.5-40% vol); glass = a Spanish pour
 cocktail | drinks | ml | 1 | ciqual:1012 | density=1.03; zero=vit_d | 200 | glass:200 | Cocktail | Cóctel | Cocktail, rum-based | rum-based cocktail values
@@ -950,7 +950,7 @@ baba_ganoush | sauces | g | 0 | recipe |  | 30 | tbsp:15 serving:30 | Baba ganou
 # --- 1.8.0 sweets (recipes) ---
 tarta_de_santiago | sweets | g | 0 | recipe |  | 80 | slice:80 | Santiago almond cake | Tarta de Santiago | Tarta de Santiago: ground almonds, sugar and eggs, baked |
 polvorones | sweets | g | 0 | recipe |  | 30 | unit:30 | Polvorones | Polvorones o mantecados | Polvorones: toasted flour, lard, icing sugar and ground almonds | unit = one polvorón
-roscon | sweets | g | 0 | recipe | variant_of=brioche | 120 | slice:120 | Roscón de Reyes with cream | Roscón de Reyes con nata | Roscón de Reyes with cream: brioche ring filled with whipped cream | the plain roscón is brioche
+roscon | sweets | g | 1 | recipe |  | 120 | slice:120 | Roscón de Reyes with cream | Roscón de Reyes con nata | Roscón de Reyes with cream: brioche ring filled with whipped cream | the plain roscón is brioche
 leche_frita | sweets | g | 0 | recipe |  | 100 | serving:100 unit:50 | Fried milk custard | Leche frita | Leche frita: thick milk custard squares in flour and egg, fried, with sugar and cinnamon | unit = one square
 protein_pancakes | sweets | g | 0 | recipe | variant_of=pancakes | 205 | serving:205 | Oat and egg white pancakes | Tortitas de avena y claras | Oat and egg white pancakes: rolled oats, egg whites, banana and a little whey protein | with banana and a little whey
 overnight_oats | grains | g | 0 | recipe | variant_of=oatmeal | 285 | bowl:285 | Overnight oats | Avena remojada (overnight oats) | Overnight oats: rolled oats soaked in semi-skimmed milk with yogurt, chia seeds and honey | oats, milk, yogurt, chia and honey
@@ -998,7 +998,7 @@ falafel_pita | fast_food | g | 0 | recipe | variant_of=falafel | 255 | unit:255 
 tuna_sandwich | fast_food | g | 0 | recipe | variant_of=sandwich | 160 | unit:160 | Tuna sandwich | Sándwich de atún | Tuna sandwich: sandwich bread with tuna in oil, mayonnaise, lettuce and tomato |
 croissant_mixto | fast_food | g | 0 | recipe | variant_of=croissant | 100 | unit:100 | Ham and cheese croissant | Cruasán mixto (jamón y queso) | Croissant mixto: croissant with cooked ham and cheese |
 durum | fast_food | g | 0 | recipe | variant_of=kebab | 290 | unit:290 | Durum (kebab wrap) | Dürüm (kebab enrollado) | Dürüm: flour wrap with chicken kebab meat, lettuce, tomato, onion and yogurt sauce | chicken
-arepa | fast_food | g | 0 | recipe |  | 120 | unit:120 | Arepa | Arepa | Arepa: maize flour dough griddled with a little oil | plain maize flatbread; fillings are extra
+arepa | fast_food | g | 1 | recipe |  | 120 | unit:120 | Arepa | Arepa | Arepa: maize flour dough griddled with a little oil | plain maize flatbread; fillings are extra
 tocino_de_cielo | sweets | g | 0 | recipe |  | 60 | serving:60 | Tocino de cielo (egg yolk custard) | Tocino de cielo | Tocino de cielo: egg yolks and sugar syrup baked over caramel |
 coulant | sweets | g | 0 | recipe | variant_of=chocolate_cake | 100 | unit:100 | Chocolate lava cake | Coulant de chocolate | Chocolate coulant: dark chocolate, butter, eggs, sugar and a little flour, baked soft in the middle |
 pestinos | sweets | g | 0 | recipe |  | 30 | unit:30 | Pestiños (honey fritters) | Pestiños | Pestiños: wheat dough with olive oil, wine and sesame, fried and glazed with honey |

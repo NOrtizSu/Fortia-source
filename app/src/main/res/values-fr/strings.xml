@@ -24,6 +24,7 @@
     <string name="common_experimental">Expérimental</string>
     <string name="common_required_mark">%1$s *</string>
     <string name="common_error_detail">%1$s : %2$s</string>
+    <string name="common_error_unknown">erreur inconnue</string>
     <string name="unit_kg">kg</string>
     <string name="unit_kcal">kcal</string>
     <string name="unit_percent" formatted="false">%</string>
@@ -3326,7 +3327,7 @@
     <string name="food_ceviche">Ceviche</string>
     <string name="food_gazpacho">Gaspacho</string>
     <string name="food_salmorejo">Salmorejo</string>
-    <string name="food_cocido">Cocido</string>
+    <string name="food_cocido">Cocido (pot-au-feu aux pois chiches)</string>
     <string name="food_migas">Migas</string>
     <string name="food_patatas_bravas">Patatas bravas</string>
     <string name="food_ratatouille">Ratatouille</string>
@@ -4080,7 +4081,7 @@
     <string name="notice_ciqual">Valeurs nutritionnelles de la liste d\'aliments : Anses, table de composition nutritionnelle des aliments Ciqual, sous Licence Ouverte / Etalab 2.0.</string>
     <string name="notice_food_model_name">Reconnaissance des aliments de Fortia</string>
     <string name="notice_food_model_license">Notre propre modèle (voir sa fiche de modèle) · AGPL-3.0 · food_model.tflite: AGPL-3.0 / CC BY-SA 4.0</string>
-    <string name="notice_food_model">Nos propres modèles, basés sur MobileNetV4 (timm, Apache-2.0) et Ultralytics YOLO11n (AGPL-3.0) et entraînés sur des images d\'Open Images (CC BY 2.0), de Wikimedia Commons (licences libres) et de MyFoodRepo (CC BY 4.0) ; l\'estimation du poids est calibrée avec Nutrition5k (CC BY 4.0). La liste des images et de leurs auteurs est publiée avec le code source.</string>
+    <string name="notice_food_model">Nos propres modèles, basés sur MobileNetV4 (timm, Apache-2.0) et Ultralytics YOLO11n (AGPL-3.0) et entraînés sur des images d\'Open Images (CC BY 2.0), de Wikimedia Commons (licences libres), de MyFoodRepo (CC BY 4.0) et de SNAPMe (CC BY-SA 4.0), ainsi que sur quelques images générées avec FLUX.2 [klein] 4B (Apache-2.0) ; l\'estimation du poids est calibrée avec Nutrition5k (CC BY 4.0). La liste des images et de leurs auteurs est publiée avec le code source.</string>
     <string name="unit_mg">mg</string>
     <string name="unit_ug">µg</string>
     <string name="value_mg">%1$s mg</string>
@@ -4180,6 +4181,11 @@
     <string name="foodlog_pack_private">Le texte est lu sur votre téléphone ; seuls les mots du champ sont envoyés à Open Food Facts pour la recherche.</string>
     <string name="foodlog_pack_barcode_photo">Photo du code-barres</string>
     <string name="notice_mlkit">Lit les mots sur la photo d\'un emballage, sur le téléphone (services Google Play).</string>
+    <plurals name="foodlog_plate_split">
+        <item quantity="one">Séparer en %1$d aliment</item>
+        <item quantity="many">Séparer en %1$d aliments</item>
+        <item quantity="other">Séparer en %1$d aliments</item>
+    </plurals>
     <string name="music_title">Musique du jour</string>
     <string name="music_attribution">Playlists Spotify</string>
     <string name="music_open">Ouvrir Spotify</string>

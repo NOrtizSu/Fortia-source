@@ -139,7 +139,7 @@ class MainViewModel(private val container: AppContainer) : ViewModel() {
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                send(UiText.res(R.string.common_error_detail, UiText.res(errorPrefix), e.message ?: e.javaClass.simpleName))
+                send(UiText.res(R.string.common_error_detail, UiText.res(errorPrefix), UiText.detailOf(e)))
             }
         }
     }
@@ -267,7 +267,7 @@ class MainViewModel(private val container: AppContainer) : ViewModel() {
     private class FileNotOpened : Exception()
 
     private fun errorDetail(e: Throwable): UiText =
-        if (e is FileNotOpened) UiText.res(R.string.msg_file_open_failed) else UiText.raw(e.message ?: e.javaClass.simpleName)
+        if (e is FileNotOpened) UiText.res(R.string.msg_file_open_failed) else UiText.detailOf(e)
 
     companion object {
         val Factory = viewModelFactory {

@@ -24,6 +24,7 @@
     <string name="common_experimental">تجريبي</string>
     <string name="common_required_mark">%1$s *</string>
     <string name="common_error_detail">%1$s: %2$s</string>
+    <string name="common_error_unknown">خطأ غير معروف</string>
     <string name="unit_kg">كغ</string>
     <string name="unit_kcal">سعرة حرارية</string>
     <string name="unit_percent" formatted="false">%</string>
@@ -4254,7 +4255,7 @@
     <string name="notice_ciqual">القيم الغذائية لقائمة الأطعمة: Anses، جدول Ciqual الفرنسي لتركيب الأغذية، بموجب Licence Ouverte / Etalab 2.0.</string>
     <string name="notice_food_model_name">نموذج Fortia للتعرّف على الطعام</string>
     <string name="notice_food_model_license">نموذجنا الخاص (راجع بطاقة النموذج) · AGPL-3.0 · food_model.tflite: AGPL-3.0 / CC BY-SA 4.0</string>
-    <string name="notice_food_model">نماذجنا الخاصة، المبنية على MobileNetV4 (timm، Apache-2.0) وUltralytics YOLO11n (AGPL-3.0) والمدرَّبة على صور من Open Images (CC BY 2.0) وWikimedia Commons (تراخيص حرة) وMyFoodRepo (CC BY 4.0)؛ وقد عُويِر تقدير الوزن باستخدام Nutrition5k (CC BY 4.0). وتُنشر قائمة الصور ومؤلفيها مع الشيفرة المصدرية.</string>
+    <string name="notice_food_model">نماذجنا الخاصة، المبنية على MobileNetV4 (timm، Apache-2.0) وUltralytics YOLO11n (AGPL-3.0) والمدرَّبة على صور من Open Images (CC BY 2.0) وWikimedia Commons (تراخيص حرة) وMyFoodRepo (CC BY 4.0) وSNAPMe (CC BY-SA 4.0)، إضافةً إلى بضع صور مولَّدة باستخدام FLUX.2 [klein] 4B (Apache-2.0)؛ وقد عُويِر تقدير الوزن باستخدام Nutrition5k (CC BY 4.0). وتُنشر قائمة الصور ومؤلفيها مع الشيفرة المصدرية.</string>
     <string name="unit_mg">ملغ</string>
     <string name="unit_ug">مكغ</string>
     <string name="value_mg">%1$s ملغ</string>
@@ -4360,6 +4361,14 @@
     <string name="foodlog_pack_private">يُقرأ النص على هاتفك؛ ولا يُرسل إلى Open Food Facts للبحث إلا الكلمات الموجودة في الحقل.</string>
     <string name="foodlog_pack_barcode_photo">صورة الرمز الشريطي</string>
     <string name="notice_mlkit">يقرأ الكلمات في صورة العبوة، على الهاتف (خدمات Google Play).</string>
+    <plurals name="foodlog_plate_split">
+        <item quantity="zero">تقسيم إلى أطعمة منفصلة</item>
+        <item quantity="one">تقسيم إلى طعام واحد</item>
+        <item quantity="two">تقسيم إلى طعامين</item>
+        <item quantity="few">تقسيم إلى %1$d أطعمة</item>
+        <item quantity="many">تقسيم إلى %1$d طعامًا</item>
+        <item quantity="other">تقسيم إلى %1$d طعام</item>
+    </plurals>
     <string name="music_title">موسيقى اليوم</string>
     <string name="music_attribution">قوائم تشغيل Spotify</string>
     <string name="music_open">افتح في Spotify</string>

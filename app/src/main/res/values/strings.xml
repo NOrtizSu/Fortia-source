@@ -27,6 +27,7 @@
     <string name="common_experimental">Experimental</string>
     <string name="common_required_mark">%1$s *</string>
     <string name="common_error_detail">%1$s: %2$s</string>
+    <string name="common_error_unknown">unknown error</string>
     <!-- Units and values -->
     <string name="unit_kg">kg</string>
     <string name="unit_kcal">kcal</string>
@@ -3418,7 +3419,7 @@
     <string name="food_ceviche">Ceviche</string>
     <string name="food_gazpacho">Gazpacho</string>
     <string name="food_salmorejo">Salmorejo</string>
-    <string name="food_cocido">Cocido</string>
+    <string name="food_cocido">Cocido (chickpea stew)</string>
     <string name="food_migas">Migas</string>
     <string name="food_patatas_bravas">Patatas bravas</string>
     <string name="food_ratatouille">Ratatouille</string>
@@ -4265,7 +4266,7 @@
     <string name="notice_ciqual">Nutrient values of the food list: Anses, Ciqual French food composition table, under the Licence Ouverte / Etalab 2.0.</string>
     <string name="notice_food_model_name">Fortia food recognizer</string>
     <string name="notice_food_model_license">Our own model (see its model card) · AGPL-3.0 · food_model.tflite: AGPL-3.0 / CC BY-SA 4.0</string>
-    <string name="notice_food_model">Our own models, built on MobileNetV4 (timm, Apache-2.0) and Ultralytics YOLO11n (AGPL-3.0) and trained on images from Open Images (CC BY 2.0), Wikimedia Commons (free licences) and MyFoodRepo (CC BY 4.0); the weight estimate is calibrated with Nutrition5k (CC BY 4.0). The list of images and their authors is published with the source code.</string>
+    <string name="notice_food_model">Our own models, built on MobileNetV4 (timm, Apache-2.0) and Ultralytics YOLO11n (AGPL-3.0) and trained on images from Open Images (CC BY 2.0), Wikimedia Commons (free licences), MyFoodRepo (CC BY 4.0) and SNAPMe (CC BY-SA 4.0), plus a few images generated with FLUX.2 [klein] 4B (Apache-2.0); the weight estimate is calibrated with Nutrition5k (CC BY 4.0). The list of images and their authors is published with the source code.</string>
     <!-- Comida in 1.6.0: more nutrients per food, variants of a dish, changing a dish's ingredients when logging it, -->
     <!-- several foods in one photo and the photo's grams suggestion. The rest of the food log is in 99_food.txt. -->
     <!-- Units of the new values ("350 mg", "2.4 µg"); the unit alone as a field suffix -->
@@ -4410,6 +4411,11 @@
     <string name="foodlog_pack_barcode_photo">Photo of the barcode</string>
     <!-- Open source page: the text recognition library (Google ML Kit, through Google Play services). -->
     <string name="notice_mlkit">Reads the words on a package photo, on the phone (Google Play services).</string>
+    <!-- After the pile vote showed a plate's items (a pile of one food, e.g. 4 arancini) as that one food: back to the items, one by one (always 2 or more) -->
+    <plurals name="foodlog_plate_split">
+        <item quantity="one">Split into %1$d food</item>
+        <item quantity="other">Split into %1$d foods</item>
+    </plurals>
     <!-- Music for today: five Spotify workout playlists a day, chosen by the day's training, on Hoy, the Entreno tab and the workout in progress -->
     <!-- Title of the card and of the sheet; also the workout's top-bar button, read by TalkBack -->
     <string name="music_title">Music for today</string>

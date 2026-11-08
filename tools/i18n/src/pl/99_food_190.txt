@@ -1,0 +1,5 @@
+# After the pile vote showed a plate's items (a pile of one food, e.g. 4 arancini) as that one food: back to the items, one by one (always 2 or more)
+foodlog_plate_split{one} = Podziel na %1$d produkt
+foodlog_plate_split{few} = Podziel na %1$d produkty
+foodlog_plate_split{many} = Podziel na %1$d produktów
+foodlog_plate_split{other} = Podziel na %1$d produktu

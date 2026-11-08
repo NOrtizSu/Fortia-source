@@ -7,6 +7,13 @@
 -keepattributes SourceFile,LineNumberTable
 -renamesourcefileattribute SourceFile
 
+# Debug and verbose logging is for development builds only: release builds drop these calls (and
+# the messages built only for them). Their arguments must never do needed work. Log.i, w and e stay.
+-assumenosideeffects class android.util.Log {
+    public static int d(...);
+    public static int v(...);
+}
+
 # Band protocol messages (src/main/proto, protobuf-javalite): the lite runtime resolves message fields
 # by name through reflection. Firebase's protolite-well-known-types has the same rule; it is repeated
 # here so the band protocol does not depend on it.

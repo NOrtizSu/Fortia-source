@@ -25,6 +25,7 @@ common_time = 時刻
 common_experimental = 試験運用版
 common_required_mark = %1$s *
 common_error_detail = %1$s：%2$s
+common_error_unknown = 不明なエラー
 
 # Units and values
 unit_kg = kg

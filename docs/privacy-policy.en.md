@@ -1,6 +1,6 @@
 # Fortia Privacy Policy
 
-Last updated: 4 November 2026 · Contact: **enjoyyourtime.online@gmail.com** ·
+Last updated: 7 November 2026 · Contact: **enjoyyourtime.online@gmail.com** ·
 Web version (Spanish, with an English summary): [globalfitness-app.web.app/privacy.html#en](https://globalfitness-app.web.app/privacy.html#en)
 
 This is the English version of the privacy policy. If it differs from the Spanish version, the
@@ -47,7 +47,7 @@ For any privacy question, write to **enjoyyourtime.online@gmail.com**.
   it is), reads the package's text (see section 10). To recognise your products, the app keeps **on the phone
   only** a numeric fingerprint of the photo of each product you scanned and of the photos you logged a product from
   its package with (at most five per product; never the photos themselves, which follow the rules above): it never
-  leaves the phone, is not in the cloud backup or Android's backup, and is deleted when you delete the product.
+  leaves the phone, is not in the cloud backup or Android's backup, and is deleted when you delete the product; the fingerprint of one of your photos is also deleted with that photo (when you delete the last food logged with it).
 - **Xiaomi Smart Band**: the band's pairing key is stored only on the phone and **never leaves it**
   (not to the cloud, not to Android backups). The heart rate you record in direct mode (date, time
   and beats per minute) is also stored only on the phone.

@@ -24,8 +24,15 @@ fun ScaleNotice.toUiText(): UiText {
         val count = (args.firstOrNull() as? Int) ?: 0
         return UiText.plural(R.plurals.scale_omron_measurements_read, count)
     }
+    // A technical detail the error did not give (no message): the generic words, never a class name.
+    if (kind in DETAIL_KINDS && args.singleOrNull().let { it is String && it.isBlank() }) {
+        return UiText.res(noticeRes(kind), UiText.res(R.string.common_error_unknown))
+    }
     return UiText.Res(noticeRes(kind), args)
 }
+
+/** The notices whose only argument is an error's technical detail. */
+private val DETAIL_KINDS = setOf(Kind.CONNECT_FAILED_DETAIL, Kind.PROTOCOL_ERROR, Kind.SAVE_FAILED)
 
 @StringRes
 private fun noticeRes(kind: Kind): Int = when (kind) {

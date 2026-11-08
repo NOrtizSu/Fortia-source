@@ -25,6 +25,7 @@ common_time = Время
 common_experimental = Экспериментально
 common_required_mark = %1$s *
 common_error_detail = %1$s: %2$s
+common_error_unknown = неизвестная ошибка
 
 # Units and values
 unit_kg = кг

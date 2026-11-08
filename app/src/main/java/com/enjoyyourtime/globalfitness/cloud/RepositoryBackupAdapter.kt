@@ -97,7 +97,7 @@ class RepositoryBackupAdapter(
         val ready = withTimeoutOrNull(LOAD_TIMEOUT_MS) {
             combine(repository.loaded, repository.loadError) { loaded, error -> loaded || error != null }.first { it }
         }
-        repository.loadError.value?.let { throw IllegalStateException("Could not open the phone database: $it") }
+        repository.loadError.value?.let { throw IllegalStateException("Could not open the phone database" + it.takeIf(String::isNotBlank)?.let { d -> ": $d" }.orEmpty()) }
         if (ready == null) throw IllegalStateException("The phone database did not finish loading.")
     }
 

@@ -11,8 +11,10 @@ import java.io.IOException
 /**
  * The embeddings of the user's scanned products, for "products you already scanned": one file in
  * `noBackupFilesDir` (never in the cloud backup nor in Android's backup or device transfer; a phone
- * restored from a backup embeds the product photos again), read the first time the matching is used
- * (not at app start), as float16 (1.9 KB per 960-value embedding). Each product keeps its Open Food
+ * restored from a backup embeds the product photos again), read the first time the matching is used or
+ * a meal photo is deleted (its embedding goes with it, [dropPhotos]: that may be at app start, when the
+ * photos of entries deleted while the app was closed are swept), as float16 (1.9 KB per 960-value
+ * embedding). Each product keeps its Open Food
  * Facts front photo's embedding and up to [PackMath.MAX_CONFIRMED] of the user's own photos logged as
  * it (their vectors only, with the name of the meal photo they came from).
  *
@@ -118,6 +120,28 @@ class ProductEmbeddings(file: () -> File) {
             }
         }
         if (removed) changed(true)
+    }
+
+    /**
+     * Forgets the user's own photos that [gone] says were deleted (a meal photo goes with its entry): their
+     * vectors go with them, and a product left with nothing at all goes too. Photos kept without a name
+     * stay. Reads the file when it was not read yet. Returns whether anything was dropped.
+     */
+    @Synchronized
+    fun dropPhotos(gone: (String) -> Boolean): Boolean {
+        val all = products ?: loadAny() ?: return false
+        var removed = false
+        val it = all.entries.iterator()
+        while (it.hasNext()) {
+            val entry = it.next()
+            val s = entry.value
+            val kept = s.confirmed.filterNot { c -> c.photo?.let(gone) == true }
+            if (kept.size == s.confirmed.size) continue
+            removed = true
+            if (kept.isEmpty() && s.frontImage == null) it.remove() else entry.setValue(Stored(s.frontImage, s.front, kept))
+        }
+        if (removed) changed(true)
+        return removed
     }
 
     /** Writes the changes of a batch (`persist = false`), if any. */

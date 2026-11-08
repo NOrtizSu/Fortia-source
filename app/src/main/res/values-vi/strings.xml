@@ -24,6 +24,7 @@
     <string name="common_experimental">Thử nghiệm</string>
     <string name="common_required_mark">%1$s *</string>
     <string name="common_error_detail">%1$s: %2$s</string>
+    <string name="common_error_unknown">lỗi không xác định</string>
     <string name="unit_kg">kg</string>
     <string name="unit_kcal">kcal</string>
     <string name="unit_percent" formatted="false">%</string>
@@ -3964,7 +3965,7 @@
     <string name="notice_ciqual">Giá trị dinh dưỡng của danh sách thực phẩm: Anses, bảng thành phần thực phẩm Pháp Ciqual, theo Licence Ouverte / Etalab 2.0.</string>
     <string name="notice_food_model_name">Trình nhận diện món ăn của Fortia</string>
     <string name="notice_food_model_license">Mô hình của riêng chúng tôi (xem thẻ mô hình) · AGPL-3.0 · food_model.tflite: AGPL-3.0 / CC BY-SA 4.0</string>
-    <string name="notice_food_model">Các mô hình của riêng chúng tôi, dựa trên MobileNetV4 (timm, Apache-2.0) và Ultralytics YOLO11n (AGPL-3.0), được huấn luyện bằng hình ảnh từ Open Images (CC BY 2.0), Wikimedia Commons (giấy phép tự do) và MyFoodRepo (CC BY 4.0); ước tính khối lượng được hiệu chỉnh bằng Nutrition5k (CC BY 4.0). Danh sách hình ảnh và tác giả được công bố cùng mã nguồn.</string>
+    <string name="notice_food_model">Các mô hình của riêng chúng tôi, dựa trên MobileNetV4 (timm, Apache-2.0) và Ultralytics YOLO11n (AGPL-3.0), được huấn luyện bằng hình ảnh từ Open Images (CC BY 2.0), Wikimedia Commons (giấy phép tự do), MyFoodRepo (CC BY 4.0) và SNAPMe (CC BY-SA 4.0), cùng một số ít hình ảnh tạo bằng FLUX.2 [klein] 4B (Apache-2.0); ước tính khối lượng được hiệu chỉnh bằng Nutrition5k (CC BY 4.0). Danh sách hình ảnh và tác giả được công bố cùng mã nguồn.</string>
     <string name="unit_mg">mg</string>
     <string name="unit_ug">µg</string>
     <string name="value_mg">%1$s mg</string>
@@ -4060,6 +4061,9 @@
     <string name="foodlog_pack_private">Chữ được đọc ngay trên điện thoại của bạn; chỉ những từ trong ô được gửi đến Open Food Facts để tìm kiếm.</string>
     <string name="foodlog_pack_barcode_photo">Ảnh mã vạch</string>
     <string name="notice_mlkit">Đọc chữ trên ảnh bao bì, ngay trên điện thoại (Dịch vụ Google Play).</string>
+    <plurals name="foodlog_plate_split">
+        <item quantity="other">Tách thành %1$d món</item>
+    </plurals>
     <string name="music_title">Nhạc hôm nay</string>
     <string name="music_attribution">Danh sách phát Spotify</string>
     <string name="music_open">Mở trong Spotify</string>

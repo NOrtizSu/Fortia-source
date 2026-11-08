@@ -64,6 +64,11 @@
   "inside": 0.8,
   "min_inside": 2
  },
+ "pile_vote": {
+  "enabled": true,
+  "min_items": 2,
+  "min_whole_confidence": 0.7
+ },
  "model": {
   "name": "fortia-food-detector-1",
   "architecture": "YOLO11n (Ultralytics, AGPL-3.0)",

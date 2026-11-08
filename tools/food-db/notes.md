@@ -83,6 +83,13 @@ barra (120 g of bread) plus its filling, a chupito 30 ml, a glass of sweet wine 
 
 ## Model classes (visual = 1)
 
+Class list v4 (for the release after 1.8.0, `food_classes_v4.csv` of food-model3): 368 classes = the 351 of v3 + 17
+that already had rows (kale, celery, deviled_eggs, pistachios, arancini, minestrone, french_onion_soup, moussaka,
+horchata, cider, kumquat, polenta, sobrasada, cocido, roscon, white_asparagus, arepa). `pistachios` (of nuts) and
+`roscon` (of brioche) are no longer variants, since a class cannot be one; cocido's English name says what it is.
+The visual column is synced from a copy of that csv; until the v4 model and its `tools/food-model/classes.csv`
+land, the checks that read this branch's v3 class list and model fail here by design.
+
 1.8.0: food-model3's class list v3 (`.omc/handoffs/2026-11-04/food_classes_v3.csv`, 351 classes: the 329 of v2 kept,
 22 new) has a row for every class and none is a variant: 12 existing rows become visual (edamame, baked_beans,
 black_pudding, pork_belly, sardines, chestnuts, turron, patatas_bravas, onion_rings, clam_chowder, mille_feuille,

@@ -1,6 +1,6 @@
 # Política de privacidad de Fortia
 
-Última actualización: 4 de noviembre de 2026 · Contacto: **enjoyyourtime.online@gmail.com** ·
+Última actualización: 7 de noviembre de 2026 · Contacto: **enjoyyourtime.online@gmail.com** ·
 Versión web: [globalfitness-app.web.app/privacy.html](https://globalfitness-app.web.app/privacy.html)
 
 ## 1. Quién es el responsable
@@ -48,7 +48,7 @@ del tratamiento. Para cualquier cuestión sobre privacidad escribe a
   reconocer tus productos, la app guarda **solo en el teléfono** una huella numérica de la foto de cada producto
   escaneado y de las fotos con las que anotaste un producto desde su envase (como mucho cinco por producto; nunca
   las fotos en sí, que siguen las reglas de arriba): no sale del teléfono, no va a la copia en la nube ni a la de
-  Android y se borra al borrar el producto.
+  Android y se borra al borrar el producto; la huella de una de tus fotos se borra también con esa foto (al borrar el último alimento anotado con ella).
 - **Pulsera Xiaomi Smart Band**: la clave de emparejamiento de la pulsera se guarda solo en el
   teléfono y **nunca sale de él** (ni a la nube ni a la copia de seguridad de Android). El pulso
   que registras en el modo directo (fecha, hora y pulsaciones) también se guarda solo en el teléfono.
@@ -261,7 +261,7 @@ importante, te avisaremos en la app.
 
 # Fortia Privacy Policy (English)
 
-Last updated: 4 November 2026 · Contact: **enjoyyourtime.online@gmail.com**
+Last updated: 7 November 2026 · Contact: **enjoyyourtime.online@gmail.com**
 
 **Controller.** Fortia (formerly GlobalFitness) is published by **Enjoy Your Time**, the data controller. Contact:
 **enjoyyourtime.online@gmail.com**.
@@ -279,7 +279,7 @@ meals, times and nutrient values, your own foods, products found by barcode with
 analysed on the phone** by our recognition model and **never leave it** (never uploaded); they are deleted with
 the food. To recognise the products you scanned in a meal photo, the app keeps a numeric fingerprint (embedding) of
 each product's photo and of up to five of your package photos logged as it, on the phone only (never the photos
-themselves, never uploaded or in Android backups; deleted with the product). The Xiaomi Smart Band pairing
+themselves, never uploaded or in Android backups; deleted with the product, or with your photo it came from). The Xiaomi Smart Band pairing
 key stays on the phone only and is never uploaded or included in Android backups.
 
 **Bluetooth:** used to read your scale and band. On Android 11 and lower the location permission is

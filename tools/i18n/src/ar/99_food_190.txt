@@ -1,0 +1,7 @@
+# After the pile vote showed a plate's items (a pile of one food, e.g. 4 arancini) as that one food: back to the items, one by one (always 2 or more)
+foodlog_plate_split{zero} = تقسيم إلى أطعمة منفصلة
+foodlog_plate_split{one} = تقسيم إلى طعام واحد
+foodlog_plate_split{two} = تقسيم إلى طعامين
+foodlog_plate_split{few} = تقسيم إلى %1$d أطعمة
+foodlog_plate_split{many} = تقسيم إلى %1$d طعامًا
+foodlog_plate_split{other} = تقسيم إلى %1$d طعام

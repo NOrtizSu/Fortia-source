@@ -25,6 +25,7 @@ common_time = Ora
 common_experimental = Sperimentale
 common_required_mark = %1$s *
 common_error_detail = %1$s: %2$s
+common_error_unknown = errore sconosciuto
 
 # Units and values
 unit_kg = kg

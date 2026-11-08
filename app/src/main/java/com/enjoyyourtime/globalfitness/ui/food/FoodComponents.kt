@@ -79,8 +79,11 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.isSpecified
 import androidx.compose.ui.unit.sp
 import androidx.core.content.FileProvider
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.ViewModelStoreOwner
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.enjoyyourtime.globalfitness.R
@@ -207,7 +210,12 @@ fun FoodHost() {
     }
     val snackbar = LocalAppSnackbar.current
     val failed = stringResource(R.string.foodlog_write_failed)
-    LaunchedEffect(vm, failed) { vm.writeFailed.collect { snackbar.showSnackbar(failed) } }
+    // Taken only while the app shows: a failure while it is in the background waits for it to come back
+    // (instead of a snackbar timing out unseen).
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    LaunchedEffect(vm, failed, lifecycle) {
+        lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) { vm.writeFailed.collect { snackbar.showSnackbar(failed) } }
+    }
 }
 
 /**

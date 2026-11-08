@@ -25,6 +25,7 @@ common_time = समय
 common_experimental = प्रायोगिक
 common_required_mark = %1$s *
 common_error_detail = %1$s: %2$s
+common_error_unknown = अज्ञात त्रुटि
 
 # Units and values
 unit_kg = kg

@@ -24,6 +24,7 @@
     <string name="common_experimental">Eksperymentalne</string>
     <string name="common_required_mark">%1$s *</string>
     <string name="common_error_detail">%1$s: %2$s</string>
+    <string name="common_error_unknown">nieznany błąd</string>
     <string name="unit_kg">kg</string>
     <string name="unit_kcal">kcal</string>
     <string name="unit_percent" formatted="false">%</string>
@@ -4138,7 +4139,7 @@
     <string name="notice_ciqual">Wartości odżywcze z listy produktów: Anses, francuska tabela składu żywności Ciqual, na licencji Licence Ouverte / Etalab 2.0.</string>
     <string name="notice_food_model_name">Model rozpoznawania jedzenia Fortia</string>
     <string name="notice_food_model_license">Nasz własny model (zob. kartę modelu) · AGPL-3.0 · food_model.tflite: AGPL-3.0 / CC BY-SA 4.0</string>
-    <string name="notice_food_model">Nasze własne modele, oparte na MobileNetV4 (timm, Apache-2.0) i Ultralytics YOLO11n (AGPL-3.0) i wytrenowane na zdjęciach z Open Images (CC BY 2.0), Wikimedia Commons (wolne licencje) i MyFoodRepo (CC BY 4.0); szacowanie wagi jest skalibrowane na Nutrition5k (CC BY 4.0). Lista zdjęć i ich autorów jest publikowana razem z kodem źródłowym.</string>
+    <string name="notice_food_model">Nasze własne modele, oparte na MobileNetV4 (timm, Apache-2.0) i Ultralytics YOLO11n (AGPL-3.0) i wytrenowane na zdjęciach z Open Images (CC BY 2.0), Wikimedia Commons (wolne licencje), MyFoodRepo (CC BY 4.0) i SNAPMe (CC BY-SA 4.0) oraz na kilku obrazach wygenerowanych przez FLUX.2 [klein] 4B (Apache-2.0); szacowanie wagi jest skalibrowane na Nutrition5k (CC BY 4.0). Lista zdjęć i ich autorów jest publikowana razem z kodem źródłowym.</string>
     <string name="unit_mg">mg</string>
     <string name="unit_ug">µg</string>
     <string name="value_mg">%1$s mg</string>
@@ -4240,6 +4241,12 @@
     <string name="foodlog_pack_private">Tekst jest odczytywany w telefonie; do Open Food Facts trafiają tylko słowa z pola, aby je wyszukać.</string>
     <string name="foodlog_pack_barcode_photo">Zdjęcie kodu kreskowego</string>
     <string name="notice_mlkit">Odczytuje słowa ze zdjęcia opakowania, w telefonie (Usługi Google Play).</string>
+    <plurals name="foodlog_plate_split">
+        <item quantity="one">Podziel na %1$d produkt</item>
+        <item quantity="few">Podziel na %1$d produkty</item>
+        <item quantity="many">Podziel na %1$d produktów</item>
+        <item quantity="other">Podziel na %1$d produktu</item>
+    </plurals>
     <string name="music_title">Muzyka na dziś</string>
     <string name="music_attribution">Playlisty Spotify</string>
     <string name="music_open">Otwórz w Spotify</string>

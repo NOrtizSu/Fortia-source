@@ -16,8 +16,12 @@ teacher's predictions for it (consistent views, "function matching" without runn
   weighted geometric mean of the probe and the earlier classifier (weight --old-weight 0.3; the earlier one
   abstains on new classes): on v3's test pictures (centre crop) probe 60.6 % top-1, ensemble 62.7 %.
 - `ensemble`: the same output from the saved probe (another --old-weight) without training it again.
+- v4 `notfood` / `score`: a food / not-food probe on the training features, then p(not food) of any list of
+  pictures (build_dataset_v3.py --nf-scores drops Commons photos the file-name search found that are not food).
+- v4 `merge`: the arrays of a new dataset gathered by path from earlier runs (only new pictures need features).
 
-Default encoder: timm `vit_base_patch16_siglip_224.v2_webli` (SigLIP 2, Google, Apache-2.0).
+Default encoder: timm `vit_base_patch16_siglip_224.v2_webli` (SigLIP 2, Google, Apache-2.0); v4 uses
+`vit_large_patch16_siglip_256.v2_webli` (--encoder; same licence): +3 points top-1 as a probe.
 
 usage: python teacher.py features --data E:/FoodML_ssd/dataset_v3 --out E:/FoodML_ssd/teacher_v3 --split train \
            --views 4 --old-ckpt D:/FoodML/runs/cls2/best.pt --old-classes classes_v2.csv --classes classes.csv
@@ -242,9 +246,182 @@ def probe(a):
         json.dump(res | {"old_weight": a.old_weight}, f, indent=1)
 
 
+def notfood(a):
+    """v4: a food / not-food probe on the encoder features of the training views (`_not_food` = the last label)
+    -> <out>/nf_probe.pt. The Commons file-name search drags in churches and villages named like a dish,
+    footballers, paintings and orchards that the classifier's own `_not_food` misses; this probe catches them."""
+    device = torch.device("cuda")
+    tr = np.load(os.path.join(a.out, "train_feat.npy"), mmap_mode="r")
+    y = pd.read_csv(os.path.join(a.data, "train.csv")).label.to_numpy()
+    nf = int(y.max())
+    n, V, D = tr.shape
+    X = torch.from_numpy(np.ascontiguousarray(tr)).to(device)
+    Y = torch.from_numpy(y == nf).float().to(device)
+    mu, sd = X[:, 0].float().mean(0), X[:, 0].float().std(0) + 1e-3
+    w = torch.zeros(D, device=device, requires_grad=True)
+    b = torch.zeros(1, device=device, requires_grad=True)
+    opt = torch.optim.Adam([w, b], lr=1e-2)
+    pos = (1 - Y.mean()) / Y.mean()  # both kinds weigh the same
+    for _ in range(a.nf_steps):
+        i = torch.randint(0, n, (4096,), device=device)
+        v = torch.randint(0, V, (4096,), device=device)
+        x = (X[i, v].float() - mu) / sd
+        loss = F.binary_cross_entropy_with_logits(x @ w + b, Y[i], pos_weight=pos) + 1e-4 * (w ** 2).sum()
+        opt.zero_grad()
+        loss.backward()
+        opt.step()
+    res = {}
+    p = os.path.join(a.out, "val_feat.npy")
+    if os.path.exists(p):
+        yv = pd.read_csv(os.path.join(a.data, "val.csv")).label.to_numpy() == nf
+        with torch.no_grad():
+            pv = torch.sigmoid(((torch.from_numpy(np.load(p)[:, 0]).to(device).float() - mu) / sd) @ w + b).cpu().numpy()
+        res = {str(t): {"food_rejected": round(float(np.mean(pv[~yv] >= t)), 4),
+                        "not_food_caught": round(float(np.mean(pv[yv] >= t)), 4)} for t in (0.3, 0.5, 0.7)}
+    enc = json.load(open(os.path.join(a.out, "encoder.json")))
+    torch.save({"w": w.detach().cpu(), "b": b.detach().cpu(), "mu": mu.cpu(), "sd": sd.cpu(), "encoder": enc,
+                "val": res}, os.path.join(a.out, "nf_probe.pt"))
+    print("not-food probe (val)", json.dumps(res), flush=True)
+
+
+def score(a):
+    """v4: p(not food) of the pictures listed in --csv (column path) by nf_probe.pt: the encoder on the eval
+    centre crop (view 0 of `features`) -> --scores (path, p_nf). When the csv also has `class` and `via` (how the
+    Commons search found the file), each picture found only by the full-text search gets `cons_ok`: whether it
+    looks like its class's other pictures (cosine to the mean feature of the class's pictures found otherwise at
+    least the 10th percentile of theirs); the full text also finds menus, markets and other dishes."""
+    device = torch.device("cuda")
+    st = torch.load(os.path.join(a.out, "nf_probe.pt"), weights_only=False)
+    e = st["encoder"]
+    enc = timm.create_model(e["encoder"], pretrained=True, num_classes=0).eval().to(device).half()
+    mean = torch.tensor(e["mean"], device=device).view(1, 3, 1, 1).half()
+    std = torch.tensor(e["std"], device=device).view(1, 3, 1, 1).half()
+    w, b, mu, sd = (st[k].to(device) for k in ("w", "b", "mu", "sd"))
+    table = pd.read_csv(a.csv).drop_duplicates("path").reset_index(drop=True)
+    paths = table.path.tolist()
+    feats = []
+
+    def prep(p):
+        im = ImageOps.exif_transpose(Image.open(fast_path(p))).convert("RGB")
+        s = int(round(min(im.size) * 0.875))
+        v = TF.resized_crop(im, (im.size[1] - s) // 2, (im.size[0] - s) // 2, s, s, [e["size"], e["size"]],
+                            interpolation=T.InterpolationMode.BICUBIC, antialias=True)
+        return TF.pil_to_tensor(v)
+    out = []
+    with ThreadPoolExecutor(a.threads) as pool:
+        for s in range(0, len(paths), a.batch):
+            x = torch.stack(list(pool.map(prep, paths[s:s + a.batch]))).to(device).half().div_(255)
+            with torch.no_grad():
+                f = enc((x - mean) / std).float()
+                out.append(torch.sigmoid(((f - mu) / sd) @ w + b).cpu().numpy())
+                feats.append(F.normalize(f, dim=1).cpu().numpy())
+    res = pd.DataFrame({"path": paths, "p_nf": np.concatenate(out) if out else []})
+    if {"class", "via"} <= set(table.columns) and feats:
+        fv = np.concatenate(feats)
+        res["cons"], res["cons_ok"] = np.nan, 1
+        # class centroids: the classes of this teacher's training set (its view-0 features) and every listed class
+        # from its pictures found otherwise than by the full text
+        cents = {}
+        tf = os.path.join(a.out, "train_feat.npy")
+        if os.path.exists(tf) and a.classes:
+            x = np.load(tf, mmap_mode="r")[:, 0].astype(np.float32)
+            x /= np.linalg.norm(x, axis=1, keepdims=True) + 1e-8
+            ids = pd.read_csv(a.classes).id.tolist()
+            y = pd.read_csv(os.path.join(a.data, "train.csv")).label.to_numpy()
+            for k, cid in enumerate(ids):
+                if (y == k).sum() >= 10:
+                    cents[cid] = x[y == k].mean(0)
+        trusted_of = {}
+        for cid, g in table.groupby("class"):
+            idx = g.index.to_numpy()
+            trusted = idx[(g.via != "text").to_numpy() & (res.p_nf.to_numpy()[idx] < 0.5)]
+            trusted_of[cid] = trusted
+            if len(trusted) >= 10:
+                cents[cid] = fv[trusted].mean(0)
+        names = list(cents)
+        C = np.stack([cents[n] / (np.linalg.norm(cents[n]) + 1e-8) for n in names])
+        for cid, g in table.groupby("class"):
+            idx = g.index.to_numpy()
+            text = (g.via == "text").to_numpy()
+            if cid not in cents:  # nothing to compare with: its full-text pictures are not used
+                res.loc[idx[text], "cons_ok"] = 0
+                continue
+            j = names.index(cid)
+            sims = fv[idx] @ C.T
+            cos = sims[:, j]
+            # its own class among the 2 nearest centroids, and at least as typical as the 10 % least typical of
+            # the class's other pictures
+            rank = (sims > cos[:, None]).sum(1)
+            ref = trusted_of[cid] if len(trusted_of[cid]) >= 10 else idx
+            thr = np.percentile(fv[ref] @ C[j], 10)
+            res.loc[idx, "cons"] = cos
+            res.loc[idx, "cons_ok"] = (~text | ((cos >= thr) & (rank < 2))).astype(int)
+        print("full-text pictures unlike their class:", int((res.cons_ok == 0).sum()), "of",
+              int((table.via == "text").sum()), flush=True)
+    res.to_csv(a.scores, index=False)
+    print("scored", len(paths), "->", a.scores, flush=True)
+
+
+def merge(a):
+    """v4: the arrays of `features` for --data's splits, gathered by picture path from earlier `features` runs
+    (--sources: teacher_dir|dataset_dir|classes_csv, comma-separated; the first run that has a picture wins). The
+    earlier classifier's log-probabilities are moved to this dataset's label order (--classes; -30 for a class
+    a run did not have). So a dataset that adds a few thousand pictures to the previous one only needs features for
+    the new pictures."""
+    new_ids = pd.read_csv(a.classes).id.tolist()
+    os.makedirs(a.out, exist_ok=True)
+    srcs = [s.split("|") for s in a.sources.split(",")]
+    enc = None
+    for split in ("train", "val", "test"):
+        target = pd.read_csv(os.path.join(a.data, f"{split}.csv")).path.tolist()
+        where = {}
+        loaded = []
+        for k, (tdir, ddir, cls) in enumerate(srcs):
+            if not os.path.exists(os.path.join(tdir, f"{split}_feat.npy")):
+                continue
+            paths = pd.read_csv(os.path.join(ddir, f"{split}.csv")).path.tolist()
+            feat = np.load(os.path.join(tdir, f"{split}_feat.npy"), mmap_mode="r")
+            views = np.load(os.path.join(tdir, f"{split}_views.npy"))
+            po = os.path.join(tdir, f"{split}_old_logp.npy")
+            old = np.load(po, mmap_mode="r") if os.path.exists(po) else None
+            ids = pd.read_csv(cls).id.tolist()
+            cmap = np.array([ids.index(c) if c in ids else -1 for c in new_ids])
+            loaded.append((feat, views, old, cmap))
+            for i, p in enumerate(paths):
+                where.setdefault(p, (len(loaded) - 1, i))
+            enc = enc or json.load(open(os.path.join(tdir, "encoder.json")))
+        if not loaded:
+            continue
+        missing = [p for p in target if p not in where]
+        assert not missing, f"{split}: {len(missing)} pictures have no features, e.g. {missing[:3]}"
+        V = min(f.shape[1] for f, *_ in loaded)
+        D = loaded[0][0].shape[2]
+        n = len(target)
+        feat = np.lib.format.open_memmap(os.path.join(a.out, f"{split}_feat.npy"), "w+", np.float16, (n, V, D))
+        views = np.zeros((n, V, 5), np.int32)
+        has_old = all(o is not None for _, _, o, _ in loaded)
+        old = (np.lib.format.open_memmap(os.path.join(a.out, f"{split}_old_logp.npy"), "w+", np.float16,
+                                         (n, V, len(new_ids))) if has_old else None)
+        for j, p in enumerate(target):
+            s, i = where[p]
+            f, vw, o, cmap = loaded[s]
+            feat[j] = f[i, :V]
+            views[j] = vw[i, :V]
+            if old is not None:
+                row = np.asarray(o[i, :V], dtype=np.float16)
+                old[j] = np.where(cmap[None] >= 0, row[:, np.clip(cmap, 0, None)], np.float16(-30))
+        feat.flush()
+        if old is not None:
+            old.flush()
+        np.save(os.path.join(a.out, f"{split}_views.npy"), views)
+        print("merged", split, n, "pictures x", V, flush=True)
+    with open(os.path.join(a.out, "encoder.json"), "w") as f:
+        json.dump(enc, f)
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("step", choices=("features", "probe", "ensemble"))
+    ap.add_argument("step", choices=("features", "probe", "ensemble", "notfood", "score", "merge"))
     ap.add_argument("--data", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--split", default="train")
@@ -262,8 +439,13 @@ def main():
     ap.add_argument("--classes", default="", help="this dataset's class list (csv, id column, label order)")
     ap.add_argument("--old-size", type=int, default=256)
     ap.add_argument("--old-weight", type=float, default=0.3, help="probe/ensemble: weight of the earlier classifier")
+    ap.add_argument("--nf-steps", type=int, default=600, help="notfood: training steps of 4 096 views")
+    ap.add_argument("--csv", default="", help="score: the pictures (path column)")
+    ap.add_argument("--scores", default="", help="score: output csv (path, p_nf)")
+    ap.add_argument("--sources", default="", help="merge: teacher_dir|dataset_dir|classes_csv,...")
     a = ap.parse_args()
-    features(a) if a.step == "features" else probe(a)
+    {"features": features, "probe": probe, "ensemble": probe, "notfood": notfood, "score": score,
+     "merge": merge}[a.step](a)
 
 
 if __name__ == "__main__":

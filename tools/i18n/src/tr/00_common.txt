@@ -25,6 +25,7 @@ common_time = Saat
 common_experimental = Deneysel
 common_required_mark = %1$s *
 common_error_detail = %1$s: %2$s
+common_error_unknown = bilinmeyen hata
 
 # Units and values
 unit_kg = kg

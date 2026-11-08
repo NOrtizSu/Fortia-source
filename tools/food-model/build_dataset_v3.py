@@ -82,6 +82,15 @@ def main():
     ap.add_argument("--crop-root", default="E:/FoodML_ssd/images")
     ap.add_argument("--filter-ckpt", default="", help="drop new Commons photos this classifier calls `_not_food`")
     ap.add_argument("--max-not-food", type=float, default=0.5)
+    ap.add_argument("--nf-scores", default="", help="csv path,p_nf (teacher.py score): new Commons photos with "
+                                                   "p_nf >= --nf-max are dropped")
+    ap.add_argument("--nf-max", type=float, default=0.5)
+    ap.add_argument("--extra-csv", default="", help="comma-separated csvs of other sources (snapme.py, synth.py)")
+    ap.add_argument("--min-test", type=int, default=0, help="v4: a new class also needs this many test pictures")
+    ap.add_argument("--topup-classes", default="", help="v4: base classes that also take new Commons photos")
+    ap.add_argument("--new-class-test", type=float, default=0.08, help="v4: test share of a new class's photos")
+    ap.add_argument("--nf-base-classes", default="", help="comma-separated base classes whose Commons photos go "
+                                                          "through the same filter (needs their scores)")
     a = ap.parse_args()
     rng = np.random.default_rng(2027)
     os.makedirs(a.out, exist_ok=True)
@@ -91,7 +100,9 @@ def main():
     v2_set = set(v2_classes)
     cand = [c["id"] for c in CLASSES if c["id"] in conf and c["id"] not in v2_set]
     cand_set = set(cand)
-    print(len(v2_classes), "v2 classes,", len(cand), "v3 candidates", flush=True)
+    # v4: base classes that also take new photos (never moved base photos) up to the cap
+    topup = {c for c in a.topup_classes.split(",") if c} & v2_set
+    print(len(v2_classes), "v2 classes,", len(cand), "v3 candidates,", len(topup), "topped up", flush=True)
 
     # ---- v2 pictures
     v2 = []
@@ -132,12 +143,13 @@ def main():
     with open(os.path.join(a.work, "wm", "candidates.jsonl"), encoding="utf-8") as f:
         for line in f:
             r = json.loads(line)
-            if r["class"] not in cand_set:
+            if r["class"] not in cand_set and r["class"] not in topup:
                 continue
             k = v2_key.get(("wikimedia", r["title"]))
             if k is not None:
-                v2.loc[k, "class"] = r["class"]
-                moved += 1
+                if r["class"] in cand_set:
+                    v2.loc[k, "class"] = r["class"]
+                    moved += 1
                 continue
             p = os.path.join(a.work, "images", "wm", r["sha1"] + ".jpg")
             if os.path.exists(p):
@@ -145,6 +157,14 @@ def main():
                              "url": r["page"], "author": r["author"], "licence": r["licence"],
                              "licence_url": r["licence_url"], "kind": "photo", "group": r["sha1"]})
     new_photos = pd.DataFrame(rows)
+    for f in [x for x in a.extra_csv.split(",") if x]:
+        # v4: other sources prepared by their own script (SNAPMe: snapme.py; synthetic: synth.py), same columns;
+        # a `split` column fixes the split (synthetic pictures: train only)
+        ex = pd.read_csv(f, dtype={"source_id": str})
+        ex = ex[ex["class"].isin(cand_set | v2_set) & ex.path.map(os.path.exists)]
+        keep_cols = ["path", "class", "source", "source_id", "url", "author", "licence", "licence_url", "kind", "group",
+                     "split"]
+        new_photos = pd.concat([new_photos, ex[[c for c in keep_cols if c in ex.columns]]], ignore_index=True)
     print(len(new_photos), "new photos", new_photos.groupby("source").size().to_dict(), "; v2 photos moved", moved,
           flush=True)
 
@@ -173,7 +193,10 @@ def main():
             continue
         keep.add(new.path.iloc[0])
     new_photos = new_photos[new_photos.path.isin(keep)].copy()
-    new_photos["split"] = [hsplit(g) for g in new_photos.group]
+    given = new_photos["split"] if "split" in new_photos.columns else pd.Series([None] * len(new_photos))
+    # v4: a new class takes a larger test share (--new-class-test) so that it can reach --min-test real test pictures
+    new_photos["split"] = [s if isinstance(s, str) and s else hsplit(g, test=a.new_class_test if c in cand_set else 0.08)
+                           for s, g, c in zip(given, new_photos.group, new_photos["class"])]
     print(len(new_photos), "new photos after near-duplicate removal", flush=True)
     if a.filter_ckpt:
         # Commons file-name search also finds paintings, places and people named like a dish: a new Commons photo
@@ -183,6 +206,24 @@ def main():
         bad = set(new_photos.path[wm][p_nf >= a.max_not_food])
         print(f"not-food filter: {len(bad)} of {int(wm.sum())} new Commons photos dropped", flush=True)
         new_photos = new_photos[~new_photos.path.isin(bad)]
+    p_nf = {}
+    if a.nf_scores:
+        # v4: the classifier's own `_not_food` misses most of what the file-name search drags in (churches and
+        # villages named like a dish, footballers, paintings, orchards); a food / not-food probe on a large image
+        # encoder's features catches it (teacher.py notfood + score)
+        sc = pd.read_csv(a.nf_scores)
+        p_nf = dict(zip(sc.path, sc.p_nf))
+        wm = (new_photos.source == "wikimedia").to_numpy()
+        missing = [p for p in new_photos.path[wm] if p not in p_nf]
+        assert not missing, f"{len(missing)} new Commons photos have no score, e.g. {missing[:3]}"
+        bad = {p for p in new_photos.path[wm] if p_nf[p] >= a.nf_max}
+        print(f"encoder not-food filter: {len(bad)} of {int(wm.sum())} new Commons photos dropped", flush=True)
+        if "cons_ok" in sc.columns:  # full-text hits that do not look like the rest of their class
+            unlike = set(sc.path[sc.cons_ok == 0]) & set(new_photos.path[wm]) - bad
+            print(f"class-consistency filter: {len(unlike)} more new Commons photos dropped", flush=True)
+            bad |= unlike
+        new_photos = new_photos[~new_photos.path.isin(bad)]
+    nf_base = set(a.nf_base_classes.split(",")) if a.nf_base_classes else set()
 
     # ---- MyFoodRepo crops of the v3 classes
     crop_dir = os.path.join(a.crop_root, "crops", "frb")
@@ -212,15 +253,28 @@ def main():
 
     # ---- per class: v2 first, then new at random, up to the cap; v3 classes need min-train
     final, counts, dropped, picked = [], [], [], []
+    base_dropped = 0
     for cid in [c for c in v2_classes if c != NOT_FOOD] + cand:
         old = v2[v2["class"] == cid]
+        if cid in nf_base:  # the base's own Commons photos of these classes through the same filter
+            bad = old.source.eq("wikimedia") & old.path.map(lambda p: p_nf.get(p, 0.0) >= a.nf_max)
+            base_dropped += int(bad.sum())
+            old = old[~bad]
         c_new = new[new["class"] == cid]
         c_new = c_new.iloc[rng.permutation(len(c_new))]
-        take = c_new.head(max(0, a.cap - len(old)))
+        # v4: SNAPMe phone photos are taken even over the cap (few, and the conditions the app sees)
+        over = c_new[c_new.source.isin(["snapme"])]
+        syn = c_new[c_new.source == "synthetic"]
+        rest = c_new[~c_new.source.isin(["snapme", "synthetic"])]
+        take = pd.concat([over, rest.head(max(0, a.cap - len(old) - len(over)))], ignore_index=True)
+        real_train = int((old.split == "train").sum() + (take.split == "train").sum())
+        # synthetic pictures (train only): at most a third of the class's training pictures
+        take = pd.concat([take, syn.head(real_train // 2)], ignore_index=True)
         d = pd.concat([old, take], ignore_index=True)
         n_train = int((d.split == "train").sum())
-        if cid in cand_set and n_train < a.min_train:
-            dropped.append((cid, n_train, len(d)))
+        n_test = int((d.split == "test").sum())
+        if cid in cand_set and (n_train < a.min_train or n_test < a.min_test):
+            dropped.append((cid, n_train, n_test))
             back = old.copy()
             back["class"] = back["v2_class"]  # moved photos return to their v2 class
             picked.append(back)
@@ -232,7 +286,12 @@ def main():
                        "moved_from_v2": int(((d.origin == "v2") & (d["class"] != d["v2_class"])).sum()),
                        "openimages": int((take.source == "openimages").sum()),
                        "wikimedia": int((take.source == "wikimedia").sum()),
-                       "myfoodrepo_crops": int((take.source == "myfoodrepo").sum())})
+                       "myfoodrepo_crops": int((take.source == "myfoodrepo").sum()),
+                       "snapme": int((take.source == "snapme").sum()),
+                       "synthetic": int((take.source == "synthetic").sum())})
+    if nf_base:
+        print(f"encoder not-food filter: {base_dropped} Commons photos of the base dropped "
+              f"({len(nf_base)} classes)", flush=True)
     picked.append(v2[v2["class"] == NOT_FOOD])
     final.append(NOT_FOOD)
     counts.append({"class": NOT_FOOD, "train": int(((v2["class"] == NOT_FOOD) & (v2.split == "train")).sum())})

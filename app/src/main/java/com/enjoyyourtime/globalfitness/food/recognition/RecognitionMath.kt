@@ -1,5 +1,7 @@
 package com.enjoyyourtime.globalfitness.food.recognition
 
+import com.enjoyyourtime.globalfitness.food.model.FoodItem
+import com.enjoyyourtime.globalfitness.food.model.FoodUnit
 import kotlin.math.exp
 import kotlin.math.ln
 import kotlin.math.max
@@ -29,13 +31,20 @@ data class Recognition(
  * is used instead, unmarked.
  */
 fun interface GramsEstimator {
-    /** Grams (ml) of a food whose default portion is [portion], being [share] of the items of the photo (1 for the whole photo). */
-    fun estimate(portion: Double?, share: Double): Double?
+    /** Grams (ml) of [food] (its default portion, its catalog id), being [share] of the items of the photo (1 for the whole photo). */
+    fun estimate(food: FoodItem, share: Double): Double?
 }
 
-/** The classifier's own estimate: its ln(grams) output [logGrams] through [spec]'s formula. */
+/**
+ * The classifier's own estimate: its ln(grams) output [logGrams] through [spec]'s formula, with the
+ * floor for the foods it lists (a variant of one of them too: the same dish, another recipe), never
+ * for one measured in ml (a drink's estimate stays the model's).
+ */
 data class ModelGrams(val spec: GramsSpec, val logGrams: Double) : GramsEstimator {
-    override fun estimate(portion: Double?, share: Double): Double? = RecognitionMath.grams(spec, logGrams, portion, share)
+    override fun estimate(food: FoodItem, share: Double): Double? {
+        val floored = food.unit != FoodUnit.ML && (spec.floors(food.foodId) || spec.floors(food.variantOf))
+        return RecognitionMath.grams(spec, logGrams, food.portion, share, floored)
+    }
 }
 
 /** How sure the hint next to a suggestion sounds ("Muy probable", "Probable", "Posible"), never a raw %. */
@@ -383,15 +392,18 @@ object RecognitionMath {
     /**
      * grams_contract.md's estimate: `exp(b0 + bModel·y + bPortion·ln(p) + bShare·ln(share))`, clamped
      * to the portion's range and the grams range, rounded to [GramsSpec.roundTo] (at least one step).
-     * Null (no estimate: the portion is used) without a positive portion or for anything not finite.
+     * [floored] (a food of [GramsSpec.floorLabels]): at least [GramsSpec.floorFraction] of the portion,
+     * before the clamps. Null (no estimate: the portion is used) without a positive portion or for
+     * anything not finite.
      */
-    fun grams(spec: GramsSpec, logGrams: Double, portion: Double?, share: Double): Double? {
+    fun grams(spec: GramsSpec, logGrams: Double, portion: Double?, share: Double, floored: Boolean = false): Double? {
         val p = portion?.takeIf { it > 0 && it.isFinite() } ?: return null
         if (!logGrams.isFinite()) return null
         val s = share.takeIf { it > 0 && it.isFinite() } ?: 1.0
         val ln = spec.b0 + spec.bModel * logGrams + spec.bPortion * ln(p) + spec.bShare * ln(s)
         var est = exp(ln)
         if (!est.isFinite()) return null
+        if (floored && spec.floorFraction > 0) est = max(est, spec.floorFraction * p)
         est = est.coerceIn(spec.clampPortionMin * p, spec.clampPortionMax * p)
         est = est.coerceIn(spec.clampGramsMin, spec.clampGramsMax)
         val rounded = Math.round(est / spec.roundTo) * spec.roundTo
@@ -405,8 +417,8 @@ data class DetectedBox(val ymin: Float, val xmin: Float, val ymax: Float, val xm
     fun area(w: Int, h: Int): Double = (xmax - xmin).coerceAtLeast(0f).toDouble() * w * (ymax - ymin).coerceAtLeast(0f).toDouble() * h
 }
 
-/** The detector's items of a photo (best first) and the margin their crops take ([DetectionMath.crop]). */
-data class Detection(val boxes: List<DetectedBox>, val cropMargin: Float)
+/** The detector's items of a photo (best first), the margin their crops take ([DetectionMath.crop]) and its pile vote (null: none). */
+data class Detection(val boxes: List<DetectedBox>, val cropMargin: Float, val pileVote: PileVote? = null)
 
 /** A square of the photo in pixels: what an item's classifier, grams estimate and photo see. */
 data class CropSquare(val left: Int, val top: Int, val size: Int)

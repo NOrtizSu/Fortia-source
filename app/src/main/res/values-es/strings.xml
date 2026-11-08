@@ -24,6 +24,7 @@
     <string name="common_experimental">Experimental</string>
     <string name="common_required_mark">%1$s *</string>
     <string name="common_error_detail">%1$s: %2$s</string>
+    <string name="common_error_unknown">error desconocido</string>
     <string name="unit_kg">kg</string>
     <string name="unit_kcal">kcal</string>
     <string name="unit_percent" formatted="false">%</string>
@@ -4080,7 +4081,7 @@
     <string name="notice_ciqual">Valores nutricionales de la lista de alimentos: Anses, tabla de composición nutricional de los alimentos Ciqual, con la Licence Ouverte / Etalab 2.0.</string>
     <string name="notice_food_model_name">Reconocedor de comida de Fortia</string>
     <string name="notice_food_model_license">Modelo propio (ver su ficha) · AGPL-3.0 · food_model.tflite: AGPL-3.0 / CC BY-SA 4.0</string>
-    <string name="notice_food_model">Nuestros propios modelos, basados en MobileNetV4 (timm, Apache-2.0) y Ultralytics YOLO11n (AGPL-3.0) y entrenados con imágenes de Open Images (CC BY 2.0), Wikimedia Commons (licencias libres) y MyFoodRepo (CC BY 4.0); la estimación del peso está calibrada con Nutrition5k (CC BY 4.0). La lista de imágenes y sus autores se publica con el código fuente.</string>
+    <string name="notice_food_model">Nuestros propios modelos, basados en MobileNetV4 (timm, Apache-2.0) y Ultralytics YOLO11n (AGPL-3.0) y entrenados con imágenes de Open Images (CC BY 2.0), Wikimedia Commons (licencias libres), MyFoodRepo (CC BY 4.0) y SNAPMe (CC BY-SA 4.0), además de unas pocas imágenes generadas con FLUX.2 [klein] 4B (Apache-2.0); la estimación del peso está calibrada con Nutrition5k (CC BY 4.0). La lista de imágenes y sus autores se publica con el código fuente.</string>
     <string name="unit_mg">mg</string>
     <string name="unit_ug">µg</string>
     <string name="value_mg">%1$s mg</string>
@@ -4180,6 +4181,11 @@
     <string name="foodlog_pack_private">El texto se lee en tu móvil; solo las palabras del cuadro se envían a Open Food Facts para buscar.</string>
     <string name="foodlog_pack_barcode_photo">Foto del código de barras</string>
     <string name="notice_mlkit">Lee las palabras de la foto de un envase, en el móvil (servicios de Google Play).</string>
+    <plurals name="foodlog_plate_split">
+        <item quantity="one">Separar en %1$d alimento</item>
+        <item quantity="many">Separar en %1$d alimentos</item>
+        <item quantity="other">Separar en %1$d alimentos</item>
+    </plurals>
     <string name="music_title">Música para hoy</string>
     <string name="music_attribution">Listas de Spotify</string>
     <string name="music_open">Abrir en Spotify</string>

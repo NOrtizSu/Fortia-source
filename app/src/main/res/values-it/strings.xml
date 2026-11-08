@@ -24,6 +24,7 @@
     <string name="common_experimental">Sperimentale</string>
     <string name="common_required_mark">%1$s *</string>
     <string name="common_error_detail">%1$s: %2$s</string>
+    <string name="common_error_unknown">errore sconosciuto</string>
     <string name="unit_kg">kg</string>
     <string name="unit_kcal">kcal</string>
     <string name="unit_percent" formatted="false">%</string>
@@ -3326,7 +3327,7 @@
     <string name="food_ceviche">Ceviche</string>
     <string name="food_gazpacho">Gazpacho</string>
     <string name="food_salmorejo">Salmorejo</string>
-    <string name="food_cocido">Cocido</string>
+    <string name="food_cocido">Cocido (stufato di ceci)</string>
     <string name="food_migas">Migas</string>
     <string name="food_patatas_bravas">Patatas bravas</string>
     <string name="food_ratatouille">Ratatouille</string>
@@ -4080,7 +4081,7 @@
     <string name="notice_ciqual">Valori nutrizionali dell\'elenco degli alimenti: Anses, tabella di composizione degli alimenti Ciqual, con Licence Ouverte / Etalab 2.0.</string>
     <string name="notice_food_model_name">Riconoscimento del cibo di Fortia</string>
     <string name="notice_food_model_license">Modello nostro (vedi la sua scheda) · AGPL-3.0 · food_model.tflite: AGPL-3.0 / CC BY-SA 4.0</string>
-    <string name="notice_food_model">I nostri modelli, basati su MobileNetV4 (timm, Apache-2.0) e Ultralytics YOLO11n (AGPL-3.0) e addestrati con immagini di Open Images (CC BY 2.0), Wikimedia Commons (licenze libere) e MyFoodRepo (CC BY 4.0); la stima del peso è calibrata con Nutrition5k (CC BY 4.0). L\'elenco delle immagini e dei loro autori è pubblicato con il codice sorgente.</string>
+    <string name="notice_food_model">I nostri modelli, basati su MobileNetV4 (timm, Apache-2.0) e Ultralytics YOLO11n (AGPL-3.0) e addestrati con immagini di Open Images (CC BY 2.0), Wikimedia Commons (licenze libere), MyFoodRepo (CC BY 4.0) e SNAPMe (CC BY-SA 4.0), più alcune immagini generate con FLUX.2 [klein] 4B (Apache-2.0); la stima del peso è calibrata con Nutrition5k (CC BY 4.0). L\'elenco delle immagini e dei loro autori è pubblicato con il codice sorgente.</string>
     <string name="unit_mg">mg</string>
     <string name="unit_ug">µg</string>
     <string name="value_mg">%1$s mg</string>
@@ -4180,6 +4181,11 @@
     <string name="foodlog_pack_private">Il testo viene letto sul tuo telefono; solo le parole nel campo vengono inviate a Open Food Facts per la ricerca.</string>
     <string name="foodlog_pack_barcode_photo">Foto del codice a barre</string>
     <string name="notice_mlkit">Legge le parole sulla foto di una confezione, sul telefono (servizi Google Play).</string>
+    <plurals name="foodlog_plate_split">
+        <item quantity="one">Dividi in %1$d alimento</item>
+        <item quantity="many">Dividi in %1$d alimenti</item>
+        <item quantity="other">Dividi in %1$d alimenti</item>
+    </plurals>
     <string name="music_title">Musica per oggi</string>
     <string name="music_attribution">Playlist Spotify</string>
     <string name="music_open">Apri su Spotify</string>

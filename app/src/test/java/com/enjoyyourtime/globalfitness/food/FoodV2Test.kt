@@ -269,7 +269,7 @@ class FoodV2Test {
         val apple = FoodItem(FoodRef.Catalog("apple"), "Apple", null, FoodUnit.G, Nutrients(kcal = 54.0), 150.0, listOf(Portion(PortionKey.UNIT, 150.0)), null)
         val noPortion = apple.copy(portion = null, portions = emptyList())
         // The estimate behind its interface: here the portion times twice the item's share.
-        val grams = GramsEstimator { portion, share -> portion?.let { it * share * 2 } }
+        val grams = GramsEstimator { food, share -> food.portion?.let { it * share * 2 } }
         assertEquals(AmountStart(120.0, 120.0), FoodDrafts.plateAmount(apple, grams, 0.4, typed = null))
         // No estimator (or no estimate): the food's default portion, not marked as estimated.
         assertEquals(AmountStart(150.0, null), FoodDrafts.plateAmount(apple, null, 0.4, typed = null))

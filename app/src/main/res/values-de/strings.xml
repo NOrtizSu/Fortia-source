@@ -24,6 +24,7 @@
     <string name="common_experimental">Experimentell</string>
     <string name="common_required_mark">%1$s *</string>
     <string name="common_error_detail">%1$s: %2$s</string>
+    <string name="common_error_unknown">unbekannter Fehler</string>
     <string name="unit_kg">kg</string>
     <string name="unit_kcal">kcal</string>
     <string name="unit_percent" formatted="false">%</string>
@@ -3287,7 +3288,7 @@
     <string name="food_ceviche">Ceviche</string>
     <string name="food_gazpacho">Gazpacho</string>
     <string name="food_salmorejo">Salmorejo</string>
-    <string name="food_cocido">Cocido</string>
+    <string name="food_cocido">Cocido (Kichererbseneintopf)</string>
     <string name="food_migas">Migas</string>
     <string name="food_patatas_bravas">Patatas bravas</string>
     <string name="food_ratatouille">Ratatouille</string>
@@ -4022,7 +4023,7 @@
     <string name="notice_ciqual">Nährwerte der Lebensmittelliste: Anses, französische Nährwerttabelle Ciqual, unter der Licence Ouverte / Etalab 2.0.</string>
     <string name="notice_food_model_name">Fortia-Essenserkennung</string>
     <string name="notice_food_model_license">Eigenes Modell (siehe Modellkarte) · AGPL-3.0 · food_model.tflite: AGPL-3.0 / CC BY-SA 4.0</string>
-    <string name="notice_food_model">Unsere eigenen Modelle, aufgebaut auf MobileNetV4 (timm, Apache-2.0) und Ultralytics YOLO11n (AGPL-3.0) und trainiert mit Bildern aus Open Images (CC BY 2.0), Wikimedia Commons (freie Lizenzen) und MyFoodRepo (CC BY 4.0); die Gewichtsschätzung ist mit Nutrition5k (CC BY 4.0) kalibriert. Die Liste der Bilder und ihrer Urheber wird mit dem Quellcode veröffentlicht.</string>
+    <string name="notice_food_model">Unsere eigenen Modelle, aufgebaut auf MobileNetV4 (timm, Apache-2.0) und Ultralytics YOLO11n (AGPL-3.0) und trainiert mit Bildern aus Open Images (CC BY 2.0), Wikimedia Commons (freie Lizenzen), MyFoodRepo (CC BY 4.0) und SNAPMe (CC BY-SA 4.0) sowie einigen mit FLUX.2 [klein] 4B (Apache-2.0) erzeugten Bildern; die Gewichtsschätzung ist mit Nutrition5k (CC BY 4.0) kalibriert. Die Liste der Bilder und ihrer Urheber wird mit dem Quellcode veröffentlicht.</string>
     <string name="unit_mg">mg</string>
     <string name="unit_ug">µg</string>
     <string name="value_mg">%1$s mg</string>
@@ -4120,6 +4121,10 @@
     <string name="foodlog_pack_private">Der Text wird auf deinem Smartphone gelesen; nur die Wörter im Feld werden zur Suche an Open Food Facts gesendet.</string>
     <string name="foodlog_pack_barcode_photo">Foto des Barcodes</string>
     <string name="notice_mlkit">Liest die Wörter auf dem Foto einer Verpackung, auf dem Smartphone (Google Play-Dienste).</string>
+    <plurals name="foodlog_plate_split">
+        <item quantity="one">In %1$d Lebensmittel aufteilen</item>
+        <item quantity="other">In %1$d Lebensmittel aufteilen</item>
+    </plurals>
     <string name="music_title">Musik für heute</string>
     <string name="music_attribution">Spotify-Playlists</string>
     <string name="music_open">Spotify öffnen</string>

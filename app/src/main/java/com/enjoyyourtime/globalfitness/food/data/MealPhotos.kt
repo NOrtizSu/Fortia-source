@@ -93,10 +93,12 @@ class MealPhotos(context: Context) {
         if (name != null && name.isNotEmpty() && !name.contains('/')) file(name).delete()
     }
 
-    /** Deletes photos no entry uses, except files written in the last [graceMs] (a photo being logged now). */
-    fun deleteUnused(used: Set<String>, graceMs: Long) {
+    /** Deletes photos no entry uses, except files written in the last [graceMs] (a photo being logged now); the names deleted. */
+    fun deleteUnused(used: Set<String>, graceMs: Long): List<String> {
         val cutoff = System.currentTimeMillis() - graceMs
-        dir.listFiles()?.forEach { f -> if (f.isFile && f.name !in used && f.lastModified() < cutoff) f.delete() }
+        val deleted = ArrayList<String>()
+        dir.listFiles()?.forEach { f -> if (f.isFile && f.name !in used && f.lastModified() < cutoff && f.delete()) deleted += f.name }
+        return deleted
     }
 
     /** A bitmap no larger than [maxPx] on its long side, for the UI. */

@@ -34,6 +34,19 @@ sealed interface UiText {
 
         fun raw(text: String): UiText = Raw(text)
 
+        /**
+         * What error [e] can tell the user: its message; without one, its class name when the class keeps it
+         * in a release build (the platform's, [PLATFORM]: R8 renames the app's own and the libraries' it
+         * bundles to "a", "b"..., whose runtime name then no longer starts so), else "unknown error".
+         */
+        fun detailOf(e: Throwable): UiText {
+            e.message?.takeIf { it.isNotBlank() }?.let { return Raw(it) }
+            val name = e.javaClass.name
+            return if (PLATFORM.any { name.startsWith(it) }) Raw(e.javaClass.simpleName) else Res(R.string.common_error_unknown)
+        }
+
+        private val PLATFORM = listOf("java.", "javax.", "android.", "kotlin.")
+
         private fun resolveArgs(args: List<Any>, context: Context): Array<Any> =
             args.map { if (it is UiText) it.resolve(context) else it }.toTypedArray()
     }

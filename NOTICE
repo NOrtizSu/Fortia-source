@@ -119,14 +119,18 @@ tools/food-model/ (see tools/food-model/MODEL_CARD.md).
 - The classifier starts from the ImageNet-12k/1k weights of MobileNetV4-Conv-Medium by timm
   (https://github.com/huggingface/pytorch-image-models, Apache-2.0; architecture by Google). Its grams head
   is calibrated on Nutrition5k (Google, CC BY 4.0, https://github.com/google-research-datasets/Nutrition5k).
-  Since 1.8.0 it is also trained to match a teacher built on SigLIP 2 ViT-B/16 image features (Google,
-  Apache-2.0, via timm); the teacher is used for training only and is not distributed.
+  Since 1.8.0 it is also trained to match a teacher built on SigLIP 2 image features (ViT-B/16; since 1.9.0
+  ViT-L/16; Google, Apache-2.0, via timm); the teacher is used for training only and is not distributed.
 - The detector is Ultralytics YOLO11n (Copyright Ultralytics, AGPL-3.0, https://github.com/ultralytics/ultralytics),
   fine-tuned from its COCO weights.
 - Both were trained on photos from Open Images V7 (Google LLC; annotations and boxes CC BY 4.0, images listed
   as CC BY 2.0 by their Flickr authors), from Wikimedia Commons (CC0, public domain, CC BY and CC BY-SA files,
   each by its author; classifier only) and from the MyFoodRepo / AIcrowd Food Recognition Benchmark 2022
-  (CC BY 4.0, Mohanty et al., Frontiers in Nutrition 2022).
+  (CC BY 4.0, Mohanty et al., Frontiers in Nutrition 2022). Since 1.9.0 the classifier also uses phone photos
+  from SNAPMe (Chin et al., USDA-ARS, CC BY-SA 4.0, DOI 10.15482/USDA.ADC/1528346) and, for a few rare dishes, a
+  minority of synthetic training pictures made with FLUX.2 [klein] 4B (Black Forest Labs, Apache-2.0; its text
+  encoder is Qwen3-4B, Alibaba Qwen team, Apache-2.0); dish
+  names in several languages to search Commons came from Wikidata (CC0).
 
 docs/third-party/food-model/ names every photo used, with its author, licence and source page. The
 photos themselves are not distributed.

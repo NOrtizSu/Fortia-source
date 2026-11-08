@@ -123,7 +123,7 @@ fun MusclesPage(
         when {
             error != null -> item(key = "error") {
                 Text(
-                    stringResource(R.string.error_database_open, error),
+                    stringResource(R.string.error_database_open, error.ifBlank { stringResource(R.string.common_error_unknown) }),
                     style = MaterialTheme.typography.bodyLarge,
                     color = MaterialTheme.colorScheme.error,
                 )

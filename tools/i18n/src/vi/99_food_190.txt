@@ -1,0 +1,2 @@
+# After the pile vote showed a plate's items (a pile of one food, e.g. 4 arancini) as that one food: back to the items, one by one (always 2 or more)
+foodlog_plate_split{other} = Tách thành %1$d món

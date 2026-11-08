@@ -76,7 +76,7 @@ class AccountViewModel(private val container: AppContainer) : ViewModel() {
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                _message.value = UiText.res(R.string.account_unexpected_error, e.message ?: e.javaClass.simpleName)
+                _message.value = UiText.res(R.string.account_unexpected_error, UiText.detailOf(e))
             } finally {
                 suppressAds?.let { container.adSuppression.set(it, false) }
                 _busy.value = null

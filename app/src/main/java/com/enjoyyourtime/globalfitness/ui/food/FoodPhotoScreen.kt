@@ -98,7 +98,9 @@ import kotlinx.coroutines.launch
  * offers the next one (a plate with steak, chips and salad is three entries of one meal). When the
  * item detector finds several foods on the plate, they are listed one by one instead (each with its
  * own suggestions, variants and grams suggestion) and "Add all" logs them in one go; the whole
- * photo's suggestions stay one tap away ("See it as one dish").
+ * photo's suggestions stay one tap away ("See it as one dish"). Items that look like a pile of one
+ * food (the pile vote: the whole photo sure of a food no item is) are shown as that food straight
+ * away, with "Split into N foods" to list them instead.
  */
 @Composable
 fun FoodPhotoScreen(onOpen: (String) -> Unit, onDone: () -> Unit) {
@@ -159,7 +161,16 @@ fun FoodPhotoScreen(onOpen: (String) -> Unit, onDone: () -> Unit) {
                             onClick = { if (done) close() else vm.addPlateItems() },
                             enabled = done || count > 0 && !s.addingItems,
                             modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp).heightIn(min = 48.dp),
-                        ) { Text(if (done) stringResource(R.string.foodlog_done) else stringResource(R.string.foodlog_plate_add_all, count)) }
+                        ) {
+                            Text(
+                                when {
+                                    done -> stringResource(R.string.foodlog_done)
+                                    // A single food left to add: the usual "Add", not "Add all (1)".
+                                    count == 1 -> stringResource(R.string.foodlog_add)
+                                    else -> stringResource(R.string.foodlog_plate_add_all, count)
+                                },
+                            )
+                        }
                     }
                 }
             }
@@ -230,8 +241,9 @@ fun FoodPhotoScreen(onOpen: (String) -> Unit, onDone: () -> Unit) {
             }
             if (s.items.size >= 2) {
                 item(key = "as-items") {
+                    // Seen as one by the pile vote (not asked for): "Split into N foods" gives the items back.
                     TextButton(onClick = { vm.showPhotoAsOne(false) }, modifier = Modifier.heightIn(min = 48.dp)) {
-                        Text(pluralStringResource(R.plurals.foodlog_plate_as_items, s.items.size, s.items.size))
+                        Text(pluralStringResource(if (s.collapsed) R.plurals.foodlog_plate_split else R.plurals.foodlog_plate_as_items, s.items.size, s.items.size))
                     }
                 }
             }

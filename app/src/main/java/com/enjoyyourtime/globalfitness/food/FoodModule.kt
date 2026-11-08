@@ -26,7 +26,12 @@ import com.enjoyyourtime.globalfitness.food.recognition.FoodRecognizer
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
@@ -69,6 +74,23 @@ class FoodModule(context: Context, private val scope: CoroutineScope) {
         index = { words, language -> openFoodFacts.searchIndex(words, language) },
         clock = SystemClock::elapsedRealtime,
     )
+
+    /** When the last failure happened (elapsedRealtime). */
+    private val _writeFailed = Channel<Long>(Channel.CONFLATED)
+
+    /**
+     * A change of the food log could not be saved (food.db refused it or could not be opened). Kept here,
+     * not in a screen's view model: a save that goes on after its page or activity closed ("Add all") is
+     * still reported, by the next food screen's snackbar; one older than [WRITE_FAILED_TOLD_MS] by then is
+     * dropped (the user would not know which change it was).
+     */
+    val writeFailed: Flow<Unit> = _writeFailed.receiveAsFlow()
+        .filter { at -> SystemClock.elapsedRealtime() - at < WRITE_FAILED_TOLD_MS }
+        .map { }
+
+    fun reportWriteFailed() {
+        _writeFailed.trySend(SystemClock.elapsedRealtime())
+    }
 
     /** Photos being downloaded, as "product id + address" (one download of each at a time). */
     private val fetchingPhotos: MutableSet<String> = ConcurrentHashMap.newKeySet()
@@ -224,7 +246,16 @@ class FoodModule(context: Context, private val scope: CoroutineScope) {
 
     /** Deletes a meal photo off the main thread, unless an entry or a screen still needs it ([FoodRepository.photoInUse]). */
     fun deletePhotoIfUnused(name: String) {
-        scope.launch(Dispatchers.IO) { if (!repository.photoInUse(name)) photos.delete(name) }
+        scope.launch(Dispatchers.IO) { if (!repository.photoInUse(name)) deleteMealPhotos(listOf(name)) }
+    }
+
+    /**
+     * Deletes the meal photo files [names] (blocking: call on IO) and, with them, what the product matching
+     * kept of them (their embeddings, in the background).
+     */
+    fun deleteMealPhotos(names: List<String>) {
+        names.forEach(photos::delete)
+        packs.forgetPhotos(names)
     }
 
     init {
@@ -236,7 +267,7 @@ class FoodModule(context: Context, private val scope: CoroutineScope) {
             val usedProducts = repository.customFoods.value.mapNotNullTo(HashSet()) { it.image }
             withContext(Dispatchers.IO) {
                 if (repository.entries.value.isNotEmpty()) settings.markUsed()
-                photos.deleteUnused(used, PHOTO_GRACE_MS)
+                packs.forgetPhotos(photos.deleteUnused(used, PHOTO_GRACE_MS))
                 productPhotos.deleteUnused(usedProducts, PHOTO_GRACE_MS)
             }
         }
@@ -266,5 +297,8 @@ class FoodModule(context: Context, private val scope: CoroutineScope) {
 
         /** A photo younger than this may belong to an entry being logged right now. */
         const val PHOTO_GRACE_MS = 24L * 60 * 60_000
+
+        /** A save that failed longer ago than this is no longer told (the app was away all that time). */
+        const val WRITE_FAILED_TOLD_MS = 5L * 60_000
     }
 }

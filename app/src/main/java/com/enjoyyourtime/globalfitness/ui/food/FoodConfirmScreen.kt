@@ -175,7 +175,7 @@ fun FoodConfirmScreen(editId: String?, onSaved: (fromPhoto: Boolean) -> Unit, on
     val unitLabel = stringResource(if (item.unit == FoodUnit.ML) R.string.unit_ml else R.string.unit_g)
     // The photo's suggestion for the food shown (each variant has its own portion, so its own estimate);
     // an entry being edited keeps the one it was logged with.
-    val estimate = if (d.editingId != null) d.estimatedAmount else d.grams?.estimate(item.portion, 1.0) ?: d.estimatedAmount.takeIf { item.ref == d.item.ref }
+    val estimate = if (d.editingId != null) d.estimatedAmount else d.grams?.estimate(item, 1.0) ?: d.estimatedAmount.takeIf { item.ref == d.item.ref }
 
     fun valueText(n: Nutrient): String = typed[n] ?: nutrients?.get(n)?.let { FoodFormat.field(n, it) }.orEmpty()
 
@@ -236,7 +236,7 @@ fun FoodConfirmScreen(editId: String?, onSaved: (fromPhoto: Boolean) -> Unit, on
         restored = false
         recallOff = false
         valuesReset++
-        val suggested = d.grams?.estimate(o.item.portion, 1.0).takeIf { !amountSet && d.editingId == null }
+        val suggested = d.grams?.estimate(o.item, 1.0).takeIf { !amountSet && d.editingId == null }
         val start = FoodDrafts.switchAmount(o.item, last, fromRecall, suggested, portionCode, count)
         if (start == null) {
             portionCode = null

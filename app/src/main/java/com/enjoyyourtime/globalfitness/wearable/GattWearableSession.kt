@@ -73,7 +73,7 @@ abstract class GattWearableSession(env: WearableSessionEnv, private val requeste
             fail(WearableException(WearableFailure.CLOSED))
             throw e
         } catch (e: Exception) {
-            throw fail(WearableException(WearableFailure.AUTH_REJECTED, "handshake error: ${e.javaClass.simpleName}", e))
+            throw fail(WearableException(WearableFailure.AUTH_REJECTED, "handshake error: ${e.javaClass.name}", e))
         }
     }
 
@@ -130,7 +130,7 @@ abstract class GattWearableSession(env: WearableSessionEnv, private val requeste
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
-            log("Notification on $characteristic dropped: ${e.javaClass.simpleName}")
+            log("Notification on $characteristic dropped: ${e.javaClass.name}")
         }
     }
 

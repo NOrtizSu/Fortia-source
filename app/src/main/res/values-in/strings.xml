@@ -24,6 +24,7 @@
     <string name="common_experimental">Eksperimental</string>
     <string name="common_required_mark">%1$s *</string>
     <string name="common_error_detail">%1$s: %2$s</string>
+    <string name="common_error_unknown">kesalahan tidak diketahui</string>
     <string name="unit_kg">kg</string>
     <string name="unit_kcal">kkal</string>
     <string name="unit_percent" formatted="false">%</string>
@@ -3964,7 +3965,7 @@
     <string name="notice_ciqual">Nilai gizi daftar makanan: Anses, tabel komposisi pangan Prancis Ciqual, di bawah Licence Ouverte / Etalab 2.0.</string>
     <string name="notice_food_model_name">Pengenal makanan Fortia</string>
     <string name="notice_food_model_license">Model kami sendiri (lihat kartu modelnya) · AGPL-3.0 · food_model.tflite: AGPL-3.0 / CC BY-SA 4.0</string>
-    <string name="notice_food_model">Model kami sendiri, berbasis MobileNetV4 (timm, Apache-2.0) dan Ultralytics YOLO11n (AGPL-3.0) serta dilatih dengan gambar dari Open Images (CC BY 2.0), Wikimedia Commons (lisensi bebas), dan MyFoodRepo (CC BY 4.0); perkiraan berat dikalibrasi dengan Nutrition5k (CC BY 4.0). Daftar gambar beserta pembuatnya dipublikasikan bersama kode sumber.</string>
+    <string name="notice_food_model">Model kami sendiri, berbasis MobileNetV4 (timm, Apache-2.0) dan Ultralytics YOLO11n (AGPL-3.0) serta dilatih dengan gambar dari Open Images (CC BY 2.0), Wikimedia Commons (lisensi bebas), MyFoodRepo (CC BY 4.0), dan SNAPMe (CC BY-SA 4.0), ditambah beberapa gambar yang dibuat dengan FLUX.2 [klein] 4B (Apache-2.0); perkiraan berat dikalibrasi dengan Nutrition5k (CC BY 4.0). Daftar gambar beserta pembuatnya dipublikasikan bersama kode sumber.</string>
     <string name="unit_mg">mg</string>
     <string name="unit_ug">µg</string>
     <string name="value_mg">%1$s mg</string>
@@ -4060,6 +4061,9 @@
     <string name="foodlog_pack_private">Teks dibaca di ponsel Anda; hanya kata-kata di kolom yang dikirim ke Open Food Facts untuk dicari.</string>
     <string name="foodlog_pack_barcode_photo">Foto barcode</string>
     <string name="notice_mlkit">Membaca kata-kata di foto kemasan, di ponsel (layanan Google Play).</string>
+    <plurals name="foodlog_plate_split">
+        <item quantity="other">Pisahkan menjadi %1$d makanan</item>
+    </plurals>
     <string name="music_title">Musik hari ini</string>
     <string name="music_attribution">Playlist Spotify</string>
     <string name="music_open">Buka di Spotify</string>

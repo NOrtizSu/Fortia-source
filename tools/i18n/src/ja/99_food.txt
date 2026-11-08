@@ -227,4 +227,4 @@ notice_usda = 食品リストの栄養価：U.S. Department of Agriculture, Agri
 notice_ciqual = 食品リストの栄養価：Anses、Ciqual フランス食品成分表、Licence Ouverte / Etalab 2.0 に基づく。
 notice_food_model_name = Fortia 食品認識モデル
 notice_food_model_license = 独自モデル（モデルカードを参照） · AGPL-3.0 · food_model.tflite: AGPL-3.0 / CC BY-SA 4.0
-notice_food_model = MobileNetV4（timm、Apache-2.0）と Ultralytics YOLO11n（AGPL-3.0）をベースに、Open Images（CC BY 2.0）、Wikimedia Commons（フリーライセンス）、MyFoodRepo（CC BY 4.0）の画像で学習した独自モデルです。重さの推定は Nutrition5k（CC BY 4.0）で調整しています。画像とその作者のリストはソースコードとともに公開されています。
+notice_food_model = MobileNetV4（timm、Apache-2.0）と Ultralytics YOLO11n（AGPL-3.0）をベースに、Open Images（CC BY 2.0）、Wikimedia Commons（フリーライセンス）、MyFoodRepo（CC BY 4.0）、SNAPMe（CC BY-SA 4.0）の画像と、FLUX.2 [klein] 4B（Apache-2.0）で生成した少数の画像で学習した独自モデルです。重さの推定は Nutrition5k（CC BY 4.0）で調整しています。画像とその作者のリストはソースコードとともに公開されています。

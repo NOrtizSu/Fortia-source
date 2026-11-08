@@ -34,6 +34,6 @@ object CloudErrors {
         }
         e is FirebaseNetworkException || e is IOException -> UiText.res(R.string.cloud_error_no_internet)
         e is CloudTimeoutException -> UiText.res(R.string.cloud_error_timeout)
-        else -> UiText.res(R.string.cloud_error_sync, e.message ?: e.javaClass.simpleName)
+        else -> UiText.res(R.string.cloud_error_sync, UiText.detailOf(e))
     }
 }

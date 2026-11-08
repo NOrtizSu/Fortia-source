@@ -1,5 +1,9 @@
 package com.enjoyyourtime.globalfitness.food
 
+import com.enjoyyourtime.globalfitness.food.model.FoodItem
+import com.enjoyyourtime.globalfitness.food.model.FoodRef
+import com.enjoyyourtime.globalfitness.food.model.FoodUnit
+import com.enjoyyourtime.globalfitness.food.model.Nutrients
 import com.enjoyyourtime.globalfitness.food.recognition.CropSquare
 import com.enjoyyourtime.globalfitness.food.recognition.DetectedBox
 import com.enjoyyourtime.globalfitness.food.recognition.DetectionMath
@@ -260,8 +264,9 @@ class RecognitionV2Test {
         assertNull(RecognitionMath.grams(s, ln(100.0), 0.0, 1.0))
         assertNull(RecognitionMath.grams(s, Double.NaN, 100.0, 1.0))
         assertNull(RecognitionMath.grams(s, Double.POSITIVE_INFINITY, 100.0, 1.0))
-        // Behind the interface.
-        assertEquals(180.0, ModelGrams(s, ln(181.0)).estimate(200.0, 1.0)!!, 0.0)
+        // Behind the interface (the food's portion).
+        val food = FoodItem(FoodRef.Catalog("a"), "A", null, FoodUnit.G, Nutrients(kcal = 1.0), 200.0, emptyList(), null)
+        assertEquals(180.0, ModelGrams(s, ln(181.0)).estimate(food, 1.0)!!, 0.0)
     }
 
     @Test

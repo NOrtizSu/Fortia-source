@@ -98,7 +98,7 @@ object FoodDrafts {
      */
     fun plateAmount(food: FoodItem, grams: GramsEstimator?, share: Double, typed: Double?, recall: Recall? = null): AmountStart {
         if (typed != null) return AmountStart(typed, null)
-        val estimate = grams?.estimate(food.portion, share)
+        val estimate = grams?.estimate(food, share)
         return AmountStart(recall?.amount ?: estimate ?: defaultAmount(food), estimate)
     }
 

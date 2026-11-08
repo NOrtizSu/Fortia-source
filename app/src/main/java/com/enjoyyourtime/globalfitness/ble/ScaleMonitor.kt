@@ -423,7 +423,7 @@ class ScaleMonitor(
                 throw e
             } catch (e: Exception) {
                 linkFailed = true
-                updateSession(cs, SessionStatus.FAILED, ScaleNotice(ScaleNotice.Kind.CONNECT_FAILED_DETAIL, listOf(e.message ?: e.javaClass.simpleName)))
+                updateSession(cs, SessionStatus.FAILED, ScaleNotice(ScaleNotice.Kind.CONNECT_FAILED_DETAIL, listOf(e.message.orEmpty())))
             } finally {
                 _gattConnecting.value = false
                 val end = elapsedClock()
@@ -478,7 +478,7 @@ class ScaleMonitor(
                 } catch (e: CancellationException) {
                     throw e
                 } catch (e: Exception) {
-                    val notice = ScaleNotice(ScaleNotice.Kind.SAVE_FAILED, listOf(e.message ?: e.javaClass.simpleName))
+                    val notice = ScaleNotice(ScaleNotice.Kind.SAVE_FAILED, listOf(e.message.orEmpty()))
                     _errors.tryEmit(notice)
                     KeyResult.Error(notice)
                 }

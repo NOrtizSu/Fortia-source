@@ -141,7 +141,7 @@ class FoodSync(
         val ready = withTimeoutOrNull(loadTimeoutMs) {
             combine(repository.loaded, repository.loadError) { loaded, error -> loaded || error != null }.first { it }
         }
-        repository.loadError.value?.let { throw IllegalStateException("Could not open the food database: $it") }
+        repository.loadError.value?.let { throw IllegalStateException("Could not open the food database" + it.takeIf(String::isNotBlank)?.let { d -> ": $d" }.orEmpty()) }
         if (ready == null) throw IllegalStateException("The food database did not finish loading.")
     }
 

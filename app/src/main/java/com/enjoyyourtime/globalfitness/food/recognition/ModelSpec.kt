@@ -53,15 +53,18 @@ data class ModelSpec(
     val grams: GramsSpec? = null,
     /** The image embedding output for "products you already scanned" (version 3; null: none, the feature is off). */
     val embedding: EmbeddingSpec? = null,
+    /** The model's own name (`model.name`, "fortia-food-5"); [version] is the json contract's, not the model's. */
+    val name: String? = null,
 ) {
-    /** For the log: everything but the labels. */
+    /** For the log: everything but the labels; first which model it is (its name and embedding space). */
     fun describe(): String =
-        "v$version, ${labels.size} labels, ${width}x$height, ${if (channelsFirst) "NCHW" else "NHWC"}${if (bgr) " BGR" else ""}, $inputType, " +
+        "${name ?: "unnamed model"}, space ${embedding?.space ?: "none"} (json v$version), " +
+            "${labels.size} labels, ${width}x$height, ${if (channelsFirst) "NCHW" else "NHWC"}${if (bgr) " BGR" else ""}, $inputType, " +
             "mean=$mean, std=$std, unit=$unitRange, crop=$centerCrop/$cropFraction/${resizeShortSide ?: "-"}, " +
             "${if (bilinear) "bilinear" else "area"}, in=$inputScale/$inputZeroPoint, " +
             "out=$outputType/$outputScale/$outputZeroPoint, logits=$logits, T=$temperature, min=$minConfidence, " +
-            "grams=${grams?.let { "output ${it.outputIndex ?: "?"}" } ?: "off"}, " +
-            "embedding=${embedding?.let { "output ${it.outputIndex ?: "?"} ${it.space}" } ?: "off"}"
+            "grams=${grams?.let { "output ${it.outputIndex ?: "?"}${if (it.floorFraction > 0) " floor ${it.floorFraction}×${it.floorLabels.size}" else ""}" } ?: "off"}, " +
+            "embedding=${embedding?.let { "output ${it.outputIndex ?: "?"}" } ?: "off"}"
 
     companion object {
         const val NOT_FOOD = "_not_food"
@@ -109,6 +112,7 @@ data class ModelSpec(
                 resizeShortSide = shortSide?.let { kotlin.math.round(it).toInt() }?.takeIf { it in 1..MAX_SIDE },
                 grams = GramsSpec.parse(root["grams"] as? Map<*, *>),
                 embedding = EmbeddingSpec.parse(root["embedding"] as? Map<*, *>),
+                name = ((root["model"] as? Map<*, *>)?.get("name") as? String)?.trim()?.takeIf { it.isNotEmpty() },
             )
         }
 
@@ -130,7 +134,8 @@ data class ModelSpec(
  * The grams estimate of the classifier (`grams` in food_model.json, see grams_contract.md): its
  * second output is ln(grams) of the food in the picture; the app's estimate is
  * `exp(b0 + bModel·y + bPortion·ln(portion) + bShare·ln(share))`, clamped to [clampPortion] times the
- * food's portion and to [clampGrams], rounded to [roundTo].
+ * food's portion and to [clampGrams], rounded to [roundTo]. A food of [floorLabels] (soups: the model
+ * sees far too little in a bowl) gets at least [floorFraction] of its portion, before the clamp.
  */
 data class GramsSpec(
     /** The output tensor, when the json names it (else: the output with a single value). */
@@ -144,7 +149,13 @@ data class GramsSpec(
     val clampGramsMin: Double = 5.0,
     val clampGramsMax: Double = 1500.0,
     val roundTo: Double = 5.0,
+    /** `floor`: its `fraction` (0 < f ≤ 1) and `labels` (catalog ids); 0 or no labels: no floor. */
+    val floorFraction: Double = 0.0,
+    val floorLabels: Set<String> = emptySet(),
 ) {
+    /** Whether the estimate of catalog food [id] has the floor. */
+    fun floors(id: String?): Boolean = id != null && floorFraction > 0 && id in floorLabels
+
     companion object {
         /** The block, or null when absent or `enabled` is not true (then no estimate: the food's portion). */
         fun parse(block: Map<*, *>?): GramsSpec? {
@@ -157,6 +168,10 @@ data class GramsSpec(
             }
             val portion = pair("clamp_portion", 0.25 to 4.0)
             val grams = pair("clamp_grams", 5.0 to 1500.0)
+            // No floor unless both its fraction and its labels are usable.
+            val floor = block["floor"] as? Map<*, *>
+            val floorFraction = ModelSpec.float(floor?.get("fraction"))?.toDouble()?.takeIf { it > 0 && it <= 1 }
+            val floorLabels = (floor?.get("labels") as? List<*>)?.filterIsInstance<String>()?.filter { it.isNotBlank() }?.toSet().orEmpty()
             return GramsSpec(
                 outputIndex = ModelSpec.int(output?.get("index"))?.takeIf { it >= 0 },
                 b0 = d("b0", 0.0),
@@ -168,6 +183,8 @@ data class GramsSpec(
                 clampGramsMin = grams.first,
                 clampGramsMax = grams.second,
                 roundTo = d("round_to", 5.0).takeIf { it > 0 } ?: 5.0,
+                floorFraction = if (floorLabels.isEmpty()) 0.0 else floorFraction ?: 0.0,
+                floorLabels = if (floorFraction == null) emptySet() else floorLabels,
             )
         }
     }
@@ -240,6 +257,8 @@ data class DetectorSpec(
      */
     val containerInside: Float? = null,
     val containerMinInside: Int = 2,
+    /** `pile_vote` ([PileVote]); null (no block, or not enabled): a plate of items is always listed item by item. */
+    val pileVote: PileVote? = null,
 ) {
     /** The detector's input as the classifier's preprocessing understands it: stretched, 0..1, no mean/std. */
     fun inputSpec(): ModelSpec = ModelSpec(
@@ -292,6 +311,42 @@ data class DetectorSpec(
                 cropMargin = (ModelSpec.float(crop?.get("margin")) ?: 0.1f).coerceIn(0f, 1f),
                 containerInside = group?.let { (ModelSpec.float(it["inside"])?.takeIf { v -> v > 0f } ?: 0.8f).coerceAtMost(1f) },
                 containerMinInside = (group?.let { ModelSpec.int(it["min_inside"]) } ?: 2).coerceAtLeast(1),
+                pileVote = PileVote.parse(root["pile_vote"] as? Map<*, *>),
+            )
+        }
+    }
+}
+
+/**
+ * `pile_vote` in food_detector.json: a pile of one small food (arancini, nuts, berries…) that the
+ * detector splits into items, each misread on its own crop, is shown as the one food the whole photo
+ * sees: with at least [minItems] items, the whole photo's first class (its normal centre crop; "not
+ * food" included) a food of at least [minWholeConfidence], and that food the first class of none of
+ * the items. The page keeps "Split into N foods" (the items, as without the vote).
+ */
+data class PileVote(val minItems: Int = 2, val minWholeConfidence: Float = 0.7f) {
+    /** Whether a plate of [items] items may be a pile (only then is the whole photo read with them). */
+    fun considers(items: Int): Boolean = items >= minItems
+
+    /** Whether the items (each one's recognition, null when it failed) are shown as the food of [whole], the whole photo's. */
+    fun collapses(whole: Recognition?, items: List<Recognition?>): Boolean {
+        if (whole == null || whole.notFood || !considers(items.size)) return false
+        val top = whole.topLabel ?: return false
+        val p = whole.topConfidence ?: return false
+        // The first class is a food ("not food" never is a suggestion) and the one the page shows first.
+        if (whole.suggestions.firstOrNull()?.label != top || p < minWholeConfidence) return false
+        return items.none { it?.topLabel == top }
+    }
+
+    companion object {
+        /** The block, or null when absent or `enabled` is not true; unusable values take the defaults. */
+        fun parse(block: Map<*, *>?): PileVote? {
+            if (block == null || block["enabled"] != true) return null
+            return PileVote(
+                // A plate has at least two items.
+                minItems = ModelSpec.int(block["min_items"])?.takeIf { it >= 2 } ?: 2,
+                // A probability above 0 (0 would turn any plate whose foods all differ from the photo's into one food).
+                minWholeConfidence = ModelSpec.float(block["min_whole_confidence"])?.takeIf { it > 0f && it <= 1f } ?: 0.7f,
             )
         }
     }

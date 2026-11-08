@@ -521,7 +521,7 @@ class HealthSync(
                 e is SecurityException -> UiText.res(R.string.hc_error_permission_revoked)
                 e is RemoteException || e is IOException -> UiText.res(R.string.hc_error_no_response)
                 message.isNotBlank() -> UiText.raw(message)
-                else -> UiText.raw(e.javaClass.simpleName)
+                else -> UiText.res(R.string.common_error_unknown)
             }
         }
     }

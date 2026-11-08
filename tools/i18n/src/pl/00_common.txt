@@ -25,6 +25,7 @@ common_time = Godzina
 common_experimental = Eksperymentalne
 common_required_mark = %1$s *
 common_error_detail = %1$s: %2$s
+common_error_unknown = nieznany błąd
 
 # Units and values
 unit_kg = kg

@@ -333,6 +333,8 @@ def main():
     ap.add_argument("--teacher", default="", help="v3: teacher.py folder (train_views.npy, train_teacher_logits.npy)")
     ap.add_argument("--kd-alpha", type=float, default=0.7, help="weight of the distillation loss")
     ap.add_argument("--kd-t", type=float, default=1.0, help="distillation temperature")
+    ap.add_argument("--mixup", type=float, default=0.0, help="v4: mixup Beta alpha (0 = off)")
+    ap.add_argument("--mixup-prob", type=float, default=0.5, help="v4: share of the batches mixed")
     ap.add_argument("--head-hidden", type=int, default=0, help="v3: narrow the 1 280-unit head (size budget)")
     a = ap.parse_args()
     torch.manual_seed(0)
@@ -386,7 +388,10 @@ def main():
     model = timm.create_model(a.model, pretrained=not a.init, num_classes=n_classes, drop_rate=0.2,
                               drop_path_rate=a.drop_path)
     if a.init:
-        sd = torch.load(a.init, map_location="cpu", weights_only=False)["state_dict"]
+        init_ck = torch.load(a.init, map_location="cpu", weights_only=False)
+        sd = init_ck["state_dict"]
+        if init_ck.get("head_hidden", 0) and init_ck["head_hidden"] < model.conv_head.out_channels:
+            narrow_head(model, init_ck["head_hidden"])  # v4: the checkpoint's head is already narrowed (v3)
         if a.init_classes:  # class lists differ: copy the classifier rows by class id
             old = pd.read_csv(a.init_classes).id.tolist()
             new = pd.read_csv(a.classes).id.tolist()
@@ -479,12 +484,22 @@ def main():
             x, y = batch[0], batch[1]
             x = gpu_random_erasing(gpu_normalize(x.to(device, non_blocking=True)))
             y = y.to(device, non_blocking=True)
+            lam, perm = 1.0, None
+            if a.mixup > 0 and np.random.rand() < a.mixup_prob:
+                # v4: mixup; the labels and the teacher's probabilities are mixed the same way
+                lam = float(np.random.beta(a.mixup, a.mixup))
+                perm = torch.randperm(x.shape[0], device=device)
+                x = lam * x + (1 - lam) * x[perm]
             with torch.autocast("cuda", dtype=torch.float16):
                 logits = model(x)
                 loss = F.cross_entropy(logits, y, label_smoothing=0.1)
+                if perm is not None:
+                    loss = lam * loss + (1 - lam) * F.cross_entropy(logits, y[perm], label_smoothing=0.1)
                 if teacher_logits is not None:
-                    t = teacher_logits[batch[2].to(device, non_blocking=True)].float() / a.kd_t
-                    kd = F.kl_div(F.log_softmax(logits.float() / a.kd_t, 1), F.log_softmax(t, 1), log_target=True,
+                    t = F.log_softmax(teacher_logits[batch[2].to(device, non_blocking=True)].float() / a.kd_t, 1)
+                    if perm is not None:
+                        t = torch.logaddexp(t + math.log(max(lam, 1e-6)), t[perm] + math.log(max(1 - lam, 1e-6)))
+                    kd = F.kl_div(F.log_softmax(logits.float() / a.kd_t, 1), t, log_target=True,
                                   reduction="batchmean") * a.kd_t ** 2
                     loss = (1 - a.kd_alpha) * loss + a.kd_alpha * kd
             opt.zero_grad(set_to_none=True)

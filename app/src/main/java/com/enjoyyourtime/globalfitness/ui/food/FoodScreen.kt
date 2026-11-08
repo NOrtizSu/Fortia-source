@@ -153,7 +153,7 @@ fun FoodScreen(onOpen: (String) -> Unit, adding: Boolean, onAdding: (Boolean) ->
             item(key = "error") {
                 NoticeCard(
                     title = stringResource(R.string.foodlog_db_error),
-                    text = stringResource(R.string.error_database_open, error),
+                    text = stringResource(R.string.error_database_open, error.ifBlank { stringResource(R.string.common_error_unknown) }),
                     icon = AppIcons.Restaurant,
                     iconTint = MaterialTheme.colorScheme.error,
                 )

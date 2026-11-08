@@ -25,6 +25,7 @@ common_time = Waktu
 common_experimental = Eksperimental
 common_required_mark = %1$s *
 common_error_detail = %1$s: %2$s
+common_error_unknown = kesalahan tidak diketahui
 
 # Units and values
 unit_kg = kg

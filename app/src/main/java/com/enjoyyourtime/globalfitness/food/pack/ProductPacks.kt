@@ -5,8 +5,10 @@ import android.util.Log
 import com.enjoyyourtime.globalfitness.food.data.FoodRepository
 import com.enjoyyourtime.globalfitness.food.data.MealPhotos
 import com.enjoyyourtime.globalfitness.food.data.ProductPhotos
+import com.enjoyyourtime.globalfitness.food.recognition.EmbeddingSpec
 import com.enjoyyourtime.globalfitness.food.recognition.FoodRecognizer
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -33,6 +35,9 @@ class ProductPacks(
     private val productPhotos: ProductPhotos,
     private val mealPhotos: MealPhotos,
     private val scope: CoroutineScope,
+    private val io: CoroutineDispatcher = Dispatchers.IO,
+    /** The model's embedding (its json, read once), null when it has none: the feature is off. */
+    private val embeddingSpec: () -> EmbeddingSpec? = { recognizer.embeddingSpec },
 ) {
     private val syncMutex = Mutex()
 
@@ -61,9 +66,9 @@ class ProductPacks(
      * next sync tries it again; the others go on); without a usable model it stops.
      */
     fun sync() {
-        scope.launch(Dispatchers.IO) {
+        scope.launch(io) {
             // The model's json is read off the main thread (once); no embedding: nothing to do.
-            val space = recognizer.embeddingSpec?.space ?: return@launch
+            val space = embeddingSpec()?.space ?: return@launch
             try {
                 repository.loaded.first { it }
                 syncMutex.withLock {
@@ -72,6 +77,8 @@ class ProductPacks(
                     try {
                         val images = images()
                         store.retain(images)
+                        // The user's photos deleted while nothing told the store (an earlier version kept their vectors).
+                        store.dropPhotos { photo -> !mealPhotos.file(photo).isFile }
                         for ((id, image) in store.frontsToEmbed(space, images)) {
                             val picture = productPhotos.loadBitmap(image, SOURCE_PX) ?: continue
                             val vector = when (val e = embedWhenFree(picture)) {
@@ -125,9 +132,9 @@ class ProductPacks(
      * null when the feature is off or no product was embedded yet (the model is not even run).
      */
     suspend fun look(pictures: List<Bitmap>): PackLook? {
-        val rule = withContext(Dispatchers.IO) { recognizer.embeddingSpec } ?: return null
+        val rule = withContext(io) { embeddingSpec() } ?: return null
         val known = repository.customFoods.value.mapTo(HashSet()) { it.id }
-        val refs = withContext(Dispatchers.IO) {
+        val refs = withContext(io) {
             // First use since the app started: products deleted meanwhile go first.
             if (!store.loaded) store.retain(images())
             store.refs(rule.space)
@@ -152,8 +159,8 @@ class ProductPacks(
      * product's front photo (not the back of the package, photographed for its barcode). Never the photo.
      */
     fun remember(productId: String, photo: String?, queries: List<FloatArray>?, picture: Bitmap?) {
-        scope.launch(Dispatchers.IO) {
-            val rule = recognizer.embeddingSpec ?: return@launch
+        scope.launch(io) {
+            val rule = embeddingSpec() ?: return@launch
             try {
                 val refs = store.refs(rule.space)[productId]
                 val all = refs?.all.orEmpty()
@@ -170,6 +177,28 @@ class ProductPacks(
     }
 
     /**
+     * The meal photos [names] were deleted (with their entry, here or by the cloud backup): the embeddings
+     * kept of them go now too, the file read for it if the matching was not used since the app started.
+     */
+    fun forgetPhotos(names: Collection<String>) {
+        if (names.isEmpty()) return
+        val gone = names.toHashSet()
+        scope.launch(io) {
+            try {
+                // The products are needed first: [images] of a log not loaded yet would drop them all.
+                repository.loaded.first { it }
+                // As at the matching's first use: products deleted meanwhile go first.
+                if (!store.loaded) store.retain(images())
+                store.dropPhotos { it in gone }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Log.w(TAG, "Could not forget the embeddings of deleted photos", e)
+            }
+        }
+    }
+
+    /**
      * Follows the products until cancelled: a product deleted (here or by the cloud backup) loses its
      * embeddings, a new photo is embedded again. The file is not read for this: until the matching is
      * first used, [look] and [sync] do it.
@@ -178,7 +207,7 @@ class ProductPacks(
         repository.loaded.first { it }
         repository.customFoods.collect { foods ->
             if (!store.loaded) return@collect
-            withContext(Dispatchers.IO) {
+            withContext(io) {
                 val images = foods.associate { it.id to it.image?.takeIf(productPhotos::exists) }
                 syncMutex.withLock { store.retain(images, load = false) }
             }

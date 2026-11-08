@@ -86,17 +86,32 @@ class ProductMatchTest {
     }
 
     @Test
-    fun theShippedModelCarriesTheEmbeddingOfContractV2() {
+    fun theShippedModelCarriesTheEmbeddingOfContractV5() {
+        // Contract v5 (v5 model): same tensors and keys as v2, a new space (stored embeddings of another model are
+        // recomputed) and the thresholds measured with this file.
         val spec = ModelSpec.parse(File("src/main/assets/food/food_model.json").readText())
         assertEquals("_not_food", spec.labels.last())
         val e = assertNotNull(spec.embedding)
-        assertEquals("fortia-food-3-int8-2026-11-05", e.space)
+        assertEquals(SHIPPED_SPACE, e.space)
         assertEquals(2, e.outputIndex)
         assertTrue(e.stretch)
-        assertEquals(0.67f, e.threshold)
-        assertEquals(0.075f, e.margin)
-        assertEquals(0.57f, e.suggestThreshold)
+        assertEquals(0.6f, e.threshold)
+        assertEquals(0.1f, e.margin)
+        assertEquals(0.54f, e.suggestThreshold)
         assertEquals(3, e.suggestMax)
+    }
+
+    @Test
+    fun newWeightsNeedANewSpace() {
+        // The stored embeddings are only recomputed when `space` changes: new classifier weights shipped with the
+        // old space string would compare vectors of two different models. When this fails, give the new file a new
+        // `space` (embedding_contract.md) and update both values here.
+        val sha256 = java.security.MessageDigest.getInstance("SHA-256")
+            .digest(File("src/main/assets/food/food_model.tflite").readBytes())
+            .joinToString("") { "%02x".format(it) }
+        val space = ModelSpec.parse(File("src/main/assets/food/food_model.json").readText()).embedding?.space
+        assertEquals("food_model.tflite changed: new weights need a new embedding space", SHIPPED_TFLITE_SHA256, sha256)
+        assertEquals(SHIPPED_SPACE, space)
     }
 
     private fun <T> assertNotNull(value: T?): T {
@@ -212,6 +227,57 @@ class ProductMatchTest {
         // A product whose photo is gone and that has no photo of the user's goes entirely.
         s.retain(mapOf("b" to "off_b2.jpg", "c" to null))
         assertNull(s.stored("s1", "c"))
+    }
+
+    @Test
+    fun aDeletedMealPhotoTakesItsEmbeddingWithIt() {
+        val (s, file) = store()
+        s.setFront("s1", "a", "off_a.jpg", v(0.1f))
+        s.addConfirmed("s1", "a", "meal_1.jpg", v(0.2f))
+        s.addConfirmed("s1", "a", "meal_2.jpg", v(0.3f))
+        s.addConfirmed("s1", "a", null, v(0.4f))
+        // b has only the user's photos.
+        s.addConfirmed("s1", "b", "meal_3.jpg", v(0.5f))
+        assertFalse("nothing of those photos", s.dropPhotos { it == "meal_9.jpg" })
+        // The entry of meal_1 and the one of meal_3 deleted: their photos go, and so do their vectors.
+        assertTrue(s.dropPhotos { it == "meal_1.jpg" || it == "meal_3.jpg" })
+        val a = s.stored("s1", "a")!!
+        assertEquals("the front photo and a photo without a name stay", listOf("meal_2.jpg", null), a.confirmed.map { it.photo })
+        assertNotNull(a.front)
+        assertNull("nothing left of b", s.stored("s1", "b"))
+        // Also on disk.
+        assertEquals(listOf("meal_2.jpg", null), ProductEmbeddings { file }.stored("s1", "a")!!.confirmed.map { it.photo })
+        assertEquals(setOf("a"), ProductEmbeddings { file }.refs("s1").keys)
+    }
+
+    @Test
+    fun aPhotoDeletedBeforeTheMatchingWasUsedIsDroppedFromTheFile() {
+        val (s, file) = store()
+        s.addConfirmed("s1", "a", "meal_1.jpg", v(0.2f))
+        s.addConfirmed("s1", "a", "meal_2.jpg", v(0.3f))
+        // The app started again: the file is read to forget the photo.
+        val fresh = ProductEmbeddings { file }
+        assertTrue(fresh.dropPhotos { it == "meal_1.jpg" })
+        assertEquals(listOf("meal_2.jpg"), ProductEmbeddings { file }.stored("s1", "a")!!.confirmed.map { it.photo })
+        // No file at all: nothing to do, nothing written.
+        file.delete()
+        assertFalse(ProductEmbeddings { file }.dropPhotos { true })
+        assertFalse(file.exists())
+    }
+
+    @Test
+    fun aPhotoForgottenInTheFileOfAnOlderModelLeavesTheOthersToEmbedAgain() {
+        val (s, file) = store()
+        s.setFront("s1", "a", "off_a.jpg", v(0.1f))
+        s.addConfirmed("s1", "a", "meal_1.jpg", v(0.2f))
+        s.addConfirmed("s1", "a", "meal_2.jpg", v(0.3f))
+        // The app has a new model (space s2), the file is still of s1 when a photo is deleted.
+        val fresh = ProductEmbeddings { file }
+        assertTrue(fresh.dropPhotos { it == "meal_1.jpg" })
+        // The matching's first use with the new model: no vectors, the user's remaining photo to embed again.
+        assertTrue(fresh.refs("s2").isEmpty())
+        assertEquals(listOf("a" to "meal_2.jpg"), fresh.confirmedToEmbed("s2"))
+        assertEquals(listOf("a" to "meal_2.jpg"), ProductEmbeddings { file }.confirmedToEmbed("s2"))
     }
 
     @Test
@@ -335,5 +401,11 @@ class ProductMatchTest {
         assertFalse(PackMath.keepsOwnPhoto(at(angle(0.3)), front, rule))
         // No front embedding yet (its photo is still being downloaded): kept.
         assertTrue(PackMath.keepsOwnPhoto(at(angle(0.3)), null, rule))
+    }
+
+    private companion object {
+        /** The shipped classifier (v5) and its embedding space; they change together. */
+        const val SHIPPED_SPACE = "fortia-food-5-int8-2026-11-07"
+        const val SHIPPED_TFLITE_SHA256 = "983eb2938ba7d2ecd4950fa2f6b2bf64a37f74a82cc788fa49510488f4b757b4"
     }
 }

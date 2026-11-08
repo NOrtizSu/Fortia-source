@@ -112,6 +112,10 @@ def step_onnx(a):
 
 
 def step_tflite(a):
+    # the app's PileVote silently takes its defaults for unusable values: check them before anything is written
+    if a.pile_vote and not (a.pile_min_items >= 2 and 0 < a.pile_min_whole_confidence <= 1):
+        raise SystemExit(f"pile_vote: --pile-min-items {a.pile_min_items} must be >= 2 and "
+                         f"--pile-min-whole-confidence {a.pile_min_whole_confidence} in (0, 1]; nothing written")
     import numpy as np
     import tensorflow as tf
 
@@ -242,6 +246,11 @@ def step_tflite(a):
             # >= inside of its area within it, is dropped and the boxes inside are kept (compare_group_rules.py)
             **({"group_suppression": {"rule": a.group_rule, "inside": a.group_inside,
                                       "min_inside": a.group_min_inside}} if a.group_rule != "none" else {}),
+            # v4.1 (detector_contract.md): with >= min_items items, a whole photo recognised as one food with
+            # p >= min_whole_confidence that no item's top-1 names is offered as one item (a pile of one food);
+            # absent or not enabled = today's per-item list
+            **({"pile_vote": {"enabled": True, "min_items": a.pile_min_items,
+                              "min_whole_confidence": a.pile_min_whole_confidence}} if a.pile_vote else {}),
             "model": {"name": a.name, "architecture": a.arch, "quantization": a.variant,
                       "trained": datetime.date.today().isoformat(), "notes": a.notes},
         }
@@ -260,19 +269,23 @@ def main():
     ap.add_argument("--score-classes", default="0")
     ap.add_argument("--calib-dir", default="")
     ap.add_argument("--calib", type=int, default=300)
-    ap.add_argument("--variant", default="int8", choices=("fp32", "fp16", "int8", "dynint8", "all"))
+    # defaults = the shipped food_detector.json (README step 10 has the whole command: --strip, --notes)
+    ap.add_argument("--variant", default="dynint8", choices=("fp32", "fp16", "int8", "dynint8", "all"))
     ap.add_argument("--max-detections", type=int, default=10)
     ap.add_argument("--iou", type=float, default=0.5)
     ap.add_argument("--graph-score-floor", type=float, default=0.1)
-    ap.add_argument("--score-threshold", type=float, default=0.35)
+    ap.add_argument("--score-threshold", type=float, default=0.25)
     ap.add_argument("--max-items", type=int, default=6)
     ap.add_argument("--min-box-side", type=float, default=0.06)
     ap.add_argument("--crop-margin", type=float, default=0.1)
     ap.add_argument("--group-rule", default="drop_container", choices=("none", "drop_container"))
     ap.add_argument("--group-inside", type=float, default=0.8)
     ap.add_argument("--group-min-inside", type=int, default=2)
+    ap.add_argument("--no-pile-vote", dest="pile_vote", action="store_false", help="leave out the pile_vote block")
+    ap.add_argument("--pile-min-items", type=int, default=2)
+    ap.add_argument("--pile-min-whole-confidence", type=float, default=0.7)
     ap.add_argument("--assets", default="")
-    ap.add_argument("--name", default="fortia-food-detector")
+    ap.add_argument("--name", default="fortia-food-detector-1")
     ap.add_argument("--arch", default="YOLO11n (Ultralytics, AGPL-3.0)")
     ap.add_argument("--notes", default="")
     ap.add_argument("--skip-convert", action="store_true")

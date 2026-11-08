@@ -183,7 +183,16 @@ class FoodRecognizer(
                 val buffer = ByteBuffer.allocateDirect(out.size * if (out.type == TensorType.FLOAT32) 4 else 1).order(ByteOrder.nativeOrder())
                 m.interpreter.runForMultipleInputsOutputs(arrayOf<Any>(inBuffer), mapOf(out.index to buffer))
                 PackMath.embedded(read(out, buffer))
-                    .also { Log.i(TAG, "Embedded ${bitmap.width}x${bitmap.height} in ${SystemClock.elapsedRealtime() - started} ms: ${it.javaClass.simpleName}") }
+                    .also { r ->
+                        // Named here: R8 renames the classes of a release build.
+                        val outcome = when (r) {
+                            is Embedded.Vector -> "vector"
+                            Embedded.Zero -> "zero"
+                            Embedded.Failed -> "failed"
+                            Embedded.Unavailable -> "unavailable"
+                        }
+                        Log.i(TAG, "Embedded ${bitmap.width}x${bitmap.height} in ${SystemClock.elapsedRealtime() - started} ms: $outcome")
+                    }
             } catch (e: Exception) {
                 Log.w(TAG, "Image embedding failed", e)
                 Embedded.Failed
@@ -224,7 +233,7 @@ class FoodRecognizer(
                 fun floats(b: ByteBuffer, n: Int) = FloatArray(n).also { b.rewind(); b.asFloatBuffer().get(it) }
                 val items = DetectionMath.select(floats(boxes, d.k * 4), floats(scores, d.k), floats(count, 1)[0], w, h, d.spec)
                 Log.i(TAG, "Detected ${items.size} items in ${SystemClock.elapsedRealtime() - started} ms (image ${prepared - started} ms, model ${ran - prepared} ms)")
-                Detection(items, d.spec.cropMargin)
+                Detection(items, d.spec.cropMargin, d.spec.pileVote)
             } catch (e: Exception) {
                 Log.w(TAG, "Food item detection failed", e)
                 null
@@ -324,7 +333,8 @@ class FoodRecognizer(
                 inspectDetector(interpreter, spec).also {
                     detector = it
                     Log.i(TAG, "Food detector loaded: v${spec.version}, ${it.spec.width}x${it.spec.height}, K ${it.k}, threshold ${spec.scoreThreshold}, " +
-                        "containers ${spec.containerInside?.let { inside -> "dropped ($inside, ${spec.containerMinInside})" } ?: "kept"}")
+                        "containers ${spec.containerInside?.let { inside -> "dropped ($inside, ${spec.containerMinInside})" } ?: "kept"}, " +
+                        "pile vote ${spec.pileVote?.let { v -> "${v.minItems}+ items, whole ${v.minWholeConfidence}" } ?: "off"}")
                 }
             } catch (e: Throwable) {
                 interpreter.close()

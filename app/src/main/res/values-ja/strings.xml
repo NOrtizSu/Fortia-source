@@ -24,6 +24,7 @@
     <string name="common_experimental">試験運用版</string>
     <string name="common_required_mark">%1$s *</string>
     <string name="common_error_detail">%1$s：%2$s</string>
+    <string name="common_error_unknown">不明なエラー</string>
     <string name="unit_kg">kg</string>
     <string name="unit_kcal">kcal</string>
     <string name="unit_percent" formatted="false">%</string>
@@ -3964,7 +3965,7 @@
     <string name="notice_ciqual">食品リストの栄養価：Anses、Ciqual フランス食品成分表、Licence Ouverte / Etalab 2.0 に基づく。</string>
     <string name="notice_food_model_name">Fortia 食品認識モデル</string>
     <string name="notice_food_model_license">独自モデル（モデルカードを参照） · AGPL-3.0 · food_model.tflite: AGPL-3.0 / CC BY-SA 4.0</string>
-    <string name="notice_food_model">MobileNetV4（timm、Apache-2.0）と Ultralytics YOLO11n（AGPL-3.0）をベースに、Open Images（CC BY 2.0）、Wikimedia Commons（フリーライセンス）、MyFoodRepo（CC BY 4.0）の画像で学習した独自モデルです。重さの推定は Nutrition5k（CC BY 4.0）で調整しています。画像とその作者のリストはソースコードとともに公開されています。</string>
+    <string name="notice_food_model">MobileNetV4（timm、Apache-2.0）と Ultralytics YOLO11n（AGPL-3.0）をベースに、Open Images（CC BY 2.0）、Wikimedia Commons（フリーライセンス）、MyFoodRepo（CC BY 4.0）、SNAPMe（CC BY-SA 4.0）の画像と、FLUX.2 [klein] 4B（Apache-2.0）で生成した少数の画像で学習した独自モデルです。重さの推定は Nutrition5k（CC BY 4.0）で調整しています。画像とその作者のリストはソースコードとともに公開されています。</string>
     <string name="unit_mg">mg</string>
     <string name="unit_ug">µg</string>
     <string name="value_mg">%1$s mg</string>
@@ -4060,6 +4061,9 @@
     <string name="foodlog_pack_private">文字はスマートフォン内で読み取られます。検索のため、入力欄のキーワードだけが Open Food Facts に送信されます。</string>
     <string name="foodlog_pack_barcode_photo">バーコードの写真</string>
     <string name="notice_mlkit">パッケージの写真の文字をスマートフォン上で読み取ります（Google Play 開発者サービス）。</string>
+    <plurals name="foodlog_plate_split">
+        <item quantity="other">%1$d 品に分ける</item>
+    </plurals>
     <string name="music_title">今日の音楽</string>
     <string name="music_attribution">Spotify のプレイリスト</string>
     <string name="music_open">Spotify で開く</string>

@@ -352,6 +352,23 @@
   "quail_eggs",
   "tempeh",
   "marzipan",
+  "kale",
+  "celery",
+  "deviled_eggs",
+  "pistachios",
+  "arancini",
+  "minestrone",
+  "french_onion_soup",
+  "moussaka",
+  "horchata",
+  "cider",
+  "kumquat",
+  "polenta",
+  "sobrasada",
+  "cocido",
+  "roscon",
+  "white_asparagus",
+  "arepa",
   "_not_food"
  ],
  "input": {
@@ -383,15 +400,15 @@
   "kind": "logits",
   "index": 0
  },
- "temperature": 0.82,
+ "temperature": 0.7,
  "min_confidence": 0.05,
  "not_food_label": "_not_food",
  "model": {
-  "name": "fortia-food-3",
+  "name": "fortia-food-5.1",
   "backbone": "mobilenetv4_conv_medium.e250_r384_in12k_ft_in1k",
   "quantization": "integer_quant",
-  "trained": "2026-11-05",
-  "notes": "351 foods + not food (v3); distilled from a SigLIP 2 + 1.6.0 teacher; head narrowed to 640 units; exact per-channel re-parametrisation + quantisation-aware fine-tuning; full int8, float32 input/outputs; grams head fitted on its own int8 features; embedding output (embedding_contract.md)"
+  "trained": "2026-11-07",
+  "notes": "368 foods + not food (v5 = v4's float model with a longer quantisation-aware fine-tuning, 6 000 steps); distilled from a SigLIP 2 ViT-L/16 + v3 teacher; head narrowed to 640 units; exact per-channel re-parametrisation; full int8, float32 input/outputs; not-food bias chosen on val (food rejection <= v4.1's); grams head fitted on its own int8 features with one-food dishes weighted more; embedding output (embedding_contract.md v5); 1.9.1 (5.1): grams app formula refitted on the training + validation dishes"
  },
  "grams": {
   "enabled": true,
@@ -404,19 +421,38 @@
    "dtype": "float32",
    "kind": "log_grams"
   },
-  "b0": 0.341,
-  "b_model": 0.8816,
-  "b_portion": 0.074,
-  "b_share": 0.3433,
+  "b0": 0.3615,
+  "b_model": 0.9258,
+  "b_portion": 0.0204,
+  "b_share": 0.3253,
   "clamp_portion": [
    0.1,
-   6.0
+   4.0
   ],
   "clamp_grams": [
    5,
    1500
   ],
-  "round_to": 5
+  "round_to": 5,
+  "floor": {
+   "fraction": 0.5,
+   "labels": [
+    "soup",
+    "cream_soup",
+    "tomato_soup",
+    "chicken_soup",
+    "minestrone",
+    "french_onion_soup",
+    "miso_soup",
+    "clam_chowder",
+    "fish_soup",
+    "noodle_soup",
+    "ramen",
+    "pho",
+    "hot_pot",
+    "gazpacho"
+   ]
+  }
  },
  "embedding": {
   "output": {
@@ -433,13 +469,13 @@
   },
   "l2_normalize": true,
   "metric": "cosine",
-  "space": "fortia-food-3-int8-2026-11-05",
+  "space": "fortia-food-5-int8-2026-11-07",
   "match": {
-   "threshold": 0.67,
-   "margin": 0.075,
-   "suggest_threshold": 0.57,
+   "threshold": 0.6,
+   "margin": 0.1,
+   "suggest_threshold": 0.54,
    "suggest_max": 3
   },
-  "notes": "spatial max of the last conv features of the v3 int8 classifier, whole photo stretched to 320x320; thresholds measured on Open Food Facts front photos with this file (embedding_contract.md)"
+  "notes": "spatial max of the last conv features of the v5 int8 classifier, whole photo stretched to 320x320; thresholds measured on Open Food Facts front photos with this file (embedding_contract.md)"
  }
 }

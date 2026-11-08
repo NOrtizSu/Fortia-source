@@ -24,6 +24,7 @@
     <string name="common_experimental">实验性</string>
     <string name="common_required_mark">%1$s *</string>
     <string name="common_error_detail">%1$s：%2$s</string>
+    <string name="common_error_unknown">未知错误</string>
     <string name="unit_kg">公斤</string>
     <string name="unit_kcal">千卡</string>
     <string name="unit_percent" formatted="false">%</string>
@@ -3964,7 +3965,7 @@
     <string name="notice_ciqual">食物列表的营养数据：Anses，Ciqual 法国食物成分表，采用 Licence Ouverte / Etalab 2.0 授权。</string>
     <string name="notice_food_model_name">Fortia 食物识别模型</string>
     <string name="notice_food_model_license">自研模型（见模型卡） · AGPL-3.0 · food_model.tflite: AGPL-3.0 / CC BY-SA 4.0</string>
-    <string name="notice_food_model">我们自研的模型，基于 MobileNetV4（timm，Apache-2.0）和 Ultralytics YOLO11n（AGPL-3.0），使用来自 Open Images（CC BY 2.0）、Wikimedia Commons（自由许可）和 MyFoodRepo（CC BY 4.0）的图像训练；重量估算使用 Nutrition5k（CC BY 4.0）校准。图像及其作者列表随源代码一同发布。</string>
+    <string name="notice_food_model">我们自研的模型，基于 MobileNetV4（timm，Apache-2.0）和 Ultralytics YOLO11n（AGPL-3.0），使用来自 Open Images（CC BY 2.0）、Wikimedia Commons（自由许可）、MyFoodRepo（CC BY 4.0）和 SNAPMe（CC BY-SA 4.0）的图像以及少量由 FLUX.2 [klein] 4B（Apache-2.0）生成的图像训练；重量估算使用 Nutrition5k（CC BY 4.0）校准。图像及其作者列表随源代码一同发布。</string>
     <string name="unit_mg">毫克</string>
     <string name="unit_ug">微克</string>
     <string name="value_mg">%1$s 毫克</string>
@@ -4060,6 +4061,9 @@
     <string name="foodlog_pack_private">文字在你的手机上读取；只有输入框中的词语会发送到 Open Food Facts 进行搜索。</string>
     <string name="foodlog_pack_barcode_photo">条形码照片</string>
     <string name="notice_mlkit">在手机上读取包装照片中的文字（Google Play 服务）。</string>
+    <plurals name="foodlog_plate_split">
+        <item quantity="other">拆分为 %1$d 种食物</item>
+    </plurals>
     <string name="music_title">今日音乐</string>
     <string name="music_attribution">Spotify 歌单</string>
     <string name="music_open">在 Spotify 中打开</string>

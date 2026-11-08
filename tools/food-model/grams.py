@@ -264,12 +264,20 @@ def fit(a, rule_name, verbose=True):
     mu, sd = feat.mean(0), feat.std(0) + 1e-6
     xf = (feat - mu) / sd
 
-    def flat(parts, flows=("single", "multi")):
-        gs = [g for g in groups if g[4] in parts and g[3] in flows]
+    def group_weight(g):
+        """v4 (--item-weight / --pieces-weight): one-food dishes count more in the head's loss: the crop of a food
+        found alone (item1, not in the loss by default) and the pieces of one food summed (a multi plate)."""
+        if g[3] == "item1":
+            return a.item_weight if g[6] else 0.0
+        return a.pieces_weight if g[3] == "multi" and g[6] else 1.0
+
+    def flat(parts, flows=("single", "multi", "item1")):
+        gs = [g for g in groups if g[4] in parts and g[3] in flows and group_weight(g) > 0]
         idx = torch.tensor(np.concatenate([g[0] for g in gs]), dtype=torch.long)
         gid = torch.tensor(np.concatenate([np.full(len(g[0]), k) for k, g in enumerate(gs)]), dtype=torch.long)
         logm = torch.tensor([float(np.log(g[2])) for g in gs])
-        return idx, gid, logm, len(gs)
+        wts = torch.tensor([group_weight(g) for g in gs], dtype=torch.float32)
+        return idx, gid, logm, len(gs), wts / wts.mean()
 
     def group_lse(y, gid, n):
         mx = torch.full((n,), -1e9).scatter_reduce(0, gid, y.detach(), "amax")
@@ -285,14 +293,14 @@ def fit(a, rule_name, verbose=True):
         return feat[idx] @ (torch.round(r / s) * s) + b - (mu * r).sum()
 
     def train_head(lam):
-        idx, gid, logm, n = flat(("train",))
+        idx, gid, logm, n, wts = flat(("train",))
         x = xf[idx]
         w = torch.zeros(xf.shape[1], requires_grad=True)
         b = torch.tensor(float(np.log(np.median(mass))), requires_grad=True)
         opt = torch.optim.Adam([w, b], lr=0.01)
         for _ in range(a.epochs):
             opt.zero_grad()
-            loss = ((group_lse(x @ w + b, gid, n) - logm) ** 2).mean() + lam * (w ** 2).sum()
+            loss = (wts * (group_lse(x @ w + b, gid, n) - logm) ** 2).mean() + lam * (w ** 2).sum()
             loss.backward()
             opt.step()
             if a.int8_head:  # every exported weight w/sd within ±head_max: one int8 scale then suits them all
@@ -307,11 +315,18 @@ def fit(a, rule_name, verbose=True):
     def head_total(rs):
         return np.array([np.exp(y).sum() for _, y in rs])
 
+    def val_err(w, b, flows, one_only=False):
+        rs = [r for r in rows(w, b, "val", flows) if r[0][6] or not one_only]
+        return scores(head_total(rs), np.array([g[2] for g, _ in rs]))[0]
+
     best = None
     for lam in ([] if y_file is not None else a.lambdas):
         w, b = train_head(lam)
-        rs = rows(w, b, "val", ("single", "multi"))
-        err = scores(head_total(rs), np.array([g[2] for g, _ in rs]))[0]
+        err = val_err(w, b, ("single", "multi"))
+        if a.item_weight > 0 or a.pieces_weight != 1.0:  # the one-food dishes weigh in the choice as in the loss
+            extra = a.item_weight * val_err(w, b, ("item1",), True) + \
+                (a.pieces_weight - 1) * val_err(w, b, ("multi",), True)
+            err = (err + extra) / (1 + a.item_weight + a.pieces_weight - 1)
         if verbose:
             print("lambda", lam, "val MdAPE", err, flush=True)
         if best is None or err < best[0]:
@@ -330,8 +345,22 @@ def fit(a, rule_name, verbose=True):
     from scipy.optimize import minimize
     val_rs = rows(w, b, "val", ("single", "multi"))
     true_val = np.array([g[2] for g, _ in val_rs])
-    coef = minimize(lambda c: float(np.mean(np.abs(np.log(app(val_rs, c)) - np.log(true_val)))),
-                    x0=[0.0, 1.0, 0.0, 0.0], method="Nelder-Mead", options={"maxiter": 4000}).x
+    if a.formula_parts == "val" and not a.formula_weights:
+        coef = minimize(lambda c: float(np.mean(np.abs(np.log(app(val_rs, c)) - np.log(true_val)))),
+                        x0=[0.0, 1.0, 0.0, 0.0], method="Nelder-Mead", options={"maxiter": 4000}).x
+    else:
+        # 1.9.1: the formula fitted on other dishes (--formula-parts train,val) and/or with the plates of several
+        # foods and the one-food items weighted (--formula-weights multi=2,item1=1: a one-food dish's crop found
+        # alone, share 1); chosen by cross-validation on the validation dishes (MODEL_CARD "Grams estimate")
+        fw = {k: float(v) for k, v in (kv.split("=") for kv in a.formula_weights.split(",") if kv)}
+        form_rs = [r for p in a.formula_parts.split(",") for r in rows(w, b, p, ("single", "multi", "item1"))
+                   if r[0][3] != "item1" or (r[0][6] and fw.get("item1", 0) > 0)]
+        wt = np.array([fw.get(g[3], 1.0) if g[3] != "item1" else fw["item1"] for g, _ in form_rs])
+        wt = wt / wt.mean()
+        log_true = np.log([g[2] for g, _ in form_rs])
+        coef = minimize(lambda c: float(np.mean(wt * np.abs(np.log(app(form_rs, c)) - log_true))),
+                        x0=[0.0, 1.0, 0.0, 0.0], method="Nelder-Mead",
+                        options={"maxiter": 6000, "xatol": 1e-5, "fatol": 1e-7}).x
     # the clamp around the catalog portion, chosen on the same validation dishes (plates and one-food items)
     # one-food dishes only: an item found alone, and the pieces of one food (a pile of potatoes) summed
     val_items = [r for r in rows(w, b, "val", ("item1",)) if r[0][6]]
@@ -339,33 +368,38 @@ def fit(a, rule_name, verbose=True):
     val_pieces = [r for r in rows(w, b, "val", ("multi",)) if r[0][6]]
     true_pieces = np.array([g[2] for g, _ in val_pieces])
     clamp = None
-    for lo in (0.0, 0.05, 0.1, 0.15, 0.25):
+    # floor at least 0.1 x portion (grams_contract.md); 0 would be ignored by the app (GramsSpec.parse needs > 0)
+    for lo in (0.1, 0.15, 0.25):
         for hi in (3.0, 4.0, 6.0):
             e = (scores(app(val_rs, coef, lo, hi), true_val)[0] + scores(app(val_items, coef, lo, hi), true_items)[0]
                  + (scores(app(val_pieces, coef, lo, hi), true_pieces)[0] if val_pieces else 0.0))
             if clamp is None or e < clamp[0] - 1e-9:
                 clamp = (e, lo, hi)
     _, lo, hi = clamp
+    if a.clamp:  # a given clamp instead (to compare on the validation dishes)
+        lo, hi = (float(v) for v in a.clamp.split(","))
     const = float(np.median([g[2] for g in groups if g[4] == "train" and g[3] in ("single", "multi")]))
     rep = {"rule": rule_name, "lambda": lam, "coef_b0_bmodel_bportion_bshare": [round(float(c), 4) for c in coef],
            "clamp_portion": [lo, hi], "test_dishes": int(len({d for d in dish[split == "test"]})),
            "y": "the exported file's log_grams (grams.py tflite)" if y_file is not None else "the float head"}
-    for zz in sorted(set(zoom.tolist())):
-        zkey = "" if zz == 1.0 else f"zoom{zz:g}/"
-        for name, flows, one_only in (("plate_single", ("single",), False), ("plate_multi", ("multi",), False),
-                                      ("plate_all", ("single", "multi"), False),
-                                      ("item_alone", ("item1",), True), ("item_pieces", ("multi",), True)):
-            rs = [r for r in rows(w, b, "test", flows, zz) if r[0][6] or not one_only]
-            if not rs:
-                continue
-            true = np.array([g[2] for g, _ in rs])
-            r = {"n": len(rs)}
-            for k, e in (("app", app(rs, coef, lo, hi)), ("app_no_clamp", app(rs, coef)),
-                         ("head", head_total(rs)),
-                         ("default_portion", np.array([p_top1[g[0]].sum() for g, _ in rs])),
-                         ("constant_median", np.full(len(rs), const))):
-                r[f"mdape_{k}"], r[f"within25_{k}"] = scores(e, true)
-            rep[zkey + name] = r
+    # the test dishes; the validation dishes as "val/..." too (to choose settings without looking at the test)
+    for part, pkey in (("test", ""), ("val", "val/")):
+        for zz in sorted(set(zoom.tolist())):
+            zkey = pkey + ("" if zz == 1.0 else f"zoom{zz:g}/")
+            for name, flows, one_only in (("plate_single", ("single",), False), ("plate_multi", ("multi",), False),
+                                          ("plate_all", ("single", "multi"), False),
+                                          ("item_alone", ("item1",), True), ("item_pieces", ("multi",), True)):
+                rs = [r for r in rows(w, b, part, flows, zz) if r[0][6] or not one_only]
+                if not rs:
+                    continue
+                true = np.array([g[2] for g, _ in rs])
+                r = {"n": len(rs)}
+                for k, e in (("app", app(rs, coef, lo, hi)), ("app_no_clamp", app(rs, coef)),
+                             ("head", head_total(rs)),
+                             ("default_portion", np.array([p_top1[g[0]].sum() for g, _ in rs])),
+                             ("constant_median", np.full(len(rs), const))):
+                    r[f"mdape_{k}"], r[f"within25_{k}"] = scores(e, true)
+                rep[zkey + name] = r
     return rep, w, b, mu, sd, coef, lo, hi
 
 
@@ -427,6 +461,16 @@ def main():
     ap.add_argument("--int8-head", action="store_true",
                     help="fit: exported weights kept within ±--head-max and evaluated rounded as in a full-int8 file")
     ap.add_argument("--head-max", type=float, default=1.0)
+    ap.add_argument("--item-weight", type=float, default=0.0,
+                    help="fit (v4.1): weight in the head's loss of the crop of a one-food dish found alone (0: not used)")
+    ap.add_argument("--pieces-weight", type=float, default=1.0,
+                    help="fit (v4.1): weight of the plates that are pieces of one food (the other plates: 1)")
+    ap.add_argument("--clamp", default="", help="fit: 'lo,hi' x portion instead of the clamp chosen on validation")
+    ap.add_argument("--formula-parts", default="val",
+                    help="fit (1.9.1): the dishes the app formula is fitted on, 'val' or 'train,val'")
+    ap.add_argument("--formula-weights", default="",
+                    help="fit (1.9.1): weights of the formula's fit per flow, e.g. 'multi=2,item1=1' (single: 1; "
+                         "item1 = the crop of a one-food dish found alone, left out by default)")
     ap.add_argument("--with-features", action="store_true",
                     help="tflite: --tflite is a debug export with the features as an extra output; keep them")
     ap.add_argument("--tflite-features", action="store_true",

@@ -215,7 +215,7 @@ class GattSessionRunner(
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                trySend(ScaleEvent.Message(ScaleNotice(ScaleNotice.Kind.PROTOCOL_ERROR, listOf(e.message ?: e.javaClass.simpleName))))
+                trySend(ScaleEvent.Message(ScaleNotice(ScaleNotice.Kind.PROTOCOL_ERROR, listOf(e.message.orEmpty()))))
             }
         }
 

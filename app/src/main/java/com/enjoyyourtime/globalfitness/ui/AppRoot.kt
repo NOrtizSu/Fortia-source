@@ -153,7 +153,7 @@ fun AppRoot(workoutToOpen: StateFlow<String?>, onWorkoutOpened: () -> Unit) {
                 CircularProgressIndicator()
             } else {
                 Text(
-                    stringResource(R.string.error_database_open, error),
+                    stringResource(R.string.error_database_open, error.ifBlank { stringResource(R.string.common_error_unknown) }),
                     style = MaterialTheme.typography.bodyLarge,
                     color = MaterialTheme.colorScheme.error,
                 )

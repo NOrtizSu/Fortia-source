@@ -33,7 +33,7 @@ internal object AuthErrors {
         is FirebaseAuthRecentLoginRequiredException -> UiText.res(R.string.auth_error_recent_login)
         is FirebaseAuthInvalidUserException -> UiText.res(R.string.auth_error_invalid_user)
         is FirebaseAuthInvalidCredentialsException -> UiText.res(R.string.auth_error_invalid_credential)
-        else -> UiText.res(R.string.auth_error_account, e.message ?: e.javaClass.simpleName)
+        else -> UiText.res(R.string.auth_error_account, UiText.detailOf(e))
     }
 
     fun reauth(e: Exception, expectedEmail: String?): UiText = when (e) {

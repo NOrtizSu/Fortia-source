@@ -14,6 +14,8 @@ Two steps, each in its own virtualenv (PyTorch and TensorFlow pin different prot
      -> runs onnx2tf (ONNX -> TF -> TFLite: float32, float16, dynamic-range and int8 variants), puts the logits
         output first in the flatbuffer (--outputs-order), copies the chosen variant to
         <assets>/food_model.tflite and writes <assets>/food_model.json (version 2 when it has the grams output).
+        The --grams, --grams-floor and --embedding-spec files are read and checked first: a missing or bad one stops
+        the export before anything is converted or copied.
 
 onnx2tf transposes the model to NHWC, so the TFLite input is [1, S, S, 3] float32 RGB normalised with the
 backbone's mean/std after scaling to 0..1 (v1: 224, 0.5/0.5; v2: 256, ImageNet mean/std); the logits output is
@@ -23,6 +25,7 @@ import argparse
 import csv
 import datetime
 import json
+import math
 import os
 import shutil
 import subprocess
@@ -212,6 +215,69 @@ def reorder_outputs(path, n_labels, logits_first=True):
     return idx
 
 
+def read_json(path, flag):
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError) as e:
+        hint = " (--grams-floor '' = the --grams json's own floor, else none)" if flag == "--grams-floor" else ""
+        raise SystemExit(f"{flag} {path}: {e}{hint}")
+
+
+def is_num(v):
+    return isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v)
+
+
+def check_grams(g):
+    """The --grams json as the app's GramsSpec reads it (an unusable value silently takes the app's default)."""
+    errors = [f"{k} is not a number" for k in ("b0", "b_model", "b_portion", "b_share") if k in g and not is_num(g[k])]
+    if "enabled" in g and not isinstance(g["enabled"], bool):
+        errors.append("enabled is not true / false")
+    for k in ("clamp_portion", "clamp_grams"):
+        v = g.get(k)
+        if k in g and not (isinstance(v, list) and len(v) == 2 and all(map(is_num, v)) and 0 < v[0] <= v[1]):
+            errors.append(f"{k} {v!r} is not [low, high] with 0 < low <= high")
+    if "round_to" in g and not (is_num(g["round_to"]) and g["round_to"] > 0):
+        errors.append(f"round_to {g['round_to']!r} is not > 0")
+    return errors
+
+
+def check_floor(floor, labels):
+    """grams.floor as the app reads it: a bad fraction or no usable labels = no floor, without a word."""
+    if not isinstance(floor, dict):
+        return ["not an object {fraction, labels}"]
+    errors = []
+    if not (is_num(floor.get("fraction")) and 0 < floor["fraction"] <= 1):
+        errors.append(f"fraction {floor.get('fraction')!r} is not in (0, 1]")
+    ls = floor.get("labels")
+    if not (isinstance(ls, list) and ls and all(isinstance(x, str) and x.strip() for x in ls)):
+        errors.append("labels is not a non-empty list of label ids")
+    elif set(ls) - set(labels):
+        errors.append(f"labels not in the model: {sorted(set(ls) - set(labels))}")
+    return errors
+
+
+def check_embedding(e):
+    """The --embedding-spec json as the app's EmbeddingSpec reads it (no space = the feature off; a match value out of
+    range = the app's default)."""
+    errors = []
+    if "dim" in e and not (isinstance(e["dim"], int) and not isinstance(e["dim"], bool) and e["dim"] > 0):
+        errors.append(f"dim {e['dim']!r} is not a positive integer")
+    if "space" in e and not (isinstance(e["space"], str) and e["space"].strip()):
+        errors.append("space is empty")
+    m = e.get("match", {})
+    if not isinstance(m, dict):
+        return errors + ["match is not an object"]
+    for k in ("threshold", "suggest_threshold"):
+        if k in m and not (is_num(m[k]) and 0 < m[k] <= 1):
+            errors.append(f"match.{k} {m[k]!r} is not in (0, 1]")
+    if "margin" in m and not (is_num(m["margin"]) and 0 <= m["margin"] <= 1):
+        errors.append(f"match.margin {m['margin']!r} is not in [0, 1]")
+    if "suggest_max" in m and not (isinstance(m["suggest_max"], int) and 0 <= m["suggest_max"] <= 10):
+        errors.append(f"match.suggest_max {m['suggest_max']!r} is not an integer 0-10")
+    return errors
+
+
 def step_tflite(a):
     run = os.path.join(a.runs or os.path.join(a.work, "runs"), a.run)
     out = os.path.join(run, "export")
@@ -220,6 +286,23 @@ def step_tflite(a):
         meta = json.load(f)
     mean, std = meta.get("mean", [0.5] * 3), meta.get("std", [0.5] * 3)
     size, resize = meta.get("size", 224), meta.get("resize", 256)
+    labels = [r["id"] for r in csv.DictReader(open(a.classes, encoding="utf-8"))]
+    assert len(labels) == meta["n_classes"], (len(labels), meta["n_classes"])
+    # every json the asset's json is made from, read and checked before anything is converted or copied: a bad file
+    # must not leave the new tflite next to the old json
+    g = read_json(a.grams, "--grams") if a.grams else {}
+    if not isinstance(g, dict):
+        raise SystemExit(f"--grams {a.grams}: not an object")
+    floor = read_json(a.grams_floor, "--grams-floor") if a.grams_floor else g.get("floor")
+    e = read_json(a.embedding_spec, "--embedding-spec") if a.embedding_spec else {}
+    errors = [f"--grams: {m}" for m in check_grams(g)]
+    if floor is not None:
+        where = f"--grams-floor {a.grams_floor}" if a.grams_floor else "--grams json's floor"
+        hint = " (--grams-floor '' = the --grams json's own floor, else none)" if a.grams_floor else ""
+        errors += [f"{where}: {m}{hint}" for m in check_floor(floor, labels)]
+    errors += [f"--embedding-spec: {m}" for m in (check_embedding(e) if isinstance(e, dict) else ["not an object"])]
+    if errors:
+        raise SystemExit("export.py tflite: nothing written\n  " + "\n  ".join(errors))
     if not a.skip_convert:
         shutil.rmtree(tfl, ignore_errors=True)
         exe = os.path.join(os.path.dirname(sys.executable), "onnx2tf")
@@ -230,8 +313,6 @@ def step_tflite(a):
         with open(os.path.join(out, "onnx2tf.log"), "w") as log:
             subprocess.run(cmd, cwd=out, check=True, stdout=log, stderr=subprocess.STDOUT)
     src = os.path.join(tfl, f"model_{a.variant}.tflite")
-    labels = [r["id"] for r in csv.DictReader(open(a.classes, encoding="utf-8"))]
-    assert len(labels) == meta["n_classes"], (len(labels), meta["n_classes"])
     os.makedirs(a.assets, exist_ok=True)
     dst = os.path.join(a.assets, "food_model.tflite")
     shutil.copyfile(src, dst)
@@ -258,7 +339,6 @@ def step_tflite(a):
                   "trained": datetime.date.today().isoformat(), "notes": a.notes},
     }
     if has_grams:
-        g = json.load(open(a.grams)) if a.grams else {}
         spec["grams"] = {
             "enabled": bool(g.get("enabled", False)),
             "output": {"index": idx["log_grams"], "shape": [1, 1], "dtype": "float32", "kind": "log_grams"},
@@ -266,10 +346,12 @@ def step_tflite(a):
             "b_share": g.get("b_share", 0.0), "clamp_portion": g.get("clamp_portion", [0.25, 4.0]),
             "clamp_grams": g.get("clamp_grams", [5, 1500]), "round_to": g.get("round_to", 5),
         }
+        # v4.1 (grams_contract.md): a floor of fraction x portion for the listed foods (soups); absent = no floor
+        if floor:
+            spec["grams"]["floor"] = floor
         if "notes" in g:
             spec["grams"]["notes"] = g["notes"]
     if "embedding" in idx:  # v3: embedding_contract.md
-        e = json.load(open(a.embedding_spec)) if a.embedding_spec else {}
         spec["version"] = 3
         spec["embedding"] = {
             "output": {"index": idx["embedding"], "shape": [1, int(e.get("dim", 1280))], "dtype": "float32",
@@ -309,6 +391,9 @@ def main():
     ap.add_argument("--runs", default="", help="runs folder (default <work>/runs)")
     ap.add_argument("--grams-head", default="", help="onnx step: grams.py head.pt -> second output log_grams")
     ap.add_argument("--grams", default="", help="tflite step: grams.py grams.json (the json's grams block)")
+    ap.add_argument("--grams-floor", default=os.path.join(HERE, "grams_floor.json"),
+                    help="tflite step: json {fraction, labels} written as grams.floor ('' = the --grams json's own, "
+                         "else none)")
     ap.add_argument("--outputs-order", default="logits_first", choices=("logits_first", "logits_last"))
     ap.add_argument("--embedding", action="store_true", help="onnx step: a third output, the image embedding")
     ap.add_argument("--embedding-spec", default="", help="tflite step: json with dim, space, match (thresholds)")

@@ -72,6 +72,7 @@ import com.enjoyyourtime.globalfitness.food.catalog.FoodCatalog
 import com.enjoyyourtime.globalfitness.food.recognition.Detection
 import com.enjoyyourtime.globalfitness.food.recognition.DetectionMath
 import com.enjoyyourtime.globalfitness.food.recognition.GramsEstimator
+import com.enjoyyourtime.globalfitness.food.recognition.PileVote
 import com.enjoyyourtime.globalfitness.food.recognition.Recognition
 import com.enjoyyourtime.globalfitness.training.data.ExercisePhotos
 import com.enjoyyourtime.globalfitness.health.HcAvailability
@@ -83,8 +84,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Job
-import kotlinx.coroutines.async
-import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
@@ -96,9 +96,9 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.mapLatest
-import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.flow.updateAndGet
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.time.Duration
@@ -140,8 +140,9 @@ enum class PhotoStatus { RECOGNIZING, DONE, NO_MODEL, UNREADABLE }
 /**
  * A meal photo being logged: its stored file, what the recognizer saw, how many foods were added from
  * it. With the item detector, a plate of several foods has its [items] (two or more): the page lists
- * them unless the user asked to see the photo as one dish ([asOne]); [recognition] is then that of the
- * whole photo, read when first needed.
+ * them unless the photo is seen as one dish ([asOne]: the user asked, or the pile vote decided,
+ * [collapsed]); [recognition] is then that of the whole photo, read with the items when the detector
+ * has a pile vote, else when first needed.
  */
 data class PhotoSession(
     val photo: String?,
@@ -153,13 +154,78 @@ data class PhotoSession(
     val eatenAt: Long,
     val items: List<PlateItem> = emptyList(),
     val asOne: Boolean = false,
+    /** The items look like a pile of one food ([com.enjoyyourtime.globalfitness.food.recognition.PileVote]): shown as one, with "Split into N foods". */
+    val collapsed: Boolean = false,
     /** "Add all" is saving the items. */
     val addingItems: Boolean = false,
     /** The packaged product the photo may show (its barcode, the user's scanned products, the words on it). */
     val pack: PackUi = PackUi(),
+    /**
+     * This photo among the photos of the process (each its own, from the view model's serial): a job of an
+     * earlier photo never writes into this one ([updated]).
+     */
+    val id: Long,
 ) {
     /** The page shows the plate's items (not the whole photo's suggestions). */
     val showsItems: Boolean get() = items.size >= 2 && !asOne
+
+    /** Seen as one dish without the whole photo's recognition yet: it is read now. */
+    val readsWholeNow: Boolean get() = asOne && recognition == null
+
+    /**
+     * The plate's [items] recognized: listed, unless the pile vote [vote] sees a pile of the [whole]
+     * photo's food (read with the items, [readsWhole]); then shown as that one food, with "Split into
+     * N foods". [whole] stays for "See it as one dish".
+     */
+    fun withPlate(items: List<PlateItem>, whole: Recognition?, vote: PileVote?): PhotoSession {
+        val one = vote?.collapses(whole, items.map { it.recognition }) == true
+        return copy(status = PhotoStatus.DONE, items = items, recognition = whole, asOne = one, collapsed = one)
+    }
+
+    /**
+     * "See it as one dish" ([asOne]), or back to the same items ("Split into N foods" after the pile vote
+     * too). Seen as one without the whole photo's recognition, it is being read when it can be ([canRead]).
+     */
+    fun seenAsOne(asOne: Boolean, canRead: Boolean = false): PhotoSession {
+        val s = copy(asOne = asOne, collapsed = false)
+        return if (s.readsWholeNow && canRead) s.copy(status = PhotoStatus.RECOGNIZING) else s
+    }
+
+    /** What "Add all" saves: the ticked items with a food and an amount (nothing while it is saving already). */
+    fun toAdd(): List<PlateItem> = if (addingItems) emptyList() else items.filter { it.included && it.food != null && it.amount != null }
+
+    /** Item [itemId] saved by "Add all": unticked and marked added. */
+    fun withItemAdded(itemId: Int): PhotoSession = copy(items = items.map { if (it.id == itemId) it.copy(included = false, added = true) else it })
+
+    /** "Add all" done, [names] saved. */
+    fun addedAll(names: List<String>): PhotoSession = copy(addingItems = false, added = added + names)
+
+    /**
+     * What the model saw, kept with an entry of [source] logged from this photo (for its stats). None for a
+     * product found by its barcode: the model was not asked about it, and the product's page may open before
+     * the food is recognized (it would depend on the user's speed).
+     */
+    fun modelFor(source: EntrySource): Recognition? = recognition.takeIf { source != EntrySource.BARCODE }
+
+    /** What the recognizer saw, shown: the plate's items ([withPlate]), else the whole photo's suggestions (none: no model). */
+    fun shown(seen: SeenFood): PhotoSession =
+        if (seen.items.isNotEmpty()) {
+            withPlate(seen.items, seen.whole, seen.vote)
+        } else {
+            copy(status = if (seen.whole == null) PhotoStatus.NO_MODEL else PhotoStatus.DONE, recognition = seen.whole)
+        }
+
+    companion object {
+        /** The whole photo is read with a plate of [items] items (its own run) only when the pile vote [vote] may apply. */
+        fun readsWhole(vote: PileVote?, items: Int): Boolean = vote?.considers(items) == true
+
+        /**
+         * [current] changed by [transform] when it is still the photo [id]; otherwise (closed, or another photo
+         * since: a cancelled job may still finish a step) [current] as it is.
+         */
+        fun updated(current: PhotoSession?, id: Long, transform: (PhotoSession) -> PhotoSession): PhotoSession? =
+            if (current != null && current.id == id) transform(current) else current
+    }
 }
 
 /** How a packaged product was found from the meal photo: its entry keeps the photo, and the photo's embedding is kept for that product. */
@@ -277,6 +343,12 @@ data class FoodDraft(
     val valuesEdited: Boolean = false,
     /** A product found from the photo of its package: once logged, the photo's embedding is kept for it. */
     val fromPackage: Boolean = false,
+    /**
+     * For [fromPackage]: the photo's embeddings (when compared with the scanned products) and its picture as they
+     * were when the draft opened, so they are kept with the product even if the photo page has closed since.
+     */
+    val packQueries: List<FloatArray>? = null,
+    val packPicture: Bitmap? = null,
 ) {
     /** [item] and its recipe as an option (it may have no variants). */
     val current: DraftOption get() = DraftOption(item, recipe, recall, own)
@@ -299,7 +371,7 @@ data class DraftChoice(
     val portionCount: Double?,
     val meal: Meal,
     val eatenAt: Long,
-    /** The photo's grams suggestion for [item], kept with the entry for quality stats. */
+    /** The photo's grams suggestion for [item] (a soup's floor included), kept with the entry for quality stats. */
     val estimatedAmount: Double? = null,
     /** Some values were typed by hand (see [FoodEntry.valuesEdited]). */
     val valuesEdited: Boolean = false,
@@ -398,14 +470,16 @@ class FoodViewModel(private val container: AppContainer, private val state: Save
 
     // ---- errors -------------------------------------------------------------------------------
 
-    private val _writeFailed = Channel<Unit>(Channel.CONFLATED)
-
-    /** A change could not be saved (food.db refused it or could not be opened): the app's snackbar says so. */
-    val writeFailed: Flow<Unit> = _writeFailed.receiveAsFlow()
+    /**
+     * A change could not be saved (food.db refused it or could not be opened): the app's snackbar says so.
+     * The app's own channel ([com.enjoyyourtime.globalfitness.food.FoodModule.writeFailed]): a save on the
+     * app's scope that fails after this view model is gone is still told.
+     */
+    val writeFailed: Flow<Unit> = food.writeFailed
 
     private fun failed(e: Exception) {
         Log.w(TAG, "Could not save to the food log", e)
-        _writeFailed.trySend(Unit)
+        food.reportWriteFailed()
     }
 
     /** Runs a write of the food log; on failure the user is told and null is returned. */
@@ -617,6 +691,9 @@ class FoodViewModel(private val container: AppContainer, private val state: Save
 
     private var photoJob: Job? = null
 
+    /** "See it as one dish" reading the whole photo (never [photoJob]'s place: that one may still be looking for the package). */
+    private var asOneJob: Job? = null
+
     /** Where the camera writes (shared through the FileProvider). */
     val cameraTarget get() = photos.cameraTarget
 
@@ -625,17 +702,20 @@ class FoodViewModel(private val container: AppContainer, private val state: Save
 
     /**
      * A meal photo from the camera or the gallery: stored small, then recognized on the phone. With the
-     * item detector and two or more foods found, each is recognized on its own crop; otherwise the
+     * item detector and two or more foods found, each is recognized on its own crop (and shown as one
+     * food when they look like a pile of what the whole photo sees, the pile vote); otherwise the
      * whole photo, as one food. Meanwhile a barcode on the photo is read (a packaged product: looked up
-     * like a scanned barcode, its page opens); without one, the photo is compared with the products the
-     * user already scanned, and a photo that looks like a package has its words searched in Open Food
-     * Facts. None of them logs anything.
+     * like a scanned barcode, its page opens at once, without waiting for the food); without one (or
+     * without its product), the photo is compared with the products the user already scanned, and a
+     * photo that looks like a package has its words searched in Open Food Facts ([PhotoSteps]). None of
+     * them logs anything.
      */
     fun onMealPhoto(uri: Uri, fromCamera: Boolean) {
         closePhotoSession()
         val now = System.currentTimeMillis()
         val meal = defaultMeal(now)
-        _photo.value = PhotoSession(null, null, PhotoStatus.RECOGNIZING, meal = meal, eatenAt = now)
+        val id = nextSerial()
+        _photo.value = PhotoSession(null, null, PhotoStatus.RECOGNIZING, meal = meal, eatenAt = now, id = id)
         // Its page is coming in: not left yet (it shows once resumed).
         photoPageLeft = false
         photoPageShown = false
@@ -643,62 +723,117 @@ class FoodViewModel(private val container: AppContainer, private val state: Save
             // The scanned products' background embedding waits while this photo uses the model.
             val hold = food.packs.hold()
             try {
-                recognizePhoto(uri, fromCamera)
+                recognizePhoto(uri, fromCamera, id)
             } finally {
                 hold.close()
             }
         }
     }
 
-    private suspend fun recognizePhoto(uri: Uri, fromCamera: Boolean) = coroutineScope {
+    /**
+     * Photo [id] changed by [transform] if it is still the one being logged (cancelling a job is cooperative:
+     * one inside a model run may still finish its step after the next photo came); its new state, else null.
+     */
+    private fun updatePhoto(id: Long, transform: (PhotoSession) -> PhotoSession): PhotoSession? =
+        _photo.updateAndGet { PhotoSession.updated(it, id, transform) }?.takeIf { it.id == id }
+
+    /** Photo [id] is still the one being logged (the view model's own state for it may be written). */
+    private fun isPhoto(id: Long): Boolean = _photo.value?.id == id
+
+    private suspend fun recognizePhoto(uri: Uri, fromCamera: Boolean, id: Long) = coroutineScope {
         val bitmap = withContext(Dispatchers.IO) { photos.decode(uri, RECOGNITION_SIDE_PX) }
+        // Another photo since: the camera's file may already be that one's.
+        if (!isPhoto(id)) return@coroutineScope
         if (fromCamera) withContext(Dispatchers.IO) { runCatching { photos.cameraTarget.delete() } }
         if (bitmap == null) {
-            _photo.update { it?.copy(status = PhotoStatus.UNREADABLE) }
+            updatePhoto(id) { it.copy(status = PhotoStatus.UNREADABLE) }
             return@coroutineScope
         }
+        if (!isPhoto(id)) return@coroutineScope
         photoBitmap = bitmap
-        val name = withContext(Dispatchers.IO) { runCatching { photos.store(bitmap) }.getOrNull() }
-        _photo.update { it?.copy(photo = name, preview = bitmap.asImageBitmap()) }
-        // (1) A barcode on the photo, read while the food is recognized: its product, when found, is the answer.
-        val barcode = async {
-            val readAt = SystemClock.elapsedRealtime()
-            val code = withContext(Dispatchers.Default) {
-                try {
-                    barcodeOf(bitmap)
-                } catch (e: Exception) {
-                    // ZXing may throw more than its own exceptions on an odd picture: no barcode, no crash.
-                    Log.w(TAG, "Could not read a barcode on the photo", e)
-                    null
-                }
-            }
-            Log.i(TAG, "Barcode in the photo: ${if (code == null) "none" else "read"} in ${SystemClock.elapsedRealtime() - readAt} ms")
-            code?.let { lookUpPhotoBarcode(it) }
+        // Stored and handed to the session in one step a cancellation cannot cut (NonCancellable keeps the
+        // dispatcher, so it is not cancelled on its way out either): a file whose session is gone is deleted.
+        val shown = withContext(NonCancellable) {
+            val name = withContext(Dispatchers.IO) { runCatching { photos.store(bitmap) }.getOrNull() }
+            val kept = updatePhoto(id) { it.copy(photo = name, preview = bitmap.asImageBitmap()) } != null
+            if (!kept) name?.let(food::deletePhotoIfUnused)
+            kept
         }
+        if (!shown) return@coroutineScope
+        PhotoSteps.run(
+            see = { seeFood(bitmap) },
+            barcode = { photoBarcode(bitmap, id) },
+            update = { transform -> updatePhoto(id, transform) },
+            afterFood = { seen, barcodeState -> lookForThePackage(bitmap, seen, barcodeState, id) },
+        )
+    }
+
+    /**
+     * The food on the photo: the plate's items (two or more found by the detector), else the whole photo as
+     * one food (see [PhotoSteps]: shown on the page, whatever its barcode gives).
+     */
+    private suspend fun seeFood(bitmap: Bitmap): SeenFood {
         val known = awaitCatalog()
         val started = SystemClock.elapsedRealtime()
         val detection = if (food.recognizer.detectorBundled) food.recognizer.detect(bitmap) else null
-        var items = emptyList<PlateItem>()
         if (detection != null && detection.boxes.size >= 2) {
-            items = plateItems(bitmap, detection, known)
+            val items = plateItems(bitmap, detection, known)
             Log.i(TAG, "Plate of ${items.size} items recognized in ${SystemClock.elapsedRealtime() - started} ms")
-            if (items.any { it.recognition != null }) _photo.update { it?.copy(status = PhotoStatus.DONE, items = items) } else items = emptyList()
+            if (items.any { it.recognition != null }) {
+                // The pile vote: the whole photo as the single flow reads it (the embedding's run stretches it,
+                // so it is a run of its own), before the items show; a pile of one food is shown as that food.
+                val vote = detection.pileVote
+                val readsWhole = PhotoSession.readsWhole(vote, items.size)
+                val whole = if (readsWhole) food.recognizer.recognize(bitmap) { label -> label in known } else null
+                if (readsWhole) {
+                    val one = vote?.collapses(whole, items.map { it.recognition }) == true
+                    Log.i(TAG, "Pile vote: whole photo ${whole?.topLabel} ${whole?.topConfidence}: ${if (one) "one food" else "the items"}")
+                }
+                return SeenFood(items, whole, vote)
+            }
         }
-        val result = if (items.isEmpty()) food.recognizer.recognize(bitmap) { it in known } else null
-        if (items.isEmpty()) _photo.update { it?.copy(status = if (result == null) PhotoStatus.NO_MODEL else PhotoStatus.DONE, recognition = result) }
-        val barcodeState = barcode.await()
-        if (PhotoPackRules.barcodeDecides(barcodeState)) return@coroutineScope
+        return SeenFood(emptyList(), food.recognizer.recognize(bitmap) { it in known })
+    }
+
+    /**
+     * (1) The barcode on photo [id], read while the food is recognized, and its product looked up (when found,
+     * its page opens by itself: it is the answer); null when the photo shows none.
+     */
+    private suspend fun photoBarcode(bitmap: Bitmap, id: Long): BarcodeState? {
+        val readAt = SystemClock.elapsedRealtime()
+        val code = withContext(Dispatchers.Default) {
+            try {
+                barcodeOf(bitmap)
+            } catch (e: Exception) {
+                // ZXing may throw more than its own exceptions on an odd picture: no barcode, no crash.
+                Log.w(TAG, "Could not read a barcode on the photo", e)
+                null
+            }
+        }
+        Log.i(TAG, "Barcode in the photo: ${if (code == null) "none" else "read"} in ${SystemClock.elapsedRealtime() - readAt} ms")
+        return code?.let { lookUpPhotoBarcode(it, id) }
+    }
+
+    /** No barcode, or its product was not found: photo [id] may still show a packaged product. */
+    private suspend fun lookForThePackage(bitmap: Bitmap, seen: SeenFood, barcodeState: BarcodeState?, id: Long) {
+        val items = seen.items
         // (2) One of the products the user already scanned (offline): the whole photo and its largest items.
         val lookAt = SystemClock.elapsedRealtime()
         val look = food.packs.look(listOf(bitmap) + items.sortedByDescending { it.share }.take(PACK_CROPS).map { it.crop })
+        if (!isPhoto(id)) return
         if (look != null) {
-            Log.i(TAG, "Compared with the scanned products in ${SystemClock.elapsedRealtime() - lookAt} ms (${look.queries.size} pictures): ${look.find?.javaClass?.simpleName ?: "nothing close"}")
+            val found = when (val f = look.find) {
+                is PackFind.Match -> "a match"
+                is PackFind.Suggestions -> "${f.products.size} suggestions"
+                null -> "nothing close"
+            }
+            Log.i(TAG, "Compared with the scanned products in ${SystemClock.elapsedRealtime() - lookAt} ms (${look.queries.size} pictures): $found")
             packQueries = look.queries
-            showPackFind(look.find)
+            showPackFind(look.find, id)
         }
         // (3) A photo that looks like a package (no food seen, or only a weak guess) has its words read, and searched when enough.
-        if (PhotoPackRules.readsByItself(items.isNotEmpty(), barcodeState, look?.find, result, canReadPackages, photoPageLeft)) {
-            startTextSearch(bitmap, auto = true)
+        if (PhotoPackRules.readsByItself(items.isNotEmpty(), barcodeState, look?.find, seen.single, canReadPackages, photoPageLeft)) {
+            startTextSearch(bitmap, auto = true, id)
         }
     }
 
@@ -753,7 +888,10 @@ class FoodViewModel(private val container: AppContainer, private val state: Save
     /** Packages can be read in the app's language (ML Kit has a recognizer for its writing system). */
     val canReadPackages: Boolean get() = TextScript.forLanguage(Fmt.locale.language) != null
 
-    private fun updatePack(transform: (PackUi) -> PackUi) = _photo.update { it?.copy(pack = transform(it.pack)) }
+    /** The package card of photo [id] (nothing once another photo is being logged). */
+    private fun updatePack(id: Long, transform: (PackUi) -> PackUi) {
+        updatePhoto(id) { it.copy(pack = transform(it.pack)) }
+    }
 
     /** The digits of a barcode in [bitmap] (a meal photo: no UPC-E), or null ([bitmap] is left as it is). */
     private fun barcodeOf(bitmap: Bitmap, formats: List<BarcodeFormat> = BarcodeReader.MEAL_PHOTO_FORMATS): String? {
@@ -769,15 +907,22 @@ class FoodViewModel(private val container: AppContainer, private val state: Save
      * page's own state is only set when that page opens by itself (the product was found while the photo
      * page is in front), so a page showing another product is never changed.
      */
-    private suspend fun lookUpPhotoBarcode(code: String): BarcodeState {
+    private suspend fun lookUpPhotoBarcode(code: String, id: Long): BarcodeState {
         val canonical = BarcodeReader.canonical(code)
-        updatePack { it.copy(barcode = PhotoBarcode(canonical, BarcodeState.LookingUp(canonical))) }
+        updatePack(id) { it.copy(barcode = PhotoBarcode(canonical, BarcodeState.LookingUp(canonical))) }
         val started = SystemClock.elapsedRealtime()
         val cached = repository.customFoodByBarcode(canonical)
         val state = cached?.let { foundCached(canonical, it) } ?: fetchProduct(canonical)
-        Log.i(TAG, "Barcode of the photo looked up in ${SystemClock.elapsedRealtime() - started} ms: ${state.javaClass.simpleName}")
-        updatePack { it.copy(barcode = PhotoBarcode(canonical, state)) }
-        if (PhotoPackRules.opensBarcodePage(state, photoPageLeft)) {
+        val outcome = when (state) {
+            is BarcodeState.Found -> if (state.fromCache) "found, kept on the phone" else "found"
+            is BarcodeState.NotFound -> "not found"
+            is BarcodeState.Offline -> "offline"
+            is BarcodeState.Failed -> "failed"
+            BarcodeState.Reading, BarcodeState.NotRead, is BarcodeState.LookingUp -> "not looked up"
+        }
+        Log.i(TAG, "Barcode of the photo looked up in ${SystemClock.elapsedRealtime() - started} ms: $outcome")
+        updatePack(id) { it.copy(barcode = PhotoBarcode(canonical, state)) }
+        if (isPhoto(id) && PhotoPackRules.opensBarcodePage(state, photoPageLeft)) {
             barcodeJob?.cancel()
             barcodeForPhoto = PackWay.BARCODE
             _barcode.value = state
@@ -809,31 +954,33 @@ class FoodViewModel(private val container: AppContainer, private val state: Save
         barcodeJob?.cancel()
         barcodeForPhoto = way
         _barcode.value = BarcodeState.LookingUp(BarcodeReader.canonical(code))
+        val photoId = _photo.value?.id
         barcodeJob = viewModelScope.launch {
             lookUp(code)
-            if (way == PackWay.BARCODE) _barcode.value?.let { s -> updatePack { it.copy(barcode = it.barcode?.copy(state = s)) } }
+            if (way == PackWay.BARCODE && photoId != null) _barcode.value?.let { s -> updatePack(photoId) { it.copy(barcode = it.barcode?.copy(state = s)) } }
         }
     }
 
-    private fun showPackFind(find: PackFind?) {
-        fun product(id: String) = repository.customFood(id)?.let { PackProduct(it.id, it.name, it.brand) }
+    private fun showPackFind(find: PackFind?, id: Long) {
+        fun product(productId: String) = repository.customFood(productId)?.let { PackProduct(it.id, it.name, it.brand) }
         when (find) {
-            is PackFind.Match -> updatePack { it.copy(match = product(find.best.productId), suggestions = emptyList()) }
-            is PackFind.Suggestions -> updatePack { it.copy(match = null, suggestions = find.products.mapNotNull { p -> product(p.productId) }) }
-            null -> updatePack { it.copy(match = null, suggestions = emptyList()) }
+            is PackFind.Match -> updatePack(id) { it.copy(match = product(find.best.productId), suggestions = emptyList()) }
+            is PackFind.Suggestions -> updatePack(id) { it.copy(match = null, suggestions = find.products.mapNotNull { p -> product(p.productId) }) }
+            null -> updatePack(id) { it.copy(match = null, suggestions = emptyList()) }
         }
     }
 
     /** "Search the product by its package" (or "Try again"): nothing while a reading or a search runs. */
     fun searchPackage() {
         val bitmap = photoBitmap ?: return
-        if (_photo.value == null || !canReadPackages) return
-        startTextSearch(bitmap, auto = false)
+        val id = _photo.value?.id ?: return
+        if (!canReadPackages) return
+        startTextSearch(bitmap, auto = false, id)
     }
 
-    private fun startTextSearch(bitmap: Bitmap, auto: Boolean) {
+    private fun startTextSearch(bitmap: Bitmap, auto: Boolean, id: Long) {
         if (textJob?.isActive == true) return
-        textJob = viewModelScope.launch { readPackage(bitmap, auto) }
+        textJob = viewModelScope.launch { readPackage(bitmap, auto, id) }
     }
 
     /**
@@ -843,8 +990,9 @@ class FoodViewModel(private val container: AppContainer, private val state: Save
      */
     fun searchPackageWords(input: String) {
         val words = PackageText.typed(input) ?: return
-        if (_photo.value == null || textJob?.isActive == true) return
-        textJob = viewModelScope.launch { searchWords(words, broaden = false) }
+        val id = _photo.value?.id ?: return
+        if (textJob?.isActive == true) return
+        textJob = viewModelScope.launch { searchWords(words, broaden = false, id) }
     }
 
     /**
@@ -852,10 +1000,10 @@ class FoodViewModel(private val container: AppContainer, private val state: Save
      * looked like a package; it is searched only when enough words were read (the page then shows the
      * button again) and while the photo page is in front.
      */
-    private suspend fun readPackage(bitmap: Bitmap, auto: Boolean) {
+    private suspend fun readPackage(bitmap: Bitmap, auto: Boolean, id: Long) {
         val script = TextScript.forLanguage(Fmt.locale.language) ?: return
         val words = packWords ?: run {
-            updatePack { it.copy(text = PackText.Reading) }
+            updatePack(id) { it.copy(text = PackText.Reading) }
             val started = SystemClock.elapsedRealtime()
             when (val r = food.textReader.read(bitmap, script)) {
                 is TextReading.Lines -> {
@@ -865,29 +1013,31 @@ class FoodViewModel(private val container: AppContainer, private val state: Save
                         (food.textReader.read(bitmap, TextScript.LATIN) as? TextReading.Lines)?.let { latin -> PackageText.latinQuery(latin.lines)?.let { q = it } }
                     }
                     Log.i(TAG, "Package read in ${SystemClock.elapsedRealtime() - started} ms: ${r.lines.size} lines, ${q?.split(' ')?.size ?: 0} words kept")
+                    if (!isPhoto(id)) return
                     packWords = q.orEmpty()
                     q
                 }
                 is TextReading.Unavailable -> {
-                    updatePack { it.copy(text = if (auto) PackText.Idle else PackText.Unavailable(r.preparing)) }
+                    updatePack(id) { it.copy(text = if (auto) PackText.Idle else PackText.Unavailable(r.preparing)) }
                     return
                 }
                 TextReading.Failed -> {
-                    updatePack { it.copy(text = if (auto) PackText.Idle else PackText.ReadFailed) }
+                    updatePack(id) { it.copy(text = if (auto) PackText.Idle else PackText.ReadFailed) }
                     return
                 }
             }
         }
+        if (!isPhoto(id)) return
         if (!PhotoPackRules.searches(words, auto) || auto && photoPageLeft) {
-            updatePack { it.copy(text = if (auto || !words.isNullOrEmpty()) PackText.Idle else PackText.NoText) }
+            updatePack(id) { it.copy(text = if (auto || !words.isNullOrEmpty()) PackText.Idle else PackText.NoText) }
             return
         }
-        searchWords(words.orEmpty(), broaden = true)
+        searchWords(words.orEmpty(), broaden = true, id)
     }
 
     /** [query] searched in Open Food Facts; [broaden]: words read on the package, searched again with fewer when all of them find nothing. */
-    private suspend fun searchWords(query: String, broaden: Boolean) {
-        updatePack { it.copy(text = PackText.Searching(query)) }
+    private suspend fun searchWords(query: String, broaden: Boolean, id: Long) {
+        updatePack(id) { it.copy(text = PackText.Searching(query)) }
         val started = SystemClock.elapsedRealtime()
         var searched: String = query
         var result = food.packSearch.search(query, Fmt.locale.language)
@@ -895,14 +1045,20 @@ class FoodViewModel(private val container: AppContainer, private val state: Save
         if (broaden && result is SearchResult.Hits && result.hits.isEmpty()) {
             PackageText.broader(query)?.let { fewer ->
                 searched = fewer
-                updatePack { it.copy(text = PackText.Searching(fewer)) }
+                updatePack(id) { it.copy(text = PackText.Searching(fewer)) }
                 result = food.packSearch.search(fewer, Fmt.locale.language)
             }
         }
-        Log.i(TAG, "Package searched in ${SystemClock.elapsedRealtime() - started} ms: ${result.javaClass.simpleName}${if (searched != query) " (fewer words)" else ""}")
+        val outcome = when (val r = result) {
+            is SearchResult.Hits -> "${r.hits.size} products"
+            SearchResult.Offline -> "offline"
+            SearchResult.Busy -> "busy"
+            is SearchResult.Failed -> "failed (${r.reason})"
+        }
+        Log.i(TAG, "Package searched in ${SystemClock.elapsedRealtime() - started} ms: $outcome${if (searched != query) " (fewer words)" else ""}")
         val country = PackSearch.countryTag(Locale.getDefault()) ?: PackSearch.countryTag(Fmt.locale)
         val found = result
-        updatePack {
+        updatePack(id) {
             it.copy(
                 text = when (found) {
                     is SearchResult.Hits -> if (found.hits.isEmpty()) PackText.NotFound(searched) else PackText.Results(searched, PackSearch.ranked(found.hits, country))
@@ -1012,17 +1168,21 @@ class FoodViewModel(private val container: AppContainer, private val state: Save
 
     fun setPhotoMeal(meal: Meal) = _photo.update { it?.copy(meal = meal) }
 
-    /** The plate as one dish: today's five suggestions of the whole photo (recognized now if not yet). */
+    /**
+     * The plate as one dish: today's five suggestions of the whole photo (recognized now if not yet); or
+     * back to its items ("Split into N foods" after the pile vote too).
+     */
     fun showPhotoAsOne(asOne: Boolean) {
-        val s = _photo.value ?: return
-        _photo.value = s.copy(asOne = asOne)
-        if (!asOne || s.recognition != null) return
-        val bitmap = photoBitmap ?: return
-        _photo.value = s.copy(asOne = true, status = PhotoStatus.RECOGNIZING)
-        photoJob = viewModelScope.launch {
+        val bitmap = photoBitmap
+        val s = _photo.updateAndGet { it?.seenAsOne(asOne, canRead = bitmap != null) } ?: return
+        if (!s.readsWholeNow || bitmap == null) return
+        val id = s.id
+        // Its own job: the photo's (barcode, scanned products, words) goes on, and both end with the session.
+        asOneJob?.cancel()
+        asOneJob = viewModelScope.launch {
             val known = awaitCatalog()
             val result = food.recognizer.recognize(bitmap) { it in known }
-            _photo.update { it?.copy(status = if (result == null) PhotoStatus.NO_MODEL else PhotoStatus.DONE, recognition = result) }
+            updatePhoto(id) { it.copy(status = if (result == null) PhotoStatus.NO_MODEL else PhotoStatus.DONE, recognition = result) }
         }
     }
 
@@ -1032,74 +1192,84 @@ class FoodViewModel(private val container: AppContainer, private val state: Save
      */
     fun addPlateItems() {
         val s = _photo.value ?: return
-        if (s.addingItems) return
-        val chosen = s.items.filter { it.included && it.food != null && it.amount != null }
+        val chosen = s.toAdd()
         if (chosen.isEmpty()) return
         _photo.value = s.copy(addingItems = true)
         val zone = ZoneId.systemDefault()
         val offset = zone.rules.getOffset(Instant.ofEpochMilli(s.eatenAt)).totalSeconds
-        viewModelScope.launch {
+        // On the app's scope: every chosen item is saved even if the page (or the activity) goes away meanwhile;
+        // the page's state only changes while it still shows this photo.
+        container.appScope.launch {
             val added = ArrayList<String>()
-            for (item in chosen) {
-                val f = item.food ?: continue
-                val amount = item.amount ?: continue
-                val photo = withContext(Dispatchers.IO) { runCatching { photos.store(item.crop) }.getOrNull() }
-                photo?.let(savingPhotos::add)
-                // As the confirm screen would: last time's ingredient changes and values typed by hand included.
-                val dish = FoodDrafts.plateDish(f, amount, item.recall, recipeOf(f)) { catalogFoods.value[it]?.per100 }
-                val entry = try {
-                    writing {
-                        repository.addEntry(
-                            FoodEntry(
-                                id = "",
-                                eatenAt = s.eatenAt,
-                                zoneOffsetSeconds = offset,
-                                meal = s.meal,
-                                foodId = f.foodId,
-                                customFoodId = f.customFoodId,
-                                name = f.name,
-                                amount = dish.amount,
-                                unit = f.unit,
-                                portionKey = dish.portion?.key,
-                                portionCount = dish.portionCount,
-                                nutrients = dish.nutrients,
-                                source = EntrySource.PHOTO,
-                                photo = photo,
-                                modelLabel = item.recognition?.topLabel,
-                                modelConfidence = item.recognition?.topConfidence?.toDouble(),
-                                createdAt = 0,
-                                updatedAt = 0,
-                                adjustments = dish.adjustments,
-                                estimatedAmount = item.recognition?.grams?.estimate(f.portion, item.share),
-                                valuesEdited = dish.valuesEdited,
-                            ),
-                        )
+            try {
+                for (item in chosen) {
+                    val f = item.food ?: continue
+                    val amount = item.amount ?: continue
+                    // As the confirm screen would: last time's ingredient changes and values typed by hand included.
+                    val dish = FoodDrafts.plateDish(f, amount, item.recall, recipeOf(f)) { catalogFoods.value[it]?.per100 }
+                    val photo = withContext(Dispatchers.IO) { runCatching { photos.store(item.crop) }.getOrNull() }
+                    photo?.let(savingPhotos::add)
+                    val entry = try {
+                        writing {
+                            repository.addEntry(
+                                FoodEntry(
+                                    id = "",
+                                    eatenAt = s.eatenAt,
+                                    zoneOffsetSeconds = offset,
+                                    meal = s.meal,
+                                    foodId = f.foodId,
+                                    customFoodId = f.customFoodId,
+                                    name = f.name,
+                                    amount = dish.amount,
+                                    unit = f.unit,
+                                    portionKey = dish.portion?.key,
+                                    portionCount = dish.portionCount,
+                                    nutrients = dish.nutrients,
+                                    source = EntrySource.PHOTO,
+                                    photo = photo,
+                                    modelLabel = item.recognition?.topLabel,
+                                    modelConfidence = item.recognition?.topConfidence?.toDouble(),
+                                    createdAt = 0,
+                                    updatedAt = 0,
+                                    adjustments = dish.adjustments,
+                                    // For the stats: what was suggested (a soup's floor included), not the model's raw estimate.
+                                    estimatedAmount = item.recognition?.grams?.estimate(f, item.share),
+                                    valuesEdited = dish.valuesEdited,
+                                ),
+                            )
+                        }
+                    } finally {
+                        photo?.let(savingPhotos::remove)
                     }
-                } finally {
-                    photo?.let(savingPhotos::remove)
+                    if (entry == null) {
+                        photo?.let(food::deletePhotoIfUnused)
+                        continue
+                    }
+                    added += entry.name
+                    // This photo's item (the user may have gone on to another photo meanwhile).
+                    updatePhoto(s.id) { it.withItemAdded(item.id) }
                 }
-                if (entry == null) {
-                    photo?.let(food::deletePhotoIfUnused)
-                    continue
+                if (added.isNotEmpty()) {
+                    settings.markUsed()
+                    showDay(FoodViewModel.dateOf(s.eatenAt))
+                    maybeAskHealthPermission()
                 }
-                added += entry.name
-                updateItem(item.id) { it.copy(included = false, added = true) }
+            } finally {
+                // Also after an unexpected failure: "Add all" works again for what is still ticked.
+                updatePhoto(s.id) { it.addedAll(added) }
             }
-            if (added.isNotEmpty()) {
-                settings.markUsed()
-                showDay(FoodViewModel.dateOf(s.eatenAt))
-                maybeAskHealthPermission()
-            }
-            _photo.update { it?.copy(addingItems = false, added = it.added + added) }
         }
     }
 
     /** The photo flow ends: a photo no entry uses (nor one being saved) is deleted. */
     fun closePhotoSession() {
         photoJob?.cancel()
+        asOneJob?.cancel()
         textJob?.cancel()
         photoBitmap = null
         packQueries = null
+        // A draft left unsaved (the confirm page closed) lets the photo's picture go with the photo flow.
+        releasePack()
         packWords = null
         barcodeForPhoto = null
         _photoOpen.value = null
@@ -1114,7 +1284,7 @@ class FoodViewModel(private val container: AppContainer, private val state: Save
         val session = _photo.value ?: return false
         val catalog = catalogFoods.value[label] ?: return false
         val item = FoodItem.of(catalog, food.catalog.name(label))
-        startDraft(item, EntrySource.PHOTO, session, estimate = session.recognition?.grams?.estimate(item.portion, 1.0), grams = session.recognition?.grams, recall = true)
+        startDraft(item, EntrySource.PHOTO, session, estimate = session.recognition?.grams?.estimate(item, 1.0), grams = session.recognition?.grams, recall = true)
         return true
     }
 
@@ -1174,7 +1344,7 @@ class FoodViewModel(private val container: AppContainer, private val state: Save
         }
         // The photo's picture estimates this food too (its own portion).
         val grams = session?.recognition?.grams
-        startDraft(item, source, session, estimate = grams?.estimate(item.portion, 1.0), grams = grams, recall = true)
+        startDraft(item, source, session, estimate = grams?.estimate(item, 1.0), grams = grams, recall = true)
         return true
     }
 
@@ -1472,6 +1642,8 @@ class FoodViewModel(private val container: AppContainer, private val state: Save
         val shape = FoodDrafts.shape(item, catalogFoods.value, catalogRecipes.value, food.catalog::name)
         val asLast = if (recall && amount == null) recallFor(item, shape.recipe) else null
         val start = if (amount != null) DraftAmount(amount, null, null) else FoodDrafts.startAmount(item, asLast, estimate)
+        val pack = fromPackage && session?.photo != null && session.id == _photo.value?.id && item.customFoodId != null
+        val model = session?.modelFor(source)
         _draft.value = FoodDraft(
             editingId = null,
             item = item,
@@ -1482,8 +1654,8 @@ class FoodViewModel(private val container: AppContainer, private val state: Save
             meal = session?.meal ?: defaultMeal(eatenAt),
             eatenAt = eatenAt,
             photo = session?.photo,
-            modelLabel = session?.recognition?.topLabel,
-            modelConfidence = session?.recognition?.topConfidence?.toDouble(),
+            modelLabel = model?.topLabel,
+            modelConfidence = model?.topConfidence?.toDouble(),
             serial = nextSerial(),
             recipe = shape.recipe,
             options = shape.options.map { o ->
@@ -1497,7 +1669,10 @@ class FoodViewModel(private val container: AppContainer, private val state: Save
             estimatedAmount = estimate.takeIf { amount == null },
             grams = grams.takeIf { amount == null },
             recall = asLast,
-            fromPackage = fromPackage && session?.photo != null && item.customFoodId != null,
+            fromPackage = pack,
+            // The photo being logged is [session]'s: its embeddings and picture (both only ever that photo's).
+            packQueries = packQueries.takeIf { pack },
+            packPicture = photoBitmap.takeIf { pack },
         )
         lookAfterPhoto(item.customFoodId)
     }
@@ -1585,6 +1760,17 @@ class FoodViewModel(private val container: AppContainer, private val state: Save
         }
     }
 
+    /**
+     * The draft's package photo data (the recognition-size picture, a few MB, and the embeddings) let go: once
+     * kept with the product (draft [serial]), or when the photo flow ends (null: whatever the draft). The
+     * confirm screen's fields stay (they follow the draft's serial, which does not change).
+     */
+    private fun releasePack(serial: Long? = null) {
+        _draft.update { d ->
+            if (d != null && (serial == null || d.serial == serial) && (d.packPicture != null || d.packQueries != null)) d.copy(packQueries = null, packPicture = null) else d
+        }
+    }
+
     /** Photos of entries being saved right now (not in the list yet): never deleted meanwhile (read from any thread). */
     private val savingPhotos: MutableSet<String> = ConcurrentHashMap.newKeySet()
 
@@ -1633,6 +1819,7 @@ class FoodViewModel(private val container: AppContainer, private val state: Save
                 createdAt = 0,
                 updatedAt = 0,
                 adjustments = c.adjustments,
+                // For the stats: the suggestion shown (a soup's floor included), not the model's raw estimate.
                 estimatedAmount = c.estimatedAmount,
                 valuesEdited = c.valuesEdited,
             ),
@@ -1640,9 +1827,11 @@ class FoodViewModel(private val container: AppContainer, private val state: Save
         settings.markUsed()
         // The day shown follows the entry, so the user sees it there.
         showDay(entry.localDate)
-        // A product logged from a photo of its package: the photo's embedding helps recognise it next time.
-        if (d.fromPackage && d.photo != null && _photo.value?.photo == d.photo) {
-            item.customFoodId?.let { food.packs.remember(it, d.photo, packQueries, photoBitmap) }
+        // A product logged from a photo of its package: the photo's embedding helps recognise it next time
+        // (taken with the draft: the photo page may have closed while this was saved).
+        if (d.fromPackage && d.photo != null) {
+            item.customFoodId?.let { food.packs.remember(it, d.photo, d.packQueries, d.packPicture) }
+            releasePack(d.serial)
         }
         if (d.photo != null) {
             _photo.update { s -> if (s != null && s.photo == d.photo) s.copy(added = s.added + entry.name, meal = c.meal, eatenAt = c.eatenAt) else s }
@@ -1740,6 +1929,8 @@ class FoodViewModel(private val container: AppContainer, private val state: Save
     val askHealthPermission: StateFlow<Boolean> = _askHealth.asStateFlow()
 
     private fun maybeAskHealthPermission() {
+        // Asked once ever (remembered in the settings): never spent when no page is left to ask.
+        if (cleared) return
         val gateway = container.health.gateway
         val granted = gateway.granted.value
         val setUp = gateway.availability.value == HcAvailability.AVAILABLE && granted.isNotEmpty()
@@ -1779,7 +1970,12 @@ class FoodViewModel(private val container: AppContainer, private val state: Save
         viewModelScope.launch { followMidnight() }
     }
 
+    /** The activity is gone: work that outlives this view model (on the app's scope) asks the user nothing any more. */
+    @Volatile
+    private var cleared = false
+
     override fun onCleared() {
+        cleared = true
         // The activity is finishing: a pending "Undo" is settled now (its timer goes with this view model).
         _deleted.value?.let(::confirmDelete)
         photoUser.close()

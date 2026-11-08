@@ -32,6 +32,10 @@ def short_page(row):
         return url
     if row.source == "myfoodrepo":
         return "frb2022"
+    if row.source == "snapme":
+        return "snapme"
+    if row.source == "synthetic":
+        return "synthetic"
     t = str(row.source_id)
     return "commons:" + (t[5:] if t.startswith("File:") else t)
 
@@ -56,9 +60,21 @@ def main():
     ap.add_argument("--dataset", default="dataset_v2")
     ap.add_argument("--detector", default="", help="the YOLO dataset folder of build_detector_data.py")
     ap.add_argument("--nutrition5k", action="store_true")
+    ap.add_argument("--synthetic", default="", help="v4: synth.py csv (prompts and seeds of the generated pictures)")
     ap.add_argument("--out", default=os.path.join(HERE, "..", "..", "docs", "third-party", "food-model"))
+    ap.add_argument("--commons-authors", default="",
+                    help="1.9.1: fetch_wikimedia.py --authors's json (default <work>/wm/authors.json when it exists): "
+                         "the author of a Commons picture whose attribution.csv row has none")
     a = ap.parse_args()
     df = pd.read_csv(os.path.join(a.work, a.dataset, "attribution.csv"), dtype=str).fillna("")
+    authors_json = a.commons_authors or os.path.join(a.work, "wm", "authors.json")
+    if os.path.exists(authors_json):
+        import json
+        found = json.load(open(authors_json, encoding="utf-8"))
+        missing = (df.source == "wikimedia") & (df.author.str.strip() == "")
+        df.loc[missing, "author"] = [found.get(t, {}).get("author", "") for t in df.source_id[missing]]
+        print("Commons authors filled from", authors_json, int((df.author[missing] != "").sum()), "of",
+              int(missing.sum()))
     df["page"] = [short_page(r) for r in df.itertuples(index=False)]
     df["licence"] = [("CC BY 2.0" if s in ("openimages", "openimages_box") else lic)
                      for s, lic in zip(df.source, df.licence)]
@@ -76,6 +92,12 @@ def main():
     lic.to_csv(os.path.join(a.out, "licences.csv"), index=False, lineterminator="\n")
     size = os.path.getsize(os.path.join(a.out, "images.csv.gz"))
     print(len(out), "pictures;", size // 1024, "KB;", df.source.value_counts().to_dict())
+    if a.synthetic:  # v4: every generated training picture with its model, prompt and seed
+        syn = pd.read_csv(a.synthetic, dtype=str)
+        used = set(df.source_id[df.source == "synthetic"])
+        syn = syn[syn.source_id.isin(used)][["class", "source_id", "model", "seed", "prompt"]].sort_values("source_id")
+        write_gz(syn.rename(columns={"source_id": "id"}), os.path.join(a.out, "synthetic.csv.gz"))
+        print(len(syn), "synthetic pictures")
     if a.detector:
         rows = []
         for split in ("train", "val", "test"):

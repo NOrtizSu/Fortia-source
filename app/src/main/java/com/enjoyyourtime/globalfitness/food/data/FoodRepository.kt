@@ -71,7 +71,7 @@ class FoodRepository(
                 } catch (e: CancellationException) {
                     throw e
                 } catch (e: Exception) {
-                    _loadError.value = e.message ?: e.javaClass.simpleName
+                    _loadError.value = e.message.orEmpty()
                 }
             }
         }
@@ -80,7 +80,7 @@ class FoodRepository(
     /** Waits for food.db; throws at once (and for every write) when it could not be opened. */
     suspend fun awaitLoaded() {
         combine(loaded, loadError) { done, error -> done || error != null }.first { it }
-        loadError.value?.let { throw IllegalStateException("Could not open the food database: $it") }
+        loadError.value?.let { throw IllegalStateException("Could not open the food database" + it.takeIf(String::isNotBlank)?.let { d -> ": $d" }.orEmpty()) }
     }
 
     private val photoUsers = CopyOnWriteArrayList<(String) -> Boolean>()

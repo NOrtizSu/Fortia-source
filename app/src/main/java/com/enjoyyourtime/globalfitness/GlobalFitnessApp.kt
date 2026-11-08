@@ -2,6 +2,7 @@ package com.enjoyyourtime.globalfitness
 
 import android.app.Application
 import android.content.Context
+import android.content.res.Configuration
 import android.os.SystemClock
 import android.util.Log
 import com.enjoyyourtime.globalfitness.account.AccountManager
@@ -115,7 +116,7 @@ class AppContainer(context: Context) {
         RepositoryBackupAdapter(repository, settings),
         billing.isPremium,
         training = TrainingBackupSource(training.repository, ExercisePhotoFiles(training.photos)),
-        food = FoodBackupSource(food.repository) { names -> names.forEach(food.photos::delete) },
+        food = FoodBackupSource(food.repository, food::deleteMealPhotos),
     )
     val onboarding = OnboardingStore(context)
     val ads = AdsManager(
@@ -157,5 +158,11 @@ class GlobalFitnessApp : Application() {
         Fmt.init(this)
         container = AppContainer(this)
         registerActivityLifecycleCallbacks(container.health)
+    }
+
+    /** A new app or system language (or another change) while the app runs, in front or not: Fmt follows it. */
+    override fun onConfigurationChanged(newConfig: Configuration) {
+        super.onConfigurationChanged(newConfig)
+        Fmt.init(this)
     }
 }

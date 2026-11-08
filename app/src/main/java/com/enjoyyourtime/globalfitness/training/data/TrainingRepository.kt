@@ -136,7 +136,7 @@ class TrainingRepository(
                 } catch (e: CancellationException) {
                     throw e
                 } catch (e: Exception) {
-                    _loadError.value = e.message ?: e.javaClass.simpleName
+                    _loadError.value = e.message.orEmpty()
                 }
             }
         }

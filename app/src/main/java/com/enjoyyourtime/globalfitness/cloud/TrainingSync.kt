@@ -367,7 +367,7 @@ class TrainingSync(
         val ready = withTimeoutOrNull(loadTimeoutMs) {
             combine(repository.loaded, repository.loadError) { loaded, error -> loaded || error != null }.first { it }
         }
-        repository.loadError.value?.let { throw IllegalStateException("Could not open the training database: $it") }
+        repository.loadError.value?.let { throw IllegalStateException("Could not open the training database" + it.takeIf(String::isNotBlank)?.let { d -> ": $d" }.orEmpty()) }
         if (ready == null) throw IllegalStateException("The training database did not finish loading.")
     }
 

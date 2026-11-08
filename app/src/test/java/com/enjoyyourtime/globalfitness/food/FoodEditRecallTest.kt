@@ -275,7 +275,7 @@ class FoodEditRecallTest {
 
     @Test
     fun aPlateItemStartsAsLastTimeAndAddAllSavesItAllThroughTheSameMaths() {
-        val grams = GramsEstimator { portion, share -> portion?.let { it * share * 2 } }
+        val grams = GramsEstimator { food, share -> food.portion?.let { it * share * 2 } }
         val adjustments = listOf(IngredientAdjustment("bread", 20.0, 0.0, 0.0))
         val logged = RecipeMath.apply(dish.copy(protein = 10.0), 200.0, adjustments, ingredients::get)
         val last = entry("e1", 1_000).copy(

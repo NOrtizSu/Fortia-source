@@ -1,6 +1,7 @@
 package com.enjoyyourtime.globalfitness.ui
 
 import android.content.Context
+import android.content.res.Configuration
 import android.content.res.Resources
 import android.icu.text.DateTimePatternGenerator
 import android.icu.text.ListFormatter
@@ -31,8 +32,11 @@ import kotlin.math.roundToInt
 object Fmt {
     private const val MINUS = "−"
 
+    /** The resources of the last [init] and their language (null: the process default); replaced as a whole. */
+    private class Language(val resources: Resources, val locale: Locale?)
+
     @Volatile
-    private var resources: Resources? = null
+    private var language: Language? = null
 
     /** The system 24-hour setting (refreshed on every activity start); null: the locale's default. */
     @Volatile
@@ -40,22 +44,37 @@ object Fmt {
 
     private val patterns = ConcurrentHashMap<String, String>()
 
-    /** Called by the application (resources) and each activity start (24-hour setting). */
+    /**
+     * Called by the application (at start and on every configuration change) and by each activity start
+     * (the 24-hour setting, and the language the activity shows). Strings, plurals, numbers and dates then
+     * follow the language of [context]'s configuration, even when the app language changed while the app
+     * was in the background and the application's own resources or the process default locale have not
+     * caught up yet: what Fmt formats always matches the screen's own texts.
+     */
     fun init(context: Context) {
-        resources = context.applicationContext.resources
+        val app = context.applicationContext
+        val locales = context.resources.configuration.locales
+        val resources = if (app.resources.configuration.locales == locales) {
+            app.resources
+        } else {
+            // Only the language overridden: everything else stays the application's own configuration.
+            app.createConfigurationContext(Configuration().apply { setLocales(locales) }).resources
+        }
+        // The date patterns are kept by language: nothing to forget when it changes.
+        language = Language(resources, locales[0])
         hour24 = android.text.format.DateFormat.is24HourFormat(context)
     }
 
-    val locale: Locale get() = Locale.getDefault()
+    val locale: Locale get() = language?.locale ?: Locale.getDefault()
 
     /**
-     * A string resource outside composition (chart drawing, formatting helpers). The application
-     * resources follow the app language; a language change recreates the activities.
+     * A string resource outside composition (chart drawing, formatting helpers), in the language of the
+     * last [init] (the screen's).
      */
-    fun string(@StringRes id: Int, vararg args: Any): String = checkNotNull(resources).getString(id, *args)
+    fun string(@StringRes id: Int, vararg args: Any): String = checkNotNull(language).resources.getString(id, *args)
 
     fun plural(@PluralsRes id: Int, count: Int, vararg args: Any): String =
-        checkNotNull(resources).getQuantityString(id, count, *args)
+        checkNotNull(language).resources.getQuantityString(id, count, *args)
 
     // ---- numbers ---------------------------------------------------------------------------
 

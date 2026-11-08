@@ -49,6 +49,23 @@ class RecognitionTest {
         assertEquals(0.05f, s.minConfidence, 1e-6f)
     }
 
+    /** The log says which model it is: its own name and embedding space, not only the json contract's version. */
+    @Test
+    fun theLogNamesTheModelAndItsEmbeddingSpace() {
+        val v5 = ModelSpec.parse(
+            """{"version": 3, "labels": ["apple", "_not_food"], "input": {"width": 320},
+               "model": {"name": " fortia-food-5 ", "backbone": "x"},
+               "embedding": {"output": {"index": 2}, "space": "fortia-food-5-int8-2026-11-07"}}""",
+        )
+        assertEquals("fortia-food-5", v5.name)
+        assertTrue(v5.describe(), v5.describe().startsWith("fortia-food-5, space fortia-food-5-int8-2026-11-07 (json v3), 2 labels, 320x320"))
+        // An older json: no model block, no embedding.
+        val old = ModelSpec.parse(contractJson)
+        assertNull(old.name)
+        assertTrue(old.describe(), old.describe().startsWith("unnamed model, space none (json v1), 4 labels, 224x224"))
+        assertNull(ModelSpec.parse("""{"labels": ["a"], "model": {"name": "  "}}""").name)
+    }
+
     /** The fields model_v0 added to the contract: the short side's size, the channel order, the "not food" label. */
     @Test
     fun shortSideChannelsAndNotFoodLabel() {
