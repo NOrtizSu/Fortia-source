@@ -6,6 +6,7 @@ import androidx.core.content.edit
 import com.enjoyyourtime.globalfitness.food.domain.GoalAim
 import com.enjoyyourtime.globalfitness.food.domain.GoalMode
 import com.enjoyyourtime.globalfitness.food.domain.ManualGoal
+import com.enjoyyourtime.globalfitness.food.domain.WaterMath
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -58,6 +59,31 @@ class FoodSettings(prefs: () -> SharedPreferences, scope: CoroutineScope, io: Co
     /** The nutrition permission was asked in context once (after the first meal saved). */
     val healthPermissionAsked: StateFlow<Boolean> = _hcAsked.asStateFlow()
 
+    private val _waterGoal = MutableStateFlow(WaterMath.DEFAULT_GOAL_ML)
+
+    /** The daily water goal in millilitres ([WaterMath.GOAL_RANGE]). */
+    val waterGoalMl: StateFlow<Int> = _waterGoal.asStateFlow()
+
+    private val _waterCustom = MutableStateFlow<Int?>(null)
+
+    /** The amount last added with "Other amount", offered again next time; null before the first. */
+    val waterCustomMl: StateFlow<Int?> = _waterCustom.asStateFlow()
+
+    private val _waterUsed = MutableStateFlow(false)
+
+    /** Water was logged at least once on this phone (Hoy then shows the water card). */
+    val waterUsed: StateFlow<Boolean> = _waterUsed.asStateFlow()
+
+    private val _waterHealthExport = MutableStateFlow<Boolean?>(null)
+
+    /** "Save water to Health Connect": null until touched, which means on once the permission is granted. */
+    val waterHealthExportChoice: StateFlow<Boolean?> = _waterHealthExport.asStateFlow()
+
+    private val _waterHcAsked = MutableStateFlow(false)
+
+    /** The hydration permission was asked in context once (after the first drink saved). */
+    val waterHealthPermissionAsked: StateFlow<Boolean> = _waterHcAsked.asStateFlow()
+
     init {
         scope.launch(io) { load() }
     }
@@ -71,6 +97,38 @@ class FoodSettings(prefs: () -> SharedPreferences, scope: CoroutineScope, io: Co
         if (p.getBoolean(KEY_USED, false)) _used.value = true
         if (p.contains(KEY_HC_EXPORT)) _healthExport.compareAndSet(null, p.getBoolean(KEY_HC_EXPORT, true))
         if (p.getBoolean(KEY_HC_ASKED, false)) _hcAsked.value = true
+        if (p.contains(KEY_WATER_GOAL)) _waterGoal.compareAndSet(WaterMath.DEFAULT_GOAL_ML, WaterMath.clampGoal(p.getInt(KEY_WATER_GOAL, WaterMath.DEFAULT_GOAL_ML)))
+        if (p.contains(KEY_WATER_CUSTOM)) _waterCustom.compareAndSet(null, p.getInt(KEY_WATER_CUSTOM, 0).takeIf { it in WaterMath.DRINK_RANGE })
+        if (p.getBoolean(KEY_WATER_USED, false)) _waterUsed.value = true
+        if (p.contains(KEY_WATER_HC_EXPORT)) _waterHealthExport.compareAndSet(null, p.getBoolean(KEY_WATER_HC_EXPORT, true))
+        if (p.getBoolean(KEY_WATER_HC_ASKED, false)) _waterHcAsked.value = true
+    }
+
+    fun setWaterGoal(ml: Int) {
+        val goal = WaterMath.clampGoal(ml)
+        _waterGoal.value = goal
+        prefs.edit { putInt(KEY_WATER_GOAL, goal) }
+    }
+
+    fun setWaterCustom(ml: Int) {
+        _waterCustom.value = ml
+        prefs.edit { putInt(KEY_WATER_CUSTOM, ml) }
+    }
+
+    fun markWaterUsed() {
+        if (_waterUsed.value) return
+        _waterUsed.value = true
+        prefs.edit { putBoolean(KEY_WATER_USED, true) }
+    }
+
+    fun setWaterHealthExport(enabled: Boolean) {
+        _waterHealthExport.value = enabled
+        prefs.edit { putBoolean(KEY_WATER_HC_EXPORT, enabled) }
+    }
+
+    fun markWaterHealthPermissionAsked() {
+        _waterHcAsked.value = true
+        prefs.edit { putBoolean(KEY_WATER_HC_ASKED, true) }
     }
 
     fun setGoal(goal: GoalSettings) {
@@ -131,5 +189,10 @@ class FoodSettings(prefs: () -> SharedPreferences, scope: CoroutineScope, io: Co
         const val KEY_USED = "used"
         const val KEY_HC_EXPORT = "hc_export"
         const val KEY_HC_ASKED = "hc_asked"
+        const val KEY_WATER_GOAL = "water_goal"
+        const val KEY_WATER_CUSTOM = "water_custom"
+        const val KEY_WATER_USED = "water_used"
+        const val KEY_WATER_HC_EXPORT = "water_hc_export"
+        const val KEY_WATER_HC_ASKED = "water_hc_asked"
     }
 }

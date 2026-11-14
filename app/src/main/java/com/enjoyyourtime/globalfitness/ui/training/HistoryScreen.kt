@@ -2,6 +2,7 @@ package com.enjoyyourtime.globalfitness.ui.training
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
@@ -30,6 +31,8 @@ import com.enjoyyourtime.globalfitness.R
 import com.enjoyyourtime.globalfitness.ui.Fmt
 import com.enjoyyourtime.globalfitness.ui.components.ConfirmDialog
 import com.enjoyyourtime.globalfitness.ui.components.NoticeCard
+import com.enjoyyourtime.globalfitness.ui.components.PageWidth
+import com.enjoyyourtime.globalfitness.ui.components.pageContentWidth
 import java.time.YearMonth
 import java.time.ZoneId
 
@@ -48,7 +51,7 @@ fun HistoryScreen(onBack: () -> Unit, onOpenWorkout: (String) -> Unit) {
         val list = history
         when {
             list == null -> Box(Modifier.subPageContent(padding), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
-            list.isEmpty() -> Box(Modifier.subPageContent(padding).padding(16.dp)) {
+            list.isEmpty() -> Box(Modifier.subPageContent(padding).pageContentWidth().padding(16.dp)) {
                 NoticeCard(
                     title = stringResource(R.string.training_history_empty_title),
                     text = stringResource(R.string.training_history_empty_text),
@@ -58,47 +61,49 @@ fun HistoryScreen(onBack: () -> Unit, onOpenWorkout: (String) -> Unit) {
             else -> {
                 val months = remember(list) { list.groupBy { YearMonth.from(TrainingSummaries.dayOf(it.startedAt, zone)) }.toList() }
                 val actions = stringResource(R.string.training_workout_actions)
-                LazyColumn(
-                    Modifier.subPageContent(padding),
-                    contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 24.dp),
-                ) {
-                    months.forEach { (month, workouts) ->
-                        item(key = "m-$month") {
-                            Text(
-                                Fmt.monthYear(workouts.first().startedAt) + " · " +
-                                    Fmt.plural(R.plurals.training_workouts_count, workouts.size, Fmt.count(workouts.size.toLong())),
-                                style = MaterialTheme.typography.titleSmall,
-                                color = MaterialTheme.colorScheme.primary,
-                                modifier = Modifier
-                                    .padding(start = 4.dp, top = 16.dp, bottom = 6.dp)
-                                    .semantics { heading() },
-                            )
-                        }
-                        itemsIndexed(workouts, key = { _, s -> s.id }) { index, s ->
-                            Box {
-                                WorkoutRow(
-                                    summary = s,
-                                    title = workoutTitle(s, exercises),
-                                    subtitle = listOfNotNull(
-                                        Fmt.dayTime(s.startedAt),
-                                        s.durationMs?.let(::durationText) ?: stringResource(R.string.training_in_progress),
-                                    ).joinToString(" · "),
-                                    unit = unit,
-                                    index = index,
-                                    count = workouts.size,
-                                    onClick = { onOpenWorkout(s.id) },
-                                    onLongClick = { menuFor = s.id },
-                                    onLongClickLabel = actions,
+                // At most PageMaxWidth wide and centred on a wide window; the list still scrolls from the edges.
+                PageWidth(Modifier.subPageContent(padding)) { margin ->
+                    LazyColumn(
+                        Modifier.fillMaxSize(),
+                        contentPadding = PaddingValues(start = margin, end = margin, bottom = 24.dp),
+                    ) {
+                        months.forEach { (month, workouts) ->
+                            item(key = "m-$month") {
+                                Text(
+                                    Fmt.plural(R.plurals.training_month_workouts, workouts.size, Fmt.monthYear(workouts.first().startedAt), Fmt.count(workouts.size.toLong())),
+                                    style = MaterialTheme.typography.titleSmall,
+                                    color = MaterialTheme.colorScheme.primary,
+                                    modifier = Modifier
+                                        .padding(start = 4.dp, top = 16.dp, bottom = 6.dp)
+                                        .semantics { heading() },
                                 )
-                                DropdownMenu(expanded = menuFor == s.id, onDismissRequest = { menuFor = null }) {
-                                    DropdownMenuItem(
-                                        text = { Text(stringResource(R.string.action_delete)) },
-                                        leadingIcon = { Icon(Icons.Filled.Delete, contentDescription = null) },
-                                        onClick = {
-                                            menuFor = null
-                                            deleteId = s.id
-                                        },
+                            }
+                            itemsIndexed(workouts, key = { _, s -> s.id }) { index, s ->
+                                Box {
+                                    WorkoutRow(
+                                        summary = s,
+                                        title = workoutTitle(s, exercises),
+                                        subtitle = listOfNotNull(
+                                            Fmt.dayTime(s.startedAt),
+                                            s.durationMs?.let(::durationText) ?: stringResource(R.string.training_in_progress),
+                                        ).joinToString(" · "),
+                                        unit = unit,
+                                        index = index,
+                                        count = workouts.size,
+                                        onClick = { onOpenWorkout(s.id) },
+                                        onLongClick = { menuFor = s.id },
+                                        onLongClickLabel = actions,
                                     )
+                                    DropdownMenu(expanded = menuFor == s.id, onDismissRequest = { menuFor = null }) {
+                                        DropdownMenuItem(
+                                            text = { Text(stringResource(R.string.action_delete)) },
+                                            leadingIcon = { Icon(Icons.Filled.Delete, contentDescription = null) },
+                                            onClick = {
+                                                menuFor = null
+                                                deleteId = s.id
+                                            },
+                                        )
+                                    }
                                 }
                             }
                         }

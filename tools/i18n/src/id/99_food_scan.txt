@@ -1,0 +1,24 @@
+# Live barcode scanner (Makanan → + → Barcode) and the camera permission before any photo
+foodlog_add_barcode_scan_text = Arahkan kamera ke barcode pada kemasan
+foodlog_scan_title = Pindai barcode
+foodlog_scan_starting = Membuka kamera…
+foodlog_scan_point = Arahkan kamera ke barcode
+foodlog_scan_point_text = Jaga garis-garisnya tetap di dalam bingkai. Barcode dibaca di ponsel Anda: gambar kamera tidak disimpan atau dikirim.
+foodlog_scan_read = Barcode terbaca: %1$s
+foodlog_scan_camera_view = Tampilan kamera dengan bingkai untuk barcode
+foodlog_scan_torch = Senter
+foodlog_scan_failed = Kamera tidak dapat dimulai
+foodlog_scan_failed_text = Mungkin aplikasi lain sedang menggunakannya. Coba lagi, atau ambil foto barcode sebagai gantinya.
+foodlog_scan_permission = Izinkan kamera untuk memindai
+foodlog_scan_permission_text = Fortia menggunakan kamera hanya untuk membaca barcode, di ponsel Anda. Gambar tidak disimpan atau dikirim.
+foodlog_scan_allow = Izinkan kamera
+foodlog_scan_blocked = Akses kamera nonaktif
+foodlog_scan_blocked_text = Aktifkan kamera untuk Fortia di setelan sistem, atau pilih foto barcode dari galeri.
+foodlog_scan_denied_text = Tanpa kamera, barcode tidak dapat dipindai. Izinkan kamera, pilih foto barcode dari galeri, atau ketik nomornya.
+foodlog_scan_settings = Buka setelan
+foodlog_scan_photo = Ambil foto saja
+foodlog_scan_type = Ketik nomornya
+photo_camera_refused = Foto tidak dapat diambil tanpa akses kamera. Anda dapat memilih foto dari galeri.
+photo_camera_blocked = Akses kamera untuk Fortia nonaktif. Aktifkan di setelan sistem untuk mengambil foto.
+photo_camera_gallery = Galeri
+photo_camera_settings = Setelan

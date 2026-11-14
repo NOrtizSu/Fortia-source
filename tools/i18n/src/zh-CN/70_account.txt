@@ -50,7 +50,6 @@ account_never_synced = 尚未同步。
 account_pending_upload = 有已保存的更改，将在有网络连接时上传。
 account_error_retrying = %1$s（正在重试）
 conflict_different_title = 你的云备份中有其他数据
-conflict_different_text = 这部手机和你的云备份中的测量记录不同（来自另一部手机或另一个个人资料）。为避免混合不同人的数据，系统不会自动合并：请选择要保留哪些数据。
 conflict_restore_cloud = 将云备份恢复到这部手机
 conflict_replace_cloud = 用这部手机的数据替换云备份
 conflict_mass_delete_title{other} = 你在这部手机上删除了 %1$d 条测量记录

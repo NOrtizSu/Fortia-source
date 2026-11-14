@@ -2,6 +2,7 @@ package com.enjoyyourtime.globalfitness.ui.training.music
 
 import androidx.activity.compose.LocalActivity
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider.AndroidViewModelFactory.Companion.APPLICATION_KEY
@@ -86,11 +87,20 @@ fun playerViewModel(): PlayerViewModel {
 /** What the player shows now, following the sessions while on screen; access is read again on every resume. */
 @Composable
 fun playerState(): PlayerState {
+    val state by rememberPlayerState()
+    return state
+}
+
+/**
+ * [playerState] as a [State]: only what reads its value recomposes when the song or its position
+ * changes, not the whole screen that asked for it.
+ */
+@Composable
+fun rememberPlayerState(): State<PlayerState> {
     val vm = playerViewModel()
     LifecycleResumeEffect(vm) {
         vm.recheckAccess()
         onPauseOrDispose { }
     }
-    val state by vm.state.collectAsStateWithLifecycle()
-    return state
+    return vm.state.collectAsStateWithLifecycle()
 }

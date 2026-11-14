@@ -30,138 +30,31 @@ class TrainingDatabase(context: Context) : SQLiteOpenHelper(context, DB_NAME, nu
     }
 
     override fun onCreate(db: SQLiteDatabase) {
-        db.execSQL(
-            """
-            CREATE TABLE workouts (
-                id TEXT PRIMARY KEY,
-                started_at INTEGER NOT NULL,
-                ended_at INTEGER,
-                name TEXT,
-                note TEXT,
-                updated_at INTEGER NOT NULL,
-                pauses TEXT
-            )
-            """.trimIndent(),
-        )
-        db.execSQL("CREATE INDEX idx_workouts_started ON workouts(started_at)")
-        db.execSQL(
-            """
-            CREATE TABLE workout_entries (
-                id TEXT PRIMARY KEY,
-                workout_id TEXT NOT NULL REFERENCES workouts(id) ON DELETE CASCADE,
-                position INTEGER NOT NULL,
-                exercise_id TEXT NOT NULL,
-                note TEXT
-            )
-            """.trimIndent(),
-        )
-        db.execSQL("CREATE INDEX idx_entries_workout ON workout_entries(workout_id, position)")
-        db.execSQL(
-            """
-            CREATE TABLE workout_sets (
-                id TEXT PRIMARY KEY,
-                entry_id TEXT NOT NULL REFERENCES workout_entries(id) ON DELETE CASCADE,
-                position INTEGER NOT NULL,
-                weight_kg REAL,
-                reps INTEGER,
-                duration_s INTEGER,
-                distance_m REAL,
-                level INTEGER,
-                kcal INTEGER,
-                warmup INTEGER NOT NULL DEFAULT 0,
-                done INTEGER NOT NULL DEFAULT 0,
-                done_at INTEGER
-            )
-            """.trimIndent(),
-        )
-        db.execSQL("CREATE INDEX idx_sets_entry ON workout_sets(entry_id, position)")
-        db.execSQL(
-            """
-            CREATE TABLE custom_exercises (
-                id TEXT PRIMARY KEY,
-                name TEXT NOT NULL,
-                kind TEXT NOT NULL,
-                equipment TEXT NOT NULL,
-                primary_muscles TEXT NOT NULL,
-                secondary_muscles TEXT NOT NULL,
-                archived INTEGER NOT NULL DEFAULT 0,
-                created_at INTEGER NOT NULL,
-                updated_at INTEGER NOT NULL
-            )
-            """.trimIndent(),
-        )
-        db.execSQL(
-            """
-            CREATE TABLE exercise_notes (
-                exercise_id TEXT PRIMARY KEY,
-                notes TEXT,
-                photo TEXT,
-                favorite INTEGER NOT NULL DEFAULT 0,
-                updated_at INTEGER NOT NULL
-            )
-            """.trimIndent(),
-        )
-        db.execSQL(
-            """
-            CREATE TABLE tombstones (
-                kind TEXT NOT NULL,
-                id TEXT NOT NULL,
-                deleted_at INTEGER NOT NULL,
-                PRIMARY KEY (kind, id)
-            )
-            """.trimIndent(),
-        )
-        createRoutineTables(db)
+        TrainingSchema.CREATE.forEach(db::execSQL)
     }
 
     override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
-        if (oldVersion < 2) createRoutineTables(db)
-        // v3: the pauses of each workout (see [PauseColumn]); null for every workout logged before.
-        if (oldVersion < 3 && !hasColumn(db, "workouts", "pauses")) db.execSQL("ALTER TABLE workouts ADD COLUMN pauses TEXT")
+        TrainingSchema.upgrade(
+            object : TrainingSchema.Sql {
+                override fun exec(sql: String) = db.execSQL(sql)
+
+                override fun columns(table: String): Set<String> =
+                    db.rawQuery("PRAGMA table_info($table)", null).use { c ->
+                        val name = c.getColumnIndexOrThrow("name")
+                        buildSet { while (c.moveToNext()) add(c.getString(name)) }
+                    }
+            },
+            oldVersion,
+        )
     }
 
     /**
      * A file from a newer app version (the app was downgraded) opens as it is: every schema change
      * so far only adds tables and columns, which this version leaves alone, and its upgrade steps
-     * are safe to run again ([hasColumn], `IF NOT EXISTS`) when a newer version opens it later.
+     * are safe to run again ([TrainingSchema.upgrade]) when a newer version opens it later.
      * Without this, Android refuses to open it and the training data would not load.
      */
     override fun onDowngrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) = Unit
-
-    /** So a file that already has the column (its version set back by hand, e.g. on a test phone) still upgrades. */
-    private fun hasColumn(db: SQLiteDatabase, table: String, column: String): Boolean =
-        db.rawQuery("PRAGMA table_info($table)", null).use { c ->
-            val name = c.getColumnIndexOrThrow("name")
-            generateSequence { if (c.moveToNext()) c.getString(name) else null }.any { it == column }
-        }
-
-    /** v2: the user's routines (reusable sets of exercises with their target sets and reps). */
-    private fun createRoutineTables(db: SQLiteDatabase) {
-        db.execSQL(
-            """
-            CREATE TABLE IF NOT EXISTS routines (
-                id TEXT PRIMARY KEY,
-                name TEXT NOT NULL,
-                note TEXT,
-                created_at INTEGER NOT NULL,
-                updated_at INTEGER NOT NULL
-            )
-            """.trimIndent(),
-        )
-        db.execSQL(
-            """
-            CREATE TABLE IF NOT EXISTS routine_exercises (
-                routine_id TEXT NOT NULL REFERENCES routines(id) ON DELETE CASCADE,
-                position INTEGER NOT NULL,
-                exercise_id TEXT NOT NULL,
-                sets INTEGER NOT NULL,
-                reps INTEGER,
-                duration_s INTEGER,
-                PRIMARY KEY (routine_id, position)
-            )
-            """.trimIndent(),
-        )
-    }
 
     // ---- reads ------------------------------------------------------------------------------
 
@@ -496,7 +389,130 @@ class TrainingDatabase(context: Context) : SQLiteOpenHelper(context, DB_NAME, nu
 
     companion object {
         const val DB_NAME = "training.db"
-        const val DB_VERSION = 3
+        const val DB_VERSION = TrainingSchema.VERSION
+    }
+}
+
+/**
+ * The tables of training.db, without Android (so the upgrades are tested on a real SQLite). Version
+ * 1: workouts, their exercises and sets, custom exercises, notes, tombstones; 2: routines;
+ * 3: the pauses of each workout ([PauseColumn]).
+ */
+object TrainingSchema {
+    const val VERSION = 3
+
+    /** The routine tables (version 2), safe to run again. */
+    private val ROUTINE_TABLES = listOf(
+        """
+        CREATE TABLE IF NOT EXISTS routines (
+            id TEXT PRIMARY KEY,
+            name TEXT NOT NULL,
+            note TEXT,
+            created_at INTEGER NOT NULL,
+            updated_at INTEGER NOT NULL
+        )
+        """.trimIndent(),
+        """
+        CREATE TABLE IF NOT EXISTS routine_exercises (
+            routine_id TEXT NOT NULL REFERENCES routines(id) ON DELETE CASCADE,
+            position INTEGER NOT NULL,
+            exercise_id TEXT NOT NULL,
+            sets INTEGER NOT NULL,
+            reps INTEGER,
+            duration_s INTEGER,
+            PRIMARY KEY (routine_id, position)
+        )
+        """.trimIndent(),
+    )
+
+    /** A new file, as this version creates it. */
+    val CREATE: List<String> = listOf(
+        """
+        CREATE TABLE workouts (
+            id TEXT PRIMARY KEY,
+            started_at INTEGER NOT NULL,
+            ended_at INTEGER,
+            name TEXT,
+            note TEXT,
+            updated_at INTEGER NOT NULL,
+            pauses TEXT
+        )
+        """.trimIndent(),
+        "CREATE INDEX idx_workouts_started ON workouts(started_at)",
+        """
+        CREATE TABLE workout_entries (
+            id TEXT PRIMARY KEY,
+            workout_id TEXT NOT NULL REFERENCES workouts(id) ON DELETE CASCADE,
+            position INTEGER NOT NULL,
+            exercise_id TEXT NOT NULL,
+            note TEXT
+        )
+        """.trimIndent(),
+        "CREATE INDEX idx_entries_workout ON workout_entries(workout_id, position)",
+        """
+        CREATE TABLE workout_sets (
+            id TEXT PRIMARY KEY,
+            entry_id TEXT NOT NULL REFERENCES workout_entries(id) ON DELETE CASCADE,
+            position INTEGER NOT NULL,
+            weight_kg REAL,
+            reps INTEGER,
+            duration_s INTEGER,
+            distance_m REAL,
+            level INTEGER,
+            kcal INTEGER,
+            warmup INTEGER NOT NULL DEFAULT 0,
+            done INTEGER NOT NULL DEFAULT 0,
+            done_at INTEGER
+        )
+        """.trimIndent(),
+        "CREATE INDEX idx_sets_entry ON workout_sets(entry_id, position)",
+        """
+        CREATE TABLE custom_exercises (
+            id TEXT PRIMARY KEY,
+            name TEXT NOT NULL,
+            kind TEXT NOT NULL,
+            equipment TEXT NOT NULL,
+            primary_muscles TEXT NOT NULL,
+            secondary_muscles TEXT NOT NULL,
+            archived INTEGER NOT NULL DEFAULT 0,
+            created_at INTEGER NOT NULL,
+            updated_at INTEGER NOT NULL
+        )
+        """.trimIndent(),
+        """
+        CREATE TABLE exercise_notes (
+            exercise_id TEXT PRIMARY KEY,
+            notes TEXT,
+            photo TEXT,
+            favorite INTEGER NOT NULL DEFAULT 0,
+            updated_at INTEGER NOT NULL
+        )
+        """.trimIndent(),
+        """
+        CREATE TABLE tombstones (
+            kind TEXT NOT NULL,
+            id TEXT NOT NULL,
+            deleted_at INTEGER NOT NULL,
+            PRIMARY KEY (kind, id)
+        )
+        """.trimIndent(),
+    ) + ROUTINE_TABLES
+
+    /** What an upgrade needs from the database (Android's on the phone, JDBC in the tests). */
+    interface Sql {
+        fun exec(sql: String)
+
+        fun columns(table: String): Set<String>
+    }
+
+    /**
+     * Brings a file of [oldVersion] to [VERSION]. Safe to run again on a file that already has some
+     * or all of it (a newer file opened by an older app, then by this one again; a version set back
+     * by hand on a test phone).
+     */
+    fun upgrade(sql: Sql, oldVersion: Int) {
+        if (oldVersion < 2) ROUTINE_TABLES.forEach(sql::exec)
+        if (oldVersion < 3 && "pauses" !in sql.columns("workouts")) sql.exec("ALTER TABLE workouts ADD COLUMN pauses TEXT")
     }
 }
 

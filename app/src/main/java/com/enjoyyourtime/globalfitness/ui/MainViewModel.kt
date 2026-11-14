@@ -3,6 +3,7 @@ package com.enjoyyourtime.globalfitness.ui
 import android.app.Activity
 import android.content.ContentResolver
 import android.net.Uri
+import android.os.SystemClock
 import androidx.annotation.StringRes
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider.AndroidViewModelFactory.Companion.APPLICATION_KEY
@@ -12,6 +13,7 @@ import androidx.lifecycle.viewmodel.viewModelFactory
 import com.enjoyyourtime.globalfitness.AppContainer
 import com.enjoyyourtime.globalfitness.GlobalFitnessApp
 import com.enjoyyourtime.globalfitness.R
+import com.enjoyyourtime.globalfitness.SplashTimer
 import com.enjoyyourtime.globalfitness.UiText
 import com.enjoyyourtime.globalfitness.account.AccountUser
 import com.enjoyyourtime.globalfitness.ble.GattSessionInfo
@@ -28,21 +30,24 @@ import com.enjoyyourtime.globalfitness.data.Profile
 import com.enjoyyourtime.globalfitness.data.ProfileDraft
 import com.enjoyyourtime.globalfitness.domain.BodyComposition
 import com.enjoyyourtime.globalfitness.domain.BodyMetrics
+import com.enjoyyourtime.globalfitness.domain.BodyUnits
 import com.enjoyyourtime.globalfitness.domain.RecordOutcome
 import com.enjoyyourtime.globalfitness.ui.devices.toUiText
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import com.enjoyyourtime.globalfitness.wearable.WearableConnection
 import com.enjoyyourtime.globalfitness.wearable.WearableSummary
-import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
-import kotlinx.coroutines.flow.receiveAsFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
@@ -58,28 +63,31 @@ data class MainUiState(
 
 /** The experimental direct band mode, once a band has been chosen. */
 sealed interface UiEvent {
-    data class Message(val text: UiText, val haptic: Boolean = false) : UiEvent
+    /** A snackbar; with [undo], it offers "Undo" and stays until it is acted on or dismissed. */
+    data class Message(val text: UiText, val haptic: Boolean = false, val undo: (() -> Unit)? = null) : UiEvent
 }
 
 fun Profile.compositionOf(m: Measurement): BodyComposition =
     BodyMetrics.forMeasurement(sex, heightCm, ageAt(m.timestamp), m)
 
+/** Whether saving [draft] would store exactly this profile again (nothing to save). */
+internal fun Profile.matches(draft: ProfileDraft): Boolean =
+    name == draft.name && sex == draft.sex && birthDate == draft.birthDate && heightCm == draft.heightCm && targetWeightKg == draft.targetWeightKg
+
 /** App-wide state shared by the five sections (activity scoped). */
+@OptIn(ExperimentalCoroutinesApi::class)
 class MainViewModel(private val container: AppContainer) : ViewModel() {
     private val repository = container.repository
     private val settings = container.settings
 
-    val uiState: StateFlow<MainUiState> = combine(
-        repository.loaded,
-        repository.profile,
-        repository.measurements,
-    ) { loaded, profile, measurements ->
-        MainUiState(
-            loaded = loaded,
-            profile = profile,
-            entries = if (profile == null) emptyList() else measurements.map { Entry(it, profile.compositionOf(it)) },
-        )
-    }.flowOn(Dispatchers.Default).stateIn(viewModelScope, SharingStarted.Eagerly, MainUiState())
+    // The compositions are read once for every screen (see BodyHistory).
+    val uiState: StateFlow<MainUiState> = container.bodyHistory
+        .filterNotNull()
+        .map { history -> MainUiState(loaded = history.loaded, profile = history.profile, entries = history.entries) }
+        .stateIn(viewModelScope, SharingStarted.Eagerly, MainUiState())
+
+    /** The start's splash screen cap, kept across activity recreations. */
+    val splash = SplashTimer(SystemClock::uptimeMillis)
 
     /** The profile right now (uiState is derived on a background dispatcher and can lag a moment). */
     val currentProfile: Profile? get() = repository.profile.value
@@ -92,18 +100,40 @@ class MainViewModel(private val container: AppContainer) : ViewModel() {
     val debug: StateFlow<ScanDebugInfo?> = container.scanner.debug
     val permissionRationaleSeen: StateFlow<Boolean> = settings.permissionRationaleSeen
 
-    val accountUser: StateFlow<AccountUser?> = container.account.user
-    val cloudStatus: StateFlow<CloudSyncStatus> = container.cloudSync.status
-    val premium: StateFlow<Boolean> = container.billing.isPremium
-    val adPrivacyOptionsRequired: StateFlow<Boolean> = container.ads.privacyOptionsRequired
+    // These modules are built right after the first frame (AppContainer.startDeferred): until then the
+    // screens get neutral values (signed out, not premium, no wearable) instead of building them in a frame.
+    val accountUser: StateFlow<AccountUser?> = afterDeferred(null) { container.account.user }
+    val cloudStatus: StateFlow<CloudSyncStatus> = afterDeferred(CloudSyncStatus(signedIn = false)) { container.cloudSync.status }
+    val premium: StateFlow<Boolean> = afterDeferred(false) { container.billing.isPremium }
+    val adPrivacyOptionsRequired: StateFlow<Boolean> = afterDeferred(false) { container.ads.privacyOptionsRequired }
 
-    /** The wearable shown on Today: the connected one, otherwise the first set up. */
-    val wearable: StateFlow<WearableSummary?> = container.wearables.summaries
+    /** The wearable shown on Today: the connected one, otherwise the first set up (none until they are built). */
+    val wearable: StateFlow<WearableSummary?> = container.builtWearables
+        .flatMapLatest { manager -> manager?.summaries ?: flowOf(emptyList()) }
         .map { list -> list.firstOrNull { it.state.connection == WearableConnection.READY } ?: list.firstOrNull() }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
-    private val _events = Channel<UiEvent>(Channel.BUFFERED)
-    val events: Flow<UiEvent> = _events.receiveAsFlow()
+    /** [module]'s flow once the deferred modules are built, [neutral] before. */
+    private fun <T> afterDeferred(neutral: T, module: () -> StateFlow<T>): StateFlow<T> =
+        container.deferredReady
+            .flatMapLatest { ready -> if (ready) module() else flowOf(neutral) }
+            .stateIn(viewModelScope, SharingStarted.Eagerly, neutral)
+
+    /**
+     * The app-wide messages, kept here so that an activity recreated (a rotation) loses none, nor the
+     * one on screen with its "Undo": the app root only shows them ([nextMessage], [messageDone]).
+     */
+    val messages = MessageQueue<UiEvent.Message>({ it.undo != null })
+
+    private val _messageArrivals = MutableStateFlow(0L)
+
+    /** Counts the messages sent: changes whenever one is added to [messages]. */
+    val messageArrivals: StateFlow<Long> = _messageArrivals.asStateFlow()
+
+    private fun post(message: UiEvent.Message) {
+        messages.offer(message)
+        _messageArrivals.update { it + 1 }
+    }
 
     init {
         viewModelScope.launch {
@@ -126,7 +156,7 @@ class MainViewModel(private val container: AppContainer) : ViewModel() {
     }
 
     private fun send(text: UiText, haptic: Boolean = false) {
-        _events.trySend(UiEvent.Message(text, haptic))
+        post(UiEvent.Message(text, haptic))
     }
 
     private fun send(@StringRes id: Int) = send(UiText.res(id))
@@ -151,9 +181,30 @@ class MainViewModel(private val container: AppContainer) : ViewModel() {
         settings.setSelectedProfileId(created.id)
     }
 
-    fun updateProfile(draft: ProfileDraft) = launchDb(R.string.msg_profile_save_failed) {
-        repository.saveProfile(draft)
-        send(R.string.msg_profile_updated)
+    /** The units of body weights and heights chosen in the profile form (display only: nothing stored changes). */
+    fun chooseBodyUnits(units: BodyUnits) = container.bodyUnits.choose(units)
+
+    /** The units the onboarding's profile form starts with: the stored choice, else this device's suggestion. */
+    fun bodyUnitsForNewProfile(): BodyUnits = container.bodyUnits.forNewProfile()
+
+    /**
+     * Perfil's edit dialog: the profile is saved only when it changed, and the units switch after that
+     * save succeeded (a failed save changes nothing); a change of units alone is applied at once.
+     */
+    fun saveProfileAndUnits(draft: ProfileDraft, units: BodyUnits) {
+        val current = repository.profile.value
+        if (current != null && current.matches(draft)) {
+            if (units != container.bodyUnits.units.value) {
+                chooseBodyUnits(units)
+                send(R.string.msg_body_units_changed)
+            }
+            return
+        }
+        launchDb(R.string.msg_profile_save_failed) {
+            repository.saveProfile(draft)
+            chooseBodyUnits(units)
+            send(R.string.msg_profile_updated)
+        }
     }
 
     // ---- Measurements ---------------------------------------------------------------------
@@ -166,7 +217,7 @@ class MainViewModel(private val container: AppContainer) : ViewModel() {
     fun addManual(weightKg: Double, timestamp: Long) {
         val profile = uiState.value.profile ?: return
         launchDb(R.string.msg_measurement_save_failed) {
-            repository.insertMeasurement(
+            val stored = repository.insertMeasurement(
                 Measurement(
                     id = 0,
                     profileId = profile.id,
@@ -177,7 +228,14 @@ class MainViewModel(private val container: AppContainer) : ViewModel() {
                     source = MeasurementSource.MANUAL,
                 ),
             )
-            send(R.string.msg_weight_added)
+            // A weighing saved by hand is an accomplishment like one from the scale (once; Undo does not record).
+            container.accomplishments.record()
+            if (stored == null) {
+                send(R.string.msg_weight_added)
+            } else {
+                // The value saved, and Undo through the usual delete (sync and Health Connect follow it).
+                post(UiEvent.Message(UiText.res(R.string.msg_weight_added_value, Fmt.bodyWeight(stored.weightKg)), undo = { deleteMeasurement(stored.id) }))
+            }
         }
     }
 
@@ -237,15 +295,21 @@ class MainViewModel(private val container: AppContainer) : ViewModel() {
                 importCsvRows(resolver, uri)
             } catch (e: CancellationException) {
                 throw e
+            } catch (e: FileTooLarge) {
+                send(UiText.res(R.string.msg_csv_too_large, CsvCodec.MAX_IMPORT_BYTES / (1024 * 1024)))
             } catch (e: Exception) {
                 send(UiText.res(R.string.common_error_detail, UiText.res(R.string.msg_csv_import_failed), errorDetail(e)))
+            } catch (e: OutOfMemoryError) {
+                // Not expected with the size limit, but a pick never takes the app down.
+                send(UiText.res(R.string.msg_csv_too_large, CsvCodec.MAX_IMPORT_BYTES / (1024 * 1024)))
             }
         }
     }
 
     private suspend fun importCsvRows(resolver: ContentResolver, uri: Uri) {
         val parsed = withContext(Dispatchers.IO) {
-            val bytes = resolver.openInputStream(uri)?.use { it.readBytes() } ?: throw FileNotOpened()
+            // Refused when it is too large, before it is read whole (an unreadable pick fails like a missing one).
+            val bytes = resolver.openInputStream(uri)?.use { CsvCodec.readLimited(it) ?: throw FileTooLarge() } ?: throw FileNotOpened()
             CsvCodec.decode(CsvCodec.decodeBytes(bytes))
         }
         if (parsed.rows.isEmpty()) {
@@ -265,6 +329,9 @@ class MainViewModel(private val container: AppContainer) : ViewModel() {
 
     /** The file picked for the CSV could not be opened. */
     private class FileNotOpened : Exception()
+
+    /** The file picked for the CSV is larger than [CsvCodec.MAX_IMPORT_BYTES]. */
+    private class FileTooLarge : Exception()
 
     private fun errorDetail(e: Throwable): UiText =
         if (e is FileNotOpened) UiText.res(R.string.msg_file_open_failed) else UiText.detailOf(e)

@@ -1,0 +1,26 @@
+# Fixes after the November 2026 audit (workout screens). Use the workout words of 96_training.txt and 99_workout_pause.txt ("Entreno", "Descanso", "Serie")
+# Android's name and description of the second notification channel (Settings → Apps → Fortia → Notifications): it vibrates and sounds once when a rest ends while the phone is locked or Fortia is in the background
+rest_over_channel = انتهاء الراحة
+rest_over_channel_text = يهتز ويُصدر صوتًا عند انتهاء الراحة بين المجموعات وFortia ليس على الشاشة.
+# That notification: its title, and its text (tapping it opens the workout)
+rest_over_title = انتهت الراحة
+rest_over_text = حان وقت مجموعتك التالية.
+# Profile → Training settings, under the rest timer choices: a switch (on by default) and its explanation
+rest_over_setting = التنبيه عند انتهاء الراحة
+rest_over_setting_text = عندما يكون الهاتف مقفلًا أو يعمل Fortia في الخلفية، يهتز إشعار ويُصدر صوتًا عند انتهاء الراحة. يمكن تغيير صوته من إعدادات الإشعارات في Android.
+# Training history: heading of each month with its number of workouts. %1$s = the month and year ("November 2026"), %2$s = the number ("5")
+training_month_workouts{zero} = %1$s · %2$s حصة تدريبية
+training_month_workouts{one} = %1$s · حصة تدريبية واحدة
+training_month_workouts{two} = %1$s · حصتان تدريبيتان
+training_month_workouts{few} = %1$s · %2$s حصص تدريبية
+training_month_workouts{many} = %1$s · %2$s حصة تدريبية
+training_month_workouts{other} = %1$s · %2$s حصة تدريبية
+# Hoy / Entreno cards while the workout is paused: the rest countdown that stands still, with the time it has left ("1:12")
+workout_rest_paused_value = الراحة متوقفة مؤقتًا · %1$s
+# Text of the ongoing notification of a workout in progress with its completed sets (without any it says "Workout in progress", training_in_progress). %1$s = the number ("8")
+workout_running_sets{zero} = حصة تدريبية جارية · %1$s مجموعة
+workout_running_sets{one} = حصة تدريبية جارية · مجموعة واحدة
+workout_running_sets{two} = حصة تدريبية جارية · مجموعتان
+workout_running_sets{few} = حصة تدريبية جارية · %1$s مجموعات
+workout_running_sets{many} = حصة تدريبية جارية · %1$s مجموعة
+workout_running_sets{other} = حصة تدريبية جارية · %1$s مجموعة

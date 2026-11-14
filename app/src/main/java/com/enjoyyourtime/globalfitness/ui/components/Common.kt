@@ -5,6 +5,7 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
@@ -37,9 +38,11 @@ import androidx.compose.material3.rememberTopAppBarState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.composed
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
@@ -55,10 +58,16 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.em
+import androidx.compose.ui.unit.isSpecified
+import androidx.compose.ui.unit.sp
 import androidx.compose.ui.res.stringResource
 import com.enjoyyourtime.globalfitness.R
 import com.enjoyyourtime.globalfitness.domain.Classification
@@ -118,10 +127,13 @@ fun ExperimentalBadge(modifier: Modifier = Modifier) {
     }
 }
 
-/** Section header inside a page (announced as a heading by TalkBack). */
+/**
+ * Section header inside a page (announced as a heading by TalkBack); hyphenated only where a word
+ * would otherwise be split ("Körperzusammensetzung" at a large font).
+ */
 @Composable
 fun SectionTitle(text: String, modifier: Modifier = Modifier) {
-    Text(
+    HyphenatedWhereNeededText(
         text,
         style = MaterialTheme.typography.titleMedium,
         color = MaterialTheme.colorScheme.onSurface,
@@ -159,13 +171,66 @@ fun TabPage(
                 scrolledContainerColor = MaterialTheme.colorScheme.surfaceContainer,
             ),
         )
-        LazyColumn(
-            state = listState,
-            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 4.dp, bottom = bottomPadding),
-            verticalArrangement = Arrangement.spacedBy(itemSpacing),
-            modifier = Modifier.fillMaxSize(),
-            content = content,
-        )
+        BoxWithConstraints(Modifier.fillMaxSize()) {
+            val margin = pageMargin(maxWidth)
+            LazyColumn(
+                state = listState,
+                contentPadding = PaddingValues(start = margin, end = margin, top = 4.dp, bottom = bottomPadding),
+                verticalArrangement = Arrangement.spacedBy(itemSpacing),
+                modifier = Modifier.fillMaxSize(),
+                content = content,
+            )
+        }
+    }
+}
+
+/** The widest a page's content gets (tablets, foldables, landscape): wider windows centre it. */
+val PageMaxWidth = 600.dp
+
+/**
+ * The side margin of a page's list in a space [available] wide: [min] on a phone, more on a wider
+ * window so the content is at most [PageMaxWidth] wide and centred (the list still scrolls from its edges).
+ */
+fun pageMargin(available: Dp, min: Dp = 16.dp, maxWidth: Dp = PageMaxWidth): Dp =
+    if (maxWidth.isSpecified) maxOf(min, (available - maxWidth) / 2) else min
+
+/**
+ * The widest the current page's content gets: [PageMaxWidth], or unspecified for a page opened with
+ * `subPage(fullWidth = true)` (a camera preview), whose content uses the whole window.
+ */
+val LocalPageMaxWidth = staticCompositionLocalOf { PageMaxWidth }
+
+/**
+ * For a page's lazy list: [content] gets the side margin ([pageMargin], at least [min]) that keeps the
+ * list's items at most [LocalPageMaxWidth] wide and centred, while the list itself spans the page.
+ */
+@Composable
+fun PageWidth(modifier: Modifier = Modifier, min: Dp = 16.dp, content: @Composable (margin: Dp) -> Unit) {
+    val max = LocalPageMaxWidth.current
+    BoxWithConstraints(modifier.fillMaxSize()) { content(pageMargin(maxWidth, min, max)) }
+}
+
+/**
+ * Centres what it is applied to at most [LocalPageMaxWidth] wide (nothing changes on a phone). Put it
+ * after `verticalScroll` so that the column still scrolls from the window's edges:
+ * `Modifier.verticalScroll(state).pageContentWidth().padding(16.dp)`.
+ */
+fun Modifier.pageContentWidth(): Modifier = composed {
+    val max = LocalPageMaxWidth.current
+    if (!max.isSpecified) {
+        this
+    } else {
+        layout { measurable, constraints ->
+            val cap = max.roundToPx()
+            if (!constraints.hasBoundedWidth || constraints.maxWidth <= cap) {
+                val placeable = measurable.measure(constraints)
+                layout(placeable.width, placeable.height) { placeable.place(0, 0) }
+            } else {
+                val placeable = measurable.measure(constraints.copy(minWidth = minOf(constraints.minWidth, cap), maxWidth = cap))
+                val width = constraints.maxWidth
+                layout(width, placeable.height) { placeable.place((width - placeable.width) / 2, 0) }
+            }
+        }
     }
 }
 
@@ -289,15 +354,95 @@ fun ProgressRing(
                 drawArc(color, -90f, 360f * animated, false, Offset(inset, inset), arcSize, style = Stroke(w, cap = StrokeCap.Round))
             }
         }
-        Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            val style = if (value.length > 4) MaterialTheme.typography.titleMedium else MaterialTheme.typography.titleLarge
-            Text(value, style = style.merge(TabularNumbers), maxLines = 1)
+        // Value and unit each get their own size to stay inside the ring at a large font size or with a
+        // long unit word ("übrig", "осталось"): see ringTextSizes. TalkBack reads [description].
+        val style = (if (value.length > 4) MaterialTheme.typography.titleMedium else MaterialTheme.typography.titleLarge).merge(TabularNumbers)
+        val unitStyle = MaterialTheme.typography.labelSmall
+        val density = LocalDensity.current
+        val measurer = rememberTextMeasurer()
+        val inner = (size - stroke * 2) * RING_TEXT_FRACTION
+        val sizes = remember(value, unit, style, unitStyle, density, inner) {
+            with(density) {
+                val reference = RING_MEASURE_PX.toSp()
+                fun widthPerPx(text: String, textStyle: TextStyle) =
+                    measurer.measure(text, textStyle.copy(fontSize = reference), softWrap = false, maxLines = 1).size.width / RING_MEASURE_PX
+                ringTextSizes(
+                    box = inner.toPx(),
+                    valueWidth = widthPerPx(value, style),
+                    valueMax = style.fontSize.toPx(),
+                    valueMin = style.fontSize.value * this.density,
+                    unitWidth = if (unit.isEmpty()) 0f else widthPerPx(unit, unitStyle),
+                    unitMax = unitStyle.fontSize.toPx(),
+                    unitMin = RING_UNIT_MIN.toPx(),
+                    lineHeight = RING_LINE_HEIGHT,
+                )
+            }
+        }
+        Column(Modifier.size(inner), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
+            Text(
+                value,
+                style = style.copy(fontSize = with(density) { sizes.value.toSp() }, lineHeight = RING_LINE_HEIGHT.em),
+                maxLines = 1,
+                softWrap = false,
+                overflow = TextOverflow.Ellipsis,
+            )
             if (unit.isNotEmpty()) {
-                Text(unit, style = MaterialTheme.typography.labelSmall, maxLines = 1)
+                Text(
+                    unit,
+                    style = unitStyle.copy(fontSize = with(density) { sizes.unit.toSp() }, lineHeight = RING_LINE_HEIGHT.em),
+                    maxLines = 1,
+                    softWrap = false,
+                    overflow = TextOverflow.Ellipsis,
+                )
             }
         }
     }
 }
+
+/** Font sizes, in px, of a [ProgressRing]'s value and unit (0 without a unit). */
+internal data class RingTextSizes(val value: Float, val unit: Float)
+
+/**
+ * How big a ring's value and unit are, in px, inside a square [box] px wide. [valueWidth] and
+ * [unitWidth] are each text's width at a font size of 1 px (0: no unit). The value is as big as its
+ * style ([valueMax], which follows the font scale) when it fits, and never smaller than [valueMin], its
+ * size at font scale 1.0. The unit, on its own line, shrinks down to [unitMin] and is cut with an
+ * ellipsis past that. When the two lines are too tall ([lineHeight] times the size each), the unit gives
+ * way first, then the value down to its minimum. The unit is never bigger than the value.
+ */
+internal fun ringTextSizes(
+    box: Float,
+    valueWidth: Float,
+    valueMax: Float,
+    valueMin: Float,
+    unitWidth: Float,
+    unitMax: Float,
+    unitMin: Float,
+    lineHeight: Float,
+): RingTextSizes {
+    val valueLow = minOf(valueMin, valueMax)
+    var value = (if (valueWidth > 0f) box / valueWidth else valueMax).coerceIn(valueLow, valueMax)
+    if (unitWidth <= 0f) return RingTextSizes(value, 0f)
+    val unitLow = minOf(unitMin, unitMax)
+    var unit = (box / unitWidth).coerceIn(unitLow, unitMax)
+    val room = box / lineHeight
+    if (value + unit > room) unit = maxOf(unitLow, room - value)
+    if (value + unit > room) value = maxOf(valueLow, room - unit)
+    // The unit's minimum follows the font scale and the value's does not: the unit is never the bigger one.
+    return RingTextSizes(value, minOf(unit, value))
+}
+
+/** The part of the ring's inner diameter the text may use (the corners of a square inside it are off the ring). */
+private const val RING_TEXT_FRACTION = 0.86f
+
+/** The unit's smallest size; past it the word ends with an ellipsis (the full text is in the description). */
+private val RING_UNIT_MIN = 9.sp
+
+/** The font size the texts are measured at (their width grows in proportion to it). */
+private const val RING_MEASURE_PX = 100f
+
+/** Line height as a multiple of the font size. */
+private const val RING_LINE_HEIGHT = 1.15f
 
 /** Minimal line of [values] (oldest first), scaled to its own range. Decorative. */
 @Composable

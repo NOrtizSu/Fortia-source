@@ -1,0 +1,18 @@
+# Fixes after the November 2026 audit (workout screens). Use the workout words of 96_training.txt and 99_workout_pause.txt ("Entreno", "Descanso", "Serie")
+# Android's name and description of the second notification channel (Settings → Apps → Fortia → Notifications): it vibrates and sounds once when a rest ends while the phone is locked or Fortia is in the background
+rest_over_channel = आराम खत्म
+rest_over_channel_text = जब Fortia स्क्रीन पर न हो और सेट के बीच का आराम खत्म हो, तब वाइब्रेट करता है और आवाज़ करता है।
+# That notification: its title, and its text (tapping it opens the workout)
+rest_over_title = आराम खत्म
+rest_over_text = अगले सेट का समय हो गया।
+# Profile → Training settings, under the rest timer choices: a switch (on by default) and its explanation
+rest_over_setting = आराम खत्म होने पर अलर्ट करें
+rest_over_setting_text = फ़ोन लॉक होने पर या Fortia के बैकग्राउंड में होने पर, आराम खत्म होते ही एक सूचना वाइब्रेट करती है और आवाज़ करती है। इसकी आवाज़ Android की सूचना सेटिंग में बदली जा सकती है।
+# Training history: heading of each month with its number of workouts. %1$s = the month and year ("November 2026"), %2$s = the number ("5")
+training_month_workouts{one} = %1$s · %2$s वर्कआउट
+training_month_workouts{other} = %1$s · %2$s वर्कआउट
+# Hoy / Entreno cards while the workout is paused: the rest countdown that stands still, with the time it has left ("1:12")
+workout_rest_paused_value = आराम रुका हुआ · %1$s
+# Text of the ongoing notification of a workout in progress with its completed sets (without any it says "Workout in progress", training_in_progress). %1$s = the number ("8")
+workout_running_sets{one} = वर्कआउट जारी है · %1$s सेट
+workout_running_sets{other} = वर्कआउट जारी है · %1$s सेट

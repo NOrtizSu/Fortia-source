@@ -50,7 +50,6 @@ account_never_synced = 아직 동기화하지 않았습니다.
 account_pending_upload = 저장된 변경사항은 연결되면 업로드됩니다.
 account_error_retrying = %1$s(다시 시도 중)
 conflict_different_title = 클라우드 백업에 다른 데이터가 있습니다
-conflict_different_text = 이 휴대전화와 클라우드 백업의 측정 기록이 서로 다릅니다(다른 휴대전화 또는 다른 프로필의 데이터). 여러 사람의 데이터가 섞이지 않도록 자동으로 병합하지 않습니다. 보관할 데이터를 선택하세요.
 conflict_restore_cloud = 클라우드 백업을 이 휴대전화로 복원
 conflict_replace_cloud = 클라우드 백업을 이 휴대전화의 데이터로 대체
 conflict_mass_delete_title{other} = 이 휴대전화에서 측정 기록 %1$d개를 삭제했습니다

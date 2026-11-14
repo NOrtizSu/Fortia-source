@@ -152,7 +152,7 @@ toasts | grains | g | 0 | ciqual:7300 | zero=vit_b12 | 9 | unit:9 | Crispbread t
 breadsticks | grains | g | 0 | ciqual:7525 | zero=cholesterol,vit_d | 20 | handful:20 unit:5 | Breadsticks | Picos de pan | Grissini or bread stick, plain (without sesame) | grissini/picos/regañás
 garlic_bread | grains | g | 1 | fdc:2343103 |  | 40 | slice:40 | Garlic bread | Pan de ajo | Garlic bread, NFS |
 bagel | grains | g | 1 | ciqual:7258 |  | 100 | unit:100 | Bagel | Bagel | Bread, bagel | plain (CIQUAL; the USDA bagel was enriched)
-flatbread | grains | g | 1 | ciqual:7180 | zero=cholesterol,vit_c,vit_d,vit_b12 | 60 | unit:60 | Flatbread (pita, naan) | Pan de pita o naan | Bread, pita | pita values
+flatbread | grains | g | 1 | ciqual:7180 | zero=cholesterol,vit_c,vit_d,vit_b12 | 60 | unit:60 | Flatbread (pita) | Pan de pita | Bread, pita | pita values
 focaccia | grains | g | 1 | fdc:2343089 |  | 60 | slice:60 | Focaccia | Focaccia | Focaccia, Italian, plain | plain
 tortilla_wrap | grains | g | 1 | ciqual:7815 | zero=vit_c,vit_d,vit_b12 | 40 | unit:40 | Tortilla wrap | Tortilla de trigo o maíz | Wheat tortilla wrap, to be filled | wheat wrap, 20-25 cm
 corn_tortilla | grains | g | 0 | ciqual:7813 | zero=cholesterol,vit_d,vit_b12 | 30 | unit:30 | Corn tortilla | Tortilla de maíz | Maize/corn tortilla wrap, to be filled |
@@ -357,7 +357,7 @@ blue_cheese | dairy | g | 1 | ciqual:12520 |  | 20 | slice:20 | Blue cheese | Qu
 brie | dairy | g | 1 | ciqual:12020 |  | 25 | slice:25 | Brie or camembert | Queso brie o camembert | Brie cheese, from cow's milk | brie values (camembert 280 vs 345 kcal)
 goat_cheese | dairy | g | 1 | ciqual:12812 | fill=fdc:173435 | 20 | slice:20 | Goat cheese | Queso de cabra | Cheese, buche, from goat's milk | log (rulo); slice = one round
 cream_cheese | dairy | g | 1 | ciqual:12068 | zero=vit_c | 15 | tbsp:15 serving:30 | Cream cheese | Queso crema | Uncured soft cheese, spreadable, plain, in tray, from cow's milk | spreadable, plain
-cottage_cheese | dairy | g | 1 | fdc:172182 |  | 100 | serving:100 | Cottage cheese or ricotta | Requesón o cottage | Cheese, cottage, lowfat, 2% milkfat | 2% fat cottage cheese
+cottage_cheese | dairy | g | 1 | fdc:172182 |  | 100 | serving:100 | Cottage cheese | Requesón o cottage | Cheese, cottage, lowfat, 2% milkfat | 2% fat cottage cheese
 butter | dairy | g | 1 | ciqual:16400 |  | 10 | serving:10 tbsp:12 | Butter | Mantequilla | Butter, 80% fat minimum, unsalted | serving = one individual portion
 whipped_cream | dairy | g | 0 | ciqual:19420 |  | 20 | serving:20 | Whipped cream | Nata montada | Whipped cream, aerosol, UHT | aerosol
 cooking_cream | dairy | g | 0 | ciqual:19436 | fill=fdc:170857 | 15 | tbsp:15 serving:50 | Cooking cream | Nata para cocinar | Cream, 12-20% fat, light, fluid, refrigerated | light, 12-20% fat
@@ -1018,3 +1018,186 @@ wild_boar | meat | g | 0 | ciqual:14003 |  | 150 | serving:150 | Wild boar, roas
 smoked_herring | fish | g | 0 | ciqual:25998 |  | 50 | serving:50 | Smoked herring | Arenque ahumado | Atlantic herring, smoked |
 mojo_picon | sauces | g | 0 | recipe |  | 15 | tbsp:15 | Red mojo (mojo picón) | Mojo picón (rojo) | Mojo picón: olive oil, garlic, paprika and dried chilli, vinegar and salt | Canarian sauce
 romesco | sauces | g | 0 | recipe |  | 30 | tbsp:15 serving:30 | Romesco sauce | Salsa romesco | Romesco: roasted tomato and pepper with almonds, hazelnuts, bread, garlic, olive oil and vinegar | Catalan sauce for calçots and fish
+
+# --- November 2026 round (AUDIT.md, last section): everyday foods that were missing ---
+starfruit | fruit | g | 0 | ciqual:13054 |  | 90 | unit:90 | Starfruit (carambola) | Carambola | Carambola, flesh and skin, raw | one medium fruit
+longan | fruit | g | 0 | fdc:169089 |  | 100 | handful:100 unit:6 | Longan | Longan | Longans, raw | flesh; unit = one fruit
+tamarind | fruit | g | 0 | fdc:167763 |  | 30 | serving:30 tbsp:15 | Tamarind pulp | Pulpa de tamarindo | Tamarinds, raw | ripe pulp, as eaten or in sauces
+dried_mango | fruit | g | 0 | fdc:169091 | variant_of=dried_fruit | 40 | handful:40 | Dried mango (sweetened) | Mango deshidratado (azucarado) | Mango, dried, sweetened | sweetened, as usually sold
+chinese_cabbage | vegetables | g | 0 | ciqual:20167 |  | 100 | serving:100 | Chinese cabbage (napa), raw | Col china, cruda | Chinese cabbage (nappa cabbage), raw | napa cabbage; also the base of kimchi
+bok_choy | vegetables | g | 0 | ciqual:20339 |  | 150 | small_plate:150 | Pak choi (bok choy), cooked | Pak choi (bok choy) cocinado | Chinese cabbage, pak choï ou pak choy, cooked | cooked, no fat
+shallot | vegetables | g | 0 | ciqual:20097 |  | 25 | unit:25 | Shallot | Chalota | Shallot, raw | one shallot
+snow_peas | vegetables | g | 0 | ciqual:20173 |  | 100 | serving:100 | Mangetout (snow peas) | Tirabeques | Snow pea, raw | raw
+okra | vegetables | g | 0 | fdc:169261 |  | 100 | serving:100 | Okra, cooked | Okra (quimbombó) cocida | Okra, cooked, boiled, drained, without salt | boiled, no salt
+daikon | vegetables | g | 0 | fdc:168451 |  | 100 | serving:100 | Daikon (white radish) | Rábano daikon | Radishes, oriental, raw | raw
+water_spinach | vegetables | g | 0 | fdc:169302 |  | 150 | small_plate:150 | Water spinach (morning glory), cooked | Espinaca de agua (kangkong) cocida | Water convolvulus, cooked, boiled, drained, without salt | boiled, no salt (rau muống, kangkung)
+capers | vegetables | g | 0 | fdc:172238 |  | 10 | tbsp:10 | Capers | Alcaparras | Capers, canned | drained
+jalapeno | vegetables | g | 0 | fdc:168576 | variant_of=chili_pepper | 15 | unit:15 | Jalapeño pepper | Chile jalapeño | Peppers, jalapeno, raw | raw; unit = one pepper
+sun_dried_tomatoes | vegetables | g | 0 | fdc:169384 |  | 20 | serving:20 unit:5 | Sun-dried tomatoes in oil | Tomates secos en aceite | Tomatoes, sun-dried, packed in oil, drained | drained
+coriander | vegetables | g | 0 | fdc:169997 |  | 5 | tbsp:5 handful:20 | Coriander leaves (cilantro) | Cilantro | Coriander (cilantro) leaves, raw | fresh leaves
+mint | vegetables | g | 0 | ciqual:11027 |  | 5 | tbsp:5 | Fresh mint | Hierbabuena o menta fresca | Mint, fresh | fresh leaves
+roast_potatoes | vegetables | g | 0 | recipe | variant_of=potato | 200 | small_plate:200 | Roast potatoes | Patatas asadas al horno | Roast potatoes: potatoes roasted in the oven with olive oil and salt | roasted with olive oil, salted
+oven_chips | fast_food | g | 0 | ciqual:4030 | variant_of=french_fries | 150 | serving:150 | Oven chips | Patatas fritas al horno (congeladas) | French fries or chips, frozen, roasted/baked | frozen chips baked in the oven
+sticky_rice | grains | g | 0 | fdc:169711 | variant_of=rice | 180 | plate:180 bowl:150 | Sticky rice, cooked | Arroz glutinoso cocido | Rice, white, glutinous, unenriched, cooked | glutinous rice, unenriched
+instant_noodles | grains | g | 0 | fdc:171177 | unknown=iron | 85 | unit:85 | Instant noodles (pack with seasoning) | Fideos instantáneos (paquete con sobre) | Soup, ramen noodle, any flavor, dry | dry block with its seasoning, as sold (cooking adds only water); unit = one pack; iron unknown (US enriched flour)
+soba | grains | g | 0 | fdc:168907 |  | 200 | plate:200 | Soba noodles, cooked | Fideos soba cocidos | Noodles, japanese, soba, cooked | buckwheat noodles, cooked
+glass_noodles | grains | g | 0 | fdc:174258 |  | 50 | serving:50 | Glass noodles, dry | Fideos de cristal (en crudo) | Noodles, chinese, cellophane or long rice (mung beans), dehydrated | mung bean vermicelli, to weigh before cooking
+pearl_barley | grains | g | 0 | ciqual:9322 |  | 180 | plate:180 | Pearl barley, cooked | Cebada perlada cocida | Pearled barley, boiled/cooked in water, no added salt | boiled, no salt
+naan | grains | g | 0 | fdc:2343090 | variant_of=flatbread | 90 | unit:90 | Naan bread | Pan naan | Bread, naan | one naan
+chapati | grains | g | 0 | recipe | variant_of=flatbread | 40 | unit:40 | Chapati or roti | Chapati o roti | Chapati: wholemeal flour dough, water and salt, griddled with a little oil | one chapati, wholemeal flour
+paratha | grains | g | 0 | fdc:174076 | variant_of=flatbread | 80 | unit:80 | Paratha | Paratha | Bread, paratha, whole wheat, commercially prepared, frozen | layered wholemeal flatbread with fat; one paratha
+english_muffin | grains | g | 0 | fdc:173238 |  | 60 | unit:60 | English muffin | Muffin inglés (pan) | English muffins, plain, unenriched, without calcium propionate (includes sourdough) | unenriched (no US fortification)
+phyllo | grains | g | 0 | ciqual:23445 |  | 15 | unit:15 serving:100 | Filo pastry | Masa filo | Phyllo or filo dough, raw | raw sheets; unit = one sheet
+rice_paper | grains | g | 0 | fdc:2343649 |  | 10 | unit:10 | Rice paper | Papel de arroz | Rice paper | dry sheet; unit = one sheet
+chicken_breast_skin | meat | g | 0 | fdc:171075 | variant_of=grilled_chicken | 150 | unit:150 | Roast chicken breast with skin | Pechuga de pollo asada con piel | Chicken, broilers or fryers, breast, meat and skin, cooked, roasted | meat and skin
+chicken_thigh_skin | meat | g | 0 | fdc:173625 | variant_of=chicken_thigh | 120 | unit:120 | Chicken thigh with skin, roasted | Muslo de pollo asado con piel | Chicken, broilers or fryers, thigh, meat and skin, cooked, roasted | meat and skin
+minced_beef_lean | meat | g | 0 | ciqual:6251 | variant_of=minced_beef | 125 | serving:125 | Lean minced beef (5% fat), cooked | Carne picada de ternera magra (5 %) | Beef, minced steak, 5% fat, cooked | 5% fat
+minced_lamb | meat | g | 0 | fdc:172544 |  | 100 | serving:100 | Minced lamb, cooked | Carne picada de cordero | Lamb, ground, cooked, broiled | broiled
+minced_pork_raw | meat | g | 0 | fdc:167902 | zero=sugars | 125 | serving:125 | Minced pork, raw | Carne picada de cerdo (en crudo) | Pork, fresh, ground, raw | to weigh before cooking
+bratwurst | meat | g | 0 | fdc:171620 | variant_of=sausages | 100 | unit:100 | Bratwurst | Salchicha bratwurst | Bratwurst, pork, cooked | pork, cooked; unit = one sausage
+kielbasa | meat | g | 0 | fdc:173879 | variant_of=sausages | 100 | serving:100 | Kielbasa (Polish sausage) | Kielbasa (salchicha polaca) | Kielbasa, fully cooked, unheated | smoked, fully cooked
+pancetta | meat | g | 0 | ciqual:28858 |  | 30 | serving:30 slice:10 | Pancetta | Pancetta (panceta curada italiana) | Pancetta | dry-cured; also stands for guanciale
+bresaola | meat | g | 0 | ciqual:28503 |  | 15 | slice:15 serving:60 | Bresaola | Bresaola | Bresaola | air-dried beef
+tilapia | fish | g | 0 | fdc:175177 | variant_of=grilled_fish | 150 | unit:150 | Tilapia, cooked | Tilapia cocinada | Fish, tilapia, cooked, dry heat | baked or grilled, no fat
+haddock | fish | g | 0 | fdc:174198 | variant_of=grilled_fish | 150 | unit:150 | Haddock, cooked | Eglefino cocinado | Fish, haddock, cooked, dry heat | baked or grilled, no fat
+pollock | fish | g | 0 | fdc:174237 | zero=sugars; variant_of=grilled_fish | 150 | unit:150 | Pollock, cooked | Carbonero cocinado | Fish, pollock, Atlantic, cooked, dry heat | Atlantic pollock, baked or grilled, no fat
+pickled_herring | fish | g | 0 | ciqual:26010 |  | 50 | unit:50 serving:100 | Pickled herring (rollmops) | Arenque marinado (rollmops) | Atlantic herring, marinated, or rollmops, prepacked | marinated in vinegar; unit = one rollmop
+canned_salmon | fish | g | 0 | fdc:173693 |  | 100 | serving:100 can:170 | Canned salmon | Salmón en lata | Fish, salmon, sockeye, canned, drained solids | drained
+caviar | fish | g | 0 | fdc:174188 |  | 15 | tbsp:15 | Caviar or fish roe | Caviar o huevas de pescado | Fish, caviar, black and red, granular | black and red caviar
+smoked_mackerel | fish | g | 0 | ciqual:26087 | variant_of=mackerel | 100 | serving:100 | Smoked mackerel | Caballa ahumada | Mackerel, smoked |
+ricotta | dairy | g | 0 | fdc:170851 |  | 50 | tbsp:25 serving:50 | Ricotta | Ricotta | Cheese, ricotta, whole milk | whole milk
+pecorino | dairy | g | 0 | ciqual:12122 | variant_of=cheese | 15 | slice:15 tbsp:5 | Pecorino | Queso pecorino | Pecorino cheese, from ewe's milk | ewe's milk; tbsp grated
+gruyere | dairy | g | 0 | ciqual:12114 | variant_of=cheese | 20 | slice:20 | Gruyère or Comté | Queso gruyère o comté | Gruyere cheese, from cow's milk |
+sour_cream | dairy | g | 0 | fdc:171257 |  | 30 | tbsp:15 serving:30 | Sour cream (smetana) | Nata agria (smetana) | Cream, sour, cultured | cultured, ~20% fat
+creme_fraiche | dairy | g | 0 | ciqual:19410 | variant_of=cooking_cream | 15 | tbsp:15 serving:50 | Crème fraîche (30%) | Crème fraîche (30 %) | Cream 30% fat, thick, refrigerated | thick, 30% fat
+evaporated_milk | dairy | g | 0 | fdc:171276 | unknown=vit_d | 30 | tbsp:15 serving:30 | Evaporated milk | Leche evaporada | Milk, canned, evaporated, with added vitamin D and without added vitamin A | whole; vitamin D unknown (added in the US)
+rapeseed_oil | fats_nuts | g | 0 | ciqual:17130 |  | 12 | tbsp:12 tsp:4 | Rapeseed (canola) oil | Aceite de colza (canola) | Rapeseed oil |
+peanut_oil | fats_nuts | g | 0 | ciqual:17040 |  | 12 | tbsp:12 tsp:4 | Peanut (groundnut) oil | Aceite de cacahuete | Peanut oil |
+ghee | fats_nuts | g | 0 | fdc:2345725 |  | 10 | tbsp:12 tsp:4 serving:10 | Ghee (clarified butter) | Ghee (mantequilla clarificada) | Ghee, clarified butter |
+popcorn_plain | snacks | g | 0 | fdc:167959 | variant_of=popcorn | 30 | bowl:30 | Popcorn, air-popped (no oil) | Palomitas sin aceite (de aire) | Snacks, popcorn, air-popped | unsalted, no fat
+peanuts_unsalted | fats_nuts | g | 0 | ciqual:15053 | variant_of=peanuts | 30 | handful:30 | Peanuts, unsalted | Cacahuetes sin sal | Peanut, grilled, no added salt | roasted, no added salt
+fried_tofu | legumes | g | 0 | fdc:172451 | variant_of=tofu | 100 | serving:100 | Fried tofu | Tofu frito | Tofu, fried | deep-fried (tahu goreng, Chinese fried tofu)
+beef_jerky | snacks | g | 0 | fdc:167536 |  | 30 | serving:30 | Beef jerky | Carne seca de ternera (jerky) | Snacks, beef jerky, chopped and formed | serving = small bag
+trail_mix | snacks | g | 0 | fdc:167561 |  | 40 | handful:40 | Trail mix (nuts, seeds and raisins) | Mezcla de frutos secos y pasas | Snacks, trail mix, regular |
+rice_crackers | snacks | g | 0 | fdc:173161 |  | 20 | serving:20 unit:8 | Rice crackers (senbei) | Galletas de arroz japonesas (senbei) | Rice crackers | unit = one cracker
+prawn_crackers | snacks | g | 0 | ciqual:38104 |  | 20 | handful:20 | Prawn crackers (krupuk) | Patatas de gamba (krupuk) | Prawn crackers | fried
+natto | legumes | g | 0 | fdc:172443 |  | 50 | unit:50 | Natto | Natto (soja fermentada) | Natto | unit = one tub
+refried_beans | legumes | g | 0 | fdc:172438 |  | 120 | serving:120 tbsp:30 | Refried beans | Frijoles refritos | Refried beans, canned, traditional style | canned, traditional
+biscotti | sweets | g | 0 | fdc:2343382 | unknown=iron | 24 | unit:12 serving:24 | Biscotti (cantucci) | Cantucci (biscotti) | Cookie, biscotti | iron unknown (US enriched flour)
+black_forest_cake | sweets | g | 0 | ciqual:23006 | variant_of=chocolate_cake | 110 | slice:110 | Black Forest gateau | Tarta Selva Negra | Sponge cake with chocolate with or without cherry "black forest cake" |
+tarte_tatin | sweets | g | 0 | ciqual:23496 | variant_of=fruit_pie | 120 | slice:120 | Tarte tatin | Tarta tatin | Tatin tart (caramelized upside-down apple tart) | caramelised upside-down apple tart
+frozen_yogurt | sweets | g | 0 | fdc:168105 |  | 100 | serving:100 | Frozen yogurt | Yogur helado | Frozen yogurts, flavors other than chocolate | plain or fruit flavours
+agave_syrup | sweets | g | 0 | fdc:170277 |  | 20 | tbsp:20 tsp:7 | Agave syrup | Sirope de agave | Sweetener, syrup, agave |
+sake | drinks | ml | 0 | fdc:167723 | density=1.0 | 120 | glass:120 cup:60 | Sake | Sake | Alcoholic beverage, rice (sake) | USDA SR row: 16.1 g alcohol per 100 g (about 20% vol)
+wheat_beer | drinks | ml | 0 | ciqual:5009 | density=1.01; variant_of=beer | 500 | glass:500 bottle:500 can:330 | Wheat beer (weissbier) | Cerveza de trigo | Beer, white | white beer, ~5% vol
+bubble_tea | drinks | ml | 0 | fdc:2346078 | density=1.03 | 500 | cup:500 | Bubble tea | Bubble tea (té con perlas) | Tea, bubble | milk tea with tapioca pearls; cup = large 500 ml
+light_mayonnaise | sauces | g | 0 | ciqual:11079 | variant_of=mayonnaise | 14 | tbsp:14 | Light mayonnaise | Mayonesa light | Mayonnaise, reduced fat or light mayonnaise, prepacked | reduced fat
+sriracha | sauces | g | 0 | fdc:171186 | zero=cholesterol,vit_d,vit_b12 | 5 | tsp:5 tbsp:15 | Sriracha chilli sauce | Salsa sriracha (chile picante) | Sauce, hot chile, sriracha | generic sriracha
+teriyaki_sauce | sauces | g | 0 | fdc:171167 |  | 15 | tbsp:15 | Teriyaki sauce | Salsa teriyaki | Sauce, teriyaki, ready-to-serve |
+oyster_sauce | sauces | g | 0 | fdc:174529 |  | 15 | tbsp:15 | Oyster sauce | Salsa de ostras | Sauce, oyster, ready-to-serve |
+fish_sauce | sauces | g | 0 | fdc:174531 |  | 5 | tsp:5 tbsp:15 | Fish sauce | Salsa de pescado | Sauce, fish, ready-to-serve | nuoc mam, nam pla
+hoisin_sauce | sauces | g | 0 | fdc:172886 |  | 15 | tbsp:15 | Hoisin sauce | Salsa hoisin | Sauce, hoisin, ready-to-serve |
+worcestershire_sauce | sauces | g | 0 | fdc:171610 |  | 5 | tsp:5 | Worcestershire sauce | Salsa Worcestershire | Sauce, worcestershire |
+tartar_sauce | sauces | g | 0 | ciqual:11051 |  | 15 | tbsp:15 | Tartare sauce | Salsa tártara | Tartare sauce, prepacked |
+caesar_dressing | sauces | g | 0 | fdc:169055 |  | 15 | tbsp:15 | Caesar dressing | Salsa César | Salad dressing, caesar dressing, regular |
+miso | sauces | g | 0 | fdc:172442 |  | 15 | tbsp:15 | Miso paste | Miso (pasta de soja) | Miso |
+wasabi | sauces | g | 0 | fdc:171831 |  | 5 | tsp:5 | Wasabi paste | Wasabi | Wasabi |
+peanut_sauce | sauces | g | 0 | fdc:174070 |  | 30 | tbsp:15 serving:30 | Peanut (satay) sauce | Salsa de cacahuete (satay) | Sauce, peanut, made from peanut butter, water, soy sauce | made from peanut butter, water and soy sauce
+chicken_tenders | fast_food | g | 0 | fdc:2341504 | unknown=iron; variant_of=chicken_nuggets | 120 | serving:120 unit:30 | Chicken tenders (breaded strips) | Tiras de pollo empanadas (tenders) | Chicken tenders or strips, NFS | iron unknown (US enriched flour); unit = one strip
+
+# --- November 2026 round: staple dishes of the app's cuisines (AUDIT.md, last section) ---
+# India
+chana_masala | dishes | g | 0 | recipe | variant_of=curry | 300 | plate:300 | Chana masala (chickpea curry) | Chana masala (curry de garbanzos) | Chana masala: chickpeas in an onion and tomato sauce with oil, garlic, ginger and spices | without rice
+palak_paneer | dishes | g | 0 | fdc:2345137 | variant_of=curry | 300 | plate:300 | Palak paneer | Palak paneer (espinacas con queso) | Palak Paneer | without rice
+aloo_gobi | dishes | g | 0 | recipe | variant_of=curry | 300 | plate:300 | Aloo gobi (potato and cauliflower curry) | Aloo gobi (curry de patata y coliflor) | Aloo gobi: potato and cauliflower fried with onion, tomato, oil and spices | dry curry, without rice
+dosa | dishes | g | 0 | fdc:2343830 | unknown=iron | 90 | unit:90 | Dosa | Dosa (crepe de arroz y lentejas) | Dosa, plain | plain; iron unknown (US enriched rice)
+raita | sauces | g | 0 | recipe |  | 50 | serving:50 tbsp:15 | Raita | Raita (yogur con pepino) | Raita: yogurt with grated cucumber, mint and salt |
+masala_chai | drinks | ml | 0 | recipe | density=1.02; variant_of=tea | 250 | cup:250 | Masala chai | Chai (té con leche especiado) | Masala chai: black tea simmered with whole milk, sugar and ginger | sweetened, with whole milk
+lassi | drinks | ml | 0 | recipe | density=1.04 | 300 | glass:300 | Sweet lassi | Lassi dulce | Sweet lassi: yogurt blended with milk and sugar | yogurt, milk and sugar
+# Japan
+karaage | meat | g | 0 | recipe | variant_of=fried_chicken | 150 | serving:150 unit:30 | Karaage (Japanese fried chicken) | Karaage (pollo frito japonés) | Karaage: chicken thigh pieces marinated in soy sauce, ginger and garlic, in starch, deep-fried | unit = one piece
+yakitori | meat | g | 0 | ciqual:25565 | variant_of=skewers | 90 | unit:30 serving:90 | Yakitori | Yakitori (brochetas japonesas) | Yakitori (grilled meat on skewers, Japanese-style, with sauce) | with sauce; unit = one skewer
+gyudon | dishes | g | 0 | recipe |  | 430 | bowl:430 | Gyudon (beef rice bowl) | Gyudon (bol de arroz con ternera) | Gyudon: rice topped with beef and onion simmered in soy sauce, sugar and stock |
+oyakodon | dishes | g | 0 | recipe |  | 480 | bowl:480 | Oyakodon (chicken and egg rice bowl) | Oyakodon (bol de arroz con pollo y huevo) | Oyakodon: rice topped with chicken and egg simmered with onion, soy sauce and stock |
+okonomiyaki | dishes | g | 0 | recipe |  | 340 | unit:340 | Okonomiyaki | Okonomiyaki (tortita japonesa de col) | Okonomiyaki: cabbage pancake with flour, egg and pork, with sauce and mayonnaise | with sauce and mayonnaise; unit = one
+# Korea
+tteokbokki | dishes | g | 0 | fdc:2344442 |  | 300 | plate:300 | Tteokbokki (spicy rice cakes) | Tteokbokki (pasteles de arroz picantes) | Dukboki or Tteokbokki, Korean |
+japchae | dishes | g | 0 | recipe |  | 300 | plate:300 | Japchae (glass noodles with beef and vegetables) | Japchae (fideos de cristal con ternera y verduras) | Japchae: glass noodles stir-fried with beef, spinach, carrot, onion, mushrooms, soy sauce and sesame oil |
+kimchi_jjigae | dishes | g | 0 | recipe | variant_of=soup | 400 | bowl:400 | Kimchi jjigae (kimchi stew) | Kimchi jjigae (guiso de kimchi) | Kimchi jjigae: kimchi stewed with pork, tofu and onion in stock with chilli | with pork and tofu
+gimbap | dishes | g | 0 | recipe | variant_of=sushi | 210 | unit:210 | Gimbap (Korean rice roll) | Gimbap (rollo de arroz coreano) | Gimbap: rice, egg, carrot, spinach, ham, cucumber and pickled radish rolled in nori with sesame oil | unit = one whole roll
+korean_fried_chicken | meat | g | 0 | recipe | variant_of=fried_chicken | 200 | serving:200 | Korean fried chicken (yangnyeom) | Pollo frito coreano (yangnyeom) | Korean fried chicken: chicken in starch and flour, fried twice, glazed with a sweet chilli sauce | with the sweet chilli glaze
+# Vietnam
+banh_mi | fast_food | g | 0 | recipe | variant_of=baguette_sandwich | 290 | unit:290 | Banh mi | Banh mi (bocadillo vietnamita) | Banh mi: baguette with roast pork, pâté, mayonnaise, pickled carrot and daikon, cucumber and coriander | pork, pâté and pickled vegetables
+goi_cuon | snacks | g | 0 | recipe | variant_of=spring_rolls | 80 | unit:80 serving:320 | Fresh spring rolls (goi cuon) | Rollitos frescos vietnamitas (goi cuon) | Goi cuon: rice paper rolls with prawns, rice noodles, lettuce and herbs | not fried; unit = one roll
+bun_cha | dishes | g | 0 | recipe |  | 530 | bowl:530 | Bun cha (grilled pork with rice noodles) | Bun cha (cerdo a la parrilla con fideos de arroz) | Bun cha: grilled pork patties with rice noodles, herbs and a fish sauce dipping broth | with its dipping broth
+banh_xeo | dishes | g | 0 | recipe |  | 215 | unit:215 | Banh xeo (Vietnamese crepe) | Banh xeo (crepe vietnamita) | Banh xeo: rice flour and coconut milk crepe filled with prawns, pork and bean sprouts, fried | filled with prawns, pork and bean sprouts; unit = one
+ca_phe_sua_da | drinks | ml | 0 | recipe | density=1.05; variant_of=iced_coffee | 200 | glass:200 | Vietnamese iced coffee (with condensed milk) | Café vietnamita con hielo y leche condensada | Vietnamese iced coffee: strong coffee with sweetened condensed milk over ice |
+# Indonesia
+nasi_goreng | dishes | g | 0 | recipe | variant_of=fried_rice | 400 | plate:400 | Nasi goreng | Nasi goreng (arroz frito indonesio) | Nasi goreng: rice fried with chicken, shallot, garlic, chilli and sweet soy sauce, with a fried egg | with chicken and a fried egg
+mie_goreng | dishes | g | 0 | recipe | variant_of=noodles | 390 | plate:390 | Mie goreng | Mie goreng (fideos fritos indonesios) | Mie goreng: egg noodles fried with chicken, egg, cabbage, carrot and sweet soy sauce | with chicken, egg and cabbage
+sate_ayam | meat | g | 0 | recipe | variant_of=skewers | 200 | serving:200 unit:40 | Chicken satay with peanut sauce | Satay de pollo con salsa de cacahuete | Sate ayam: chicken skewers marinated in sweet soy sauce, grilled, with peanut sauce | unit = one skewer
+gado_gado | dishes | g | 0 | recipe |  | 400 | plate:400 | Gado-gado | Gado-gado (ensalada indonesia con salsa de cacahuete) | Gado-gado: boiled potato, green beans, cabbage and bean sprouts with fried tofu, tempeh and egg in peanut sauce | vegetables, tofu, tempeh and egg in peanut sauce
+rendang | dishes | g | 0 | recipe |  | 150 | serving:150 | Beef rendang | Rendang de ternera | Beef rendang: beef slowly cooked in coconut milk with shallot, garlic, ginger, chilli and toasted coconut | dry rendang, without rice
+soto_ayam | dishes | g | 0 | recipe | variant_of=chicken_soup | 450 | bowl:450 | Soto ayam (chicken soup) | Soto ayam (sopa indonesia de pollo) | Soto ayam: chicken soup with glass noodles, egg, bean sprouts, shallot, garlic and ginger | with glass noodles, egg and bean sprouts
+sambal | sauces | g | 0 | recipe |  | 15 | tbsp:15 tsp:5 | Sambal (chilli sauce) | Sambal (salsa de guindilla) | Sambal: chillies, shallot and garlic fried in oil with sugar, salt and lime | fried sambal of chillies, shallot and garlic
+# China
+congee | dishes | g | 0 | recipe |  | 300 | bowl:300 | Congee (rice porridge) | Congee (gachas de arroz) | Congee: white rice simmered in plenty of water with a little salt | plain
+wonton_soup | dishes | g | 0 | fdc:171821 | unknown=iron; variant_of=soup | 400 | bowl:400 | Wonton soup | Sopa wonton | Soup, wonton, Chinese restaurant | restaurant; iron unknown (US enriched flour)
+hot_sour_soup | dishes | g | 0 | fdc:174808 | variant_of=soup | 300 | bowl:300 | Hot and sour soup | Sopa agripicante | Soup, hot and sour, Chinese restaurant | restaurant
+mapo_tofu | dishes | g | 0 | recipe |  | 300 | plate:300 | Mapo tofu | Mapo tofu (tofu picante con carne picada) | Mapo tofu: tofu in a spicy sauce with minced pork, chilli bean paste, garlic, ginger and stock | without rice
+char_siu | meat | g | 0 | recipe |  | 150 | serving:150 | Char siu (Chinese barbecue pork) | Char siu (cerdo asado chino) | Char siu: pork marinated in honey, hoisin, soy sauce and sugar, roasted |
+tomato_egg_stir_fry | eggs | g | 0 | recipe |  | 300 | plate:300 | Tomato and egg stir-fry | Huevos salteados con tomate (estilo chino) | Tomato and egg stir-fry: eggs scrambled in oil with tomato, a little sugar, salt and spring onion |
+steamed_dumplings | dishes | g | 0 | fdc:2344192 | variant_of=dumplings | 150 | serving:150 unit:25 | Steamed dumplings (jiaozi) | Jiaozi (empanadillas chinas al vapor) | Wonton, dumpling or pot sticker, steamed | steamed or boiled
+# Turkey
+lahmacun | fast_food | g | 0 | recipe | variant_of=pizza | 195 | unit:195 | Lahmacun | Lahmacun (pizza turca) | Lahmacun: thin dough topped with minced meat, onion, tomato, pepper and parsley, baked | unit = one
+menemen | eggs | g | 0 | recipe |  | 290 | plate:290 | Menemen (Turkish eggs with tomato and pepper) | Menemen (huevos a la turca) | Menemen: eggs cooked in olive oil with tomato and green pepper |
+kofte | meat | g | 0 | recipe | variant_of=meatballs | 150 | serving:150 unit:40 | Köfte (grilled meatballs) | Köfte (albóndigas a la parrilla) | Köfte: minced meat with onion, breadcrumbs, egg, parsley and spices, grilled | grilled, without sauce; unit = one
+mercimek_corbasi | dishes | g | 0 | recipe | variant_of=soup | 300 | bowl:300 | Red lentil soup (mercimek) | Sopa de lentejas rojas (mercimek) | Mercimek: red lentil soup with onion, carrot, potato, butter and tomato paste |
+borek | snacks | g | 0 | recipe |  | 100 | piece:100 | Börek (cheese filo pie) | Börek (hojaldre de masa filo con queso) | Börek: filo sheets layered with feta, egg, milk and oil, baked | feta filling
+ayran | drinks | ml | 0 | recipe | density=1.035 | 250 | glass:250 | Ayran (salted yogurt drink) | Ayran (bebida de yogur salada) | Ayran: yogurt whisked with water and salt |
+# Arab world
+ful_medames | dishes | g | 0 | recipe |  | 250 | plate:250 | Ful medames (fava beans) | Ful medames (habas guisadas) | Ful medames: stewed fava beans with olive oil, lemon, garlic, tomato and cumin | with olive oil, lemon and tomato
+mujaddara | dishes | g | 0 | recipe |  | 300 | plate:300 | Mujaddara (lentils and rice) | Mujaddara (lentejas con arroz) | Mujaddara: lentils and rice cooked together, topped with onions fried in olive oil | with fried onions
+fattoush | dishes | g | 0 | recipe | variant_of=green_salad | 220 | small_plate:220 plate:330 | Fattoush | Fattoush (ensalada libanesa con pan) | Fattoush: lettuce, tomato, cucumber, radish, onion, herbs and toasted pita in olive oil and lemon | dressed, with toasted pita
+kibbeh | snacks | g | 0 | recipe |  | 200 | unit:50 serving:200 | Kibbeh | Kibbeh (croquetas de bulgur y carne) | Kibbeh: bulgur and minced meat shells filled with meat, onion and pine nuts, fried | fried; unit = one
+kabsa | dishes | g | 0 | recipe | variant_of=pilaf | 400 | plate:400 | Chicken kabsa | Kabsa de pollo | Kabsa: rice cooked with chicken, tomato, onion, carrot, raisins, oil and spices | spiced rice with chicken
+koshari | dishes | g | 0 | recipe |  | 400 | plate:400 | Koshari | Koshari (arroz, lentejas y pasta) | Koshari: rice, lentils, pasta and chickpeas with tomato sauce, garlic vinegar and fried onions | with tomato sauce and fried onions
+harira | dishes | g | 0 | recipe | variant_of=soup | 350 | bowl:350 | Harira | Harira (sopa marroquí) | Harira: soup of lentils, chickpeas, beef, tomato, onion, celery and herbs, thickened with flour |
+# Poland and Russia
+bigos | dishes | g | 0 | recipe |  | 350 | plate:350 | Bigos (hunter's stew) | Bigos (guiso de chucrut y carne) | Bigos: sauerkraut and cabbage stewed with pork, kielbasa, onion, mushrooms, prunes and wine |
+golabki | dishes | g | 0 | recipe |  | 300 | plate:300 unit:150 | Golabki (stuffed cabbage rolls) | Golabki (rollos de col rellenos) | Gołąbki: cabbage leaves rolled around minced pork, rice and onion, baked in tomato sauce | in tomato sauce; unit = one roll
+pork_schnitzel | meat | g | 0 | recipe | variant_of=breaded_cutlet | 150 | unit:150 | Pork schnitzel | Escalope de cerdo empanado | Pork schnitzel: pork loin escalopes in flour, egg and breadcrumbs, fried | also kotlet schabowy and tonkatsu
+borscht | dishes | g | 0 | recipe | variant_of=soup | 400 | bowl:400 | Borscht | Borsch (sopa de remolacha) | Borscht: beetroot, cabbage, potato, carrot and onion soup with beef, served with sour cream | with beef and a spoon of sour cream
+pelmeni | dishes | g | 0 | recipe | variant_of=dumplings | 250 | serving:250 unit:12 | Pelmeni | Pelmeni (raviolis rusos de carne) | Pelmeni: egg dough dumplings filled with minced beef, pork and onion, boiled | boiled; unit = one
+syrniki | sweets | g | 0 | recipe | variant_of=pancakes | 180 | serving:180 unit:45 | Syrniki (quark pancakes) | Syrniki (tortitas de requesón) | Syrniki: quark pancakes with egg, flour and sugar, fried in oil | fried; unit = one
+beef_stroganoff | dishes | g | 0 | fdc:2341801 | unknown=iron | 300 | plate:300 | Beef stroganoff | Stroganoff de ternera | Beef stroganoff | without rice or noodles; iron unknown (US enriched flour)
+plov | dishes | g | 0 | recipe | variant_of=pilaf | 350 | plate:350 | Plov | Plov (arroz con carne y zanahoria) | Plov: rice cooked with beef, carrot, onion, garlic, oil and cumin |
+# Brazil and Portugal
+feijoada | dishes | g | 0 | recipe |  | 350 | plate:350 | Feijoada | Feijoada | Feijoada: black beans stewed with pork, salted pork belly, sausage, bacon, onion and garlic | without rice
+rice_and_beans | dishes | g | 0 | recipe |  | 350 | plate:350 | Rice and beans | Arroz con frijoles | Rice and beans: white rice with black beans cooked with onion, garlic and oil | arroz e feijão, gallo pinto, moros
+coxinha | snacks | g | 0 | recipe |  | 70 | unit:70 | Coxinha | Coxinha (croqueta brasileña de pollo) | Coxinha: wheat dough cooked in stock with butter, filled with chicken and cream cheese, breaded and fried | unit = one
+brigadeiro | sweets | g | 0 | recipe |  | 15 | unit:15 | Brigadeiro | Brigadeiro (trufa de leche condensada) | Brigadeiro: condensed milk cooked with cocoa and butter, rolled in chocolate sprinkles | unit = one
+caldo_verde | dishes | g | 0 | recipe | variant_of=soup | 350 | bowl:350 | Caldo verde | Caldo verde (sopa de col y patata) | Caldo verde: potato and kale soup with onion, olive oil and chouriço |
+bacalhau_a_bras | fish | g | 0 | recipe |  | 300 | plate:300 | Bacalhau à Brás | Bacalao a la Brás | Bacalhau à Brás: cod with straw potatoes, onion and egg in olive oil, with olives and parsley | cod, straw potatoes and egg
+moqueca | fish | g | 0 | recipe |  | 350 | plate:350 | Moqueca (fish stew with coconut) | Moqueca (guiso de pescado con coco) | Moqueca: white fish stewed with coconut milk, tomato, onion, peppers, olive oil, coriander and lime | without rice
+# Germany
+currywurst | fast_food | g | 0 | recipe |  | 170 | serving:170 | Currywurst | Currywurst | Currywurst: sliced bratwurst with curry ketchup | without chips
+german_potato_salad | dishes | g | 0 | recipe | variant_of=potato_salad | 200 | small_plate:200 | German potato salad | Ensalada de patata alemana | German potato salad: boiled potatoes in a dressing of broth, vinegar, oil, onion and mustard | with broth and vinegar, no mayonnaise
+spaetzle | grains | g | 0 | recipe |  | 250 | plate:250 | Spätzle | Spätzle (pasta alemana de huevo) | Spätzle: egg dough of flour, eggs and water, boiled | boiled, plain
+kaesespaetzle | dishes | g | 0 | recipe |  | 350 | plate:350 | Käsespätzle | Käsespätzle (spätzle con queso) | Käsespätzle: spätzle layered with grated cheese and topped with onion fried in butter | with cheese and fried onion
+flammkuchen | fast_food | g | 0 | ciqual:25550 | variant_of=pizza | 350 | unit:350 slice:90 | Flammkuchen (tarte flambée) | Flammkuchen (tarta flambeada) | Flamed tart (thin-crusted onion tart with cream and lardoons), prepacked | onion, cream and bacon
+apfelschorle | drinks | ml | 0 | recipe | density=1.02; variant_of=juice | 330 | glass:330 bottle:500 | Apple spritzer (Apfelschorle) | Zumo de manzana con gas (Apfelschorle) | Apfelschorle: apple juice and sparkling water (1 : 1) | apple juice and sparkling water 1 : 1
+# France and Italy
+boeuf_bourguignon | dishes | g | 0 | recipe | variant_of=stew | 300 | plate:300 | Boeuf bourguignon | Ternera a la borgoñona | Boeuf bourguignon: beef stewed in red wine with bacon, onion, carrot and mushrooms | beef in red wine, without potatoes
+tartiflette | dishes | g | 0 | ciqual:25137 |  | 350 | plate:350 | Tartiflette | Tartiflette | Tartiflette (cheese fondue with potatoes, reblochon cheese, bacon bits…), prepacked | potatoes, reblochon and bacon
+salade_nicoise | dishes | g | 0 | recipe | variant_of=ensalada_mixta | 350 | plate:350 | Salade niçoise | Ensalada nizarda | Salade niçoise: lettuce, tomato, egg, tuna, green beans, potato, olives and anchovies in olive oil | dressed
+amatriciana | dishes | g | 0 | recipe |  | 300 | plate:300 | Pasta amatriciana | Pasta a la amatriciana | Pasta amatriciana: pasta with tomato, pancetta, pecorino and chilli | tomato, pancetta and pecorino
+pasta_e_fagioli | dishes | g | 0 | recipe | variant_of=soup | 350 | bowl:350 | Pasta e fagioli | Pasta e fagioli (sopa de pasta y alubias) | Pasta e fagioli: soup of pasta and white beans with tomato, vegetables, olive oil and parmesan |
+# Latin America
+tamales | dishes | g | 0 | fdc:168067 | unknown=iron | 130 | unit:130 | Tamale | Tamal | Restaurant, Latino, tamale, pork | pork; iron unknown (US enriched masa)
+pupusa | fast_food | g | 0 | fdc:167662 |  | 120 | unit:120 | Pupusa (cheese) | Pupusa de queso | Restaurant, Latino, pupusas con queso (pupusas, cheese) | unit = one
+empanada_argentina | snacks | g | 0 | fdc:2344195 | unknown=iron; variant_of=empanada | 100 | unit:100 | Beef empanada (Argentine style) | Empanada de carne (argentina) | Empanada, beef | iron unknown (US enriched flour)
+choripan | fast_food | g | 0 | recipe | variant_of=baguette_sandwich | 200 | unit:200 | Choripán | Choripán | Choripán: grilled fresh pork sausage in bread with chimichurri | grilled sausage in bread with chimichurri
+chimichurri | sauces | g | 0 | recipe |  | 15 | tbsp:15 | Chimichurri | Chimichurri | Chimichurri: olive oil, parsley, garlic, vinegar, oregano and chilli |
+tres_leches | sweets | g | 0 | recipe | variant_of=sponge_cake | 120 | slice:120 | Tres leches cake | Tarta tres leches | Tres leches: sponge cake soaked in condensed, evaporated and whole milk, topped with whipped cream |
+alfajor | sweets | g | 0 | recipe |  | 40 | unit:40 | Alfajor | Alfajor de maicena | Alfajor de maicena: cornflour and butter biscuits filled with dulce de leche, rolled in coconut | cornflour biscuits with dulce de leche and coconut; unit = one

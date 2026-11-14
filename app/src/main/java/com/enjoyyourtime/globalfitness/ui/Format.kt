@@ -3,15 +3,25 @@ package com.enjoyyourtime.globalfitness.ui
 import android.content.Context
 import android.content.res.Configuration
 import android.content.res.Resources
+import android.os.Build
 import android.icu.text.DateTimePatternGenerator
+import android.icu.number.NumberFormatter
+import android.icu.number.Precision
 import android.icu.text.ListFormatter
+import android.icu.text.PluralRules
 import android.icu.text.SimpleDateFormat
 import android.view.View
 import androidx.annotation.PluralsRes
 import androidx.annotation.StringRes
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.core.text.layoutDirection
 import com.enjoyyourtime.globalfitness.R
+import com.enjoyyourtime.globalfitness.domain.BodyUnitMath
+import com.enjoyyourtime.globalfitness.domain.BodyUnits
 import com.enjoyyourtime.globalfitness.domain.Metric
+import com.enjoyyourtime.globalfitness.domain.SpokenForm
 import com.enjoyyourtime.globalfitness.domain.MetricUnit
 import java.math.BigDecimal
 import java.math.RoundingMode
@@ -67,6 +77,9 @@ object Fmt {
 
     val locale: Locale get() = language?.locale ?: Locale.getDefault()
 
+    /** The resources of the last [init], in the screen's language (null before it). */
+    val resources: Resources? get() = language?.resources
+
     /**
      * A string resource outside composition (chart drawing, formatting helpers), in the language of the
      * last [init] (the screen's).
@@ -115,24 +128,158 @@ object Fmt {
     /** Whole number with the locale's thousands separator ("10,234"). */
     fun count(v: Long): String = NumberFormat.getIntegerInstance(locale).apply { isGroupingUsed = true }.format(v)
 
+    /**
+     * Always kilograms, whatever [bodyUnits]: only for what a scale itself reports (diagnostics). Body
+     * values on screen go through [bodyWeight].
+     */
     fun kg(v: Double, decimals: Int = 2): String = string(R.string.value_kg, num(v, decimals))
 
     fun percent(v: Double, decimals: Int = 0): String = string(R.string.value_percent, num(v, decimals))
 
-    /** An already formatted number with the unit of [metric] ("72,50 kg", "+0,5 %", "32 años"). */
+    // ---- body weights and heights ----------------------------------------------------------
+    // Stored in kg and cm; shown and typed in [bodyUnits]. Screens never convert themselves.
+
+    /**
+     * The units chosen in Perfil (set by the application from the stored setting). Snapshot state:
+     * what is composed or drawn with it follows a change at once.
+     */
+    var bodyUnits: BodyUnits by mutableStateOf(BodyUnits.METRIC)
+
+    private val imperial: Boolean get() = bodyUnits == BodyUnits.IMPERIAL
+
+    /** A body mass stored in [kg], as a number in the user's unit ("72,50" / "159.8"); [decimals] as in kilograms. */
+    fun bodyWeightNumber(kg: Double, decimals: Int = 2): String =
+        num(BodyUnitMath.massAmount(kg, bodyUnits), BodyUnitMath.massDecimals(decimals, bodyUnits))
+
+    /** A body mass stored in [kg] with its unit: "72,50 kg", "159.8 lb". [decimals]: the kilograms' (pounds show at most one). */
+    fun bodyWeight(kg: Double, decimals: Int = 2): String = bodyWeightWithUnit(bodyWeightNumber(kg, decimals))
+
+    /** A change of body mass with its sign: "−0,50 kg", "+1.1 lb". */
+    fun bodyWeightChange(kg: Double, decimals: Int = 2): String =
+        bodyWeightWithUnit(signed(BodyUnitMath.massAmount(kg, bodyUnits), BodyUnitMath.massDecimals(decimals, bodyUnits)))
+
+    /** What TalkBack reads for [bodyWeight]: "159.8 pounds" (kilograms read well as "kg"). */
+    fun bodyWeightSpoken(kg: Double, decimals: Int = 2): String {
+        if (!imperial) return bodyWeight(kg, decimals)
+        val shown = BodyUnitMath.massDecimals(decimals, bodyUnits)
+        return spokenCount(R.plurals.value_lb_spoken, R.string.value_lb_spoken_decimal, BodyUnitMath.massAmount(kg, bodyUnits), shown)
+    }
+
+    /** A round body mass such as an achievement level, whole or with one decimal as shown: "3 kg", "6.6 lb". */
+    fun bodyWeightRound(kg: Double): String = bodyWeightWithUnit(bodyWeightRoundNumber(kg))
+
+    /** The number of [bodyWeightRound]: decimals chosen from the number shown, not from the kilograms. */
+    fun bodyWeightRoundNumber(kg: Double): String =
+        num(BodyUnitMath.massAmount(kg, bodyUnits), BodyUnitMath.roundAmountDecimals(kg, bodyUnits))
+
+    /** [text] as a weight field in [units] accepts it: pounds take one decimal at most ("159.85" → "159.8"). */
+    fun bodyWeightField(text: String, units: BodyUnits = bodyUnits): String =
+        if (units == BodyUnits.IMPERIAL) BodyUnitMath.limitDecimals(text, BodyUnitMath.LB_DECIMALS) else text
+
+    /** The unit alone, for a field's suffix or next to a large number ("kg", "lb"). */
+    fun bodyWeightUnit(units: BodyUnits = bodyUnits): String =
+        string(if (units == BodyUnits.IMPERIAL) R.string.unit_body_lb else R.string.unit_kg)
+
+    private fun bodyWeightWithUnit(number: String, units: BodyUnits = bodyUnits): String =
+        string(if (units == BodyUnits.IMPERIAL) R.string.value_body_lb else R.string.value_kg, number)
+
+    /** The text a weight field starts with ("72,5" / "159.8"); empty for none. */
+    fun bodyWeightInput(kg: Double?, decimals: Int = 1): String = kg?.let { BodyUnitMath.massInput(it, bodyUnits, decimals, ::num) }.orEmpty()
+
+    /** The kilograms to store for [text] typed in a weight field, or null when it is not a number. */
+    fun parseBodyWeight(text: String): Double? = BodyUnitMath.parseMass(text, bodyUnits, ::parseDecimal)
+
+    /** The bounds of [rangeKg] for an error message ("2 kg" and "300 kg", "5 lb" and "661 lb"). */
+    fun bodyWeightBounds(rangeKg: ClosedFloatingPointRange<Double>, units: BodyUnits = bodyUnits): Pair<String, String> {
+        val bounds = BodyUnitMath.massBounds(rangeKg, units)
+        return bodyWeightWithUnit(num(bounds.start, 0), units) to bodyWeightWithUnit(num(bounds.endInclusive, 0), units)
+    }
+
+    /** A height stored in [cm]: "180 cm", "179,5 cm", "5 ft 10.5 in". */
+    fun height(cm: Double, units: BodyUnits = bodyUnits): String {
+        val parts = heightNumbers(cm, units)
+        return if (parts.size == 1) string(R.string.value_cm, parts[0]) else string(R.string.value_ft_in, parts[0], parts[1])
+    }
+
+    /** The numbers of [height]: the centimetres, or the feet and the inches ("5", "10.5"). */
+    fun heightNumbers(cm: Double, units: BodyUnits = bodyUnits): List<String> {
+        if (units != BodyUnits.IMPERIAL) return listOf(num(cm, BodyUnitMath.wholeOrOneDecimal(cm)))
+        val h = BodyUnitMath.feetInches(cm)
+        return listOf(num(h.feet.toDouble(), 0), num(h.inches, BodyUnitMath.wholeOrOneDecimal(h.inches)))
+    }
+
+    /** What TalkBack reads for [height]: "5 feet 10.5 inches" (feet are always whole: plain plurals). */
+    fun heightSpoken(cm: Double): String {
+        if (!imperial) return height(cm)
+        val h = BodyUnitMath.feetInches(cm)
+        return string(
+            R.string.value_ft_in_spoken,
+            plural(R.plurals.value_ft_spoken, h.feet, num(h.feet.toDouble(), 0)),
+            spokenCount(R.plurals.value_in_spoken, R.string.value_in_spoken_decimal, h.inches, BodyUnitMath.wholeOrOneDecimal(h.inches)),
+        )
+    }
+
+    /**
+     * [amount] with a counted unit word: the plural form of the number as shown, chosen with the
+     * language's CLDR rules ([BodyUnitMath.spokenForm]); [decimalText] when no integer has that form.
+     */
+    private fun spokenCount(@PluralsRes pluralId: Int, @StringRes decimalText: Int, amount: Double, decimals: Int): String {
+        val number = num(amount, decimals)
+        val rules = PluralRules.forLocale(locale)
+        val form = BodyUnitMath.spokenForm(
+            amount,
+            decimals,
+            categoryOfShown = { v, d ->
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                    rules.select(NumberFormatter.withLocale(locale).precision(Precision.fixedFraction(d)).format(v))
+                } else {
+                    rules.select(v)
+                }
+            },
+            categoryOfInteger = { n -> rules.select(n.toDouble()) },
+        )
+        return when (form) {
+            is SpokenForm.Plural -> plural(pluralId, form.quantity, number)
+            SpokenForm.Decimal -> string(decimalText, number)
+        }
+    }
+
+    /** Whole inches as a height in feet and inches, for an error message ("2 ft 8 in"). */
+    fun feetInchesOf(inches: Int): String = height(inches * BodyUnitMath.CM_PER_INCH, BodyUnits.IMPERIAL)
+
+    // ---- metrics ---------------------------------------------------------------------------
+
+    /** A stored value of [metric] as the number shown: body masses in the user's unit, everything else as is. */
+    fun metricAmount(metric: Metric, v: Double): Double = if (metric.unit == MetricUnit.KG) BodyUnitMath.massAmount(v, bodyUnits) else v
+
+    /** The decimals [metric] is shown with in the user's unit. */
+    fun metricDecimals(metric: Metric): Int =
+        if (metric.unit == MetricUnit.KG) BodyUnitMath.massDecimals(metric.decimals, bodyUnits) else metric.decimals
+
+    /** An already formatted number with the unit of [metric] ("72,50 kg", "159.8 lb", "+0,5 %", "32 años"). */
     fun withUnit(metric: Metric, value: String, amount: Double): String = when (metric.unit) {
-        MetricUnit.KG -> string(R.string.value_kg, value)
+        MetricUnit.KG -> bodyWeightWithUnit(value)
         MetricUnit.PERCENT -> string(R.string.value_percent, value)
         MetricUnit.KCAL -> string(R.string.value_kcal, value)
         MetricUnit.YEARS -> plural(R.plurals.value_years, abs(amount).roundToInt(), value)
         MetricUnit.NONE -> value
     }
 
-    fun metric(metric: Metric, v: Double): String = withUnit(metric, num(v, metric.decimals), v)
+    /** A stored value of [metric] with its unit. */
+    fun metric(metric: Metric, v: Double): String = metricShown(metric, metricAmount(metric, v))
 
-    /** The unit alone, for axis titles ("kg", "%"), or null for unitless metrics. */
+    /** A change of [metric] (stored units) with its sign and unit. */
+    fun metricChange(metric: Metric, v: Double): String = metricChangeShown(metric, metricAmount(metric, v))
+
+    /** A value already converted by [metricAmount] (chart points), with its unit. */
+    fun metricShown(metric: Metric, amount: Double): String = withUnit(metric, num(amount, metricDecimals(metric)), amount)
+
+    /** A change already converted by [metricAmount], with its sign and unit. */
+    fun metricChangeShown(metric: Metric, amount: Double): String = withUnit(metric, signed(amount, metricDecimals(metric)), amount)
+
+    /** The unit alone, for axis titles ("kg", "lb", "%"), or null for unitless metrics. */
     fun unit(metric: Metric): String? = when (metric.unit) {
-        MetricUnit.KG -> string(R.string.unit_kg)
+        MetricUnit.KG -> bodyWeightUnit()
         MetricUnit.PERCENT -> string(R.string.unit_percent)
         MetricUnit.KCAL -> string(R.string.unit_kcal)
         MetricUnit.YEARS -> string(R.string.unit_years)

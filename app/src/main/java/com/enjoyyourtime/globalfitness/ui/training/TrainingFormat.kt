@@ -1,11 +1,11 @@
 package com.enjoyyourtime.globalfitness.ui.training
 
+import com.enjoyyourtime.globalfitness.domain.SearchFolding
 import com.enjoyyourtime.globalfitness.training.model.ExerciseKind
 import com.enjoyyourtime.globalfitness.training.model.LoadUnit
 import com.enjoyyourtime.globalfitness.training.model.WorkoutSet
 import java.math.BigDecimal
 import java.math.RoundingMode
-import java.text.Normalizer
 import java.text.NumberFormat
 import java.util.Locale
 import kotlin.math.abs
@@ -281,11 +281,11 @@ object TrainingFormat {
 
     // ---- search ----------------------------------------------------------------------------
 
-    /** Lower case without accents, so "jalon" finds "Jalón" and "PRESS" finds "press". */
-    fun normalize(text: String): String =
-        Normalizer.normalize(text, Normalizer.Form.NFD)
-            .replace(DIACRITICS, "")
-            .lowercase(Locale.ROOT)
+    /**
+     * Lower case without optional accents, as the food search reads text ([SearchFolding.plain]): "jalon"
+     * finds "Jalón", "PRESS" finds "press", "sinav" finds "Şınav", and Hindi keeps its vowel signs.
+     */
+    fun normalize(text: String): String = SearchFolding.plain(text)
 
     /** The words of a search query, normalized. */
     fun searchTokens(query: String): List<String> = normalize(query).split(SEPARATORS).filter { it.isNotEmpty() }
@@ -346,6 +346,5 @@ object TrainingFormat {
     /** Endings [stem] removes, longest first, with the letters that must remain. */
     private val ENDINGS = listOf("iendo" to 4, "ando" to 4, "ing" to 4, "ar" to 4, "er" to 4, "ir" to 4, "es" to 3, "s" to 3)
 
-    private val DIACRITICS = Regex("\\p{Mn}+")
     private val SEPARATORS = Regex("[\\s,;·/-]+")
 }

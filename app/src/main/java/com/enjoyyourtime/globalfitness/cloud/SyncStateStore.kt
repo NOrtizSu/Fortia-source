@@ -17,6 +17,14 @@ class SyncStateStore(context: Context) : TrainingBaseStore, FoodBaseStore {
 
     suspend fun saveBase(uid: String, base: SyncBase) = write(baseFile(uid), SyncStateCodec.encodeBase(base))
 
+    /** The base files for [SyncOwnership] (blocking). */
+    val baseFiles = object : SyncOwnership.BaseFiles {
+        override fun nameOf(uid: String): String = baseFile(uid).name
+
+        override fun list(): List<Pair<String, () -> String>> =
+            dir.listFiles { f -> f.isFile }.orEmpty().map { f -> f.name to { f.readText() } }
+    }
+
     /** Forgets what was synced for [uid]: measurements, training and food (the next sync reads everything). */
     suspend fun clearBase(uid: String) = withContext(Dispatchers.IO) {
         baseFile(uid).delete()

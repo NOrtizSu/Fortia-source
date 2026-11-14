@@ -1,0 +1,36 @@
+# Water (hydration): the card on Comida, the compact card on Hoy, the goal and Health Connect
+water_title = Su
+water_today_title = Bugünkü su
+water_amount_of = %1$s / %2$s ml
+water_progress_desc = İçilen %1$s ml, hedef %2$s ml
+water_left = %1$s ml kaldı
+water_reached = Hedefe ulaşıldı
+water_add_glass = Bardak, %1$s ml
+water_add_bottle = Şişe, %1$s ml
+water_add_other = Başka miktar
+water_added = %1$s ml su eklendi
+water_deleted = %1$s ml su silindi
+water_custom_title = Su ekle
+water_amount_label = Mililitre
+water_amount_error = %1$s ile %2$s ml arasında bir değer girin
+water_add = Ekle
+water_goal_title = Günlük su hedefi
+water_goal_text = Her gün ne kadar su içmek istediğiniz. Yiyecek olarak kaydettiğiniz içecekler burada sayılmaz.
+water_goal_edit = Su hedefini değiştir
+water_drinks_show{one} = %1$d içeceği göster
+water_drinks_show{other} = %1$d içeceği göster
+water_drinks_hide = İçecekleri gizle
+water_drink_delete = Saat %2$s içeceğini sil: %1$s ml
+water_empty_day = Bu gün için su kaydı yok.
+hc_type_hydration = Hidrasyon
+hc_water_export_title = Suyu Health Connect'e kaydet
+hc_water_export_text = Kaydettiğiniz her içecek hidrasyon olarak kaydedilir. Silerseniz Health Connect'te de güncellenir. Fortia diğer uygulamalardaki hidrasyon verilerini asla okumaz.
+hc_water_export_missing_permission = Suyunuzu Health Connect'e kaydetmek için Fortia'nın oraya hidrasyon verisi yazmasına izin verin.
+hc_water_export_denied = İzin penceresi açılmazsa Health Connect'te Fortia için “Hidrasyon” iznini verin.
+hc_water_export_off = Yeni içecekler kaydedilmez. Health Connect'te zaten bulunanlar orada kalır.
+hc_water_export_count_none = Health Connect'te henüz içecek yok.
+hc_water_export_count{one} = Health Connect'te %1$d içecek var.
+hc_water_export_count{other} = Health Connect'te %1$d içecek var.
+
+# The account deletion dialog: everything the cloud copy holds now, the food log and the water included
+account_delete_text_all = Bulut kopyanız (profil, ayarlar, ölçümler, tartılar, antrenmanlar, programlar, makineler ve fotoğrafları, kaydettiğiniz yiyecekler, kendi yiyecekleriniz ve kayıtlı öğünleriniz ile suyunuz) ve Fortia hesabınız kalıcı olarak silinecek. Bu telefondaki veriler silinmez.\n\nGüvenlik için Google sizden hesabı seçmenizi ve onaylamanızı isteyecek.

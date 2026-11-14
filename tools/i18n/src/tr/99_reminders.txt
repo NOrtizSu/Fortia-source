@@ -1,0 +1,27 @@
+# Reminders: optional notices to weigh in, log breakfast, lunch and dinner, and train. Profile → Reminders
+reminders_title = Hatırlatıcılar
+reminders_off = Kapalı
+reminders_intro = Seçtiğiniz saatte isteğe bağlı bildirimler. O gün zaten yaptıysanız hatırlatıcı görünmez.
+reminders_weight = Tartılma
+reminders_meals = Öğünler
+reminders_workout = Antrenman
+reminders_weight_switch = Tartılmamı hatırlat
+reminders_weight_text = Tartıdan gelen veya elle eklenen bir kilo kaydı olan günlerde görünmez.
+reminders_meals_text = Her gün kendi saatinde; o öğüne zaten yiyecek kaydedilmişse görünmez.
+reminders_workout_switch = Antrenmanı hatırlat
+reminders_workout_text = Antrenmana başladığınız veya antrenmanı bitirdiğiniz günlerde görünmez.
+reminders_meal_other_window = Bu saatte Fortia yiyecekleri genellikle “%1$s” öğününe kaydeder. Bu hatırlatıcıya dokunursanız yine de “%2$s” öğününe eklenir.
+reminders_days_none = Gün seçilmedi: bir gün seçene kadar bu hatırlatıcı kapalı.
+reminders_delay_note = Pil tasarrufu için tam zamanı Android belirler: hatırlatıcı saatinden birkaç dakika sonra gelebilir; pil tasarrufu açıkken veya Fortia'yı nadiren açıyorsanız daha da geç gelebilir.
+reminders_blocked = Fortia bildirimleri kapalı olduğu için hatırlatıcılarınız görünemez.
+reminders_channel_blocked = Fortia'nın “Hatırlatıcılar” bildirimleri Android ayarlarında kapalı olduğu için hatırlatıcılarınız görünemez.
+reminders_channel = Hatırlatıcılar
+reminders_channel_text = Tartılma, öğün kaydetme ve antrenman hatırlatıcılarınız.
+reminder_weight_title = Tartılma zamanı
+reminder_weight_text = Tartıya çıkın veya kilonuzu ekleyin.
+reminder_breakfast_title = Kahvaltınızı kaydedin
+reminder_lunch_title = Öğle yemeğinizi kaydedin
+reminder_dinner_title = Akşam yemeğinizi kaydedin
+reminder_meal_text = Gününüzün eksiksiz olması için ne yediğinizi ekleyin.
+reminder_workout_title = Antrenman zamanı
+reminder_workout_text = Antrenmanınız Fortia'da sizi bekliyor.

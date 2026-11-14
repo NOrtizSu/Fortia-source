@@ -1,0 +1,14 @@
+# Correções após a auditoria de novembro de 2026 (telas de treino)
+rest_over_channel = Fim do descanso
+rest_over_channel_text = Vibra e toca um som quando o descanso entre séries termina e o Fortia não está na tela.
+rest_over_title = Descanso terminado
+rest_over_text = Hora da sua próxima série.
+rest_over_setting = Avisar no fim do descanso
+rest_over_setting_text = Com o celular bloqueado ou o Fortia em segundo plano, uma notificação vibra e toca um som quando o descanso termina. O som pode ser alterado nas configurações de notificações do Android.
+training_month_workouts{one} = %1$s · %2$s treino
+training_month_workouts{many} = %1$s · %2$s treinos
+training_month_workouts{other} = %1$s · %2$s treinos
+workout_rest_paused_value = Descanso em pausa · %1$s
+workout_running_sets{one} = Treino em andamento · %1$s série
+workout_running_sets{many} = Treino em andamento · %1$s séries
+workout_running_sets{other} = Treino em andamento · %1$s séries

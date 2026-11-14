@@ -1,0 +1,15 @@
+# Data-safety fixes (November 2026): account, cloud copy and CSV import
+msg_csv_too_large = File ini terlalu besar untuk diimpor (lebih dari %1$d MB). Pilih file CSV yang lebih kecil.
+conflict_new_account_title = Akun ini tidak memiliki data dari ponsel ini
+conflict_new_account_text = Data ponsel ini dicadangkan ke akun lain. Tidak ada yang disalin ke akun ini sampai Anda memilih.
+conflict_upload_here = Salin data ponsel ini ke akun ini
+conflict_upload_here_confirm = Data ponsel ini akan disalin ke akun ini. Apa yang sudah Anda catat di akun ini (latihan, catatan makan, dan lainnya) tetap disimpan dan juga akan muncul di ponsel ini; hanya pengukuran dan timbangan yang tersisa di akun ini yang diganti dengan milik ponsel ini. Tidak ada yang dihapus di ponsel ini maupun di akun tempat data ponsel ini sebelumnya dicadangkan.
+conflict_sign_out_keep = Logout dan biarkan data tetap di ponsel ini
+conflict_different_text_logs = Ponsel ini dan cadangan cloud Anda berisi data yang berbeda (pengukuran, latihan, atau catatan makan dari ponsel lain atau profil lain). Agar data orang yang berbeda tidak tercampur, data tidak digabungkan secara otomatis: pilih data mana yang akan disimpan.
+conflict_restore_cloud_confirm_all = Data di ponsel ini akan diganti dengan data dari cloud. Semua yang hanya ada di ponsel ini akan dihapus: pengukuran, timbangan, latihan, rutinitas, mesin beserta catatan dan fotonya, catatan makan, makanan Anda sendiri, dan semua hal lain yang Anda catat.
+conflict_replace_cloud_confirm_all = Cadangan cloud Anda akan diganti dengan data ponsel ini. Semua yang hanya ada di cloud akan dihapus: pengukuran, timbangan, latihan, rutinitas, mesin beserta catatan dan fotonya, catatan makan, makanan Anda sendiri, dan semua hal lain yang Anda catat.
+conflict_account_data_title = Akun ini sudah memiliki data
+conflict_account_data_text = Latihan dan catatan makan dari ponsel ini dicadangkan ke akun lain. Data tersebut tidak ditambahkan ke akun ini sampai Anda memilih.
+conflict_adopt_add = Gunakan data akun ini dan tambahkan catatan ponsel ini
+conflict_adopt_add_confirm = Profil, setelan, dan timbangan akun ini menggantikan milik ponsel ini. Semua yang Anda catat di ponsel ini (latihan, catatan makan, dan lainnya) tetap disimpan dan ditambahkan ke akun ini; jika keduanya memiliki item yang sama, seperti catatan pada mesin bawaan katalog, versi akun yang dipertahankan.
+foodlog_food_options_for = Edit atau hapus %1$s

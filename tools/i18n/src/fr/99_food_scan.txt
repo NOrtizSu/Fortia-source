@@ -1,0 +1,24 @@
+# Live barcode scanner (Comida → + → Barcode) and the camera permission before any photo
+foodlog_add_barcode_scan_text = Pointez l'appareil photo vers le code-barres de l'emballage
+foodlog_scan_title = Scanner le code-barres
+foodlog_scan_starting = Ouverture de l'appareil photo…
+foodlog_scan_point = Pointez l'appareil photo vers le code-barres
+foodlog_scan_point_text = Gardez les barres dans le cadre. Elles sont lues sur votre téléphone : les images de l'appareil photo ne sont ni enregistrées ni envoyées.
+foodlog_scan_read = Code-barres lu : %1$s
+foodlog_scan_camera_view = Vue de l'appareil photo avec un cadre pour le code-barres
+foodlog_scan_torch = Lampe torche
+foodlog_scan_failed = Impossible d'ouvrir l'appareil photo
+foodlog_scan_failed_text = Une autre application l'utilise peut-être. Réessayez, ou prenez plutôt le code-barres en photo.
+foodlog_scan_permission = Autorisez l'appareil photo pour scanner
+foodlog_scan_permission_text = Fortia utilise l'appareil photo uniquement pour lire le code-barres, sur votre téléphone. Les images ne sont ni enregistrées ni envoyées.
+foodlog_scan_allow = Autoriser l'appareil photo
+foodlog_scan_blocked = L'accès à l'appareil photo est désactivé
+foodlog_scan_blocked_text = Activez l'appareil photo pour Fortia dans les paramètres du système, ou choisissez une photo du code-barres dans la galerie.
+foodlog_scan_denied_text = Sans l'appareil photo, impossible de scanner le code-barres. Autorisez-le, choisissez une photo du code-barres dans la galerie ou saisissez le numéro.
+foodlog_scan_settings = Ouvrir les paramètres
+foodlog_scan_photo = Prendre plutôt une photo
+foodlog_scan_type = Saisir le numéro
+photo_camera_refused = Impossible de prendre la photo sans accès à l'appareil photo. Vous pouvez en choisir une dans la galerie.
+photo_camera_blocked = L'accès à l'appareil photo est désactivé pour Fortia. Activez-le dans les paramètres du système pour prendre des photos.
+photo_camera_gallery = Galerie
+photo_camera_settings = Paramètres

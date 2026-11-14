@@ -1,0 +1,23 @@
+# Body weight in pounds and height in feet and inches: only what is shown and typed changes, values are stored in kg and cm
+unit_body_lb = lb
+value_body_lb = %1$s lb
+unit_ft = ft
+unit_in = in
+value_ft_in = %1$s ft %2$s in
+value_ft_in_spoken = %1$s %2$s
+value_lb_spoken{other} = %1$s pon
+value_lb_spoken_decimal = %1$s pon
+value_ft_spoken{other} = %1$s kaki
+value_in_spoken{other} = %1$s inci
+value_in_spoken_decimal = %1$s inci
+msg_body_units_changed = Satuan diubah
+body_units_title = Satuan
+body_units_metric = kg, cm
+body_units_imperial = lb, ft, in
+body_units_metric_spoken = Kilogram dan sentimeter
+body_units_imperial_spoken = Pon, kaki, dan inci
+body_units_text = Hanya cara berat badan dan tinggi badan ditampilkan yang berubah; Anda bisa menggantinya kapan saja.
+profile_height_feet = Tinggi badan (kaki)
+profile_height_inches = Inci
+profile_height_error_range = Antara %1$s dan %2$s
+profile_target_weight_error_range = Antara %1$s dan %2$s, atau biarkan kosong

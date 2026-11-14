@@ -50,6 +50,7 @@ import com.enjoyyourtime.globalfitness.training.player.MediaAccessListener
 import com.enjoyyourtime.globalfitness.ui.Fmt
 import com.enjoyyourtime.globalfitness.ui.components.LocalAppSnackbar
 import com.enjoyyourtime.globalfitness.ui.components.SectionTitle
+import com.enjoyyourtime.globalfitness.ui.components.pageContentWidth
 import com.enjoyyourtime.globalfitness.ui.training.music.PlayerAccessDialog
 import com.enjoyyourtime.globalfitness.ui.training.music.musicViewModel
 import com.enjoyyourtime.globalfitness.ui.training.music.playerViewModel
@@ -60,7 +61,7 @@ import kotlinx.coroutines.launch
 private val REST_CHOICES = listOf(0, 30, 60, 90, 120, 180)
 
 /**
- * Load unit, rest timer, the workout's notification (and whether Android allows it), the day's music
+ * Load unit, rest timer (and whether its end is announced in the background), the workout's notification (and whether Android allows it), the day's music
  * suggestions (and whether their covers come from Spotify), the music controls (and the
  * notification access that shows the song) and where saving workouts to Health Connect is
  * configured.
@@ -70,6 +71,7 @@ fun TrainingSettingsScreen(onBack: () -> Unit) {
     val vm = trainingViewModel()
     val unit by vm.loadUnit.collectAsStateWithLifecycle()
     val rest by vm.restSeconds.collectAsStateWithLifecycle()
+    val restOverAlert by vm.restOverAlert.collectAsStateWithLifecycle()
     val musicVm = musicViewModel()
     val music by musicVm.enabled.collectAsStateWithLifecycle()
     val covers by musicVm.spotifyCovers.collectAsStateWithLifecycle()
@@ -94,6 +96,7 @@ fun TrainingSettingsScreen(onBack: () -> Unit) {
             Modifier
                 .subPageContent(padding)
                 .verticalScroll(rememberScrollState())
+                .pageContentWidth()
                 .padding(horizontal = 16.dp, vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
@@ -116,6 +119,19 @@ fun TrainingSettingsScreen(onBack: () -> Unit) {
                     FilterChip(selected = s == rest, onClick = { vm.setRestSeconds(s) }, label = { Text(restLabel(s)) })
                 }
             }
+            // Unavailable with the rest timer off: there is no rest to end.
+            SwitchRow(
+                stringResource(R.string.rest_over_setting),
+                checked = restOverAlert,
+                enabled = rest > 0,
+                onChange = vm::setRestOverAlert,
+                modifier = Modifier.padding(top = 8.dp),
+            )
+            Text(
+                stringResource(R.string.rest_over_setting_text),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = if (rest > 0) 1f else DISABLED_ALPHA),
+            )
             SectionTitle(stringResource(R.string.workout_notification_title), Modifier.padding(top = 8.dp))
             WorkoutNotificationSetting(vm)
             SectionTitle(stringResource(R.string.music_title), Modifier.padding(top = 8.dp))

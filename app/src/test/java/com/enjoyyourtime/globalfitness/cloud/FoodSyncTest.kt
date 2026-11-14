@@ -46,7 +46,12 @@ class FoodSyncTest {
         var confirm = true
 
         override suspend fun fetchFood(uid: String, since: FoodCursors): FoodCloudSnapshot =
-            FoodCloudSnapshot(read(FoodKind.ENTRY, since.entries, FoodCodec::entryFromMap), read(FoodKind.CUSTOM_FOOD, since.customFoods, FoodCodec::customFoodFromMap))
+            FoodCloudSnapshot(
+                read(FoodKind.ENTRY, since.entries, FoodCodec::entryFromMap),
+                read(FoodKind.CUSTOM_FOOD, since.customFoods, FoodCodec::customFoodFromMap),
+                read(FoodKind.WATER, since.water, FoodCodec::waterFromMap),
+                read(FoodKind.SAVED_MEAL, since.savedMeals, FoodCodec::savedMealFromMap),
+            )
 
         private fun <T> read(kind: FoodKind, since: Long?, decode: (String, Map<String, Any?>, Long?) -> Decoded<T>?): RemoteDocs<T> {
             val raw = docs[kind].orEmpty()
@@ -64,6 +69,8 @@ class FoodSyncTest {
                 when (w) {
                     is FoodWrite.PutEntry -> collection[id] = ((collection[id]?.first.orEmpty() + FoodCodec.entryToMap(w.entry)) - FirestoreCodec.F_DELETED_AT) to serverTime
                     is FoodWrite.PutCustomFood -> collection[id] = ((collection[id]?.first.orEmpty() + FoodCodec.customFoodToMap(w.food)) - FirestoreCodec.F_DELETED_AT) to serverTime
+                    is FoodWrite.PutWater -> collection[id] = ((collection[id]?.first.orEmpty() + FoodCodec.waterToMap(w.water)) - FirestoreCodec.F_DELETED_AT) to serverTime
+                    is FoodWrite.PutSavedMeal -> collection[id] = ((collection[id]?.first.orEmpty() + FoodCodec.savedMealToMap(w.meal)) - FirestoreCodec.F_DELETED_AT) to serverTime
                     is FoodWrite.Delete -> collection[id] = FoodCodec.tombstoneToMap(w.deletedAt) to serverTime
                 }
             }
@@ -94,13 +101,11 @@ class FoodSyncTest {
 
     private class Phone(val store: FakeFoodStore, val repo: FoodRepository, val sync: FoodSync, val deletedPhotos: MutableList<String>, val bases: FakeBases)
 
-    private fun TestScope.phone(cloud: FakeCloud): Phone {
+    private fun TestScope.phone(cloud: FakeCloud, store: FakeFoodStore = FakeFoodStore(), bases: FakeBases = FakeBases()): Phone {
         val dispatcher = StandardTestDispatcher(testScheduler)
         val scope = CoroutineScope(SupervisorJob() + dispatcher).also { scopes += it }
-        val store = FakeFoodStore()
         val repo = FoodRepository(store, scope, io = dispatcher, clock = { now }, newId = { "id${ids++}" })
         val deleted = mutableListOf<String>()
-        val bases = FakeBases()
         val sync = FoodSync(repo, { deleted += it }, cloud, bases, clock = { now }, io = dispatcher, compute = dispatcher)
         return Phone(store, repo, sync, deleted, bases)
     }
@@ -494,5 +499,205 @@ class FoodSyncTest {
         assertTrue(updated.readOnly.isEmpty())
         assertEquals(FoodCodec.FOOD_SCHEMA_VERSION, updated.schema)
         assertEquals("a base of this version stays as it is", base, base.forReader())
+    }
+
+    // ---- water -----------------------------------------------------------------------------------------
+
+    @Test
+    fun aNewPhoneRestoresTheDrinksOfWater() = runTest {
+        val cloud = FakeCloud()
+        val a = phone(cloud)
+        advanceUntilIdle()
+        val glass = a.repo.addWater(250, at = 1_700_000_000_000L, zoneOffsetSeconds = 3600)
+        val bottle = a.repo.addWater(500, at = 1_700_000_600_000L, zoneOffsetSeconds = 3600)
+        assertFalse(a.syncNow())
+        assertEquals(setOf(glass.id, bottle.id), cloud.live(FoodKind.WATER).keys)
+        assertTrue("water is its own collection", cloud.live(FoodKind.ENTRY).isEmpty())
+
+        now += 86_400_000
+        val b = phone(cloud)
+        advanceUntilIdle()
+        assertFalse(b.syncNow())
+        assertEquals(listOf(glass, bottle), b.repo.water.value)
+        // Nothing more to do on either phone.
+        val writesBefore = cloud.serverTime
+        assertFalse(a.syncNow())
+        assertFalse(b.syncNow())
+        assertEquals(writesBefore, cloud.serverTime)
+    }
+
+    @Test
+    fun twoPhonesMergeTheirDrinksWithoutDuplicatesAndDeletionsTravel() = runTest {
+        val cloud = FakeCloud()
+        val a = phone(cloud)
+        val b = phone(cloud)
+        advanceUntilIdle()
+        val onA = a.repo.addWater(250, 1_000, 0)
+        val onB = b.repo.addWater(500, 2_000, 0)
+        a.syncNow()
+        b.syncNow()
+        a.syncNow()
+        assertEquals(listOf(onA, onB), a.repo.water.value)
+        assertEquals(listOf(onA, onB), b.repo.water.value)
+        // Synced again and again: still one copy of each.
+        b.syncNow()
+        a.syncNow()
+        assertEquals(2, a.repo.water.value.size)
+        assertEquals(2, cloud.live(FoodKind.WATER).size)
+
+        // Deleted on B (the "Undo" of an add): gone on A too, the tombstone dropped once confirmed.
+        now += 60_000
+        b.repo.deleteWater(onA.id)
+        b.syncNow()
+        assertEquals(setOf(onA.id), cloud.dead(FoodKind.WATER))
+        assertTrue(b.store.tombstones.isEmpty())
+        a.syncNow()
+        assertEquals(listOf(onB), a.repo.water.value)
+
+        // Deleted then restored on A before syncing ("Undo" of a delete): it stays everywhere.
+        now += 60_000
+        val gone = a.repo.deleteWater(onB.id)!!
+        a.repo.restoreWater(gone)
+        a.syncNow()
+        b.syncNow()
+        assertEquals(listOf(onB.id), b.repo.water.value.map { it.id })
+
+        // Deleted and synced, then restored within the same millisecond: the restored drink wins over its uploaded tombstone.
+        val again = a.repo.deleteWater(onB.id)!!
+        a.syncNow()
+        assertEquals(setOf(onA.id, onB.id), cloud.dead(FoodKind.WATER))
+        a.repo.restoreWater(again)
+        a.syncNow()
+        b.syncNow()
+        assertEquals(listOf(onB.id), a.repo.water.value.map { it.id })
+        assertEquals(listOf(onB.id), b.repo.water.value.map { it.id })
+    }
+
+    // ---- saved meals -------------------------------------------------------------------------------------
+
+    private val breakfast = listOf(
+        com.enjoyyourtime.globalfitness.food.model.SavedMealItem(
+            "tostada", null, "Tostada", 60.0, FoodUnit.G, PortionKey.SLICE, 2.0, Nutrients(kcal = 160.0),
+            adjustments = listOf(IngredientAdjustment("olive_oil", 5.0, 10.0, 2.0)), valuesEdited = true,
+        ),
+        com.enjoyyourtime.globalfitness.food.model.SavedMealItem(null, "c9", "Café con leche", 200.0, FoodUnit.ML, null, null, Nutrients(kcal = 70.0)),
+    )
+
+    @Test
+    fun savedMealsTravelBetweenPhonesInTheirOwnCollection() = runTest {
+        val cloud = FakeCloud()
+        val a = phone(cloud)
+        advanceUntilIdle()
+        val m = a.repo.addSavedMeal("Desayuno", breakfast)
+        assertFalse(a.syncNow())
+        assertEquals(setOf(m.id), cloud.live(FoodKind.SAVED_MEAL).keys)
+        assertTrue("a collection of its own", cloud.live(FoodKind.ENTRY).isEmpty() && cloud.live(FoodKind.CUSTOM_FOOD).isEmpty())
+
+        val b = phone(cloud)
+        advanceUntilIdle()
+        assertFalse(b.syncNow())
+        assertEquals(listOf(m), b.repo.savedMeals.value)
+        val writesBefore = cloud.serverTime
+        assertFalse(a.syncNow())
+        assertFalse(b.syncNow())
+        assertEquals("no loops", writesBefore, cloud.serverTime)
+
+        // Renamed and a food removed on B: A gets it.
+        now += 60_000
+        b.repo.updateSavedMeal(m.id) { it.copy(name = "Desayuno corto", items = it.items.take(1)) }
+        b.syncNow()
+        a.syncNow()
+        assertEquals("Desayuno corto", a.repo.savedMeal(m.id)!!.name)
+        assertEquals(breakfast.take(1), a.repo.savedMeal(m.id)!!.items)
+    }
+
+    @Test
+    fun aDeletionAndAnEditOfTheSameSavedMealOnTwoPhones() = runTest {
+        val cloud = FakeCloud()
+        val a = phone(cloud)
+        val b = phone(cloud)
+        advanceUntilIdle()
+        val m = a.repo.addSavedMeal("Cena", breakfast)
+        a.syncNow()
+        b.syncNow()
+
+        // Deleted on A, then edited later on B: the later edit wins on both phones.
+        now += 1_000
+        a.repo.deleteSavedMeal(m.id)
+        now += 1_000
+        b.repo.updateSavedMeal(m.id) { it.copy(name = "Cena del lunes") }
+        a.syncNow()
+        b.syncNow()
+        a.syncNow()
+        assertEquals("Cena del lunes", a.repo.savedMeal(m.id)?.name)
+        assertEquals("Cena del lunes", b.repo.savedMeal(m.id)?.name)
+
+        // Edited on B, then deleted later on A: the later deletion wins on both phones.
+        now += 1_000
+        b.repo.updateSavedMeal(m.id) { it.copy(name = "Cena de siempre") }
+        now += 1_000
+        a.repo.deleteSavedMeal(m.id)
+        b.syncNow()
+        a.syncNow()
+        b.syncNow()
+        assertNull(a.repo.savedMeal(m.id))
+        assertNull(b.repo.savedMeal(m.id))
+        assertEquals(setOf(m.id), cloud.dead(FoodKind.SAVED_MEAL))
+        assertTrue("confirmed tombstones are forgotten", a.store.tombstones.isEmpty())
+    }
+
+    @Test
+    fun aSavedMealRowThisVersionCannotReadIsNeverUploadedNorReplaced() = runTest {
+        val cloud = FakeCloud()
+        val a = phone(cloud)
+        advanceUntilIdle()
+        val m = a.repo.addSavedMeal("Desayuno", breakfast)
+        a.syncNow()
+        val doc = cloud.live(FoodKind.SAVED_MEAL).getValue(m.id)
+        // The same food.db opened again, its row now in a format this version cannot read (written by a newer one).
+        a.store.savedMeals.remove(m.id)
+        a.store.unreadableSavedMeals += m.id
+        val again = phone(cloud, a.store, a.bases)
+        advanceUntilIdle()
+        assertTrue("not shown nor editable", again.repo.savedMeals.value.isEmpty())
+        val writesBefore = cloud.serverTime
+        assertFalse(again.syncNow())
+        assertFalse(again.syncNow())
+        assertEquals("nothing uploaded", writesBefore, cloud.serverTime)
+        assertEquals("the good cloud copy is intact", doc, cloud.live(FoodKind.SAVED_MEAL).getValue(m.id))
+        assertEquals("the row is left as it is", setOf(m.id), a.store.unreadableSavedMeals)
+        assertFalse("never replaced by the cloud copy", m.id in a.store.savedMeals)
+        // The other phone still has it.
+        val b = phone(cloud)
+        advanceUntilIdle()
+        b.syncNow()
+        assertEquals(listOf(m), b.repo.savedMeals.value)
+    }
+
+    @Test
+    fun aSavedMealOfANewerVersionIsNeverOverwritten() = runTest {
+        val cloud = FakeCloud()
+        val a = phone(cloud)
+        advanceUntilIdle()
+        val m = a.repo.addSavedMeal("Comida", breakfast)
+        a.syncNow()
+        // A later version rewrote it with something this one cannot keep.
+        cloud.putRaw(FoodKind.SAVED_MEAL, m.id, FoodCodec.savedMealToMap(m.copy(name = "Nueva", updatedAt = m.updatedAt + 5)) + ("schemaVersion" to 99) + ("future" to true))
+        a.syncNow()
+        assertEquals("Nueva", a.repo.savedMeal(m.id)!!.name)
+        now += 60_000
+        a.repo.updateSavedMeal(m.id) { it.copy(name = "Local") }
+        a.syncNow()
+        assertEquals("read-only: still the newer version's", true, cloud.live(FoodKind.SAVED_MEAL).getValue(m.id)["future"])
+    }
+
+    @Test
+    fun aBaseOfTheLastVersionReadsTheWaterCollectionWhole() {
+        // Saved by 1.9.1: no water cursor, so the first sync of this version reads every drink.
+        val old = FoodBase(datasetKey = "ds", cursors = mapOf(FoodKind.ENTRY to 10L, FoodKind.CUSTOM_FOOD to 11L))
+        assertNull(old.cursorsOrFull(trusted = true).water)
+        val withWater = old.copy(cursors = old.cursors + (FoodKind.WATER to 12L))
+        assertEquals(withWater, FoodBaseCodec.decode(FoodBaseCodec.encode(withWater)))
+        assertEquals(12L, withWater.cursorsOrFull(trusted = true).water)
     }
 }

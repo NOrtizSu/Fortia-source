@@ -722,7 +722,7 @@ private fun SourcesCard(d: HealthDashboard) {
                 BodyText(
                     stringResource(
                         R.string.health_external_weight,
-                        Fmt.kg(w.value, 1),
+                        Fmt.bodyWeight(w.value, 1),
                         d.externalWeightSource ?: stringResource(R.string.health_source_unknown),
                         Fmt.dayMonth(w.time),
                     ),
@@ -775,6 +775,8 @@ fun HealthExportCard(state: HealthUiState, onToggle: (Boolean) -> Unit, onExport
             WorkoutExportRow()
             HorizontalDivider(Modifier.padding(vertical = 8.dp), color = MaterialTheme.colorScheme.surfaceContainerHighest)
             FoodExportRow()
+            HorizontalDivider(Modifier.padding(vertical = 8.dp), color = MaterialTheme.colorScheme.surfaceContainerHighest)
+            WaterExportRow()
         }
     }
 }

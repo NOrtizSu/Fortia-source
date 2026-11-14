@@ -1,0 +1,35 @@
+# Water (hydration): the card on Comida (follows the day shown), the compact card on Hoy, the goal and Health Connect
+water_title = 水
+water_today_title = 今日の水
+# Drunk / goal, both in millilitres ("750 / 2,000 ml")
+water_amount_of = %1$s / %2$s ml
+# What TalkBack says about the progress bar
+water_progress_desc = %2$s ml 中 %1$s ml
+water_left = あと %1$s ml
+water_reached = 目標達成
+water_add_glass = コップ %1$s ml
+water_add_bottle = ボトル %1$s ml
+water_add_other = その他の量
+water_added = 水 %1$s ml を追加しました
+water_deleted = 水 %1$s ml を削除しました
+water_custom_title = 水を追加
+water_amount_label = ミリリットル
+water_amount_error = %1$s～%2$s ml の範囲で入力してください
+water_add = 追加
+water_goal_title = 1 日の水分目標
+water_goal_text = 1 日に飲みたい水の量です。食事として記録した飲み物はここには含まれません。
+water_goal_edit = 水分目標を変更
+water_drinks_show{other} = 飲んだ記録 %1$d 件を表示
+water_drinks_hide = 飲んだ記録を非表示
+water_drink_delete = %2$s に飲んだ %1$s ml を削除
+water_empty_day = この日の水の記録はありません。
+hc_type_hydration = 水分補給
+hc_water_export_title = 水を Health Connect に保存
+hc_water_export_text = 記録した各飲み物は、水分補給として保存されます。削除すると、Health Connect も更新されます。Fortia が他のアプリから水分補給を読み取ることはありません。
+hc_water_export_missing_permission = 水を Health Connect に保存するには、Fortia に Health Connect への水分補給の書き込みを許可してください。
+hc_water_export_denied = 権限の画面が開かない場合は、Health Connect で Fortia に「水分補給」を許可してください。
+hc_water_export_off = 新しい飲み物は保存されません。Health Connect にすでにある記録はそのまま残ります。
+hc_water_export_count_none = Health Connect にはまだ飲み物の記録がありません。
+hc_water_export_count{other} = Health Connect に %1$d 件の飲み物の記録があります。
+# The account deletion dialog: everything the cloud copy holds now, the food log and the water included
+account_delete_text_all = クラウドバックアップ（プロフィール、設定、測定データ、体重計、ワークアウト、ルーティン、マシンとその写真、記録した食品、マイ食品と保存した食事、水の記録）と Fortia アカウントは完全に削除されます。このスマートフォンのデータは削除されません。\n\nセキュリティのため、Google からアカウントの選択と確認を求められます。

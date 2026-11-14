@@ -43,6 +43,21 @@ class DatasetIdentityTest {
     }
 
     @Test
+    fun theAccountOfTheLastSyncSurvivesEveryTransition() {
+        val synced = DatasetIdentity("existing", "profile:1:1", null, syncedUid = "uid-a")
+        // Another owner: a new dataset, but the workouts and meals on the phone still came from uid-a.
+        val replaced = DatasetIdentity.observe(synced, "profile:7:7", 500, newId)
+        assertEquals(DatasetIdentity("ds-1", "profile:7:7", null, syncedUid = "uid-a"), replaced)
+        // So signing into another account still asks (see DatasetGate.accountSwitched).
+        assertEquals(true, DatasetGate.accountSwitched(replaced.syncedUid, "uid-b", anotherAccountHoldsIt = false))
+        // Profile deleted, a profile created later, the cloud adopted: still recorded.
+        val deleted = DatasetIdentity.observe(synced, null, 600, newId)
+        assertEquals("uid-a", deleted.syncedUid)
+        assertEquals("uid-a", DatasetIdentity.observe(deleted, "profile:2:700", 800, newId).syncedUid)
+        assertEquals("uid-a", synced.adopt("ds-cloud").syncedUid)
+    }
+
+    @Test
     fun adoptingTheCloudDatasetClearsTheJournal() {
         val adopted = DatasetIdentity("ds-1", "profile:1:1", 500).adopt("ds-cloud")
         assertEquals("ds-cloud", adopted.datasetId)

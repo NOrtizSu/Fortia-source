@@ -31,6 +31,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
@@ -70,12 +73,12 @@ fun FoodBarcodeScreen(onOpen: (String) -> Unit, onBack: () -> Unit) {
                 null, BarcodeState.Reading -> Working(stringResource(R.string.foodlog_barcode_reading))
                 is BarcodeState.LookingUp -> Working(stringResource(R.string.foodlog_barcode_looking_up, s.code))
                 BarcodeState.NotRead -> {
-                    Text(stringResource(R.string.foodlog_barcode_not_read), style = MaterialTheme.typography.titleMedium)
+                    Text(stringResource(R.string.foodlog_barcode_not_read), style = MaterialTheme.typography.titleMedium, modifier = announced)
                     FoodSupporting(stringResource(R.string.foodlog_barcode_not_read_text))
                     TypeCode(onSubmit = vm::onBarcodeTyped)
                 }
                 is BarcodeState.NotFound -> {
-                    Text(stringResource(R.string.foodlog_barcode_not_found), style = MaterialTheme.typography.titleMedium)
+                    Text(stringResource(R.string.foodlog_barcode_not_found), style = MaterialTheme.typography.titleMedium, modifier = announced)
                     FoodSupporting(stringResource(R.string.foodlog_barcode_not_found_text, s.code))
                     Button(
                         onClick = {
@@ -86,7 +89,7 @@ fun FoodBarcodeScreen(onOpen: (String) -> Unit, onBack: () -> Unit) {
                     ) { Text(stringResource(R.string.foodlog_add_manual)) }
                 }
                 is BarcodeState.Offline -> {
-                    Text(stringResource(R.string.foodlog_barcode_offline), style = MaterialTheme.typography.titleMedium)
+                    Text(stringResource(R.string.foodlog_barcode_offline), style = MaterialTheme.typography.titleMedium, modifier = announced)
                     FoodSupporting(stringResource(R.string.foodlog_barcode_offline_text, s.code))
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         Button(onClick = vm::retryBarcode, modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(R.string.action_retry)) }
@@ -100,7 +103,7 @@ fun FoodBarcodeScreen(onOpen: (String) -> Unit, onBack: () -> Unit) {
                     }
                 }
                 is BarcodeState.Failed -> {
-                    Text(stringResource(R.string.foodlog_barcode_failed), style = MaterialTheme.typography.titleMedium)
+                    Text(stringResource(R.string.foodlog_barcode_failed), style = MaterialTheme.typography.titleMedium, modifier = announced)
                     Button(onClick = vm::retryBarcode, modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(R.string.action_retry)) }
                 }
                 is BarcodeState.Found -> {
@@ -117,7 +120,7 @@ fun FoodBarcodeScreen(onOpen: (String) -> Unit, onBack: () -> Unit) {
                                     Spacer(Modifier.width(12.dp))
                                 }
                                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                                    Text(item.name, style = MaterialTheme.typography.titleLarge)
+                                    Text(item.name, style = MaterialTheme.typography.titleLarge, modifier = announced)
                                     item.brand?.let { FoodSupporting(it) }
                                     FoodSupporting(stringResource(R.string.foodlog_barcode_code, s.code))
                                 }
@@ -173,16 +176,22 @@ fun FoodBarcodeScreen(onOpen: (String) -> Unit, onBack: () -> Unit) {
     }
 }
 
+/**
+ * TalkBack says what the page comes to as it changes (reading, looking up, the product's name or what
+ * went wrong): the headline of each state, not its buttons or the typing field.
+ */
+private val announced = Modifier.semantics { liveRegion = LiveRegionMode.Polite }
+
 @Composable
 private fun Working(text: String) {
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp), modifier = announced) {
         CircularProgressIndicator()
         FoodSupporting(text)
     }
 }
 
 @Composable
-private fun TypeCode(onSubmit: (String) -> Unit) {
+internal fun TypeCode(onSubmit: (String) -> Unit) {
     var code by rememberSaveable { mutableStateOf("") }
     val valid = BarcodeReader.isValidCode(code)
     OutlinedTextField(

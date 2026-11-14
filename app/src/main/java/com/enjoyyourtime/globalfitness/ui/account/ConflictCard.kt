@@ -42,17 +42,17 @@ internal fun ConflictCard(conflict: SyncConflict, enabled: Boolean, onResolve: (
     val (title, body, options) = when (conflict.kind) {
         ConflictKind.DIFFERENT_DATA -> Triple(
             stringResource(R.string.conflict_different_title),
-            stringResource(R.string.conflict_different_text),
+            stringResource(R.string.conflict_different_text_logs),
             listOf(
                 Option(
                     stringResource(R.string.conflict_restore_cloud),
-                    stringResource(R.string.conflict_restore_cloud_confirm_training),
+                    stringResource(R.string.conflict_restore_cloud_confirm_all),
                     ConflictChoice.RESTORE_CLOUD,
                     destructive = true,
                 ),
                 Option(
                     stringResource(R.string.conflict_replace_cloud),
-                    stringResource(R.string.conflict_replace_cloud_confirm_training),
+                    stringResource(R.string.conflict_replace_cloud_confirm_all),
                     ConflictChoice.REPLACE_CLOUD,
                     destructive = true,
                 ),
@@ -64,6 +64,34 @@ internal fun ConflictCard(conflict: SyncConflict, enabled: Boolean, onResolve: (
             listOf(
                 Option(stringResource(R.string.conflict_delete_cloud_too), null, ConflictChoice.CONFIRM_DELETIONS, destructive = true),
                 Option(stringResource(R.string.conflict_recover_from_cloud), null, ConflictChoice.UNDO_DELETIONS, destructive = false),
+            ),
+        )
+        // Nothing on this phone or in the account it was synced with is deleted: a copy goes to this account, or nothing does.
+        ConflictKind.OTHER_ACCOUNT -> Triple(
+            stringResource(R.string.conflict_new_account_title),
+            stringResource(R.string.conflict_new_account_text),
+            listOf(
+                Option(
+                    stringResource(R.string.conflict_upload_here),
+                    stringResource(R.string.conflict_upload_here_confirm),
+                    ConflictChoice.COPY_TO_ACCOUNT,
+                    destructive = false,
+                ),
+                Option(stringResource(R.string.conflict_sign_out_keep), null, ConflictChoice.SIGN_OUT, destructive = false),
+            ),
+        )
+        // No option deletes anything: the account's data comes in and this phone's records are added to it, or nothing changes.
+        ConflictKind.OTHER_ACCOUNT_DATA -> Triple(
+            stringResource(R.string.conflict_account_data_title),
+            stringResource(R.string.conflict_account_data_text),
+            listOf(
+                Option(
+                    stringResource(R.string.conflict_adopt_add),
+                    stringResource(R.string.conflict_adopt_add_confirm),
+                    ConflictChoice.ADOPT_AND_ADD,
+                    destructive = false,
+                ),
+                Option(stringResource(R.string.conflict_sign_out_keep), null, ConflictChoice.SIGN_OUT, destructive = false),
             ),
         )
     }

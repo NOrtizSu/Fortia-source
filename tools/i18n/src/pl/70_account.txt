@@ -50,7 +50,6 @@ account_never_synced = Jeszcze nie zsynchronizowano.
 account_pending_upload = Są zapisane zmiany, które zostaną wysłane, gdy pojawi się połączenie.
 account_error_retrying = %1$s (ponawianie)
 conflict_different_title = Twoja kopia w chmurze zawiera inne dane
-conflict_different_text = Ten telefon i Twoja kopia w chmurze mają różne pomiary (z innego telefonu lub innego profilu). Aby nie mieszać danych różnych osób, nie są one scalane automatycznie: wybierz, które dane zachować.
 conflict_restore_cloud = Przywróć kopię z chmury na tym telefonie
 conflict_replace_cloud = Zastąp kopię w chmurze danymi z tego telefonu
 conflict_mass_delete_title{one} = Usunięto %1$d pomiar na tym telefonie

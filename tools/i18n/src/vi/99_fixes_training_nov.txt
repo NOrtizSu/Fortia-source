@@ -1,0 +1,16 @@
+# Fixes after the November 2026 audit (workout screens). Use the workout words of 96_training.txt and 99_workout_pause.txt ("Entreno", "Descanso", "Serie")
+# Android's name and description of the second notification channel (Settings → Apps → Fortia → Notifications): it vibrates and sounds once when a rest ends while the phone is locked or Fortia is in the background
+rest_over_channel = Hết giờ nghỉ
+rest_over_channel_text = Rung và phát âm thanh khi hết thời gian nghỉ giữa các hiệp trong lúc Fortia không hiển thị trên màn hình.
+# That notification: its title, and its text (tapping it opens the workout)
+rest_over_title = Hết giờ nghỉ
+rest_over_text = Đến lúc tập hiệp tiếp theo.
+# Profile → Training settings, under the rest timer choices: a switch (on by default) and its explanation
+rest_over_setting = Báo khi hết giờ nghỉ
+rest_over_setting_text = Khi điện thoại bị khóa hoặc Fortia chạy nền, một thông báo sẽ rung và phát âm thanh khi hết giờ nghỉ. Bạn có thể đổi âm thanh này trong cài đặt thông báo của Android.
+# Training history: heading of each month with its number of workouts. %1$s = the month and year ("November 2026"), %2$s = the number ("5")
+training_month_workouts{other} = %1$s · %2$s buổi tập
+# Hoy / Entreno cards while the workout is paused: the rest countdown that stands still, with the time it has left ("1:12")
+workout_rest_paused_value = Đã tạm dừng nghỉ · %1$s
+# Text of the ongoing notification of a workout in progress with its completed sets (without any it says "Workout in progress", training_in_progress). %1$s = the number ("8")
+workout_running_sets{other} = Đang tập · %1$s hiệp

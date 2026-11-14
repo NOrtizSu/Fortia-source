@@ -3,6 +3,8 @@ package com.enjoyyourtime.globalfitness.cloud
 import com.enjoyyourtime.globalfitness.food.model.CustomFood
 import com.enjoyyourtime.globalfitness.food.model.FoodEntry
 import com.enjoyyourtime.globalfitness.food.model.FoodTombstones
+import com.enjoyyourtime.globalfitness.food.model.SavedMeal
+import com.enjoyyourtime.globalfitness.food.model.WaterEntry
 import com.enjoyyourtime.globalfitness.training.model.Tombstone as LocalTombstone
 
 /**
@@ -13,6 +15,8 @@ import com.enjoyyourtime.globalfitness.training.model.Tombstone as LocalTombston
 enum class FoodKind(val collection: String, val tombstoneKind: String, internal val tag: String) {
     ENTRY("foodEntries", FoodTombstones.ENTRY, "e"),
     CUSTOM_FOOD("customFoods", FoodTombstones.CUSTOM_FOOD, "c"),
+    WATER("waterEntries", FoodTombstones.WATER, "w"),
+    SAVED_MEAL("savedMeals", FoodTombstones.SAVED_MEAL, "m"),
     ;
 
     companion object {
@@ -29,16 +33,25 @@ data class FoodLocal(
     val entries: List<FoodEntry>,
     val customFoods: List<CustomFood>,
     val tombstones: List<LocalTombstone>,
+    val water: List<WaterEntry> = emptyList(),
+    val savedMeals: List<SavedMeal> = emptyList(),
+    /** Saved meals food.db holds but cannot read: left out of the merge entirely (never uploaded, replaced or deleted). */
+    val unreadableSavedMeals: Set<String> = emptySet(),
 )
 
-data class FoodCloudSnapshot(val entries: RemoteDocs<FoodEntry>, val customFoods: RemoteDocs<CustomFood>) {
+data class FoodCloudSnapshot(
+    val entries: RemoteDocs<FoodEntry>,
+    val customFoods: RemoteDocs<CustomFood>,
+    val water: RemoteDocs<WaterEntry>,
+    val savedMeals: RemoteDocs<SavedMeal>,
+) {
     companion object {
-        val EMPTY = FoodCloudSnapshot(RemoteDocs.empty(), RemoteDocs.empty())
+        val EMPTY = FoodCloudSnapshot(RemoteDocs.empty(), RemoteDocs.empty(), RemoteDocs.empty(), RemoteDocs.empty())
     }
 }
 
 /** Server-time cursors for incremental pulls; null reads that whole collection. */
-data class FoodCursors(val entries: Long? = null, val customFoods: Long? = null) {
+data class FoodCursors(val entries: Long? = null, val customFoods: Long? = null, val water: Long? = null, val savedMeals: Long? = null) {
     companion object {
         val FULL = FoodCursors()
     }
@@ -50,6 +63,10 @@ sealed interface FoodWrite {
 
     data class PutCustomFood(val food: CustomFood) : FoodWrite
 
+    data class PutWater(val water: WaterEntry) : FoodWrite
+
+    data class PutSavedMeal(val meal: SavedMeal) : FoodWrite
+
     /** A tombstone: only `{deleted, deletedAt}` remains of the document. */
     data class Delete(val kind: FoodKind, val id: String, val deletedAt: Long) : FoodWrite
 
@@ -57,6 +74,8 @@ sealed interface FoodWrite {
         get() = when (this) {
             is PutEntry -> FoodDocKey(FoodKind.ENTRY, entry.id)
             is PutCustomFood -> FoodDocKey(FoodKind.CUSTOM_FOOD, food.id)
+            is PutWater -> FoodDocKey(FoodKind.WATER, water.id)
+            is PutSavedMeal -> FoodDocKey(FoodKind.SAVED_MEAL, meal.id)
             is Delete -> FoodDocKey(kind, id)
         }
 }
@@ -110,7 +129,7 @@ data class FoodBase(
         if (schema >= readerSchema) this else copy(cursors = emptyMap(), readOnly = emptySet(), schema = readerSchema)
 
     fun cursorsOrFull(trusted: Boolean): FoodCursors =
-        if (!trusted) FoodCursors.FULL else FoodCursors(cursors[FoodKind.ENTRY], cursors[FoodKind.CUSTOM_FOOD])
+        if (!trusted) FoodCursors.FULL else FoodCursors(cursors[FoodKind.ENTRY], cursors[FoodKind.CUSTOM_FOOD], cursors[FoodKind.WATER], cursors[FoodKind.SAVED_MEAL])
 }
 
 /** Plain-text, line-based encoding of [FoodBase] (same style as [TrainingBaseCodec]). */

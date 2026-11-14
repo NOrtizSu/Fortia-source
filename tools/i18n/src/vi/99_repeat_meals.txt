@@ -1,0 +1,54 @@
+# Repeating meals: a meal or a day copied to another day, "Same as yesterday" on an empty meal, saved meals added in one tap
+# Shown under the name of an empty meal (the meal's name is its heading) when the day before had it
+repeat_same_as_yesterday = Giống hôm qua
+repeat_same_as_day_before = Giống ngày hôm trước
+# How many foods and their kcal ("3 foods · 450 kcal")
+repeat_preview{other} = %1$d món · %2$s kcal
+# What TalkBack says a tap does on "Same as yesterday" and on a saved meal
+repeat_add = Thêm
+# The menu of a meal of the day (the meal's name, e.g. "Breakfast: options")
+repeat_meal_options = %1$s: tùy chọn
+repeat_copy_to = Sao chép sang…
+repeat_save_meal = Lưu thành bữa ăn đã lưu…
+repeat_day_options = Tùy chọn ngày
+repeat_copy_day = Sao chép ngày này sang…
+# Title of the copy dialog: the meal's name ("Copy Breakfast")
+repeat_copy_meal_title = Sao chép %1$s
+repeat_copy_day_title = Sao chép cả ngày
+# The day copied (e.g. "Mon 9 Nov")
+repeat_copy_day_text = Mọi bữa ăn của %1$s được thêm vào đúng các bữa tương ứng của ngày bạn chọn.
+repeat_to_day = Ngày
+# The day chosen, for TalkBack on its button
+repeat_change_day = Ngày: %1$s. Thay đổi
+repeat_copy = Sao chép
+# After a copy, a "Same as yesterday" or a saved meal: the meal's name and how many foods
+repeat_added{other} = %2$s: đã thêm %1$d món
+# After copying a whole day: how many foods and the day (e.g. "Fri 13 Nov")
+repeat_copied_day{other} = Đã sao chép %1$d món sang %2$s
+repeat_saved = Đã lưu “%1$s”
+repeat_too_many = Bạn có thể giữ tối đa %1$d bữa ăn đã lưu. Hãy xóa một bữa để lưu bữa khác.
+repeat_save_title = Lưu bữa ăn này
+repeat_save_text = Thêm lại tất cả món của bữa này vào bất kỳ ngày nào chỉ với một lần nhấn, từ Thêm món ăn.
+repeat_name_label = Tên
+repeat_name_error = Viết tên tối đa %1$d ký tự
+repeat_too_many_foods = Một bữa ăn đã lưu có tối đa %1$d món.
+saved_meals_title = Bữa ăn đã lưu
+saved_meals_manage = Quản lý
+saved_meals_manage_desc = Quản lý bữa ăn đã lưu
+# The meal the saved meals are added to (a meal's name), on the button that changes it
+saved_meals_add_to = Thêm vào: %1$s
+saved_meals_empty = Lưu một bữa ăn từ tùy chọn của bữa đó trong ngày, hoặc tạo một bữa tại đây.
+saved_meals_new = Bữa ăn đã lưu mới
+saved_meal_title = Bữa ăn đã lưu
+saved_meal_foods = Món
+saved_meal_add_food = Thêm món
+saved_meal_no_foods = Hãy thêm ít nhất một món.
+saved_meal_remove_food = Bỏ %1$s
+saved_meal_change_amount = Đổi lượng của %1$s
+saved_meal_amount_title = Lượng %1$s
+saved_meal_amount_label = Lượng
+saved_meal_amount_error = Nhập số lớn hơn 0 và nhỏ hơn %1$s
+saved_meal_delete = Xóa bữa ăn đã lưu
+saved_meal_delete_title = Xóa “%1$s”?
+saved_meal_delete_text = Các món bạn đã ghi bằng bữa này vẫn còn trong các ngày của bạn.
+saved_meal_pick_title = Thêm vào bữa ăn đã lưu

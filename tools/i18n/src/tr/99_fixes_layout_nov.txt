@@ -1,0 +1,9 @@
+# Layout and accessibility fixes (November 2026 audit)
+chart_trend_summary{one} = %1$s grafiği, %2$d ölçüm, %3$s ile %4$s arası. %5$s değerinden %6$s değerine, %7$s değişim. En düşük %8$s, en yüksek %9$s.
+chart_trend_summary{other} = %1$s grafiği, %2$d ölçüm, %3$s ile %4$s arası. %5$s değerinden %6$s değerine, %7$s değişim. En düşük %8$s, en yüksek %9$s.
+body_history_month{one} = %1$s · %2$s ölçüm
+body_history_month{other} = %1$s · %2$s ölçüm
+chart_trend_single = %1$s grafiği, tek ölçüm: %2$s, %3$s.
+manual_weight_confirm_title = Bu kilo kaydedilsin mi?
+manual_weight_confirm_text = %1$s, son kilonuzdan (%2$s) çok farklı.
+msg_weight_added_value = Kilo eklendi: %1$s

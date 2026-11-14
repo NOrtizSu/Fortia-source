@@ -97,7 +97,7 @@ exa_shadow_boxing = シャドー, シャドウボクシング, パンチ, ボク
 exa_step_aerobics = ステップ台, ステップエアロ, ステップ運動, 踏み台, エアロビクス
 exa_battle_ropes = ロープ, バトルロープス, ロープトレーニング
 exa_sled_push = プラウラー, スレッド, そり, ソリ押し
-exa_sled_drag = スレッドプル, そり引き, ソリ引き, スレッド
+exa_sled_drag = スレッドプル, そり引き, スレッド
 exa_wall_ball = ウォールボールズ, メディシンボール, 壁当て, ボール投げ
 exa_medicine_ball_slam = スラムボール, ボールスラム, 叩きつけ, メディシンボール
 exa_medicine_ball_rotational_throw = ローテーショナルスロー, 回旋スロー, 横投げ, メディシンボール
@@ -126,7 +126,7 @@ exa_foam_roll_lats = フォームロール, 筋膜リリース, ローラー, �
 
 # Added in 1.8.0
 exa_kettlebell_snatch = kbスナッチ, ワンハンドスナッチ, 片手スナッチ, スナッチ
-exa_alpine_skiing = スキー, ゲレンデ, アルペンスキー, 滑る, 雪山
+exa_alpine_skiing = ゲレンデ, アルペンスキー, 滑る, 雪山
 exa_cross_country_skiing = クロカン, 距離スキー, ノルディックスキー, 歩くスキー, スキー
 exa_snowboarding = スノボ, スノボー, ボード, ゲレンデ, 雪山
 exa_surfing = サーフ, 波乗り, サーフボード, ボディボード

@@ -24,12 +24,14 @@ import com.enjoyyourtime.globalfitness.data.Profile
 import com.enjoyyourtime.globalfitness.domain.BodyMetrics
 import com.enjoyyourtime.globalfitness.food.barcode.BarcodeReader
 import com.enjoyyourtime.globalfitness.food.catalog.FoodSearch
+import com.enjoyyourtime.globalfitness.food.catalog.FoodUsage
 import com.enjoyyourtime.globalfitness.food.data.GoalSettings
 import com.enjoyyourtime.globalfitness.food.data.MealPhotos
 import com.enjoyyourtime.globalfitness.food.domain.AdjustedDish
 import com.enjoyyourtime.globalfitness.food.domain.DayLog
 import com.enjoyyourtime.globalfitness.food.domain.DraftAmount
 import com.enjoyyourtime.globalfitness.food.domain.DraftOption
+import com.enjoyyourtime.globalfitness.food.domain.EntryTime
 import com.enjoyyourtime.globalfitness.food.domain.FoodDrafts
 import com.enjoyyourtime.globalfitness.food.domain.FoodMath
 import com.enjoyyourtime.globalfitness.food.domain.FoodRecall
@@ -349,6 +351,8 @@ data class FoodDraft(
      */
     val packQueries: List<FloatArray>? = null,
     val packPicture: Bitmap? = null,
+    /** The zone [eatenAt]'s day and time are shown and picked in: the edited entry's ([EntryTime.zoneOf]), null for the phone's. */
+    val zone: ZoneId? = null,
 ) {
     /** [item] and its recipe as an option (it may have no variants). */
     val current: DraftOption get() = DraftOption(item, recipe, recall, own)
@@ -497,10 +501,21 @@ class FoodViewModel(private val container: AppContainer, private val state: Save
     private val catalogFoods = MutableStateFlow<Map<String, CatalogFood>>(emptyMap())
     private val catalogItems = MutableStateFlow<List<FoodItem>>(emptyList())
 
+    /** The catalog's search entries (names and search words normalised once per language), as [catalogItems]. */
+    private val catalogSearch = MutableStateFlow<List<FoodSearch.Entry>>(emptyList())
+
     /** Catalog foods (current language) and the user's own foods. */
     val items: StateFlow<List<FoodItem>> = combine(catalogItems, repository.customFoods) { catalog, custom ->
         custom.map(FoodItem::of) + catalog
     }.flowOn(Dispatchers.Default).stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
+
+    /**
+     * What the search looks in, as [items]: rebuilt when the catalog's language or the user's own foods
+     * change, never per keystroke (only the user's own foods are normalised again then).
+     */
+    private val searchIndex: StateFlow<FoodSearch.Index> = combine(catalogSearch, repository.customFoods) { catalog, custom ->
+        FoodSearch.Index(FoodSearch.entries(custom.map(FoodItem::of)) + catalog)
+    }.flowOn(Dispatchers.Default).stateIn(viewModelScope, SharingStarted.Eagerly, FoodSearch.Index(emptyList()))
 
     /**
      * The photo file of every product that has one on this phone (from Open Food Facts), by custom food
@@ -513,16 +528,28 @@ class FoodViewModel(private val container: AppContainer, private val state: Save
 
     private var catalogJob: Job? = null
 
+    /** The language [catalogJob] reads the catalog in. */
+    private var catalogLanguage: String? = null
+
     /**
      * Reads the catalog (names in the current language) when a food page shows, not at app start
-     * (Hoy's card creates this view model); again after a change of language (cheap otherwise).
+     * (Hoy's card creates this view model); again after a change of language (cheap otherwise). A load
+     * still running for another language is replaced; what it reads is shown only if it is in the
+     * language now (FoodCatalog.named never returns a build overtaken by a change of language).
      */
     fun ensureCatalog() {
-        if (catalogJob?.isActive == true) return
+        val language = food.catalog.language()
+        if (catalogJob?.isActive == true) {
+            if (language == catalogLanguage) return
+            catalogJob?.cancel()
+        }
+        catalogLanguage = language
         catalogJob = viewModelScope.launch {
             catalogFoods.value = food.catalog.foods()
             catalogRecipes.value = food.catalog.recipes()
-            catalogItems.value = food.catalog.items()
+            val named = food.catalog.named()
+            catalogItems.value = named.items
+            catalogSearch.value = named.search
         }
     }
 
@@ -567,6 +594,9 @@ class FoodViewModel(private val container: AppContainer, private val state: Save
     /** Today's date: rolls over at midnight while the app runs ([followMidnight]) and on [onResume]. */
     private val _today = MutableStateFlow(LocalDate.now())
 
+    /** Today's date as Hoy shows it (Hoy's water card follows it too). */
+    val todayDate: StateFlow<LocalDate> = _today.asStateFlow()
+
     /** The day shown is "today" (and moves to the next day after midnight) rather than a chosen date. */
     private var followToday = true
 
@@ -576,6 +606,17 @@ class FoodViewModel(private val container: AppContainer, private val state: Save
         val d = minOf(date, today)
         followToday = d == today
         _day.value = d
+    }
+
+    /**
+     * A meal reminder was tapped: foods added today in the next [PREFERRED_MEAL_MS] go to [meal] (the
+     * reminder's), even when the clock says another meal ([FoodMath.mealFor]). Each page still lets
+     * the user change it.
+     */
+    fun preferMeal(meal: Meal) {
+        // Kept in the saved state: a process restored while the user logs it keeps the meal.
+        state[KEY_PREFERRED_MEAL] = meal.code
+        state[KEY_PREFERRED_UNTIL] = System.currentTimeMillis() + PREFERRED_MEAL_MS
     }
 
     /** The app is in front again: a new day may have begun (clock or zone changed), or the language changed. */
@@ -712,10 +753,11 @@ class FoodViewModel(private val container: AppContainer, private val state: Save
      */
     fun onMealPhoto(uri: Uri, fromCamera: Boolean) {
         closePhotoSession()
-        val now = System.currentTimeMillis()
-        val meal = defaultMeal(now)
+        // Logged to the day shown, like a search or manual entry (camera and gallery alike).
+        val eatenAt = eatenAtFor(_day.value, System.currentTimeMillis())
+        val meal = defaultMeal(eatenAt)
         val id = nextSerial()
-        _photo.value = PhotoSession(null, null, PhotoStatus.RECOGNIZING, meal = meal, eatenAt = now, id = id)
+        _photo.value = PhotoSession(null, null, PhotoStatus.RECOGNIZING, meal = meal, eatenAt = eatenAt, id = id)
         // Its page is coming in: not left yet (it shows once resumed).
         photoPageLeft = false
         photoPageShown = false
@@ -1257,6 +1299,8 @@ class FoodViewModel(private val container: AppContainer, private val state: Save
             } finally {
                 // Also after an unexpected failure: "Add all" works again for what is still ticked.
                 updatePhoto(s.id) { it.addedAll(added) }
+                // One accomplishment for the whole action (no interstitial right after it).
+                if (added.isNotEmpty()) container.accomplishments.record()
             }
         }
     }
@@ -1297,10 +1341,15 @@ class FoodViewModel(private val container: AppContainer, private val state: Save
         _query.value = q
     }
 
-    /** Matches of the query (recent foods while it is empty). */
-    val results: StateFlow<List<FoodItem>> = combine(items, repository.entries, _query) { all, entries, q ->
-        FoodSearch.search(all, FoodSearch.usage(entries), q)
-    }.flowOn(Dispatchers.Default).stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
+    /** How often and how recently each food was logged: computed when the log changes, not per keystroke. */
+    private val usage: StateFlow<Map<FoodRef, FoodUsage>> = repository.entries.map(FoodSearch::usage)
+        .flowOn(Dispatchers.Default).stateIn(viewModelScope, SharingStarted.Eagerly, emptyMap())
+
+    /** Matches of the query (recent foods while it is empty), searched once typing pauses ([searchQueries]). */
+    @OptIn(ExperimentalCoroutinesApi::class)
+    val results: StateFlow<List<FoodItem>> = combine(searchIndex, usage, searchQueries(_query)) { index, used, q -> Triple(index, used, q) }
+        .mapLatest { (index, used, q) -> FoodSearch.search(index, used, q) }
+        .flowOn(Dispatchers.Default).stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
 
     /** Search opened from the photo ("Other…"): the entry keeps the photo. */
     private var searchForPhoto = false
@@ -1398,6 +1447,18 @@ class FoodViewModel(private val container: AppContainer, private val state: Save
     /** A barcode typed by hand (when the photo could not be read). */
     fun onBarcodeTyped(code: String) {
         barcodeJob?.cancel()
+        barcodeJob = viewModelScope.launch { lookUp(code.filter(Char::isDigit)) }
+    }
+
+    /**
+     * A barcode read by the live scanner (or typed on it), from the Comida tab: looked up exactly like a
+     * barcode photo's (no meal photo; the page shows "Looking up" until the product is known).
+     */
+    fun onBarcodeScanned(code: String) {
+        barcodeJob?.cancel()
+        barcodeForPhoto = null
+        _barcode.value = BarcodeState.LookingUp(BarcodeReader.canonical(code))
+        Log.i(TAG, "Barcode read by the live scanner")
         barcodeJob = viewModelScope.launch { lookUp(code.filter(Char::isDigit)) }
     }
 
@@ -1729,6 +1790,7 @@ class FoodViewModel(private val container: AppContainer, private val state: Save
             estimatedAmount = e.estimatedAmount,
             own = own,
             valuesEdited = e.valuesEdited,
+            zone = EntryTime.zoneOf(e.eatenAt, e.zoneOffsetSeconds, ZoneId.systemDefault()),
         )
         // The entry's own option is the draft's (its values, the food's own ones to restore).
         _draft.value = draft.copy(options = draft.options.map { if (it.item.ref == item.ref) draft.current else it })
@@ -1746,8 +1808,8 @@ class FoodViewModel(private val container: AppContainer, private val state: Save
         // A second tap while it saves (or once saved) saves nothing more.
         if (choice.dishAmount <= 0 || previous != null && previous.status != SaveStatus.FAILED) return
         _draftSave.value = DraftSave(d.serial, SaveStatus.SAVING, fromPhoto = d.photo != null && d.editingId == null)
-        val zone = ZoneId.systemDefault()
-        val offset = zone.rules.getOffset(Instant.ofEpochMilli(choice.eatenAt)).totalSeconds
+        // An edited entry's time was picked in its own zone (see FoodDraft.zone).
+        val offset = EntryTime.offsetAt(choice.eatenAt, d.zone ?: ZoneId.systemDefault())
         val dish = RecipeMath.apply(choice.item.per100, choice.dishAmount, choice.adjustments) { d.ingredients[it]?.per100 }
         d.photo?.let(savingPhotos::add)
         viewModelScope.launch {
@@ -1825,6 +1887,7 @@ class FoodViewModel(private val container: AppContainer, private val state: Save
             ),
         )
         settings.markUsed()
+        container.accomplishments.record()
         // The day shown follows the entry, so the user sees it there.
         showDay(entry.localDate)
         // A product logged from a photo of its package: the photo's embedding helps recognise it next time
@@ -1952,16 +2015,16 @@ class FoodViewModel(private val container: AppContainer, private val state: Save
     // ---- helpers -------------------------------------------------------------------------------
 
     /** A new entry for a past day is placed at the same time of day on that day (now for today). */
-    private fun eatenAtFor(day: LocalDate, now: Long): Long {
-        val zone = ZoneId.systemDefault()
-        val today = LocalDate.now(zone)
-        if (day >= today) return now
-        val time = LocalDateTime.ofInstant(Instant.ofEpochMilli(now), zone).toLocalTime()
-        return day.atTime(time).atZone(zone).toInstant().toEpochMilli()
-    }
+    private fun eatenAtFor(day: LocalDate, now: Long): Long = EntryTime.eatenAtFor(day, now, ZoneId.systemDefault())
 
-    private fun defaultMeal(at: Long): Meal =
-        FoodMath.mealFor(LocalDateTime.ofInstant(Instant.ofEpochMilli(at), ZoneId.systemDefault()).toLocalTime())
+    private fun defaultMeal(at: Long): Meal {
+        val zone = ZoneId.systemDefault()
+        val eaten = LocalDateTime.ofInstant(Instant.ofEpochMilli(at), zone)
+        val preferred = state.get<String>(KEY_PREFERRED_MEAL)?.let(Meal::fromCode)
+        val until = state.get<Long>(KEY_PREFERRED_UNTIL) ?: 0L
+        if (preferred != null && System.currentTimeMillis() <= until && eaten.toLocalDate() == LocalDate.now(zone)) return preferred
+        return FoodMath.mealFor(eaten.toLocalTime())
+    }
 
     // Last: everything needsPhoto reads exists by now (the sync may call it at once, from another thread).
     private val photoUser = repository.registerPhotoUser(::needsPhoto)
@@ -1985,6 +2048,11 @@ class FoodViewModel(private val container: AppContainer, private val state: Save
         private const val TAG = "FoodViewModel"
         private const val KEY_MANUAL = "food_manual"
         private const val KEY_SERIAL = "food_serial"
+
+        /** How long a meal reminder's meal is the one new foods go to ([preferMeal]). */
+        private const val PREFERRED_MEAL_MS = 60 * 60_000L
+        private const val KEY_PREFERRED_MEAL = "food_preferred_meal"
+        private const val KEY_PREFERRED_UNTIL = "food_preferred_meal_until"
 
         /**
          * A meal photo is decoded this large for recognition (the items of a plate are crops of it; the
@@ -2011,11 +2079,11 @@ class FoodViewModel(private val container: AppContainer, private val state: Save
             initializer { FoodViewModel((this[APPLICATION_KEY] as GlobalFitnessApp).container, createSavedStateHandle()) }
         }
 
-        /** Local time of day of an epoch time. */
-        fun timeOf(at: Long): LocalTime = LocalDateTime.ofInstant(Instant.ofEpochMilli(at), ZoneId.systemDefault()).toLocalTime()
+        /** Local time of day of an epoch time (in the phone's zone unless another is given). */
+        fun timeOf(at: Long, zone: ZoneId = ZoneId.systemDefault()): LocalTime = LocalDateTime.ofInstant(Instant.ofEpochMilli(at), zone).toLocalTime()
 
-        fun dateOf(at: Long): LocalDate = LocalDateTime.ofInstant(Instant.ofEpochMilli(at), ZoneId.systemDefault()).toLocalDate()
+        fun dateOf(at: Long, zone: ZoneId = ZoneId.systemDefault()): LocalDate = LocalDateTime.ofInstant(Instant.ofEpochMilli(at), zone).toLocalDate()
 
-        fun at(date: LocalDate, time: LocalTime): Long = date.atTime(time).atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()
+        fun at(date: LocalDate, time: LocalTime, zone: ZoneId = ZoneId.systemDefault()): Long = date.atTime(time).atZone(zone).toInstant().toEpochMilli()
     }
 }

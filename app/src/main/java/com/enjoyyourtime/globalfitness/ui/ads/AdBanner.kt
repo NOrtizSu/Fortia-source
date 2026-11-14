@@ -33,8 +33,11 @@ import com.google.android.gms.ads.LoadAdError
  */
 @Composable
 fun AdBanner(modifier: Modifier = Modifier) {
-    val ads = (LocalContext.current.applicationContext as GlobalFitnessApp).container.ads
-    val allowed by ads.bannerAllowed.collectAsStateWithLifecycle()
+    val container = (LocalContext.current.applicationContext as GlobalFitnessApp).container
+    // The ads are built right after the first frame: no banner before (it could not be allowed yet anyway).
+    val ready by container.deferredReady.collectAsStateWithLifecycle()
+    if (!ready) return
+    val allowed by container.ads.bannerAllowed.collectAsStateWithLifecycle()
     if (!allowed) return
     BoxWithConstraints(modifier.fillMaxWidth()) {
         val widthDp = maxWidth.value.toInt()

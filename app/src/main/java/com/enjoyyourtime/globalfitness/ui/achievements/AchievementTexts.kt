@@ -20,7 +20,7 @@ import kotlin.math.roundToInt
 /**
  * Words and numbers of the achievements: what a level asks for ("Finish 25 workouts"), the
  * congratulation ("You've lifted 10 t in total"), how it is counted, and values in their unit (loads
- * in the user's [LoadUnit], body weights in kg as on the body pages).
+ * in the user's [LoadUnit], body weights in the units chosen in Perfil as on the body pages).
  */
 object AchievementTexts {
     @StringRes
@@ -99,7 +99,7 @@ object AchievementTexts {
             Achievement.DEADLIFT -> Fmt.string(R.string.ach_deadlift_bw_goal, value)
             Achievement.OVERHEAD_PRESS -> Fmt.string(R.string.ach_ohp_bw_goal, value)
             Achievement.PULL_UPS -> Fmt.plural(R.plurals.ach_pull_ups_goal, n, value)
-            Achievement.GOAL_REACHED -> Fmt.string(R.string.ach_goal_goal, targetKg?.let { Fmt.kg(it, 1) } ?: value)
+            Achievement.GOAL_REACHED -> Fmt.string(R.string.ach_goal_goal, targetKg?.let { Fmt.bodyWeight(it, 1) } ?: value)
             Achievement.GOAL_PROGRESS -> Fmt.string(if (losing) R.string.ach_goal_progress_goal_loss else R.string.ach_goal_progress_goal_gain, value)
             Achievement.BODY_FAT -> Fmt.plural(R.plurals.ach_fat_down_goal, n, value)
             Achievement.MUSCLE_MASS -> Fmt.string(R.string.ach_muscle_up_goal, value)
@@ -123,7 +123,7 @@ object AchievementTexts {
             Achievement.DEADLIFT -> Fmt.string(R.string.ach_deadlift_bw_done, value)
             Achievement.OVERHEAD_PRESS -> Fmt.string(R.string.ach_ohp_bw_done, value)
             Achievement.PULL_UPS -> Fmt.plural(R.plurals.ach_pull_ups_done, n, value)
-            Achievement.GOAL_REACHED -> Fmt.string(R.string.ach_goal_done, c.targetKg?.let { Fmt.kg(it, 1) } ?: value)
+            Achievement.GOAL_REACHED -> Fmt.string(R.string.ach_goal_done, c.targetKg?.let { Fmt.bodyWeight(it, 1) } ?: value)
             Achievement.GOAL_PROGRESS -> Fmt.string(if (c.losing) R.string.ach_goal_progress_done_loss else R.string.ach_goal_progress_done_gain, value)
             Achievement.BODY_FAT -> Fmt.plural(R.plurals.ach_fat_down_done, n, value)
             Achievement.MUSCLE_MASS -> Fmt.string(R.string.ach_muscle_up_done, value)
@@ -150,7 +150,7 @@ object AchievementTexts {
             }
             Achievement.BENCH_PRESS, Achievement.SQUAT, Achievement.DEADLIFT, Achievement.OVERHEAD_PRESS ->
                 Fmt.string(R.string.achievements_value_ratio, TrainingFormat.number(v, 2, locale))
-            Achievement.GOAL_REACHED, Achievement.GOAL_PROGRESS, Achievement.MUSCLE_MASS -> Fmt.kg(v, if (v % 1.0 == 0.0) 0 else 1)
+            Achievement.GOAL_REACHED, Achievement.GOAL_PROGRESS, Achievement.MUSCLE_MASS -> Fmt.bodyWeightRound(v)
             Achievement.BODY_FAT -> TrainingFormat.number(v, 1, locale)
             else -> Fmt.count(floor(v).toLong())
         }

@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
@@ -69,6 +70,7 @@ import com.enjoyyourtime.globalfitness.training.model.Equipment
 import com.enjoyyourtime.globalfitness.training.model.Exercise
 import com.enjoyyourtime.globalfitness.training.model.Muscle
 import com.enjoyyourtime.globalfitness.ui.Fmt
+import com.enjoyyourtime.globalfitness.ui.components.PageWidth
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.text.Collator
@@ -309,32 +311,35 @@ fun ExercisePickerScreen(
             }
         },
     ) { padding ->
-        LazyColumn(Modifier.subPageContent(padding), contentPadding = PaddingValues(bottom = 24.dp)) {
-            item(key = "filters") { FilterBar(query, { query = it }, muscle, { muscle = it }, equipment, { equipment = it }) }
-            if (items == null) {
-                item(key = "loading") { Loading() }
-                return@LazyColumn
-            }
-            item(key = "create") { CreateRow(onCreate) }
-            val toggle: (String) -> Unit = { id -> if (id in selected) selected.remove(id) else selected.add(id) }
-            if (filter.active) {
-                val found = items.filter(filter::accepts)
-                if (found.isEmpty()) item(key = "none") { EmptyText(stringResource(R.string.training_no_results)) }
-                sportsLast("found", found) { section, list -> pickerRows(section, list, vm, selected, toggle) }
-            } else {
-                val byId = items.associateBy { it.exercise.id }
-                val favorites = items.filter { it.exercise.favorite }
-                val recentItems = recent.mapNotNull { byId[it] }
-                if (favorites.isNotEmpty()) {
-                    item(key = "h-fav") { SectionHeader(stringResource(R.string.training_scope_favorites)) }
-                    pickerRows("fav", favorites, vm, selected, toggle)
+        // At most PageMaxWidth wide and centred on a wide window; the list still scrolls from the edges.
+        PageWidth(Modifier.subPageContent(padding), min = 0.dp) { margin ->
+            LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(start = margin, end = margin, bottom = 24.dp)) {
+                item(key = "filters") { FilterBar(query, { query = it }, muscle, { muscle = it }, equipment, { equipment = it }) }
+                if (items == null) {
+                    item(key = "loading") { Loading() }
+                    return@LazyColumn
                 }
-                if (recentItems.isNotEmpty()) {
-                    item(key = "h-recent") { SectionHeader(stringResource(R.string.training_recent_exercises)) }
-                    pickerRows("recent", recentItems, vm, selected, toggle)
+                item(key = "create") { CreateRow(onCreate) }
+                val toggle: (String) -> Unit = { id -> if (id in selected) selected.remove(id) else selected.add(id) }
+                if (filter.active) {
+                    val found = items.filter(filter::accepts)
+                    if (found.isEmpty()) item(key = "none") { EmptyText(stringResource(R.string.training_no_results)) }
+                    sportsLast("found", found) { section, list -> pickerRows(section, list, vm, selected, toggle) }
+                } else {
+                    val byId = items.associateBy { it.exercise.id }
+                    val favorites = items.filter { it.exercise.favorite }
+                    val recentItems = recent.mapNotNull { byId[it] }
+                    if (favorites.isNotEmpty()) {
+                        item(key = "h-fav") { SectionHeader(stringResource(R.string.training_scope_favorites)) }
+                        pickerRows("fav", favorites, vm, selected, toggle)
+                    }
+                    if (recentItems.isNotEmpty()) {
+                        item(key = "h-recent") { SectionHeader(stringResource(R.string.training_recent_exercises)) }
+                        pickerRows("recent", recentItems, vm, selected, toggle)
+                    }
+                    item(key = "h-all") { SectionHeader(stringResource(R.string.training_all_exercises)) }
+                    sportsLast("all", items) { section, list -> pickerRows(section, list, vm, selected, toggle) }
                 }
-                item(key = "h-all") { SectionHeader(stringResource(R.string.training_all_exercises)) }
-                sportsLast("all", items) { section, list -> pickerRows(section, list, vm, selected, toggle) }
             }
         }
     }
@@ -411,58 +416,63 @@ fun CatalogScreen(onBack: () -> Unit, onOpenExercise: (String) -> Unit, onCreate
         onBack = onBack,
         floatingActionButton = {
             val sport = equipment == Equipment.SPORT
+            val label = stringResource(if (sport) R.string.training_new_activity else R.string.training_new_machine)
             ExtendedFloatingActionButton(
                 onClick = { onCreate(sport) },
-                icon = { Icon(Icons.Filled.Add, contentDescription = null) },
-                text = { Text(stringResource(if (sport) R.string.training_new_activity else R.string.training_new_machine)) },
+                // Material 3 hides the text slot from accessibility: the icon names the button.
+                icon = { Icon(Icons.Filled.Add, contentDescription = label) },
+                text = { Text(label) },
             )
         },
     ) { padding ->
-        LazyColumn(Modifier.subPageContent(padding), contentPadding = PaddingValues(bottom = 96.dp)) {
-            item(key = "scope") {
-                SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp)) {
-                    CatalogScope.entries.forEachIndexed { i, s ->
-                        SegmentedButton(
-                            selected = s == scope,
-                            onClick = { scope = s },
-                            shape = SegmentedButtonDefaults.itemShape(i, CatalogScope.entries.size),
-                            icon = {},
-                            label = { Text(stringResource(s.label), maxLines = 1, overflow = TextOverflow.Ellipsis) },
-                        )
-                    }
-                }
-            }
-            item(key = "filters") { FilterBar(query, { query = it }, muscle, { muscle = it }, equipment, { equipment = it }) }
-            when {
-                list == null -> item(key = "loading") { Loading() }
-                list.isEmpty() -> item(key = "none") {
-                    EmptyText(
-                        stringResource(
-                            when {
-                                filter.active -> R.string.training_no_results
-                                scope == CatalogScope.MINE -> R.string.training_mine_empty
-                                else -> R.string.training_favorites_empty
-                            },
-                        ),
-                    )
-                }
-                else -> {
-                    item(key = "count") {
-                        Text(
-                            pluralStringResource(R.plurals.training_exercises_count, list.size, Fmt.count(list.size.toLong())),
-                            style = MaterialTheme.typography.labelMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier.padding(start = 16.dp, top = 12.dp, bottom = 4.dp),
-                        )
-                    }
-                    sportsLast("catalog", list) { _, part ->
-                        items(part, key = { it.exercise.id }) { item ->
-                            ExerciseRow(
-                                item = item,
-                                vm = vm,
-                                modifier = Modifier.clickable(onClickLabel = stringResource(R.string.training_open_exercise)) { onOpenExercise(item.exercise.id) },
-                                trailing = { ExerciseInfoButton(item.exercise, onOpenProgress = { onOpenExercise(item.exercise.id) }) },
+        // At most PageMaxWidth wide and centred on a wide window; the list still scrolls from the edges.
+        PageWidth(Modifier.subPageContent(padding), min = 0.dp) { margin ->
+            LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(start = margin, end = margin, bottom = 96.dp)) {
+                item(key = "scope") {
+                    SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp)) {
+                        CatalogScope.entries.forEachIndexed { i, s ->
+                            SegmentedButton(
+                                selected = s == scope,
+                                onClick = { scope = s },
+                                shape = SegmentedButtonDefaults.itemShape(i, CatalogScope.entries.size),
+                                icon = {},
+                                label = { Text(stringResource(s.label), maxLines = 1, overflow = TextOverflow.Ellipsis) },
                             )
+                        }
+                    }
+                }
+                item(key = "filters") { FilterBar(query, { query = it }, muscle, { muscle = it }, equipment, { equipment = it }) }
+                when {
+                    list == null -> item(key = "loading") { Loading() }
+                    list.isEmpty() -> item(key = "none") {
+                        EmptyText(
+                            stringResource(
+                                when {
+                                    filter.active -> R.string.training_no_results
+                                    scope == CatalogScope.MINE -> R.string.training_mine_empty
+                                    else -> R.string.training_favorites_empty
+                                },
+                            ),
+                        )
+                    }
+                    else -> {
+                        item(key = "count") {
+                            Text(
+                                pluralStringResource(R.plurals.training_exercises_count, list.size, Fmt.count(list.size.toLong())),
+                                style = MaterialTheme.typography.labelMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.padding(start = 16.dp, top = 12.dp, bottom = 4.dp),
+                            )
+                        }
+                        sportsLast("catalog", list) { _, part ->
+                            items(part, key = { it.exercise.id }) { item ->
+                                ExerciseRow(
+                                    item = item,
+                                    vm = vm,
+                                    modifier = Modifier.clickable(onClickLabel = stringResource(R.string.training_open_exercise)) { onOpenExercise(item.exercise.id) },
+                                    trailing = { ExerciseInfoButton(item.exercise, onOpenProgress = { onOpenExercise(item.exercise.id) }) },
+                                )
+                            }
                         }
                     }
                 }

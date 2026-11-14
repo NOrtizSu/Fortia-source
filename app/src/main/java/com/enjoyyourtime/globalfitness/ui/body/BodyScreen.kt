@@ -38,6 +38,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -197,13 +198,13 @@ fun BodyScreen(
             val rate = if (metric == Metric.WEIGHT) Trends.slopePerWeek(allPoints, now) else null
             val tiles = listOfNotNull(
                 Fmt.string(R.string.body_stat_current) to Fmt.metric(metric, stats.current),
-                Fmt.string(R.string.body_stat_change) to Fmt.withUnit(metric, Fmt.signed(stats.change, metric.decimals), stats.change),
+                Fmt.string(R.string.body_stat_change) to Fmt.metricChange(metric, stats.change),
                 Fmt.string(R.string.body_stat_min) to Fmt.metric(metric, stats.min),
                 Fmt.string(R.string.body_stat_max) to Fmt.metric(metric, stats.max),
                 Fmt.string(R.string.body_stat_average) to Fmt.metric(metric, stats.average),
                 if (metric == Metric.WEIGHT) {
                     Fmt.string(R.string.body_stat_rate) to (
-                        rate?.let { Fmt.string(R.string.body_rate_value, Fmt.string(R.string.value_kg, Fmt.signed(it, 2))) }
+                        rate?.let { Fmt.string(R.string.body_rate_value, Fmt.bodyWeightChange(it, 2)) }
                             ?: Fmt.string(R.string.common_not_enough_data)
                         )
                 } else {
@@ -249,7 +250,12 @@ fun BodyScreen(
         months.forEach { (month, list) ->
             item(key = "m-$month") {
                 Text(
-                    Fmt.monthYear(list.first().measurement.timestamp) + " · " + Fmt.count(list.size.toLong()),
+                    pluralStringResource(
+                        R.plurals.body_history_month,
+                        list.size,
+                        Fmt.monthYear(list.first().measurement.timestamp),
+                        Fmt.count(list.size.toLong()),
+                    ),
                     style = MaterialTheme.typography.titleSmall,
                     color = MaterialTheme.colorScheme.primary,
                     modifier = Modifier
@@ -283,6 +289,13 @@ fun BodyScreen(
     }
 }
 
+/** Stored values of [metric] as the chart draws them: body masses in the user's unit, the rest as they are. */
+internal fun shownPoints(points: List<TimePoint>, metric: Metric): List<TimePoint> = points.map { TimePoint(it.t, Fmt.metricAmount(metric, it.v)) }
+
+/** A stored range of [metric] (the healthy band) as the chart draws it. */
+internal fun shownRange(range: ClosedFloatingPointRange<Double>, metric: Metric): ClosedFloatingPointRange<Double> =
+    Fmt.metricAmount(metric, range.start)..Fmt.metricAmount(metric, range.endInclusive)
+
 private fun LazyListScope.block(key: String, gap: Dp = BlockGap, content: @Composable () -> Unit) {
     item(key = key) { Box(Modifier.padding(top = gap)) { content() } }
 }
@@ -304,9 +317,13 @@ private fun ChartCard(
     } else {
         stringResource(R.string.body_normal_range)
     }
-    val band = latest?.let { e -> metric.normalRange(e.composition) }?.let { ChartBand(it, bandLabel) }
-    val goalLabel = targetWeightKg?.let { stringResource(R.string.body_goal_line, Fmt.kg(it, 1)) }
-    val target = if (metric == Metric.WEIGHT) targetWeightKg?.let { ChartTarget(it, goalLabel.orEmpty()) } else null
+    // The chart draws the numbers shown: body masses in the user's unit (its axis, labels and summary follow).
+    val units = Fmt.bodyUnits
+    val shown = remember(points, metric, units) { shownPoints(points, metric) }
+    val shownAverage = remember(average, metric, units) { shownPoints(average, metric) }
+    val band = latest?.let { e -> metric.normalRange(e.composition) }?.let { ChartBand(shownRange(it, metric), bandLabel) }
+    val goalLabel = targetWeightKg?.let { stringResource(R.string.body_goal_line, Fmt.bodyWeight(it, 1)) }
+    val target = if (metric == Metric.WEIGHT) targetWeightKg?.let { ChartTarget(Fmt.metricAmount(metric, it), goalLabel.orEmpty()) } else null
     val metricLabel = metric.label()
     AppCard {
         Column(Modifier.padding(16.dp)) {
@@ -339,11 +356,12 @@ private fun ChartCard(
                     stringResource(R.string.body_chart_single, Fmt.metric(metric, points[0].v), Fmt.dayMonth(points[0].t)),
                 )
                 else -> TrendChart(
-                    points = points,
-                    average = average,
+                    points = shown,
+                    average = shownAverage,
                     xStart = xStart,
                     xEnd = xEnd,
-                    formatValue = { Fmt.metric(metric, it) },
+                    formatValue = { Fmt.metricShown(metric, it) },
+                    formatChange = { Fmt.metricChangeShown(metric, it) },
                     metricLabel = metricLabel,
                     band = band,
                     target = target,
@@ -381,7 +399,7 @@ private fun CompositionCard(entry: Entry) {
             Text(stringResource(R.string.body_current_composition), style = MaterialTheme.typography.titleMedium)
             Text(
                 listOfNotNull(
-                    "${Fmt.relative(entry.measurement.timestamp)} · ${Fmt.kg(c.weightKg)}",
+                    "${Fmt.relative(entry.measurement.timestamp)} · ${Fmt.bodyWeight(c.weightKg)}",
                     compositionSourceLabel(entry.measurement),
                 ).joinToString("\n"),
                 style = MaterialTheme.typography.bodySmall,
@@ -426,7 +444,7 @@ private fun HistoryRow(entry: Entry, index: Int, count: Int, onClick: () -> Unit
                 )
             }
             Column(horizontalAlignment = Alignment.End) {
-                Text(Fmt.kg(m.weightKg), style = MaterialTheme.typography.titleMedium.merge(TabularNumbers))
+                Text(Fmt.bodyWeight(m.weightKg), style = MaterialTheme.typography.titleMedium.merge(TabularNumbers))
                 Text(
                     if (fat != null) stringResource(R.string.body_row_fat, Fmt.percent(fat, 1)) else stringResource(R.string.body_row_no_composition),
                     style = MaterialTheme.typography.bodySmall.merge(TabularNumbers),

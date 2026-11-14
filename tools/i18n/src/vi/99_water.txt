@@ -1,0 +1,35 @@
+# Water (hydration): the card on Comida (follows the day shown), the compact card on Hoy, the goal and Health Connect
+water_title = Nước
+water_today_title = Nước hôm nay
+# Drunk / goal, both in millilitres ("750 / 2,000 ml")
+water_amount_of = %1$s / %2$s ml
+# What TalkBack says about the progress bar
+water_progress_desc = %1$s trên %2$s ml
+water_left = Còn %1$s ml
+water_reached = Đã đạt mục tiêu
+water_add_glass = Cốc, %1$s ml
+water_add_bottle = Chai, %1$s ml
+water_add_other = Lượng khác
+water_added = Đã thêm %1$s ml nước
+water_deleted = Đã xóa %1$s ml nước
+water_custom_title = Thêm nước
+water_amount_label = Mililít
+water_amount_error = Nhập từ %1$s đến %2$s ml
+water_add = Thêm
+water_goal_title = Mục tiêu nước mỗi ngày
+water_goal_text = Lượng nước bạn muốn uống mỗi ngày. Đồ uống bạn ghi như món ăn không được tính ở đây.
+water_goal_edit = Đổi mục tiêu nước
+water_drinks_show{other} = Xem %1$d lần uống
+water_drinks_hide = Ẩn các lần uống
+water_drink_delete = Xóa %1$s ml đã uống lúc %2$s
+water_empty_day = Ngày này chưa ghi lượng nước nào.
+hc_type_hydration = Lượng nước uống
+hc_water_export_title = Lưu nước vào Health Connect
+hc_water_export_text = Mỗi lần uống bạn ghi được lưu dưới dạng lượng nước uống. Nếu bạn xóa, Health Connect cũng được cập nhật. Fortia không bao giờ đọc lượng nước uống từ các ứng dụng khác.
+hc_water_export_missing_permission = Hãy cho phép Fortia ghi lượng nước uống vào Health Connect để lưu nước của bạn ở đó.
+hc_water_export_denied = Nếu cửa sổ cấp quyền không mở ra, hãy cho phép “Lượng nước uống” cho Fortia trong Health Connect.
+hc_water_export_off = Các lần uống mới sẽ không được lưu. Những lần đã có trong Health Connect vẫn được giữ lại.
+hc_water_export_count_none = Chưa có lần uống nào trong Health Connect.
+hc_water_export_count{other} = %1$d lần uống trong Health Connect.
+# The account deletion dialog: everything the cloud copy holds now, the food log and the water included
+account_delete_text_all = Bản sao lưu trên đám mây của bạn (hồ sơ, cài đặt, kết quả đo, cân, buổi tập, giáo án, máy tập và ảnh của máy, các món bạn đã ghi, thực phẩm của riêng bạn và bữa ăn đã lưu, cùng lượng nước của bạn) và tài khoản Fortia của bạn sẽ bị xóa vĩnh viễn. Dữ liệu trên điện thoại này không bị xóa.\n\nĐể bảo mật, Google sẽ yêu cầu bạn chọn và xác nhận tài khoản.

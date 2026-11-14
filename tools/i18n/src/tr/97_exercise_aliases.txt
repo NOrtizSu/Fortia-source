@@ -3,8 +3,8 @@
 # brand names, verbs, the singular or plural). Comma-separated, lower case is fine; translate the idea, not word for word.
 
 # Walking, running and the other activities
-exa_outdoor_walk = yürümek, yürüyüş, yürü, yürüyüş yapmak, tempolu yürüyüş, hızlı yürüyüş, gezinti
-exa_hiking = trekking, hiking, doğa yürüyüşü, dağ yürüyüşü, patika, dağ
+exa_outdoor_walk = yürümek, yürü, yürüyüş yapmak, tempolu yürüyüş, hızlı yürüyüş, gezinti
+exa_hiking = trekking, hiking, dağ yürüyüşü, patika, dağ
 exa_nordic_walking = nordic walking, nordik, batonla yürüyüş, yürüyüş batonu, baton
 exa_stair_climbing = merdiven, merdiven çıkmak, basamak, kat çıkmak
 exa_outdoor_run = koşu, koşmak, koş, koşu yapmak, jogging, running
@@ -82,7 +82,7 @@ exa_ring_dip = halka, ring dip, jimnastik halkası
 exa_neutral_grip_pull_up = hammer tutuş barfiks, paralel tutuş, nötr
 exa_suspension_row = trx, ring row, halka kürek
 exa_sissy_squat = sissy
-exa_toes_to_bar = t2b, toes to bar, ayakları bara
+exa_toes_to_bar = t2b, ayakları bara
 exa_ghd_sit_up = glute ham developer, ghd
 
 # Conditioning and HIIT
@@ -134,7 +134,7 @@ exa_rowing = kürek çekmek, tekne, sandal, kürek sporu
 exa_kayaking = kanoe, kano yapmak, kürek çekmek, sup, paddle board, deniz kanosu
 exa_open_water_swimming = denizde yüzme, gölde yüzme, triatlon, yüzmek
 exa_rugby = rugby, ragbi birliği, ragbi ligi, yedili ragbi
-exa_table_tennis = pinpon, ping pong, ping-pong, raket
+exa_table_tennis = pinpon, ping pong, raket
 exa_squash = raket, squash kortu
 exa_inline_skating = paten, paten kaymak, rolerblade, roller, inline paten
 exa_ice_skating = paten, paten kaymak, buz pisti, artistik patinaj
@@ -225,7 +225,7 @@ exa_pilates_side_kick = mat pilates, side kick, yan yatarak bacak kaldırma
 exa_pilates_shoulder_bridge = mat pilates, shoulder bridge, kalça köprüsü
 
 # Combat drills (1.8)
-exa_heavy_bag = boks torbası, kum torbası, torba, boks, yumruk
+exa_heavy_bag = boks torbası, torba, boks, yumruk
 exa_speed_bag = hız topu, armut, boks
 exa_double_end_bag = double-end, refleks topu, yay top, boks
 exa_pad_work = lapa, mitts, focus pad, boks
@@ -234,4 +234,4 @@ exa_shadow_uppercuts = boks, yumruk, aparkat, uppercut, gölge boksu
 exa_dumbbell_punches = boks, yumruk, dambıllı yumruk
 exa_bag_kicks = kick boks, muay thai, tekme, roundhouse, raundhaus
 exa_knee_strikes = muay thai, diz, diz darbesi
-exa_sprawl = mma, güreş, takedown savunması, sprawl
+exa_sprawl = mma, güreş, takedown savunması

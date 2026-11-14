@@ -3,7 +3,7 @@
 # brand names, verbs, the singular or plural). Comma-separated, lower case is fine; translate the idea, not word for word.
 
 # Walking, running and the other activities
-exa_outdoor_walk = gehen, spazieren, spazierengehen, spaziergang, walking, zügiges gehen, power walking, marschieren
+exa_outdoor_walk = spazieren, spazierengehen, spaziergang, walking, zügiges gehen, power walking, marschieren
 exa_hiking = wanderung, bergwandern, bergtour, trekking, hiking, berg
 exa_nordic_walking = nordic, walking mit stöcken, stöcke, nordic walken, stockgehen
 exa_stair_climbing = treppe, treppen, treppenlaufen, treppe steigen, stufen, stockwerke
@@ -33,7 +33,7 @@ exa_hip_abductor_machine = abduktion, abduktoren, oberschenkelaußenseite, beine
 exa_hip_adductor_machine = adduktion, oberschenkelinnenseite, innenschenkel, beine zusammen, adduktorenmaschine
 exa_iso_lateral_chest_press = hammer strength, plate loaded, brustpresse mit scheiben, isolateral
 exa_high_row_machine = hammer strength, high row, rudern von oben, plate loaded
-exa_t_bar_row_machine = t-bar maschine, t-bar, t bar, brustgestützt
+exa_t_bar_row_machine = t-bar maschine, t-bar, brustgestützt
 exa_standing_leg_curl_machine = leg curl, beincurl, hamstring curl, beinbeugen stehend, einbeinig
 exa_lat_pulldown_machine = latziehen, lat pulldown, pulldown, latissimus ziehen, zug zur brust
 exa_seated_cable_row = low row, kabelrudern, rudern am kabel, rudern sitzend, ruderzug
@@ -42,7 +42,7 @@ exa_face_pull = face pulls, facepull, seil zum gesicht, rear delt
 exa_reverse_grip_lat_pulldown = untergriff, supiniert, reverse grip, umgekehrter griff, latziehen untergriff
 exa_cable_chest_press = chest press, kabeldrücken, brustdrücken am kabel, stehend drücken
 exa_cable_reverse_fly = reverse fly, hintere schulter, rear delt, reverse crossover, kabel reverse
-exa_cable_y_raise = y raise, y-heben, y heben, schulter y
+exa_cable_y_raise = y raise, y-heben, schulter y
 exa_cable_upright_row = upright row, kinnziehen, rudern zum kinn, schulter
 
 # Free weights
@@ -81,8 +81,8 @@ exa_ring_dip = ringe, ring dips, turnringe, dips ringe
 exa_neutral_grip_pull_up = hammergriff, neutralgriff, parallelgriff, klimmzug neutral
 exa_suspension_row = trx, schlingentrainer, sling trainer, ring row, rudern an ringen
 exa_sissy_squat = sissy, sissy squats, sissy kniebeuge
-exa_toes_to_bar = t2b, toes to bar, zehen zur stange, füße zur stange
-exa_ghd_sit_up = ghd, glute ham developer, ghd situp, ghd sit up
+exa_toes_to_bar = t2b, zehen zur stange, füße zur stange
+exa_ghd_sit_up = ghd, glute ham developer, ghd situp
 
 # Conditioning and HIIT
 exa_jump_rope = springseil, seil springen, seilhüpfen, seilchenspringen, double unders, jump rope
@@ -94,7 +94,7 @@ exa_tuck_jump = hocksprung, tuck jumps, tuck jump, knie zur brust springen
 exa_skater_jump = eisschnellläufer, skater, skaters, seitsprünge, seitliche sprünge
 exa_bear_crawl = bear crawl, krabbeln, bärenlauf, vierfüßlergang
 exa_shadow_boxing = shadow boxing, luftboxen, boxen in die luft, schläge, schlagen, jab, gerade, cross, eins-zwei
-exa_step_aerobics = stepbrett, aerobic, step aerobic, stepaerobic, aerobic step
+exa_step_aerobics = stepbrett, aerobic, stepaerobic, aerobic step
 exa_battle_ropes = battle rope, seile, taue, seilwellen, wellen
 exa_sled_push = prowler, schlitten, sled push, gewichtsschlitten
 exa_sled_drag = sled drag, schlitten, schlitten ziehen, schlitten rückwärts
@@ -105,7 +105,7 @@ exa_sandbag_carry = sandsack, sandbag, bear hug carry, sandsack tragen
 
 # Stretching, mobility and foam rolling
 exa_ankle_dorsiflexion_mobilization = sprunggelenk, knöchel, dorsalextension, dorsalflexion, knie zur wand, sprunggelenk dehnen
-exa_hip_90_90 = 90 90, 90/90, hüftmobilität, hüfte mobilisieren, hip switch
+exa_hip_90_90 = 90 90, hüftmobilität, hüfte mobilisieren, hip switch
 exa_deep_squat_hold = tiefe hocke, asia hocke, asian squat, squat hold, hocke
 exa_hip_cars = hüftkreisen, hüftkreise, cars, hüfte kreisen, controlled articular rotations
 exa_shoulder_cars = schulterkreisen, schulterkreise, armkreisen, cars, schulter kreisen
@@ -128,10 +128,10 @@ exa_foam_roll_lats = foam roller, blackroll, rolle, rollen, faszientraining, sel
 exa_kettlebell_snatch = kb snatch, one arm snatch, reißen, kettlebell reißen, einarmiges reißen
 
 # Sports and activities added in 1.8
-exa_alpine_skiing = ski, ski alpin, ski fahren, skifahren, piste, abfahrt, skiurlaub, schnee
+exa_alpine_skiing = ski, ski alpin, ski fahren, piste, abfahrt, skiurlaub, schnee
 exa_cross_country_skiing = langlauf, skilanglauf, loipe, klassisch, skitour, nordisch, ski
 exa_snowboarding = snowboard, board, boarden, piste, schnee
-exa_surfing = surfen, surf, surfbrett, wellenreiten, bodyboard, wellen
+exa_surfing = surf, surfbrett, wellenreiten, bodyboard, wellen
 exa_rowing = rudern, ruderboot, boot, skullen, achter, regatta
 exa_kayaking = kanu, kanufahren, kajak, paddeln, sup, stand up paddling, kanadier
 exa_open_water_swimming = freiwasser, open water, schwimmen im see, schwimmen im meer, see, meer, triathlon
@@ -142,10 +142,10 @@ exa_inline_skating = inliner, inlineskates, rollerblades, rollerblade, skaten, r
 exa_ice_skating = schlittschuh, schlittschuhlaufen, schlittschuhe, eisbahn, eislaufbahn, eiskunstlauf
 
 # Advanced calisthenics (1.8)
-exa_bar_muscle_up = muscle up, muscleup, muscle-up, stange, calisthenics
+exa_bar_muscle_up = muscle up, muscleup, stange, calisthenics
 exa_ring_muscle_up = muscle up, muscleup, ringe, turnringe, calisthenics
 exa_wall_handstand = handstand, wand, handstand wand, wall walk, handbalance
-exa_handstand = handstand, freier handstand, handstand frei, handbalance, gleichgewicht
+exa_handstand = handstand, handstand frei, handbalance, gleichgewicht
 exa_wall_handstand_push_up = hspu, handstand push-up, handstand liegestütze, handstanddrücken, kopfüber drücken
 exa_tuck_front_lever = front lever, lever, hangwaage, tuck, calisthenics
 exa_front_lever = lever, hangwaage, hangwaage vorlings, calisthenics
@@ -154,7 +154,7 @@ exa_back_lever = lever, hangwaage, hangwaage rücklings, calisthenics
 exa_tuck_planche = planche, stützwaage, tuck, calisthenics
 exa_straddle_planche = planche, stützwaage, gegrätscht, straddle, calisthenics
 exa_human_flag = flag, fahne, menschliche fahne, flagge, pole flag, calisthenics
-exa_tuck_l_sit = l sit, l-sit, tuck sit, winkelstütz, hockstütz
+exa_tuck_l_sit = l sit, tuck sit, winkelstütz, hockstütz
 exa_archer_pull_up = archer, bogenschützen klimmzug, einarmige vorstufe, calisthenics
 exa_typewriter_pull_up = typewriter, schreibmaschine, seitliche klimmzüge, calisthenics
 exa_one_arm_push_up = einarmiger liegestütz, einhändige liegestütze, one arm push-up, liegestütz einarmig
@@ -215,7 +215,7 @@ exa_swiss_ball_hamstring_curl = gymnastikball, pezziball, swiss ball, fitball, l
 exa_swiss_ball_pass = gymnastikball, pezziball, swiss ball, fitball, ballübergabe, v pass
 exa_stir_the_pot = gymnastikball, pezziball, swiss ball, plank, umrühren
 exa_single_leg_balance = gleichgewicht, balance, propriozeption, storch, auf einem bein stehen, einbeinig
-exa_crow_pose = krähe, kranich, crow, yoga, armbalance
+exa_crow_pose = kranich, crow, yoga, armbalance
 exa_v_up = klappmesser, jackknife, v sit-up, v-up
 exa_pilates_hundred = the hundred, hundred, hundreds, mattenpilates
 exa_pilates_roll_up = roll up, aufrollen, mattenpilates
@@ -227,10 +227,10 @@ exa_pilates_side_kick = mattenpilates, seitliches beinheben, beinheben seitlich
 exa_pilates_shoulder_bridge = mattenpilates, shoulder bridge, brücke, glute bridge
 
 # Combat drills (1.8)
-exa_heavy_bag = boxsack, sandsack, punching bag, boxen, schläge, sandsacktraining
-exa_speed_bag = boxbirne, birne, speedball, speed bag, boxen
-exa_double_end_bag = doppelendball, reflexball, double end bag, boxen
-exa_pad_work = pratzen, handpratzen, focus mitts, pratzentraining, boxen
+exa_heavy_bag = sandsack, punching bag, boxen, schläge, sandsacktraining
+exa_speed_bag = boxbirne, birne, speed bag, boxen
+exa_double_end_bag = reflexball, double end bag, boxen
+exa_pad_work = pratzen, handpratzen, focus mitts, boxen
 exa_shadow_hooks = boxen, schläge, haken, hook, seitwärtshaken
 exa_shadow_uppercuts = boxen, schläge, uppercut, aufwärtshaken
 exa_dumbbell_punches = boxen, schläge, hantelboxen, kurzhantel boxen, punches

@@ -15,13 +15,13 @@ import com.enjoyyourtime.globalfitness.ble.LiveScale
 import com.enjoyyourtime.globalfitness.data.Measurement
 import com.enjoyyourtime.globalfitness.data.Sex
 import com.enjoyyourtime.globalfitness.training.data.CelebrationTracker
+import com.enjoyyourtime.globalfitness.training.data.SetEditBuffer
 import com.enjoyyourtime.globalfitness.training.data.TrainingRepository
 import com.enjoyyourtime.globalfitness.training.data.WorkoutEdits
 import com.enjoyyourtime.globalfitness.training.domain.AchievementBoard
 import com.enjoyyourtime.globalfitness.training.domain.AchievementInput
 import com.enjoyyourtime.globalfitness.training.domain.Achievements
 import com.enjoyyourtime.globalfitness.training.domain.BodySample
-import com.enjoyyourtime.globalfitness.training.domain.BodyweightTimeline
 import com.enjoyyourtime.globalfitness.training.domain.Celebration
 import com.enjoyyourtime.globalfitness.training.domain.ExerciseHistory
 import com.enjoyyourtime.globalfitness.training.domain.ExerciseSession
@@ -45,7 +45,6 @@ import com.enjoyyourtime.globalfitness.training.model.RoutineTemplate
 import com.enjoyyourtime.globalfitness.training.model.Workout
 import com.enjoyyourtime.globalfitness.training.model.WorkoutEntry
 import com.enjoyyourtime.globalfitness.training.model.WorkoutSet
-import com.enjoyyourtime.globalfitness.ui.compositionOf
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -60,6 +59,7 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.conflate
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filter
@@ -156,6 +156,9 @@ sealed interface FinishOutcome {
     data object Deleted : FinishOutcome
 }
 
+/** What finishing a workout asks about: filled-in sets not ticked, completed sets, whether it has exercises. */
+data class FinishCheck(val unfinishedFilled: Int, val doneSets: Int, val hasEntries: Boolean)
+
 /** An exercise taken out of a workout, with where it was, for "Undo". */
 data class RemovedEntry(val workoutId: String, val index: Int, val entry: WorkoutEntry)
 
@@ -184,6 +187,21 @@ enum class UnfinishedSets { COMPLETE, DISCARD }
 
 /** Body samples with the measurement list they were derived from (to tell whether they are current). */
 private class BodySamples(val source: List<Measurement>, val samples: List<BodySample>)
+
+/**
+ * What of the workouts the achievements are evaluated again for: the workouts other than the one in
+ * progress, and which one that is. Typing in the workout in progress leaves it equal; starting,
+ * finishing or discarding it, or changing any other workout, does not.
+ */
+internal data class AchievementTrigger(val settled: List<Workout>, val inProgressId: String?) {
+    companion object {
+        fun of(workouts: List<Workout>): AchievementTrigger =
+            AchievementTrigger(workouts.filterNot { it.inProgress }, workouts.lastOrNull { it.inProgress }?.id)
+    }
+}
+
+/** What a workout's page is built from. */
+private data class WorkoutInputs(val loaded: Boolean, val workouts: List<Workout>, val exercises: Map<String, Exercise>, val load: LoadModel)
 
 /** An achievement board, and whether it came from fully loaded, current data (only those are celebrated). */
 private class Evaluation(val board: AchievementBoard, val complete: Boolean)
@@ -215,6 +233,7 @@ class TrainingViewModel(container: AppContainer) : ViewModel() {
     private val photos = container.training.photos
     private val restTimers = container.training.rest
     private val pausing = container.training.pausing
+    private val setEdits = container.training.setEdits
     private val appScope = container.appScope
 
     val loaded: StateFlow<Boolean> = repo.loaded
@@ -223,6 +242,9 @@ class TrainingViewModel(container: AppContainer) : ViewModel() {
 
     /** The "Workout notification" setting (the notification itself follows it, see WorkoutNotifications). */
     val workoutNotification: StateFlow<Boolean> = settings.workoutNotification
+
+    /** The "Alert when the rest is over" setting (see WorkoutNotifications). */
+    val restOverAlert: StateFlow<Boolean> = settings.restOverAlert
     val exercises: StateFlow<Map<String, Exercise>> = repo.exercises
 
     /** The body map draws the profile's figure. */
@@ -245,9 +267,10 @@ class TrainingViewModel(container: AppContainer) : ViewModel() {
      * The weight each set really moves (body weight from the scale and manual weighings, minus
      * assistance, plus extra load): every statistic of the training screens goes through it.
      */
-    val loadModel: StateFlow<LoadModel> = container.repository.measurements
-        .map { LoadModel(BodyweightTimeline.fromMeasurements(it)) }
-        .flowOn(Dispatchers.Default)
+    val loadModel: StateFlow<LoadModel> = container.bodyHistory
+        .filterNotNull()
+        .map { it.load }
+        .distinctUntilChanged { a, b -> a === b }
         .stateIn(viewModelScope, SharingStarted.Eagerly, LoadModel.WITHOUT_BODYWEIGHT)
 
     val overview: StateFlow<TrainingOverview> =
@@ -317,22 +340,29 @@ class TrainingViewModel(container: AppContainer) : ViewModel() {
 
     /** Weighings with their composition estimate, for the body goals and the lifts' body weight. */
     private val bodySamples: Flow<BodySamples?> =
-        combine(container.repository.profile, container.repository.measurements) { profile, measurements ->
-            profile?.let { p ->
+        container.bodyHistory.filterNotNull().distinctUntilChanged { a, b -> a.sameData(b) }.map { history ->
+            history.profile?.let {
                 // Read after the measurements, so it covers them.
                 val imported = container.repository.importedIds.value
-                BodySamples(
-                    source = measurements,
-                    samples = measurements.map { m ->
-                        p.compositionOf(m).let { c -> BodySample(m.timestamp, m.weightKg, c.fatPercent, c.muscleKg, imported = m.id in imported) }
-                    },
-                )
+                // The compositions were read once for every screen (see BodyHistory).
+                BodySamples(source = history.measurements, samples = history.bodySamples(imported))
             }
         }.flowOn(Dispatchers.Default)
 
-    private val allLoaded: Flow<Boolean> = combine(repo.loaded, container.repository.loaded) { a, b -> a && b }
+    /** Both data sets loaded, and not before the app's first frame: the evaluation never competes with it. */
+    private val allLoaded: Flow<Boolean> =
+        combine(repo.loaded, container.repository.loaded, container.firstFrameDrawn) { a, b, drawn -> a && b && drawn }
 
     private val ledger = container.training.celebrations
+
+    /**
+     * The workout changes the achievements follow ([AchievementTrigger]): every one except the edits
+     * of the workout in progress (each set edit would evaluate the whole history for a board whose
+     * celebration waits for its end anyway, see [workoutInProgress]). Its start, finish or discard
+     * and any change to the other workouts (an edit, a deletion, a cloud restore) are followed.
+     */
+    private val workoutsForAchievements: Flow<AchievementTrigger> =
+        repo.workouts.map(AchievementTrigger::of).distinctUntilChanged()
 
     /**
      * Every achievement, derived from the workouts and weighings (null until both are loaded and the
@@ -342,7 +372,7 @@ class TrainingViewModel(container: AppContainer) : ViewModel() {
      * measurements is shown but not celebrated (at start they arrive empty first).
      */
     private val evaluation: StateFlow<Evaluation?> =
-        combine(allLoaded, repo.workouts, repo.exercises, bodySamples, today) { loaded, _, exercises, body, _ ->
+        combine(allLoaded, workoutsForAchievements, repo.exercises, bodySamples, today) { loaded, _, exercises, body, _ ->
             val profile = container.repository.profile.value
             if (!loaded || body == null || profile == null) return@combine null
             val workouts = repo.workouts.value
@@ -448,12 +478,22 @@ class TrainingViewModel(container: AppContainer) : ViewModel() {
 
     // ---- derived screens -------------------------------------------------------------------
 
+    /**
+     * The workout's page. Conflated on both sides of its computation: changes that arrive while it
+     * is being built, or while the page is busy, are skipped for the latest one, never queued.
+     */
     fun workout(id: String): Flow<Loadable<WorkoutUi>> =
         combine(repo.loaded, repo.workouts, repo.exercises, loadModel) { loaded, workouts, exercises, load ->
-            if (!loaded) return@combine Loadable.Loading
-            val w = workouts.firstOrNull { it.id == id } ?: return@combine Loadable.Missing
-            Loadable.Ready(buildWorkout(workouts, w, lookup(exercises), load))
-        }.flowOn(Dispatchers.Default)
+            WorkoutInputs(loaded, workouts, exercises, load)
+        }
+            .conflate()
+            .map { (loaded, workouts, exercises, load) ->
+                if (!loaded) return@map Loadable.Loading
+                val w = workouts.firstOrNull { it.id == id } ?: return@map Loadable.Missing
+                Loadable.Ready(buildWorkout(workouts, w, lookup(exercises), load))
+            }
+            .flowOn(Dispatchers.Default)
+            .conflate()
 
     fun exerciseDetail(id: String): Flow<Loadable<ExerciseDetail>> =
         combine(repo.loaded, repo.workouts, repo.routines, repo.exercises, loadModel) { loaded, workouts, routines, exercises, load ->
@@ -556,6 +596,21 @@ class TrainingViewModel(container: AppContainer) : ViewModel() {
     fun updateSet(workoutId: String, entryId: String, setId: String, transform: (WorkoutSet) -> WorkoutSet) =
         edit(workoutId) { WorkoutEdits.updateSet(it, entryId, setId, transform) }
 
+    /** A value typed into a set: stored once typing pauses, or sooner (see [SetEditBuffer]). */
+    fun typeSet(workoutId: String, entryId: String, setId: String, transform: (WorkoutSet) -> WorkoutSet) =
+        setEdits.type(workoutId, entryId, setId, transform)
+
+    /** Stores what was typed now (a field lost the focus, the screen stops). */
+    fun commitTyping() {
+        setEdits.flushSoon()
+    }
+
+    /**
+     * What finishing [workoutId] has to ask about, once the values just typed are stored (a value
+     * typed a moment ago fills its set); null when the workout no longer exists.
+     */
+    suspend fun finishCheck(workoutId: String): FinishCheck? = closing.check(workoutId)
+
     /**
      * Ticks or unticks a set. A set ticked without its defining value (reps, time) takes last
      * time's values for the fields still empty; in a live workout the rest timer starts (not after a
@@ -565,6 +620,8 @@ class TrainingViewModel(container: AppContainer) : ViewModel() {
      * log ([fitDuration]), which sends [TrainingEvent.DurationAdjusted].
      */
     fun setDone(workoutId: String, entryId: String, setId: String, done: Boolean) = launch {
+        // The values just typed count: a set ticked right after typing its reps keeps them.
+        setEdits.flush()
         val at = now()
         var resumedAt: Long? = null
         var fit: DurationFit? = null
@@ -603,6 +660,8 @@ class TrainingViewModel(container: AppContainer) : ViewModel() {
      */
     private val fitDeclined = mutableSetOf<String>()
 
+    private val closing = WorkoutClosing(repo, setEdits, restTimers, ::kindOf, ::fitDuration) { now() }
+
     /**
      * [w] lasting at least the time its completed timed sets log ([WorkoutTime.fitToLogged]: a
      * sport or cardio session logged after it was done), unless the user declined that for it.
@@ -628,6 +687,7 @@ class TrainingViewModel(container: AppContainer) : ViewModel() {
 
     /** Deletes a set; [onRemoved] gets it as it was (latest values included) for "Undo". */
     fun removeSet(workoutId: String, entryId: String, setId: String, onRemoved: (RemovedSet) -> Unit) = launch {
+        setEdits.flush()
         var removed: RemovedSet? = null
         repo.updateWorkout(workoutId) { w ->
             val sets = w.entries.firstOrNull { it.id == entryId }?.sets.orEmpty()
@@ -645,6 +705,7 @@ class TrainingViewModel(container: AppContainer) : ViewModel() {
 
     /** Takes an exercise out of the workout; [onRemoved] gets it as it was for "Undo". */
     fun removeEntry(workoutId: String, entryId: String, onRemoved: (RemovedEntry) -> Unit) = launch {
+        setEdits.flush()
         var removed: RemovedEntry? = null
         repo.updateWorkout(workoutId) { w ->
             val index = w.entries.indexOfFirst { it.id == entryId }
@@ -659,10 +720,14 @@ class TrainingViewModel(container: AppContainer) : ViewModel() {
     fun setEntryNote(workoutId: String, entryId: String, note: String) =
         edit(workoutId) { w -> WorkoutEdits.updateEntry(w, entryId) { it.copy(note = note.trim().ifEmpty { null }) } }
 
-    /** Kept as typed (trimmed when the workout is finished) so spaces can be typed between words. */
-    fun rename(workoutId: String, name: String) = edit(workoutId) { it.copy(name = name.takeIf { n -> n.isNotBlank() }) }
+    /**
+     * Kept as typed (trimmed when the workout is finished) so spaces can be typed between words.
+     * Typed: stored once typing pauses, like a set's values ([SetEditBuffer]).
+     */
+    fun rename(workoutId: String, name: String) = setEdits.type(workoutId) { it.copy(name = name.takeIf { n -> n.isNotBlank() }) }
 
-    fun setWorkoutNote(workoutId: String, note: String) = edit(workoutId) { it.copy(note = note.takeIf { n -> n.isNotBlank() }) }
+    /** Typed, like [rename]. */
+    fun setWorkoutNote(workoutId: String, note: String) = setEdits.type(workoutId) { it.copy(note = note.takeIf { n -> n.isNotBlank() }) }
 
     /** Moves the start; a finished workout keeps its duration, but never ends in the future. */
     fun setStart(workoutId: String, start: Long) = edit(workoutId) { w ->
@@ -716,28 +781,8 @@ class TrainingViewModel(container: AppContainer) : ViewModel() {
     /** Leaves a finished workout (see [finish]); nothing is shown afterwards. */
     fun closeFinished(workoutId: String, unfinished: UnfinishedSets?) = launch { close(workoutId, unfinished) }
 
-    /**
-     * Finishing (or leaving a past workout) also makes it last at least the time its timed sets log
-     * ([fitDuration]): their times may have been typed after they were ticked.
-     */
-    private suspend fun close(workoutId: String, unfinished: UnfinishedSets?): Workout? {
-        val current = repo.workout(workoutId) ?: return null
-        restTimers.clear(workoutId)
-        repo.updateWorkout(workoutId) { w ->
-            val now = now()
-            val completed = if (unfinished == UnfinishedSets.COMPLETE) WorkoutUiEdits.completeFilled(w, ::kindOf, now) else w
-            val cleaned = WorkoutUiEdits.dropUnfinished(completed).copy(
-                name = completed.name?.trim()?.ifEmpty { null },
-                note = completed.note?.trim()?.ifEmpty { null },
-            )
-            if (cleaned.doneSets > 0) fitDuration(cleaned, now) else cleaned
-        }
-        if (current.inProgress) return repo.finishWorkout(workoutId)
-        val saved = repo.workout(workoutId) ?: return null
-        if (saved.doneSets > 0) return saved
-        repo.deleteWorkout(workoutId)
-        return null
-    }
+    /** See [WorkoutClosing.close]. */
+    private suspend fun close(workoutId: String, unfinished: UnfinishedSets?): Workout? = closing.close(workoutId, unfinished)
 
     fun deleteWorkout(workoutId: String) = launch {
         restTimers.clear(workoutId)
@@ -999,11 +1044,22 @@ class TrainingViewModel(container: AppContainer) : ViewModel() {
 
     fun setWorkoutNotification(enabled: Boolean) = settings.setWorkoutNotification(enabled)
 
+    fun setRestOverAlert(enabled: Boolean) = settings.setRestOverAlert(enabled)
+
     // ---- helpers ---------------------------------------------------------------------------
 
     private fun launch(block: suspend CoroutineScope.() -> Unit): Job = viewModelScope.launch(block = block)
 
-    private fun edit(workoutId: String, transform: (Workout) -> Workout): Job = launch { repo.updateWorkout(workoutId, transform) }
+    /** Any other change to a workout lands after the values typed before it. */
+    private fun edit(workoutId: String, transform: (Workout) -> Workout): Job = launch {
+        setEdits.flush()
+        repo.updateWorkout(workoutId, transform)
+    }
+
+    override fun onCleared() {
+        // On the app's scope: what was typed is stored even though this view model is gone.
+        setEdits.flushSoon()
+    }
 
     private fun kindOf(exerciseId: String): ExerciseKind = repo.exercise(exerciseId).kind
 

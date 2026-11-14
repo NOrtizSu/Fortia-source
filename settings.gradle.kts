@@ -22,3 +22,5 @@ dependencyResolutionManagement {
 
 rootProject.name = "GlobalFitness"
 include(":app")
+// Generates the app's baseline and start-up profiles on a device (docs/play-release.md); not part of a normal build.
+include(":baselineprofile")

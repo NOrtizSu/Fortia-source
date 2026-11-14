@@ -1,0 +1,24 @@
+# Live barcode scanner (Питание → + → Штрихкод) and the camera permission before any photo
+foodlog_add_barcode_scan_text = Наведите камеру на штрихкод на упаковке
+foodlog_scan_title = Сканировать штрихкод
+foodlog_scan_starting = Запускаем камеру…
+foodlog_scan_point = Наведите камеру на штрихкод
+foodlog_scan_point_text = Держите штрихи внутри рамки. Они считываются на вашем телефоне: изображения с камеры не сохраняются и никуда не отправляются.
+foodlog_scan_read = Штрихкод считан: %1$s
+foodlog_scan_camera_view = Изображение с камеры с рамкой для штрихкода
+foodlog_scan_torch = Фонарик
+foodlog_scan_failed = Не удалось запустить камеру
+foodlog_scan_failed_text = Возможно, её использует другое приложение. Повторите попытку или сфотографируйте штрихкод.
+foodlog_scan_permission = Разрешите доступ к камере для сканирования
+foodlog_scan_permission_text = Fortia использует камеру только для считывания штрихкода, на вашем телефоне. Изображения не сохраняются и никуда не отправляются.
+foodlog_scan_allow = Разрешить доступ к камере
+foodlog_scan_blocked = Доступ к камере отключён
+foodlog_scan_blocked_text = Включите доступ к камере для Fortia в настройках системы или выберите фото штрихкода из галереи.
+foodlog_scan_denied_text = Без камеры штрихкод не отсканировать. Разрешите доступ, выберите фото штрихкода из галереи или введите номер.
+foodlog_scan_settings = Открыть настройки
+foodlog_scan_photo = Сделать фото
+foodlog_scan_type = Ввести номер
+photo_camera_refused = Без доступа к камере сделать фото нельзя. Вы можете выбрать снимок из галереи.
+photo_camera_blocked = Доступ к камере для Fortia отключён. Включите его в настройках системы, чтобы делать фото.
+photo_camera_gallery = Галерея
+photo_camera_settings = Настройки

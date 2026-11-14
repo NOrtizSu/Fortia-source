@@ -25,13 +25,16 @@ import com.enjoyyourtime.globalfitness.training.music.TrainingDay
 import com.enjoyyourtime.globalfitness.training.music.WorkoutPlaylist
 import com.enjoyyourtime.globalfitness.ui.training.TrainingViewModel
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
@@ -50,6 +53,7 @@ data class MusicSuggestions(val shownOn: LocalDate, val day: TrainingDay, val pl
  * the one-time question about loading their covers from Spotify. The playlists are chosen again
  * only when the day or the kind of training changes, never on recomposition.
  */
+@OptIn(ExperimentalCoroutinesApi::class)
 class MusicViewModel(container: AppContainer) : ViewModel() {
     private val repo = container.training.repository
     private val settings = container.training.settings
@@ -82,7 +86,8 @@ class MusicViewModel(container: AppContainer) : ViewModel() {
      * Google's form), the suggestions are on, the user never answered and is not in a workout.
      */
     val askCovers: StateFlow<Boolean> =
-        combine(container.ads.startupConsentDone, enabled, settings.spotifyCovers, repo.activeWorkout) { done, on, answer, workout ->
+        // The ads are built right after the first frame: not built yet, the consent step is not over.
+        combine(container.deferredReady.flatMapLatest { ready -> if (ready) container.ads.startupConsentDone else flowOf(false) }, enabled, settings.spotifyCovers, repo.activeWorkout) { done, on, answer, workout ->
             done && on && answer == SpotifyCovers.UNKNOWN && workout?.let { TodayTraining.isLive(it, System.currentTimeMillis()) } != true
         }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), false)
 

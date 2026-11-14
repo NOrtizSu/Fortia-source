@@ -37,7 +37,9 @@ class FirestoreFoodRemote internal constructor(
     override suspend fun fetchFood(uid: String, since: FoodCursors): FoodCloudSnapshot = coroutineScope {
         val entries = async { read(uid, FoodKind.ENTRY, since.entries, FoodCodec::entryFromMap) }
         val foods = async { read(uid, FoodKind.CUSTOM_FOOD, since.customFoods, FoodCodec::customFoodFromMap) }
-        FoodCloudSnapshot(entries.await(), foods.await())
+        val water = async { read(uid, FoodKind.WATER, since.water, FoodCodec::waterFromMap) }
+        val saved = async { read(uid, FoodKind.SAVED_MEAL, since.savedMeals, FoodCodec::savedMealFromMap) }
+        FoodCloudSnapshot(entries.await(), foods.await(), water.await(), saved.await())
     }
 
     private suspend fun <T> read(uid: String, kind: FoodKind, since: Long?, decode: (String, Map<String, Any?>, Long?) -> Decoded<T>?): RemoteDocs<T> {
@@ -65,6 +67,8 @@ class FirestoreFoodRemote internal constructor(
                         when (w) {
                             is FoodWrite.PutEntry -> set(ref, FoodCodec.entryToMap(w.entry).stamped() + (F_DELETED_AT to FieldValue.delete()), SetOptions.merge())
                             is FoodWrite.PutCustomFood -> set(ref, FoodCodec.customFoodToMap(w.food).stamped() + (F_DELETED_AT to FieldValue.delete()), SetOptions.merge())
+                            is FoodWrite.PutWater -> set(ref, FoodCodec.waterToMap(w.water).stamped() + (F_DELETED_AT to FieldValue.delete()), SetOptions.merge())
+                            is FoodWrite.PutSavedMeal -> set(ref, FoodCodec.savedMealToMap(w.meal).stamped() + (F_DELETED_AT to FieldValue.delete()), SetOptions.merge())
                             // Tombstones replace the whole document: nothing of a deleted meal stays in the cloud.
                             is FoodWrite.Delete -> set(ref, FoodCodec.tombstoneToMap(w.deletedAt).stamped())
                         }
@@ -81,7 +85,7 @@ class FirestoreFoodRemote internal constructor(
         return FoodWriteResult(confirmed, allConfirmed)
     }
 
-    /** Deletes every food document of [uid] (account deletion). Throws if the server does not confirm. */
+    /** Deletes every food document of [uid], drinks of water and saved meals included (account deletion). Throws if the server does not confirm. */
     suspend fun deleteAll(uid: String) {
         for (kind in FoodKind.entries) {
             while (true) {

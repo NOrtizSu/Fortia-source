@@ -1,0 +1,34 @@
+# Water (hydration): the card on Comida, the compact card on Hoy, the goal and Health Connect
+water_title = Air
+water_today_title = Air hari ini
+water_amount_of = %1$s / %2$s ml
+water_progress_desc = %1$s dari %2$s ml
+water_left = %1$s ml lagi
+water_reached = Target tercapai
+water_add_glass = Gelas, %1$s ml
+water_add_bottle = Botol, %1$s ml
+water_add_other = Jumlah lain
+water_added = %1$s ml air ditambahkan
+water_deleted = %1$s ml air dihapus
+water_custom_title = Tambah air
+water_amount_label = Mililiter
+water_amount_error = Masukkan antara %1$s dan %2$s ml
+water_add = Tambah
+water_goal_title = Target air harian
+water_goal_text = Berapa banyak air yang ingin Anda minum setiap hari. Minuman yang Anda catat sebagai makanan tidak dihitung di sini.
+water_goal_edit = Ubah target air
+water_drinks_show{other} = Tampilkan %1$d minuman
+water_drinks_hide = Sembunyikan minuman
+water_drink_delete = Hapus %1$s ml yang diminum pukul %2$s
+water_empty_day = Tidak ada air yang dicatat pada hari ini.
+hc_type_hydration = Hidrasi
+hc_water_export_title = Simpan air ke Health Connect
+hc_water_export_text = Setiap minuman yang Anda catat disimpan sebagai hidrasi. Jika Anda menghapusnya, Health Connect juga diperbarui. Fortia tidak pernah membaca hidrasi dari aplikasi lain.
+hc_water_export_missing_permission = Izinkan Fortia menulis hidrasi di Health Connect untuk menyimpan air Anda di sana.
+hc_water_export_denied = Jika jendela izin tidak terbuka, izinkan “Hidrasi” untuk Fortia di Health Connect.
+hc_water_export_off = Minuman baru tidak disimpan. Minuman yang sudah ada di Health Connect tetap tersimpan di sana.
+hc_water_export_count_none = Belum ada minuman di Health Connect.
+hc_water_export_count{other} = %1$d minuman di Health Connect.
+
+# The account deletion dialog: everything the cloud copy holds now, the food log and the water included
+account_delete_text_all = Cadangan cloud Anda (profil, setelan, pengukuran, timbangan, latihan, rutinitas, mesin beserta fotonya, makanan yang Anda catat, makanan Anda sendiri dan menu tersimpan, serta air Anda) dan akun Fortia Anda akan dihapus selamanya. Data di ponsel ini tidak dihapus.\n\nDemi keamanan, Google akan meminta Anda memilih dan mengonfirmasi akun.

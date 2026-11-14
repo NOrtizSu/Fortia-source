@@ -1,0 +1,37 @@
+# Reminders ("Recordatorios"): optional notices to weigh in, log breakfast, lunch and dinner, and train, at the time the user chooses. Profile → Reminders. Meal names reuse foodlog_meal_* (99_food.txt); "Workout"/"Entreno" as in 96_training.txt
+# Page title and Profile's row; the row's subtitle when every reminder is off
+reminders_title = Reminders ||| Recordatorios
+reminders_off = Off ||| Desactivados
+# Under the page title
+reminders_intro = Optional notices at the time you choose. A reminder doesn't show on a day you've already done it. ||| Avisos opcionales a la hora que elijas. Un recordatorio no aparece si ese día ya lo has hecho.
+# Section titles (also the names listed in Profile's subtitle, with the meal names)
+reminders_weight = Weigh-in ||| Pesaje
+reminders_meals = Meals ||| Comidas
+reminders_workout = Workout ||| Entreno
+# Switches and their explanations
+reminders_weight_switch = Remind me to weigh in ||| Recordarme pesarme
+reminders_weight_text = Not on days that already have a weight, from the scale or added by hand. ||| No aparece los días que ya tienen un peso, de la báscula o añadido a mano.
+reminders_meals_text = Every day at its time, unless that meal already has food logged. ||| Todos los días a su hora, salvo si esa comida ya tiene algo apuntado.
+reminders_workout_switch = Remind me to train ||| Recordarme entrenar
+reminders_workout_text = Not on days you start or finish a workout. ||| No aparece los días que empiezas o terminas un entreno.
+# Under a meal's time when the clock files food under another meal at that time. %1$s: that meal ("Snack"), %2$s: the reminder's meal ("Dinner")
+reminders_meal_other_window = At this time Fortia usually files food under “%1$s”. Tapping this reminder still adds it to “%2$s”. ||| A esta hora Fortia suele apuntar la comida en «%1$s». Al tocar este recordatorio se añade igualmente a «%2$s».
+# Under the day chips when none is selected: the reminder is then off (also in Profile's subtitle)
+reminders_days_none = No day chosen: this reminder is off until you choose one. ||| Ningún día elegido: este recordatorio está desactivado hasta que elijas uno.
+# At the bottom of the page: Android, not the app, decides the exact moment of a reminder
+reminders_delay_note = Android decides the exact moment to save battery: a reminder can arrive a few minutes after its time, and later with battery saver on or when you rarely open Fortia. ||| Android decide el momento exacto para ahorrar batería: un recordatorio puede llegar unos minutos después de su hora, y más tarde con el ahorro de batería activado o si abres Fortia pocas veces.
+# A card at the top of the page while a reminder is on but cannot show: all of Fortia's notifications are off, or only the "Reminders" category is (Android's settings)
+reminders_blocked = Notifications are off for Fortia, so your reminders can't show. ||| Las notificaciones de Fortia están desactivadas, así que tus recordatorios no pueden aparecer.
+reminders_channel_blocked = Fortia's “Reminders” notifications are off in Android's settings, so your reminders can't show. ||| Las notificaciones «Recordatorios» de Fortia están desactivadas en los ajustes de Android, así que tus recordatorios no pueden aparecer.
+# Android's name and description of the notification channel (Settings → Apps → Fortia → Notifications)
+reminders_channel = Reminders ||| Recordatorios
+reminders_channel_text = Your reminders to weigh in, log meals and train. ||| Tus recordatorios para pesarte, apuntar comidas y entrenar.
+# The notifications: title and text. Tapping opens where the user acts
+reminder_weight_title = Time to weigh in ||| Hora de pesarte
+reminder_weight_text = Step on the scale or add your weight. ||| Súbete a la báscula o añade tu peso.
+reminder_breakfast_title = Log your breakfast ||| Apunta tu desayuno
+reminder_lunch_title = Log your lunch ||| Apunta tu almuerzo
+reminder_dinner_title = Log your dinner ||| Apunta tu cena
+reminder_meal_text = Add what you ate so your day adds up. ||| Añade lo que has comido para que tu día cuadre.
+reminder_workout_title = Time to train ||| Hora de entrenar
+reminder_workout_text = Your workout is waiting in Fortia. ||| Tu entreno te espera en Fortia.

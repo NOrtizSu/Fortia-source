@@ -1,0 +1,27 @@
+# Data-safety fixes (November 2026). Use the account and cloud words of 70_account.txt ("cloud copy", "sync", "Sign out").
+# Profile → Import CSV: the picked file is bigger than the limit, it was not read. %1$d is the limit in megabytes (MB)
+msg_csv_too_large = هذا الملف أكبر من أن يُستورد (أكثر من %1$d ميغابايت). اختر ملف CSV أصغر.
+# Account screen: signed into a different account than the one this phone's data was backed up to, and that account holds no data yet. Sync waits for one of the two buttons below
+conflict_new_account_title = لا يحتوي هذا الحساب على بيانات من هذا الهاتف
+conflict_new_account_text = كانت بيانات هذا الهاتف تُنسخ احتياطيًا إلى حساب آخر. لن يُنسخ أي شيء إلى هذا الحساب حتى تختار.
+# Button: copy everything on this phone into the account just signed in
+conflict_upload_here = نسخ بيانات هذا الهاتف إلى هذا الحساب
+# Confirmation dialog of conflict_upload_here. "The account it was backed up to before" is the other account. What is logged in the account just signed in is kept (and comes to this phone); only its leftover measurements and paired scales are replaced
+conflict_upload_here_confirm = ستُنسخ بيانات هذا الهاتف إلى هذا الحساب. ما سجّلته وهو موجود بالفعل في هذا الحساب (الحصص التدريبية والوجبات وغيرها) يُحتفظ به وسيظهر أيضًا على هذا الهاتف؛ ولا يُستبدل إلا القياسات والموازين المتبقية فيه، إذ تحل محلها قياسات هذا الهاتف وموازينه. لا يُحذف أي شيء على هذا الهاتف ولا في الحساب الذي كانت تُنسخ إليه احتياطيًا من قبل.
+# Button: sign out of the account just signed in; the data stays on this phone and nothing is uploaded
+conflict_sign_out_keep = تسجيل الخروج والاحتفاظ بالبيانات على هذا الهاتف
+# Account screen, under conflict_different_title: this phone and the cloud copy hold different data (replaces the older text that only spoke of measurements)
+conflict_different_text_logs = يحتوي هذا الهاتف ونسختك في السحابة على بيانات مختلفة (قياسات أو حصص تدريبية أو وجبات من هاتف آخر أو ملف شخصي آخر). لتجنّب خلط بيانات أشخاص مختلفين، لا تُدمج تلقائيًا: اختر البيانات التي تريد الاحتفاظ بها.
+# Confirmation of conflict_restore_cloud ("Restore the cloud copy on this phone")
+conflict_restore_cloud_confirm_all = ستُستبدل البيانات الموجودة على هذا الهاتف ببيانات السحابة. سيُحذف كل ما هو موجود على هذا الهاتف فقط: القياسات والموازين والحصص التدريبية والروتينات وأجهزة التمرين مع ملاحظاتها وصورها والوجبات وأطعمتك الخاصة وأي شيء آخر سجّلته.
+# Confirmation of conflict_replace_cloud ("Replace the cloud copy with this phone's data")
+conflict_replace_cloud_confirm_all = ستُستبدل نسختك في السحابة بالبيانات الموجودة على هذا الهاتف. سيُحذف كل ما هو موجود في السحابة فقط: القياسات والموازين والحصص التدريبية والروتينات وأجهزة التمرين مع ملاحظاتها وصورها والوجبات وأطعمتك الخاصة وأي شيء آخر سجّلته.
+# Account screen: signed into an account that has data, while this phone's workouts and meals were backed up to another account. Sync waits for one of the two buttons below (conflict_adopt_add, conflict_sign_out_keep)
+conflict_account_data_title = هذا الحساب يحتوي على بيانات بالفعل
+conflict_account_data_text = كانت الحصص التدريبية والوجبات على هذا الهاتف تُنسخ احتياطيًا إلى حساب آخر. لن تُضاف إلى هذا الحساب حتى تختار.
+# Button: take the signed-in account's data on this phone and add this phone's workouts and meals to it
+conflict_adopt_add = استخدام بيانات هذا الحساب وإضافة سجلات هذا الهاتف
+# Confirmation dialog of conflict_adopt_add
+conflict_adopt_add_confirm = يحلّ الملف الشخصي والإعدادات والموازين الخاصة بهذا الحساب محلّ نظيراتها على هذا الهاتف. كل ما سجّلته على هذا الهاتف (الحصص التدريبية والوجبات وغيرها) يُحتفظ به ويُضاف إلى هذا الحساب؛ وإذا احتوى كلاهما على العنصر نفسه، مثل ملاحظة على جهاز من الكتالوج، يُحتفظ بنسخة الحساب.
+# Food search: TalkBack label of the menu button at the end of one of the user's own foods. %1$s is the food's name
+foodlog_food_options_for = تعديل %1$s أو حذفه

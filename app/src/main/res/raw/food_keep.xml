@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The food catalog finds the names of its foods and groups by name (FoodCatalog: food_<id>,
-     food_group_<group>), so resource shrinking must keep them; the portion names are referenced in code. -->
+<!-- The food catalog finds the names of its foods and groups and their search words by name (FoodCatalog:
+     food_<id>, food_group_<group>, fda_<id>), so resource shrinking must keep them; the portion names are
+     referenced in code. -->
 <resources xmlns:tools="http://schemas.android.com/tools"
-    tools:keep="@string/food_*" />
+    tools:keep="@string/food_*,@string/fda_*" />

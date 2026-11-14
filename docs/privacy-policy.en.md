@@ -1,6 +1,6 @@
 # Fortia Privacy Policy
 
-Last updated: 7 November 2026 · Contact: **enjoyyourtime.online@gmail.com** ·
+Last updated: 14 November 2026 · Contact: **enjoyyourtime.online@gmail.com** ·
 Web version (Spanish, with an English summary): [globalfitness-app.web.app/privacy.html#en](https://globalfitness-app.web.app/privacy.html#en)
 
 This is the English version of the privacy policy. If it differs from the Spanish version, the
@@ -32,8 +32,9 @@ For any privacy question, write to **enjoyyourtime.online@gmail.com**.
   the photos with the camera or pick them one by one with Android's photo picker (the app has no access to
   your gallery); they are downscaled and stored in the app's private storage. With your logged body weight
   the phone calculates the estimated 1RM and the progress per muscle.
-- **Food**: what you log that you eat (food, amount, meal, date and time and its nutrient values), the foods
-  you create, the products you find by their barcode (with the product's photo from Open Food Facts, if it has
+- **Food**: what you log that you eat (food, amount, meal, date and time and its nutrient values), the **water**
+  you log (date and time and millilitres of each drink, and your daily water goal), the **meals you save** to
+  repeat them (their name and their foods with amounts and values), the foods you create, the products you find by their barcode (with the product's photo from Open Food Facts, if it has
   one; see section 10) and your daily goal (with the weight you type if you have
   no measurements yet). If you take a **photo of your plate**, it is downscaled, stored in the app's private
   storage and **analysed on the phone itself** by our recognition models, which find each food on the plate,
@@ -51,6 +52,8 @@ For any privacy question, write to **enjoyyourtime.online@gmail.com**.
 - **Xiaomi Smart Band**: the band's pairing key is stored only on the phone and **never leaves it**
   (not to the cloud, not to Android backups). The heart rate you record in direct mode (date, time
   and beats per minute) is also stored only on the phone.
+- **Reminders** (optional): the ones you turn on (weighing in, logging breakfast, lunch or dinner, training) with
+  their time and days. They are kept on the phone only: they are not in the cloud backup or in Android's backup.
 
 This data stays on the phone until you delete it or uninstall the app.
 
@@ -86,6 +89,10 @@ magnesium, zinc, vitamins A, C, D, E and B12 and folate).
 If you edit or delete a food, it is updated or deleted in Health Connect too; if you turn the option off, the app
 stops writing and what was already saved is kept. The app **does not read** nutrition data from Health Connect.
 
+If you allow it, the app also **writes the water you log to Health Connect** as hydration records (date and time and
+the volume of each drink). If you delete a drink, it is deleted in Health Connect too; if you turn the option off, the
+app stops writing and what was already saved is kept. The app **does not read** hydration data from Health Connect.
+
 - Health Connect data is used **only to show you your progress and to sync your measurements** with
   other apps you choose. What is read is kept in a cache on the phone.
 - It is **not uploaded** to the Fortia cloud backup, **not used for advertising**, not sold
@@ -103,7 +110,7 @@ If you sign in with Google (through Firebase Authentication):
   different people is never mixed), your measurements (date, weight, impedance, body composition
   reported by the scale, source and scale model) and your configured scales (model, name and user
   number on the scale), your workouts, your routines and your own machines and exercises with their notes,
-  favourites and photos, and what you log in Food (foods, amounts, values and whether you changed them by hand, the ingredients you change and your own foods), **without
+  favourites and photos, and what you log in Food (foods, amounts, values and whether you changed them by hand, the ingredients you change and your own foods), the water you log (time and millilitres of each drink) and your saved meals (name and foods), **without
   the photos of your meals** or those of the products. The band key, the encryption keys, PINs or pairing keys of the scales, the
   Bluetooth addresses, Health Connect data and phone-specific settings are **not** uploaded.
   If you bought "Remove ads", an informational `premium` flag is also stored.
@@ -149,7 +156,7 @@ state is stored on the phone so you stay ad-free even without a connection.
 If Android backup is on, the system may store an encrypted copy of the app's database and settings in
 your Google Drive account and restore it when you reinstall or change phones. **Excluded** are the
 bands and watches set up in the app (with their keys, settings and the heart rate recorded in
-direct mode), the Health Connect cache, the photos of your machines (because of their size; if you use
+direct mode), the Health Connect cache, your reminder settings, the photos of your machines (because of their size; if you use
 the app's cloud backup, they are kept there), the photos of your meals (kept on the phone only) and the photos of
 the Open Food Facts products (downloaded again the next time you scan the product or open it to log it) and the
 fingerprints of your products' photos (computed again on the phone). You can turn it off in the Android settings.
@@ -160,8 +167,10 @@ Only with the providers needed for the app to work, acting as processors or as i
 controllers depending on the case: **Google** (Firebase Authentication, Cloud Firestore, AdMob/UMP, Google
 Play and the ML Kit text recognition of Google Play services). We do not sell personal data.
 
-**Barcodes (Open Food Facts).** When you take a photo of a product's barcode, the barcode is read on the
-phone and **only the barcode number and the app's language** (for the product name in your language) are sent
+**Camera (barcode scanner).** The app asks for the camera permission to read a product's barcode live, by pointing the camera at the package: the camera's frames are analysed **on the phone**, one by one, and are **neither stored nor sent** anywhere; only the number of the barcode read is used (see the next paragraph). Android requires the same permission before the app can open the camera app to take a photo (of a meal, a barcode or a machine), so it is also asked for the first photo; those photos are handled as described in section 3. Without it you can pick photos with Android's photo picker or type the barcode number.
+
+**Barcodes (Open Food Facts).** When a product's barcode is read on the phone (by the live scanner or in a
+photo) or you type it, **only the barcode number and the app's language** (for the product name in your language) are sent
 to **Open Food Facts** (world.openfoodfacts.org, an open database
 of food products run by a French non-profit association) to get the product's name, brand and nutrient values and
 the address of its photo. If the product has a photo, the app then downloads it from Open Food Facts' image servers

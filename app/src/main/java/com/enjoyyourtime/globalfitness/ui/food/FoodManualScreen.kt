@@ -47,6 +47,7 @@ import com.enjoyyourtime.globalfitness.food.model.Nutrient
 import com.enjoyyourtime.globalfitness.food.model.Nutrients
 import com.enjoyyourtime.globalfitness.ui.Fmt
 import com.enjoyyourtime.globalfitness.ui.components.AppIcons
+import com.enjoyyourtime.globalfitness.ui.components.pageContentWidth
 
 /**
  * A food by hand: name, amount and its kcal (required), the other values if known. It can be kept
@@ -110,7 +111,7 @@ fun FoodManualScreen(onOpen: (String) -> Unit, onBack: () -> Unit) {
         },
     ) { padding ->
         Column(
-            Modifier.padding(padding).imePadding().verticalScroll(rememberScrollState()).padding(16.dp),
+            Modifier.padding(padding).imePadding().verticalScroll(rememberScrollState()).pageContentWidth().padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             draft.barcode?.let { FoodSupporting(stringResource(R.string.foodlog_barcode_code, it)) }

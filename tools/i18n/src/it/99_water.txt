@@ -1,0 +1,37 @@
+# Water (hydration): the card on Comida (follows the day shown), the compact card on Hoy, the goal and Health Connect
+water_title = Acqua
+water_today_title = Acqua di oggi
+water_amount_of = %1$s / %2$s ml
+water_progress_desc = %1$s di %2$s ml
+water_left = Mancano %1$s ml
+water_reached = Obiettivo raggiunto
+water_add_glass = Bicchiere, %1$s ml
+water_add_bottle = Bottiglia, %1$s ml
+water_add_other = Altra quantità
+water_added = %1$s ml di acqua aggiunti
+water_deleted = %1$s ml di acqua eliminati
+water_custom_title = Aggiungi acqua
+water_amount_label = Millilitri
+water_amount_error = Inserisci un valore tra %1$s e %2$s ml
+water_add = Aggiungi
+water_goal_title = Obiettivo giornaliero di acqua
+water_goal_text = Quanta acqua vuoi bere ogni giorno. Le bevande che registri come alimenti non contano qui.
+water_goal_edit = Cambia l'obiettivo di acqua
+water_drinks_show{one} = Mostra %1$d bevanda
+water_drinks_show{many} = Mostra %1$d bevande
+water_drinks_show{other} = Mostra %1$d bevande
+water_drinks_hide = Nascondi bevande
+water_drink_delete = Elimina %1$s ml bevuti alle %2$s
+water_empty_day = Nessuna acqua registrata in questo giorno.
+hc_type_hydration = Idratazione
+hc_water_export_title = Salva l'acqua in Health Connect
+hc_water_export_text = Ogni bevanda che registri viene salvata come idratazione. Se la elimini, viene aggiornata anche in Health Connect. Fortia non legge mai l'idratazione da altre app.
+hc_water_export_missing_permission = Consenti a Fortia di scrivere l'idratazione in Health Connect per salvare lì la tua acqua.
+hc_water_export_denied = Se non si apre la finestra delle autorizzazioni, consenti “Idratazione” per Fortia in Health Connect.
+hc_water_export_off = Le nuove bevande non vengono salvate. Quelle già in Health Connect restano lì.
+hc_water_export_count_none = Ancora nessuna bevanda in Health Connect.
+hc_water_export_count{one} = %1$d bevanda in Health Connect.
+hc_water_export_count{many} = %1$d bevande in Health Connect.
+hc_water_export_count{other} = %1$d bevande in Health Connect.
+# The account deletion dialog: everything the cloud copy holds now, the food log and the water included
+account_delete_text_all = Il tuo backup sul cloud (profilo, impostazioni, misurazioni, bilance, allenamenti, schede, macchine e le loro foto, gli alimenti che hai registrato, i tuoi alimenti e i pasti salvati, e la tua acqua) e il tuo account Fortia verranno eliminati per sempre. I dati su questo telefono non vengono eliminati.\n\nPer sicurezza, Google ti chiederà di scegliere e confermare l'account.

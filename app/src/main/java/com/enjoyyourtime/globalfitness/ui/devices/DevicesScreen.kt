@@ -49,6 +49,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import kotlinx.coroutines.launch
 import com.enjoyyourtime.globalfitness.R
+import com.enjoyyourtime.globalfitness.ui.components.PageWidth
 import com.enjoyyourtime.globalfitness.ble.LiveScale
 import com.enjoyyourtime.globalfitness.ble.ScanDebugInfo
 import com.enjoyyourtime.globalfitness.ble.ScanStatus
@@ -140,10 +141,11 @@ fun DevicesScreen(
         },
         snackbarHost = { SnackbarHost(snackbar) },
     ) { padding ->
+        PageWidth { margin ->
         LazyColumn(
             contentPadding = PaddingValues(
-                start = padding.calculateStartPadding(direction) + 16.dp,
-                end = padding.calculateEndPadding(direction) + 16.dp,
+                start = padding.calculateStartPadding(direction) + margin,
+                end = padding.calculateEndPadding(direction) + margin,
                 top = padding.calculateTopPadding() + 4.dp,
                 bottom = padding.calculateBottomPadding() + 24.dp,
             ),
@@ -182,6 +184,7 @@ fun DevicesScreen(
                     debug = debug,
                 )
             }
+        }
         }
     }
 
@@ -265,12 +268,12 @@ private fun scanStatusText(s: ScanStatus): String = when (s) {
 private fun liveText(l: LiveScale): String = when (l) {
     LiveScale.Idle -> stringResource(R.string.diag_live_idle)
     is LiveScale.Connecting -> stringResource(R.string.live_connecting, l.scaleName)
-    is LiveScale.Measuring -> stringResource(R.string.diag_live_measuring, Fmt.kg(l.weightKg))
-    is LiveScale.Stabilized -> stringResource(R.string.diag_live_stable, Fmt.kg(l.weightKg))
+    is LiveScale.Measuring -> stringResource(R.string.diag_live_measuring, Fmt.bodyWeight(l.weightKg))
+    is LiveScale.Stabilized -> stringResource(R.string.diag_live_stable, Fmt.bodyWeight(l.weightKg))
     is LiveScale.Saved -> {
         val impedance = l.impedance?.let { stringResource(R.string.value_ohm, Fmt.count(it.toLong())) }
             ?: stringResource(R.string.diag_live_no_impedance)
-        stringResource(R.string.diag_live_saved, Fmt.kg(l.weightKg), impedance)
+        stringResource(R.string.diag_live_saved, Fmt.bodyWeight(l.weightKg), impedance)
     }
-    is LiveScale.SaveFailed -> stringResource(R.string.live_save_failed, Fmt.kg(l.weightKg))
+    is LiveScale.SaveFailed -> stringResource(R.string.live_save_failed, Fmt.bodyWeight(l.weightKg))
 }

@@ -178,9 +178,23 @@ object AppIcons {
         icon("Barcode", "M2,5h2v14H2zM5,5h1v14H5zM7,5h3v14H7zM11,5h1v14h-1zM14,5h2v14h-2zM17,5h1v14h-1zM19,5h3v14h-3z")
     }
 
+    /** Flash on / off ("flash_on", "flash_off"): the barcode scanner's flashlight. */
+    val FlashOn: ImageVector by lazy {
+        icon("FlashOn", "M7,2v11h3v9l7,-12h-4l4,-8z")
+    }
+
+    val FlashOff: ImageVector by lazy {
+        icon("FlashOff", "M3.27,3L2,4.27l5,5V13h3v9l3.58,-6.14L17.73,20 19,18.73 3.27,3zM17,10h-4l4,-8H7v2.18l8.46,8.46L17,10z")
+    }
+
     /** Flag ("flag"): the daily food goal. */
     val Flag: ImageVector by lazy {
         icon("Flag", "M14.4,6L14,4H5v17h2v-7h5.6l0.4,2h7V6z")
+    }
+
+    /** A drop of water ("water_drop"): the water log. */
+    val WaterDrop: ImageVector by lazy {
+        icon("WaterDrop", "M12,2c-5.33,4.55 -8,8.48 -8,11.8c0,4.98 3.8,8.2 8,8.2s8,-3.22 8,-8.2C20,10.48 17.33,6.55 12,2z")
     }
 
     val ChevronLeft: ImageVector by lazy {

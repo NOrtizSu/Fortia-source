@@ -22,15 +22,14 @@ import androidx.core.location.LocationManagerCompat
 import androidx.core.util.size
 import com.enjoyyourtime.globalfitness.data.SettingsStore
 import com.enjoyyourtime.globalfitness.scale.AdvertisementInfo
+import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
-import kotlinx.coroutines.channels.BufferOverflow
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
@@ -65,7 +64,8 @@ data class ScanDebugInfo(
  *
  * Uses an unfiltered low-latency scan and hands every advertisement (as [AdvertisementInfo]) to
  * the scale drivers, because hardware filters are unreliable on some phones and scale families
- * are recognised by name, services or payload. Only runs while the app is in the foreground
+ * are recognised by name, services or payload. Results are read off the main thread, in order and
+ * without loss ([OrderedHandOff]). Only runs while the app is in the foreground
  * ([onForegroundStart] / [onForegroundStop]).
  */
 class ScaleScanner(
@@ -74,6 +74,8 @@ class ScaleScanner(
     private val scope: CoroutineScope,
     /** Monotonic clock for rate limiting. */
     private val elapsedRealtime: () -> Long = SystemClock::elapsedRealtime,
+    /** Where advertisements are read (one at a time, in order). */
+    parseDispatcher: CoroutineDispatcher = Dispatchers.Default.limitedParallelism(1),
 ) {
     private val bluetoothManager: BluetoothManager? = context.getSystemService(BluetoothManager::class.java)
     private val adapter: BluetoothAdapter? get() = bluetoothManager?.adapter
@@ -81,13 +83,14 @@ class ScaleScanner(
     private val _status = MutableStateFlow<ScanStatus>(ScanStatus.Stopped)
     val status: StateFlow<ScanStatus> = _status.asStateFlow()
 
-    private val _advertisements = MutableSharedFlow<AdvertisementInfo>(
-        extraBufferCapacity = 256,
-        onBufferOverflow = BufferOverflow.DROP_OLDEST,
-    )
+    /**
+     * Results are read off the main thread, in arrival order and without dropping any: the scan
+     * callback (main thread) only checks that its registration is current and queues the result.
+     */
+    private val handOff = OrderedHandOff<ScanResult, AdvertisementInfo>(scope, parseDispatcher, transform = ::handleResult)
 
-    /** Every advertisement received while scanning. */
-    val advertisements: SharedFlow<AdvertisementInfo> = _advertisements.asSharedFlow()
+    /** Every advertisement received while scanning, in order. */
+    val advertisements: SharedFlow<AdvertisementInfo> = handOff.output
 
     private val _debug = MutableStateFlow<ScanDebugInfo?>(null)
     val debug: StateFlow<ScanDebugInfo?> = _debug.asStateFlow()
@@ -269,7 +272,7 @@ class ScaleScanner(
             stopQuietly(null, callback)
             return
         }
-        handleResult(result)
+        handOff.offer(result)
     }
 
     private fun handleFailure(callback: ScanCallback, errorCode: Int) {
@@ -307,9 +310,10 @@ class ScaleScanner(
         }
     }
 
-    private fun handleResult(result: ScanResult) {
-        val record = result.scanRecord ?: return
-        val address = result.device?.address ?: return
+    /** On the parsing thread ([settings] and [_debug] are safe from any thread): the advertisement, or null. */
+    private fun handleResult(result: ScanResult): AdvertisementInfo? {
+        val record = result.scanRecord ?: return null
+        val address = result.device?.address ?: return null
         val now = System.currentTimeMillis()
         val adv = toAdvertisementInfo(result, record, address, now)
         adv.serviceData[MiScaleParser.SERVICE_UUID]?.let { data ->
@@ -324,7 +328,7 @@ class ScaleScanner(
                 ignoredByPin = configured.isNotEmpty() && configured.none { it.matchesAddress(address) },
             )
         }
-        _advertisements.tryEmit(adv)
+        return adv
     }
 
     private fun toAdvertisementInfo(result: ScanResult, record: ScanRecord, address: String, now: Long): AdvertisementInfo {

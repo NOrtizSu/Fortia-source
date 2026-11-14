@@ -1,0 +1,3 @@
+# Final polish of 1.10
+# Saving a saved meal that was deleted meanwhile (by another phone of the same account): the page closes
+saved_meal_gone = Этот сохранённый приём пищи был удалён на другом устройстве. Ваши изменения не сохранены.

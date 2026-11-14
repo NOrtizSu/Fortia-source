@@ -58,6 +58,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.enjoyyourtime.globalfitness.R
 import com.enjoyyourtime.globalfitness.band.BandLogLine
 import com.enjoyyourtime.globalfitness.band.BandPermissions
+import com.enjoyyourtime.globalfitness.ble.BluetoothSupport
 import com.enjoyyourtime.globalfitness.band.HeartRateSample
 import com.enjoyyourtime.globalfitness.band.xiaomi.AlarmSpec
 import com.enjoyyourtime.globalfitness.band.xiaomi.BandAlarm
@@ -164,13 +165,17 @@ fun WearableScreen(viewModel: WearableViewModel, onBack: () -> Unit) {
             return@Scaffold
         }
         val ready = state.connection == WearableConnection.READY
+        val bluetoothSupported = remember(driver.transport) { BluetoothSupport.supported(context, driver.transport) }
         LazyColumn(
             modifier = Modifier.padding(padding).fillMaxSize(),
             contentPadding = PaddingValues(16.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             item { IntroCard(driver) }
-            if (!permissionsGranted) {
+            // A phone without the Bluetooth this device needs says so, instead of asking for a permission that would not help.
+            if (!bluetoothSupported) {
+                item { UnavailableCard() }
+            } else if (!permissionsGranted) {
                 item { PermissionCard(onRequest = { permissionLauncher.launch(BandPermissions.required()) }) }
             }
             if (driver.needsAuthKey) {
@@ -303,6 +308,18 @@ private fun IntroCard(driver: WearableDriver) {
                 TextButton(onClick = { runCatching { uri.openUri(url) } }) { Text(stringResource(R.string.wearable_doc_link)) }
             }
         }
+    }
+}
+
+/** No Bluetooth (or no Bluetooth LE for an LE device) on this phone: the same words as the scales'. */
+@Composable
+private fun UnavailableCard() {
+    OutlinedCard(Modifier.fillMaxWidth()) {
+        Text(
+            stringResource(R.string.scale_bluetooth_unavailable),
+            style = MaterialTheme.typography.bodyMedium,
+            modifier = Modifier.padding(16.dp),
+        )
     }
 }
 

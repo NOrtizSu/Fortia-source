@@ -1,0 +1,29 @@
+# Live barcode scanner (Comida → + → Barcode): the camera preview reads the code without taking a photo
+foodlog_add_barcode_scan_text = कैमरे को पैकेट के बारकोड की ओर करें
+foodlog_scan_title = बारकोड स्कैन करें
+foodlog_scan_starting = कैमरा शुरू हो रहा है…
+foodlog_scan_point = कैमरे को बारकोड की ओर करें
+foodlog_scan_point_text = लाइनों को फ़्रेम के अंदर रखें। उन्हें आपके फ़ोन पर ही पढ़ा जाता है: कैमरे की तस्वीरें न सेव होती हैं, न भेजी जाती हैं।
+foodlog_scan_read = बारकोड पढ़ा गया: %1$s
+# The live camera view, for TalkBack (the framing guide is drawn on it)
+foodlog_scan_camera_view = बारकोड के लिए फ़्रेम वाला कैमरा व्यू
+foodlog_scan_torch = फ़्लैशलाइट
+foodlog_scan_failed = कैमरा शुरू नहीं हो सका
+foodlog_scan_failed_text = हो सकता है कोई दूसरा ऐप उसका इस्तेमाल कर रहा हो। फिर से कोशिश करें, या इसकी जगह बारकोड की फ़ोटो लें।
+foodlog_scan_permission = स्कैन करने के लिए कैमरे की अनुमति दें
+foodlog_scan_permission_text = Fortia कैमरे का इस्तेमाल सिर्फ़ बारकोड पढ़ने के लिए करता है, आपके फ़ोन पर ही। तस्वीरें न सेव होती हैं, न भेजी जाती हैं।
+foodlog_scan_allow = कैमरे की अनुमति दें
+foodlog_scan_blocked = कैमरे का ऐक्सेस बंद है
+foodlog_scan_blocked_text = सिस्टम सेटिंग में Fortia के लिए कैमरा चालू करें, या गैलरी से बारकोड की फ़ोटो चुनें।
+# Refused once: the scanner can ask again
+foodlog_scan_denied_text = कैमरे के बिना बारकोड स्कैन नहीं हो सकता। अनुमति दें, गैलरी से बारकोड की फ़ोटो चुनें, या नंबर टाइप करें।
+foodlog_scan_settings = सेटिंग खोलें
+foodlog_scan_photo = इसकी जगह फ़ोटो लें
+foodlog_scan_type = नंबर टाइप करें
+# "Take a photo" anywhere in the app (meals, barcodes, exercises): the app declares the camera permission for the
+# scanner, so Android asks for it before the camera app can open. Refused once (or the camera app can't start):
+photo_camera_refused = कैमरे के ऐक्सेस के बिना फ़ोटो नहीं ली जा सकती। आप गैलरी से कोई फ़ोटो चुन सकते हैं।
+# Refused with "don't ask again": only the system settings can turn it on
+photo_camera_blocked = Fortia के लिए कैमरे का ऐक्सेस बंद है। फ़ोटो लेने के लिए इसे सिस्टम सेटिंग में चालू करें।
+photo_camera_gallery = गैलरी
+photo_camera_settings = सेटिंग

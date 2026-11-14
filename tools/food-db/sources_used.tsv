@@ -25,6 +25,7 @@ ciqual:4004	ciqual	Potato, crisps, plain or flavoured, standard	Chips de pommes 
 ciqual:4008	ciqual	Potato, peeled, raw	Pomme de terre, sans peau, crue	80	2.02	16.2	0.78	0.09	0.026	2.2	0	0	79.3	0	0.61	0.002	0.043	0	421	14.3	0.78	22	0.35	0.083	19.7	0	0.01	0	16	0
 ciqual:4015	ciqual	Potato, sautéed/pan-fried with fat	Pomme de terre poêlée, avec matière grasse	137	2.5	17.3	2.2	5.7	1.16	2.6	0.51	0	69.9	0	0.49	3.58	0.66		680	18	0.73	28	0.35	0.85	1.97		0.37		26	
 ciqual:4026	ciqual	Potato, roasted/baked	Pomme de terre, rôtie/cuite au four	91.4	2.5	19	1.18	0.13	0.035	2.2	0.025	0	74.9	0	0	0.003	0.058	0	535	15	1.08	28	0.36	0.5	9.6	0	0.04	0	28	0
+ciqual:4030	ciqual	French fries or chips, frozen, roasted/baked	Frites de pommes de terre, surgelées, rôties/cuites au four	213	3.75	32.6	0.2	6.6	0.75	4.2	0.39	0	51.1	0	0	2.24	3.32	0	590	11	0.67	29	0.45	10.7	2.38	0	7.64	0	40.6	
 ciqual:4032	ciqual	French fries or chips, frozen, deep-fried	Frites de pommes de terre, surgelées, cuites en friteuse	258	3.28	32.7	0.61	11.9	2.86	3.9	0.072	0	48.7	0	0	4.99	1.87	0	684	23.8	0.9	23.3	0.36	1.25	19	0	5.03	0.04	32.3	
 ciqual:4038	ciqual	Potato crisps and similar, plain or flavoured, reduced fat	Chips de pommes de terre nature ou aromatisées, allégées en matière grasse (et assimilés )	481	6.57	61.4	1.41	22.1	1.98	4.78	1.218	0	1.3	0	0	18.4	1.79	1.01	1300	56	1.2	67	0.87	0.802			3.32	0.049	254	
 ciqual:4040	ciqual	Mashed potatoes, prepared with milk and butter, salted	Purée de pomme de terre, avec lait et beurre, salée	117	1.98	11.3	1.28	6.7	3.7	1.79	0.5	0	77	0	0	0.89	0.1													
@@ -33,6 +34,7 @@ ciqual:5000	ciqual	Beer, dark	Bière brune	40.5	0.43	4.1	4.1	0	0	0	0.029	3.19	92
 ciqual:5001	ciqual	Beer, regular (4-5° alcohol)	Bière "coeur de marché" (4-5° alcool)	39	0.39	3.12	0.05	0	0	0	0.005	3.57	92		0	0	0	0	36.6	6.05	0.01	7.2	0	0	0	0	0	0.02	5.64	0
 ciqual:5002	ciqual	Beer, strong (>8° alcohol)	Bière forte (>8° alcool)	62.5	0.51	4.6		0	0	0	0.017	6	88.8		0	0	0	0	64.2	4.3	0.02	9	0.013	0	0	0	0	0.02	2.6	0
 ciqual:5003	ciqual	Cider (average)	Cidre (aliment moyen)	36.5	0.075	3.67	3.23	0	0	0	0.01	3.18	93.4	0.44		0	0	0	100	7.9	0.61	3.14	0.022	0.062	9.97					0
+ciqual:5009	ciqual	Beer, white	Bière blanche	60.9	0.5	7.55	0	0	0	0	0.007	4.09	86.9	0	0.042	0	0	0	58.4	6.18	0	8.28	0	1.25	0	0	0	0.052	5.45	0
 ciqual:5030	ciqual	Beer, alcohol-free (<1,2° alcohol), without added sugars, flavoured or unflavoured	Bière sans alcool (<1,2° alcool) et sans sucres ajoutés, aromatisée ou non	29.4	0.2	6.08	3.27	0.053	0.008	0	0.004	0.62	94	0.01		0	0	0	29.3	4.75	0.011	6.2	0	0		0	0	0.009	5	0
 ciqual:5201	ciqual	Wine, white, sparkling	Vin blanc mousseux	72.3	0.1	1.78	1.78	0	0	0	0.004	9.26	88.5			0	0	0	54.8	9.16	0.6	5.28	0.024	0	0	0	0	0	0.1	0
 ciqual:5214	ciqual	Wine, red	Vin rouge	75.7	0.16	0	0	0	0	0	0	10.8	87.2	0	0.037	0	0	0	115	6.31	0.36	10.5	0	1.25	0	0	0	0	0.85	0
@@ -44,6 +46,7 @@ ciqual:6110	ciqual	Beef, sirloin steak, grilled/pan-fried	Boeuf, faux-filet gril
 ciqual:6123	ciqual	Beef, short ribs, braised or boiled	Boeuf, plat de côtes braisé ou bouilli/cuit à l'eau	269	37.3	0	0	13.3	5.58	0	0.125	0	48.9	0	0	5.26	0.54	66	224	12	1.41	15	8.02	0	0	0.7	0.29	2.57	5	
 ciqual:6210	ciqual	Beef, roast beef, roasted/baked	Boeuf, rosbif rôti/cuit au four	126	24.1	0.3	0	3.16	0.62	0	0.176	0	71.1	0	0	0.67	0.29	18.1	369	10.1	3.1	32	5.43	0		0	0.2	1.3	11.7	
 ciqual:6231	ciqual	Beef, stewing meat, raw	Boeuf, à bourguignon ou pot-au-feu, cru	164	24	0	0	7.5	2.7	0	0.104	0		0	0	2.64	0.25			18	2.1									
+ciqual:6251	ciqual	Beef, minced steak, 5% fat, cooked	Boeuf, steak haché 5% MG cuit	155	25.5	0	0	5.85	2.89	0	0.163	0	68.9	0	0	2.64	0.32	88	347	7	2.83	22	6.43	3	0	0	0.12	2.47	7	
 ciqual:6252	ciqual	Beef, minced steak, 10% fat, raw	Boeuf, steak haché 10% MG cru	170	20	0	0	10	3.93	0	0.165	0	69.5	0	0	4.19	0.35	65	321	12	2.24	20	4.79	4	0	0.1	0.17	2.21	6	
 ciqual:6253	ciqual	Beef, minced steak, 10% fat, cooked	Boeuf, steak haché 10% MG cuit	210	26.1	0	0	11.8	4.63	0	0.17	0	61.2	0	0	4.94	0.42	88	333	13	2.71	22	6.37	3	0	0	0.12	2.56	8	
 ciqual:6254	ciqual	Beef, minced steak, 15% fat, raw	Boeuf, steak haché 15% MG cru	215	20.2	0.47	0	14.8	6.86	0	0.104	0	65.4	0	0	7.15	0.49	68	295	15	2.64	18	4.8	4	0	0.1	0.17	1.9	6	
@@ -85,6 +88,7 @@ ciqual:9100	ciqual	Rice, white, raw	Riz blanc, cru	350	7.02	77.5	0.12	0.79	0.16	
 ciqual:9104	ciqual	Rice, white, cooked, no added salt	Riz blanc, cuit, sans sel ajouté	155	3.15	33.2	0	0.7	0.17	1.4	0.045	0	61.4	0	0	0.12	0.15	0	21.9	6.3	0	9.03	0	1.25	0	0	0	0.032	9.9	0
 ciqual:9125	ciqual	Rice, basmati, cooked, no added salt	Riz basmati, cuit, sans sel ajouté	148	3.03	32.9	0	0.4	0.14	0	0.045	0	63.3	0	0	0.083	0.11	0	14	7	0	5.26	0.51	1.25	0	0	1.12		8.77	0
 ciqual:9230	ciqual	Pop-corn or popped maize, with oil, salted	Pop-corn ou maïs éclaté, à l'huile, salé	477	8.3	50.2	2.02	24.6	11.9	10.6	2.75	0	3.33	0	0	7.27	3.45	0	182	9.6	2.3		2.48			0			43	
+ciqual:9322	ciqual	Pearled barley, boiled/cooked in water, no added salt	Orge perlée, bouilli/cuite à l'eau, sans sel ajouté	119	2.26	24.4	0.28	0.44	0.093	3.8	0.007	0	68.8	0	0	0.057	0.21	0	93	11	1.33	22	0.82	0.42	0	0	0.01	0	16	0
 ciqual:9341	ciqual	Quinoa, boiled/cooked in water, no added salt	Quinoa, bouilli/cuit à l'eau, sans sel ajouté	149	4.66	27.9	0.87	1.1	0.14	3.8	0.015	0	61.6	0	0	0.31	0.56	0	220	23	1.6	71	1.2	0.21	0	0	0.88	0	49.9	0
 ciqual:9435	ciqual	Wheat flour, type 65	Farine de blé tendre ou froment T65	346	10	71.5	1.5	1		3.5	0.03	0	13.2	0	0			0	176	25.3	1.31	30.4	0.8	0			0.5		18.3	0
 ciqual:9510	ciqual	Maize/corn starch	Amidon de maïs ou fécule de maïs	365	0.26	90.4	0	0.05	0.009	0.9	0.022	0	8.32	0	0	0.016	0.025	0	3	2	0.47	3	0.06	0	0	0	0	0	1	0
@@ -121,9 +125,12 @@ ciqual:11013	ciqual	Mustard	Moutarde	151	6.92	4.33	1.73	11.2	1.1	0	5.75	0	67.9	0
 ciqual:11014	ciqual	Parsley, fresh	Persil, frais	42.5	2.97	4.1	0.85	0.63	0.1	4.3	0.129	0	85.5	0	0	0.3	0.12	0	554	138	6.2	50	1.07	422	133	0	0.75	0	152	0
 ciqual:11017	ciqual	Salt, white (sea, igneous or rock), no fortification	Sel blanc alimentaire, non iodé, non fluoré (marin, ignigène ou gemme)	0	0	0	0	0	0	0	97.75	0	0.027	0	0	0	0	0	16.9	13.3	0.33	3.15	0.1	0	0	0	0	0	0	0
 ciqual:11018	ciqual	Vinegar	Vinaigre	22.5	0.04	0.95	0.04	0.1	0	0	0.013	0	92.9	0	5.9	0	0	0	20.5	6	0.24	2.5	0.02	0	0.5	0	0	0	0	0
+ciqual:11027	ciqual	Mint, fresh	Menthe, fraîche	57.6	3.52	5.3	5.3	0.84	0.22	7.4	0.076	0	82.1	0	0	0.029	0.45	0	514	221	8.48	71.5	1.1	61.7	22.6	0	5	0	110	0
 ciqual:11033	ciqual	Basil, fresh	Basilic, frais	35.2	3.15	3.4	0.3	0.64	0.041	1.6	0.01	0	92.1	0	0	0.088	0.39	0	295	177	3.17	64	0.81	262	18	0	0.8	0	68	0
 ciqual:11049	ciqual	Paprika, powder	Paprika, poudre	318	14.1	18.8	10.3	12.9	2.14	34.9	0.17	0	11.2	0	0.34	1.7	7.77	0	2280	229	21.1	178	4.33	0	0.9	0	29.1	0	49	0
+ciqual:11051	ciqual	Tartare sauce, prepacked	Sauce tartare, préemballée	500	0.92	5.11	3.32	52.7	4.39	0.34	1.998	0	37.1	0	0.5	32.5	15.8	35.1	54	15	0.32	3.9	0.16	1.942	0	0	13.3	0.31	5.23	
 ciqual:11054	ciqual	Mayonnaise (70% fat min.), prepacked	Mayonnaise (70% MG min.), préemballée	692	1.33	3.41	1.2	74.5	6.76	0.26	1.38	0	18.1	0	0.8	18.6	40.8	70	28.1	17.6	0.34	6.42	0.13	11.8	0	0	47.9	0.39	0	
+ciqual:11079	ciqual	Mayonnaise, reduced fat or light mayonnaise, prepacked	Mayonnaise à teneur réduite en matière grasse ou mayonnaise allégée, préemballée	297	1.09	8.82	4.44	28.5	2.47	0.31	2.34	0	58.4	0	0	13.3	12.7	38	70	47.4	0.4	17.7	0.12	62.2	3.75	0	13.6	0.14	21.2	
 ciqual:11091	ciqual	Vinegar, balsamic	Vinaigre balsamique	91.7	0.69	18	18	0	0	0.75	0.068	0	77	0	5.16		0		160	18	0.95	12	0.12	0.21	0	0			5.5	0
 ciqual:11100	ciqual	Barbecue sauce, prepacked	Sauce barbecue, préemballée	136	0.56	30.3	27.5	0.6	0.1	1.2	1.765	0	63.4	0	1.62	0.24	0.21	0	220	46	0.93	12	0.1	7.26	0	0	1.17	0	9.28	
 ciqual:11104	ciqual	Soy sauce, prepacked	Sauce soja, préemballée	39.9	7.25	1.72	0	0	0	0.9	13.125	0	75.4	0	0.76	0	0	0	375	28.9	2.1	60.9	0.78	1.25	2.64	0	0	0	38.2	
@@ -138,10 +145,12 @@ ciqual:12060	ciqual	Feta-type cheese, 100% from cow's milk	Fromage type feta, au
 ciqual:12068	ciqual	Uncured soft cheese, spreadable, plain, in tray, from cow's milk	Fromage frais ou spécialité fromagère non affinée, nature, à tartiner, en barquette, non allégée en matière grasse	225	6.25	3.31	3.31	20.7	13	0	0.895	0	67.8	0	0.41	4.52	0.45	62.1	129	97.7	0	9.31	0	209		0	0.55	0.28	4.65	0
 ciqual:12069	ciqual	Uncured soft cheese, spreadable, plain, in tray, reduced fat, from cow's milk	Fromage frais ou spécialité fromagère non affinée, nature, à tartiner, en barquette, allégée en matière grasse	133	10.8	5.12	4.79	7.48	4.94	0.25	0.917	0	74	0	0.59	1.64	0.19	36.1	186	151	0	14.6	0.72	83.4		0	0.28	0.62	11.7	0
 ciqual:12072	ciqual	Burrata, from cow's milk	Burrata	259	10.8	0.93	0.55	23.4	15.4	0	0.532	0	63.2	0	0.52	5.16	0.64	89.2	35.3	208	0	9.55	1.7	239		0	0.48	0.39	1.95	0
+ciqual:12114	ciqual	Gruyere cheese, from cow's milk	Gruyère, sans précision (origine France ou Suisse)	408	26.3	0.78	0	33.5	22	0	0.8	0	32.5	0		9.55	1.47	110	81	800	0.17	39.2	4.89	271	0	0.6	0.28	1.6	10	
 ciqual:12115	ciqual	Emmental cheese, from cow's milk	Emmental ou emmenthal	373	27.9	0	0	28.8	19.7	0	0.613	0	39.1	0	1.47	6.58	0.54	96.3	97.4	978	0.15	48.9	3.48	232	0	0.78	0.74	1.84	20	
 ciqual:12118	ciqual	Emmental cheese, grated, from cow's milk	Emmental ou emmenthal, râpé	368	27.6	0.58	0	28.2	18.1	0.042	0.68	0	39	0	1.11	5.98	0.61	87.9	90.4	977	0	36.3	4.3	284	0	0	1.1	1.9	8.38	1
 ciqual:12119	ciqual	Ossau-Iraty cheese, from ewe's milk	Ossau-Iraty (fromage de brebis)	423	24.2	1	0.12	36	24.3	0	1.692	0	33.8	0		8.43	1.78	94.4	45.7	764	0.32	35.6	2.43	273			0.15	1.06	35.3	
 ciqual:12120	ciqual	Parmesan cheese, from cow's milk	Parmesan	411	31.1	1.14	0	31	20.6	0	1.57	0	30.4	0	1.88	7.23	0.96	95.3	110	980	0.1	40	3.9	336	0	0	0.17	2.64	16	
+ciqual:12122	ciqual	Pecorino cheese, from ewe's milk	Pecorino (fromage de brebis)	383	25.5	1	0	31	22	0	4.725	0	32.2	0		7.58	0.64	104	94	1160	1.4		3.5	139	0	0.5	0.73		7	
 ciqual:12300	ciqual	Processed cheese, in slices, from cow's milk	Fromage fondu en tranchettes	246	14.1	5.34	4.95	18.5	12.3	0	2.458	0	56.1	0	0.92	4.33	0.43	60	370	436	0.12	25	1.8	161		0	0.53	0.56		
 ciqual:12520	ciqual	Blue cheese, from cow's milk	Fromage bleu au lait de vache, non allégé en matière grasse	361	16.8	0.68	0.18	32.5	22.5	0.063	2.125	0	48.1	0		7.78	0.8	91	129	391	0	17	2.5	226	0	0	0	0.74	47	
 ciqual:12716	ciqual	Provolone cheese, from cow's milk	Provolone	340	25.6	0	0	26.6	17.1	0	2.19	0	41	0		7.39	0.77	69	138	756	0.52	28	3.23	236	0	0.5	0.23	1.46	10	
@@ -183,6 +192,7 @@ ciqual:13040	ciqual	Grapefruit, flesh without skin, without seeds, raw	Pomelo (d
 ciqual:13042	ciqual	Prune, pitted	Pruneau, sans noyau, sec	229	1.63	55.4	38.1	0.4	0.16	5.1	0	0	34.9	9.6	0.9	0.14	0.05	0	610	50	0.38	30	0.28	32.8	0	0	0.41	0	2.5	0
 ciqual:13043	ciqual	Peach, flesh and skin, pitted, raw	Pêche, chair et peau, sans noyau, crue	37.9	0.91	7.55	6.83	0.25	0.019	1.5	0	0	88.9	0.72		0.067	0.086	0	215	7.32	0.15	11.2	0.12	13.5	6.6	0	0.73	0	4	0
 ciqual:13046	ciqual	Raisin	Raisin sec	322	3	73.2	70.3	0.9	0.31	4.2	0.013	0	16	0	0.22	0.34	0.18	0	960	54	1.7	35	0.24	0.21	0	0	1.67	0	82	0
+ciqual:13054	ciqual	Carambola, flesh and skin, raw	Carambole, chair et peau, crue	28.4	1.04	3.83	3.83	0.33	0.019	2.8	0.005	0	91.4		0.1	0.03	0.18	0	133	3	0.08	10	0.12	2.08	34.4	0	0.15	0	12	0
 ciqual:13056	ciqual	Cherimoya, flesh without skin, raw	Anone ou chérimole, chair sans peau, crue	80	1.57	15.4	12.9	0.68	0.23	3	0.018	0	79.4			0.055	0.19	0	287	10	0.27	17	0.16	0.17	12.6	0	0.27	0	23	0
 ciqual:13066	ciqual	Persimmon, flesh and skin, raw	Kaki, chair et peau, cru	66	0.88	14.3	13.9	0	0	3.4	0	0	81.8	0	0.031	0	0	0	160	6.9	0.06	7.2	0	15	3.41	0	0.12	0	22.1	0
 ciqual:13067	ciqual	Lime, flesh without skin, without seeds, raw	Citron vert ou lime, chair sans peau, sans pépins, cru	39.3	1.13	3.14	2.1	0	0	4.3	0.015	0	86.3	0	4.55	0	0	0	190	57	0.2	14	0.15	1.03	29.3	0	0.45	0	36.5	0
@@ -222,6 +232,7 @@ ciqual:15041	ciqual	Almond, peeled, no added salt	Amande, émondée, sans sel aj
 ciqual:15042	ciqual	Almond, grilled, salted	Amande, grillée, salée	647	20	12.2	3.94	53.9	5.68	8.46	0.95	0	2.41		0	33.1	13	0	713	268	3.73	279	3.31	0.083	0	0	23.9	0	55	0
 ciqual:15045	ciqual	Sunflower seed, grilled, salted	Tournesol, graine, grillé, salé	626	21.2	12.7	3.3	51	2.2	8.3	5	0	1.2		0	9.51	32.9	0	850	70	5	129	36	0.42	1.4	0	26.1	0	237	0
 ciqual:15047	ciqual	Chia, seed, dried	Chia, graine, séchée	454	16.5	7.72		30.7	3.33	34.4	0.04	0	5.8		0	2.31	23.7	0	407	631	7.72	335	4.58	0	1.6		0.5	0	49	0
+ciqual:15053	ciqual	Peanut, grilled, no added salt	Cacahuète, grillée, sans sel ajouté	644	23.5	14.4	6.01	51.9	6.01	5.7	0	0	2.1		0.19	40.1	2.9	0	656	52.4	1.7	176	2.9	1.25	0	0	9.6	0	26.4	0
 ciqual:15054	ciqual	Cashew nut, grilled, no added salt	Noix de cajou, grillée, sans sel ajouté	618	17.4	21.3	6.64	48.1	8.24	8.4	0.015	0	1.7	0	0.5	29.1	8.65	0	610	39	5.4	260	5	0.66	0	0	1.33		30.2	0
 ciqual:15059	ciqual	Mix of nuts, grilled, salted	Mélange apéritif de graines grillées, salées	637	18.6	9.69	4.55	54.7	8.91	10.5	0.94	0			0			0						0						0
 ciqual:15064	ciqual	Pumpkin and squash, seed, dried	Courge, graine, séchée	618	29.5	5.39	1.4	49.1	8.66	6	0.018	0	5.23		0	16.2	21	0	809	46	8.82	592	7.81	0.75	1.9	0	2.18	0	58	0
@@ -233,6 +244,8 @@ ciqual:16400	ciqual	Butter, 80% fat minimum, unsalted	Beurre à 80% MG minimum, 
 ciqual:16402	ciqual	Butter, 80% fat minimum, half-salted	Beurre à 80% MG, demi-sel	725	0.75	0.5	0.5	80	56.5	0	1.905	0	15.5	0	0	20.9	2.54	223	39	17.8	0.13	4.94	0.052	753	0	1.13	2.11	0.17	3	
 ciqual:16520	ciqual	Lard or pork fat	Saindoux	900	0	0	0	100	39.2	0	0	0	0	0	0	45.1	11.2	95	0	0	0	0	0.11	0	0	2.5	0.6	0	0	
 ciqual:16530	ciqual	Pork fat, raw	Lard gras, cru	810	2.92	0	0	88.7	32.2	0	0.028	0	7.69	0	0	42	10.4	57	65	2	0.18	2	0.37	5		3.1	0	0.18	1	
+ciqual:17040	ciqual	Peanut oil	Huile d'arachide	899	0.25	0	0	99.9	16.2	0	0	0	0.08	0	0	64.2	15.1	0	0	1.3	0	0	0.06	0.21	0	0	14.2	0	0	0
+ciqual:17130	ciqual	Rapeseed oil	Huile de colza	900	0	0	0	100	7.26	0	0	0	0	0	0	59.7	26.9	0	0	0	0.023	0	0.026	0	0	0	27.7	0	0	0
 ciqual:17270	ciqual	Olive oil, extra virgin	Huile d'olive vierge extra	899	0.25	0	0	99.9	15.2	0	0	0	0.1	0	0	73.1	7.17	0	0	0	0	0	0	17.5	0	0	22.3	0	0	0
 ciqual:17400	ciqual	Sesame oil	Huile de sésame	900	0	0	0	100	14.9	0	0	0	0	0	0	40.2	40	0	0	0	0	0	0	0	0	0	1.1	0	0	0
 ciqual:17440	ciqual	Sunflower oil	Huile de tournesol	900	0.25	0	0	100	11.1	0	0.025	0	0	0	0	27.6	56.3	0	0	0	0	0	0	0.21	0	0	57.3	0	0	0
@@ -269,6 +282,7 @@ ciqual:19027	ciqual	Condensed milk, with sugar(s), whole	Lait concentré sucré,
 ciqual:19041	ciqual	Milk, semi-skimmed, UHT	Lait demi-écrémé, UHT	47.7	3.48	5	4.96	1.56	0.97	0	0.087	0	89.2	0	0.001	0.29	0.028	5.2	158	121	0	10.7	0.41	9.25	0	0	0	0.16	0.85	0
 ciqual:19050	ciqual	Milk, skimmed, UHT	Lait écrémé, UHT	34.4	3.6	5.01	4.68	0.021	0	0	0.085	0	90.6	0	0.001	0.02	0	2.1	156	119	0	10.7	0.42	9.25	0	0	0	0.18	0.85	0
 ciqual:19060	ciqual	Milk, semi-skimmed, UHT, reduced lactose	Lait demi-écrémé (ou à teneur en matière grasse légèrement inférieure), UHT,  à teneur réduite en lactose	44.4	3.45	4.69	4.66	1.29	0.86	0	0.087	0	89.7	0	0.18	0.29	0.02			120										
+ciqual:19410	ciqual	Cream 30% fat, thick, refrigerated	Crème 30% MG, épaisse, rayon frais	285	2.32	1.38	1.38	29.9	19.5	0	0.065	0	63.9	0	0.5	6.09	0.63	87.3	118	78.2	0	7.65	0	297	0	0	0.66	0	3.25	0
 ciqual:19415	ciqual	Cream 30% fat, semi-thick, UHT	Crème 30% MG, semi-épaisse, UHT	294	2.49	1.94	1.94	30.7	21.4	0	0.072	0	62.9	0	0.037	6.65	0.56	124	86	67	0.03	7	0.24	345	0.6	0.65	0.97	0.19	4	
 ciqual:19420	ciqual	Whipped cream, aerosol, UHT	Crème chantilly, sous pression, UHT	305	2.11	10.6	10.4	28.2	18.9	0	0.065	0	57.1	0	0.094	6.65	0.68	76	147	101	0.05	11	0.37	188	0	0.4	0.64	0.29	3	
 ciqual:19436	ciqual	Cream, 12-20% fat, light, fluid, refrigerated	Crème 12 à 20% MG, légère, fluide, rayon frais	173	2.96	4.3	4.2	16	9.4	0	0.15	0	72.4	0					127	105		9								
@@ -326,13 +340,16 @@ ciqual:20088	ciqual	Sweet pepper, red, cooked	Poivron rouge, cuit	37.9	1.17	6.41
 ciqual:20090	ciqual	Escaroles, raw	Scarole, crue	20.5	1.44	2	0.7	0.23	0.049	2.3	0.034	0	92.9			0.004	0.089	0	314	53.7	0.38	14	0.5	125	11.5	0	0	0	132	0
 ciqual:20095	ciqual	Red cabbage, boiled/cooked in water	Chou rouge, bouilli/cuit à l'eau	25.3	1.51	3.32	3.32	0.09	0.011	2.6	0.07	0	90.8			0.007	0.043	0	262	54.6	0.66	11.8	0.14	1.67	34.4	0	0.12	0	24	0
 ciqual:20096	ciqual	Pumpkin, cooked	Potiron, cuit	26.1	0.81	4.47	3.1	0.07	0.037	2	0	0	92		0.11	0.009	0.004	1.39	230	13	0.18	6.9	0.1	502	0.84	0	0.24	0	2.5	0
+ciqual:20097	ciqual	Shallot, raw	Échalote, crue	61.7	1.81	12.2	3.3	0	0	2.6	0.013	0	82.3	0	0.2	0	0	0	220	9.5	0.12	7.5	0.2	0.21	8	0	0	0	10.2	0
 ciqual:20099	ciqual	Lamb's lettuce, raw	Mâche, crue	15	2	0.5	0	0	0	2.3	0	0	93.7	0	0.13	0	0	0	330	41	0.4	19	0.14	273	2.38	0	0.22	0	45.5	0
 ciqual:20102	ciqual	Button mushroom or cultivated mushroom, boiled/cooked in water	Champignon de Paris ou champignon de couche, bouilli/cuit à l'eau	28.7	2.17	3	2.34	0.47	0.061	2.2	0.005	0	91.1	0.4		0.008	0.18	0	356	6	1.74	12	0.87	0	4	0.2	0.01	0	18	0
 ciqual:20114	ciqual	Oyster mushroom, raw	Champignon, pleurote, crue	26.8	3.31	1.5	1.07	0.41	0.062	2.3	0.045	0	89.2	0.43		0.031	0.12	0	420	3	1.33	18	0.77	2.42	4	0.7	0	0	38	0
 ciqual:20151	ciqual	Chili pepper, raw	Piment, cru	37.4	1.87	5.75	4.01	0.44	0.042	1.5	0.022	0	88			0.024	0.24	0	322	14	1.03	23	0.26	44.5	144	0	0.69	0	23	0
 ciqual:20160	ciqual	Cep or boletus mushroom, raw	Champignon, cèpe, cru	28.8	3.23	2	1.28	0.49	0.12	2.12	0.052	0	90.3	0.45		0	0.37	0	361	22.7	1.07	12	0.4	0	2.83	3.1	0.04		44	0
+ciqual:20167	ciqual	Chinese cabbage (nappa cabbage), raw	Chou chinois pé-tsaï, cru	16.4	1.25	2.1	0.82	0.2	0.042	0.73	0.022	0	95.2			0.022	0.07	0	238	30.4	0.31	13	0.11	0	21	0	0.12	0	96.2	0
 ciqual:20169	ciqual	Tomato flesh without skin, canned	Tomate, chair, appertisée	22.6	1.2	3.63	3.2	0	0	1.8	0.068	0	93	0	0.45	0	0	0	260	20	0.39	11	0.09	165	10.5	0	1.3	0	30.2	0
 ciqual:20172	ciqual	Tomato, cherry, raw	Tomate cerise, crue	31.8	1.31	5.62	4.8	0	0	1.2	0	0	90.1	0	0.56	0	0	0	330	6.6	0.37	11	0.18	113	21.8	0	0.4	0	17.6	0
+ciqual:20173	ciqual	Snow pea, raw	Pois mange-tout ou pois gourmand, cru	43	2.8	6.2	4	0.2	0.039	2.6	0.01	0	88.9			0.021	0.089	0	200	43	2.08	24	0.27	52.5	60	0	0.39	0	42	0
 ciqual:20181	ciqual	Parsnip, raw	Panais, cru	67.9	1.2	12.6	4.8	0.3	0.05	4.9	0.025	0	79.5	0.81	0.48	0.11	0.047	0	375	36	0.59	29	0.59	0	17	0	1.49	0	67	0
 ciqual:20183	ciqual	Mung bean, sprouted, raw	Graine germée de haricot mungo ou pousse de "soja", crue	28.3	2.57	3.4	3.4	0	0	1.7	0.043	0	91.7			0	0	0	120	16	0.44	16	0.32	0.42	4.13	0	0.1	0	61.3	0
 ciqual:20188	ciqual	Bamboo shoots, canned, drained	Bambou, pousses, appertisées, égouttées	19.3	1.63	1.9	1.89	0.31	0.072	1.2	0.185	0	95.1			0.007	0.14	0	307	10	0.28	3.5	0.56	0.67	1.1	0	0.63	0	2.5	0
@@ -346,6 +363,7 @@ ciqual:20276	ciqual	Tomato, round, raw	Tomate ronde, crue	17.5	0.5	3.42	3	0	0	1	
 ciqual:20299	ciqual	Asparagus, green, boiled/cooked in water	Asperge verte, bouillie/cuite à l'eau	25.3	2.69	1.73	1.3	0.3	0.07	2.2	0	0	92.7	0	0.73	0	0.19		220	21	0.64	10	0.49	36.5	4.73		1.5		69.9	0
 ciqual:20309	ciqual	Brussels sprout, boiled/cooked in water	Chou de Bruxelles, bouilli/cuit à l'eau	44.4	3.19	5.4	4.1	0	0	4.8	0.022	0	85.5	0	0.16	0	0		410	35	0.51	19	0.31	18	55.4		0.44		49.3	0
 ciqual:20327	ciqual	Leek, boiled/cooked in water	Poireau, bouilli/cuit à l'eau	24.7	2.56	2.23	1.8	0	0	3.4	0	0	91.6	0	0.16	0	0	0	120	35	0.45	6.5	0.14	28.6	3.79	0	0.75	0	22.8	0
+ciqual:20339	ciqual	Chinese cabbage, pak choï ou pak choy, cooked	Chou chinois pak choï ou pak choy (feuilles vertes ressemblant à des blettes), cuit	12.8	1.56	0.78	0.78	0.16	0.021	1	0.085	0	95.6			0.012	0.077	0	371	93	1.04	11	0.17	212	26	0	0.09	0	41	0
 ciqual:20351	ciqual	Broccoli, cooked (average)	Brocoli, cuit (aliment moyen)	30	3.17	1.79	1.06	0.6	0.2	2.59	0.036	0	91.6	0	0.15	0.17	0.19		217	39.4	0.46	17.1	0.36	47.6	19.4		1.99		53.7	0
 ciqual:20352	ciqual	Carrot, boiled/cooked in water (average)	Carotte, bouillie/cuite à l'eau (aliment moyen)	29.6	0.25	5.73	5.1	0	0	3.3	0.115	0	90.1	0	0.028	0	0		140	28	0.19	9.4	0.22	725	0.52		0.78		17.7	0
 ciqual:20359	ciqual	Lentil, dried (average)	Lentille, sèche (aliment moyen)	327	25.1	44.5	1.1	1.8	0.24	16.3	0	0	9.49		0	0.45	0.95	0	937	63.7	6.31	96.8	3.4	3.05	1.61	0			117	0
@@ -375,13 +393,16 @@ ciqual:22500	ciqual	Omelette, plain, homemade	Omelette nature, faite maison	196	
 ciqual:22502	ciqual	Egg, scrambled, with added fat	Oeuf brouillé, avec matière grasse	167	11.9	0.44	0.44	13	4.46	0	0.443	0	76	0	0	4.94	1.84	397	133	59.1	1.94	12.2	1.35	194	0	1.8	0.98	0.93	43	
 ciqual:23000	ciqual	Cake (average)	Gâteau (aliment moyen)	410	5.49	51.8	29.3	19.6	5.13	2.38	0.723	0.13	20	1.09	0.064	9.52	3.58	70.7	183	33.9	2.02	20.4	0.53	56.7	0.53	0.21	3.06	0.21		
 ciqual:23001	ciqual	Cheesecake, prepacked	Cheesecake, préemballé	337	5.44	34.1	21.3	19.7	11.4	0.7	0.435	0	39.2	0	0	4.69	1.09	86	110	55	0.34	12	0.41	176	0	0	0.9	0.2	12	
+ciqual:23006	ciqual	Sponge cake with chocolate with or without cherry "black forest cake"	Forêt noire, pâtisserie type génoise au chocolat et crème multi-couches, avec ou sans cerises	317	3.66	39.1	26.4	14.8	9.71	1.85	0.172	1.2	38.3	0	0.19	4.57	0.55	61.7	190	53	2.7	32	0.59	88.3	0	0	0.69	0.23	48.2	
 ciqual:23024	ciqual	Macaroon filled with jam or cream	Macaron moelleux fourré à la confiture ou à la crème	448	11	56.5	51.3	19	2.5	2.9	0.164	0.1	10.8	0				19.3	290	81	1.5	79.1	0.9	6.67	2.1		5.2			
 ciqual:23032	ciqual	Brownie (chocolate cake), prepacked	Brownie au chocolat, préemballé	458	5.94	50.6	35.1	25.4	7.32	3.4	0.345	0	12.8	2.9	0.37	12.3	4.47	67.6	330	42	5	47	0.9	30.6	0	0	3.98	0.28	10.8	
 ciqual:23300	ciqual	Baklava (oriental pastry with almonds and syrup)	Baklava ou baklawa (pâtisserie orientale aux amandes et sirop)	459	10.4	49.2	39.6	24.5	4.7	0	0.074	0	13.5	0		13.9	5.34	37	255	98.3	1.5	95	1.12	94.2	0.4	0.18	6.55	0.02	24	
 ciqual:23424	ciqual	Puff pastry, pure butter, prepacked, raw	Pâte feuilletée, pur beurre, préemballée, crue	370	5.47	40	3	20	14	3	1.68	0	30.9	0	0	4.89	0.78													
+ciqual:23445	ciqual	Phyllo or filo dough, raw	Pâte phyllo ou pâte filo, crue	289	7.1	50.7	0.18	6	1.47	1.9	1.208	0	32.6	0	0	3.15	0.92	0	74	11	3.21	15	0.49	0	0	0	0.08	0	18	
 ciqual:23455	ciqual	Chou pastry filled cream (whipped or custard)	Chou à la crème, sans précision (chantilly ou pâtissière)	325	4.5	25.1	16.7	22.9	14.5	0	0.275	0	46.4	0	0.086	5.94	0.92	189	360	31	0.7		0.1	260	0		1.25		8	
 ciqual:23480	ciqual	Apple turnover	Chausson aux pommes	360	4.17	42.2	11.2	18.7	10.3	3.1	0.85	0	33.6	0		4.48	1.21	45.6	106	39	0.8	10	0.3	104	5.36	0.32	1.21	0	5.15	
 ciqual:23485	ciqual	Lemon tart	Tarte au citron	319	5.56	43.1	34.1	13.6	7.65	0.97	0.129	0	34.1	0		4.12	1.01	121	95.8	25.2	1.2	9.7	0	64.1	13.4	0	1.1	0.35	39.9	
+ciqual:23496	ciqual	Tatin tart (caramelized upside-down apple tart)	Tarte tatin aux pommes	245	1.76	38.1	28.5	9.25	5.79	1.25	0.19	0	50		0.068	2.09	0.66	39.6	100	9.4	0.33	6.7	0.19	15.1	0	0	0	0.051	10	
 ciqual:23498	ciqual	Fruit tart (average)	Tarte ou tartelette aux fruits (aliment moyen)	245	3.18	34.1	21.6	9.99	5.52	2.4	0.245	0	48.9	0	0.21	3.23	0.7	40.4	140	22.7	0.87	11.9	0.28	49.1	5.79	0		0.12	22.8	
 ciqual:23585	ciqual	Chocolate cake, prepacked	Gâteau au chocolat, préemballé	445	5.88	51	28.6	24	5.71	3.7	0.417	0	17.4	3.5	0	13.2	4.73	54.2	233	38.9	4.5	33	0.71	58.3	0	0	3.86	0.18	3.75	0
 ciqual:23594	ciqual	Soft cake, plain, sponge cake type, prepacked	Gâteau moelleux nature type génoise, préemballé	378	6.7	57.6	30.5	13.2	2.3	0.8	1.393	0	20.4	0	0				141	31.4		9.5	0.7							
@@ -405,6 +426,7 @@ ciqual:25009	ciqual	Shepherd's pie or cottage pie with meat, prepacked	Hachis pa
 ciqual:25108	ciqual	Samosas or samoosas or filled filo pastry, prepacked, cooked	Samossa ou samoussa ou brick garni, préemballé, cuit	230	9.33	16.5	2.45	13.7	2.78	1.8	1.232	0	55.2	0		5.27	3.21	23	182	31	1.3	17.8	0.87	3.83	0.7	0	1.45	0.34	20	
 ciqual:25111	ciqual	Chili con carne, prepacked	Chili con carne, préemballé	118	7.13	13	2.58	3.35	1.13	3.56	0.927	0	74.2	0		1.41	0.4	14.6	282	32.8	1.6	27.3	1.2	20.4	2.25	0	0.88	0.35	44	
 ciqual:25123	ciqual	Moussaka, prepacked	Moussaka, préemballée	147	5.82	5.16	3.01	10.8	3.37	2.84	0.983	0	76	0		3.25	2.27			16	0.62			12.5						
+ciqual:25137	ciqual	Tartiflette (cheese fondue with potatoes, reblochon cheese, bacon bits…), prepacked	Tartiflette (pommes de terre, reblochon, lardons…), préemballée	161	6	13.5	1.25	8.9	4.47	0.8	0.75	0	68.9	0	0.38	2.7	1.05	18.2	270	74	0.26	14	0.57	37.1	0	0	0.56	0.2	33.4	
 ciqual:25155	ciqual	Fresh pasta, stuffed with cheese and vegetables (e.g. ravioli), cooked, prepacked	Pâtes fraîches farcies (ex : raviolis, tortellinis), au fromage et aux légumes, préemballées, cuites	219	7.94	27.8	3.53	7.5	2.36	3.4	1.05	0	51.2	0	0.38	2.66	2.03	27.2	130	69	0.57	20	0.51	23.6	0	0	0.64	0.25	8.62	
 ciqual:25173	ciqual	Milanese-style veal escalope or breaded veal escalope	Escalope panée, viennoise ou milanaise, veau, cuite	271	22.9	12.6	0.49	14.1	2.42	0.94	0.985	0	47.8	0		7.04	3.87	72.4	328	28.7	1.11	24.3	2.26	12.9	0.006	0.13	3.32	0.72	15.3	
 ciqual:25189	ciqual	Risotto, with cheeses, prepacked	Risotto, aux fromages, préemballé	195	5.65	30.9	0.58	5.16	2.49	0.7	0.82	0		0	0															
@@ -423,6 +445,8 @@ ciqual:25522	ciqual	Sandwich (average)	Sandwich (aliment moyen)	280	12.4	30.3	2.
 ciqual:25538	ciqual	Beef carpaccio, with marinade (oil, herbs, cheese), home-made	Carpaccio de boeuf, avec marinade (huile, herbes, fromage), fait maison	271	15.2	0.55	0.5	23	7.38	0.36	1.093	0	57	0	0	10	4	55.6	242	112	1.84	22.6	2.79	31.8	5.87	0.38	3.18	2.04	12	
 ciqual:25543	ciqual	Sandwich baguette (average)	Sandwich baguette (aliment moyen)	293	11.7	33.2	2.21	12.1	5.55	2.08	1.633	0	38.9	0		3.59	2.3	38.4	164	69.6	1	20.8	1.15	142	2.63	0.36	1.45	0.41	20	
 ciqual:25547	ciqual	Toasted ham and cheese sandwich, prepacked	Croque-monsieur, préemballé	253	10.6	26.1	2.84	11.4	5.48	1.98	1.488	0	44.2	0	0	4.4	1.51	30.8	189	251	0	21.5	1.6	46.6	1.7	0.7	0.6	0.39	23.1	
+ciqual:25550	ciqual	Flamed tart (thin-crusted onion tart with cream and lardoons), prepacked	Flammenkueche ou tarte flambée aux lardons, préemballée	300	8.81	31.8	4.15	14.8	6.27	1.7	1.635	0	40.3	0	0.39	5.41	2.18	14.2	230	52	0.6	19.4	0.8	26.7	0.8	0	1.4	0.44	20	
+ciqual:25565	ciqual	Yakitori (grilled meat on skewers, Japanese-style, with sauce)	Yakitori (brochettes japonaises grillées en sauce)	172	26	9.3	6.6	3.3	1.2	0.6	1.188	0	58.8	0		1.18	0.78	86.6	340	9.8	0.61	31	1.5	11.4		0	0.5	0.41	31.8	
 ciqual:25571	ciqual	Falafel, from take-away	Falafel ou boulette de pois-chiche et/ou fève, vente à emporter	252	8.25	18.7	1.4	14.4	1.5	7.7	1.6	0	48	0.9	0.33	6.4	5.83	1.95	390	57	2.1	51	1.3	2.917	0	0	6.9		105	
 ciqual:25598	ciqual	Seitan, prepacked	Seitan, préemballé	134	20.6	6.74	0.81	2.5	0.38	0.9	1.127	0	67.8	0	0.16	1.5	0.44		75	20	1.5	18	1.2	2.05	0	0	0.51	0.038	14.7	0
 ciqual:25608	ciqual	Tabbouleh or couscous salad, with vegetables, prepacked	Taboulé ou salade de semoule aux légumes, préemballé	179	4.88	23.7	4.9	6.7	0.67	2.5	0.998	0	60.3	0.9	0.38	4.23	1.45	0.1	210	24	0.88	25	0.65	12.4	6.27	0	1.26	0	14.5	0
@@ -441,6 +465,7 @@ ciqual:25947	ciqual	Broth or stock, poultry, dehydrated and reconstituted	Bouill
 ciqual:25996	ciqual	Salmon, cooked (average)	Saumon, cuit, sans précision (aliment moyen)	205	23.2	0.61	0	12.2	2.48	0	0.126	0	62.8	0	0	4.57	4.05	54.5	383	10.2	0.36	28.4	0.41		2.45			2.8	19.7	
 ciqual:25997	ciqual	Cod, cooked (average)	Cabillaud, cuit, sans précision (aliment moyen)	100	23.3	0	0	0.76	0.17	0	0.196	0	74.8	0	0	0.11	0.3	51.2	327	14.4	0.2	25.4	0.5	5.16	0.53	0.63	0.6	1.75	11.4	0
 ciqual:25998	ciqual	Atlantic herring, smoked	Hareng fumé, doux	163	18.1	0.44	0.24	9.9	2.24	0	3.775	0	67.7	0	0	5.51	1.59	54.9	380	62	0.7	39	0.51	0	0	17.7	1.72	13.4	10.8	0
+ciqual:26010	ciqual	Atlantic herring, marinated, or rollmops, prepacked	Hareng mariné ou rollmops, préemballé	189	13.7	1.95	0.88	13.8	1.98	0	2.175	0	67	0	0.75	9.94	1.91	13	69	77	1.22	8	0.53	35.8	0	13.2	1.71	4.27	2	0
 ciqual:26020	ciqual	Mackerel, fried	Maquereau, frit	186	23.6	0	0	10.2	2.96	0	0.208	0	64.6	0	0	3.74	2.28		323				1	0		12.3		12		0
 ciqual:26030	ciqual	Fish, breaded, fried, prepacked	Poisson pané, frit	194	11.9	13.5	0.37	10	2.15	0.8	0.845	0	62.2	0	0	3.54	4.34	36	286	15.1	0.44	32.4	0.39	16	0	0	3.8	1.95	29	0
 ciqual:26036	ciqual	Salmon, raw, farmed	Saumon, élevage, cru	193	20.5	0	0	12.4	2.15	0	0.114	0	66.5	0	0	4.9	4.17	53.6	358	5.84	0.48	27.4	0.36	4.27	1.8	4.92	2.3	3.95	20.8	
@@ -455,6 +480,7 @@ ciqual:26059	ciqual	Common sole, steamed	Sole, cuite à la vapeur	94.6	20.3	0	0	
 ciqual:26064	ciqual	Yellowfin tuna, raw	Thon albacore, cru	112	25	1	0	0.94	0.17	0	0.1	0	71.6	0	0	0.12	0.15	43	410	7.77	0.98	40.8	0.23	195	2.6	2.3	0.72	3.44	8.5	0
 ciqual:26079	ciqual	Anchovy, raw	Anchois, cru	129	18.6	0	0	6.07	1.64	0	0.182	0	71.8	0	0	1.11	1.69	124	294	86.5	2.63	22.3	1.86	65.7	0	11	0.57	0.62	9	0
 ciqual:26081	ciqual	Anglerfish, grilled/pan-fried without added fat	Lotte ou baudroie, grillée/poêlée	98.2	23	0	0	0.68	0.19	0	0.061	0	75	0	0	0.1	0.2	26	472	11	0.46	28.5	0.64	50	0.5	0	0.6	0.93	20.5	0
+ciqual:26087	ciqual	Mackerel, smoked	Maquereau, fumé	289	19.8	0.92	0	22.9	5.26	0	1.54	0	54.1	0	0	10.3	7.34	96.7	304	19	1.1	32.4	0.72	39	0	7.85	0.93	7.3	13.3	0
 ciqual:26094	ciqual	Turbot, roasted/baked	Turbot, rôti/cuit au four	121	21.3	0.83	0	3.64	0.9	0	0.48	0	71.5	0	0	0.8	0.7	62	323	42.5	0.53	63.5	0.29	12	1.7	0	0	2.54	9	
 ciqual:26110	ciqual	Surmullet or red mullet, steamed	Rouget-barbet de roche, vapeur	143	24.1	0	0	5.2	0.73	0	0.239	0	69.6	0	0	3.95	0.29	63.9	410	21	0.48	33	0.39	23.1	3.17	1.27	2.1	3.74	14.3	0
 ciqual:26120	ciqual	European hake, braised	Merlu, cuit à l'étouffée	112	21.2	0	0	3	0.92	0	0.248	0	74.4	0	0		0.59	77.4	290	41.8	0.3	29.2	0.55	7.5	0	3.2	0.6	1.6	26.4	0
@@ -474,9 +500,11 @@ ciqual:28401	ciqual	Pork, spare-ribs, braised	Porc, travers braisé	332	23.1	0	0
 ciqual:28470	ciqual	Pork, back fat, rind less, raw	Porc, bardière découennée crue	744	4.51	0.1	0.1	80.6	28.7	0	0.104	0	16.1	0	0															
 ciqual:28477	ciqual	Pork, shoulder upper half, without rind, fat and bone, raw	Porc, palette, découennée, dégraissée, désossée, crue	174	19.9	0.25	0.25	10.4	3.58	0	0.203	0	70.4	0	0															
 ciqual:28480	ciqual	Pork, eye of shortloin, raw	Porc, rôti filet avec chaînette, cru	146	22.3	0.37	0.37	6.2	2.21	0	0.159	0	70.4	0	0															
+ciqual:28503	ciqual	Bresaola	Bresaola	172	32.8	0.49	0	4.3	2.05	0	5.15	0	56.7	0	0	2.08	0.17	65	323	35	7.1		4.1	0	0	0.5	0.13		19	
 ciqual:28550	ciqual	Pork belly, brined	Poitrine de porc demi-sel	270	16.8	1.3	0.6	22	8.3	0	1.975	0	55.3	0	0	10.8	2.94		256	8.4	0.52	16	1.68	0			0.34	0.83	2.19	
 ciqual:28727	ciqual	Bacon, back	Filet de bacon	118	23.1	0.7	0	2.6	1.07	0	3.175	0	70.1	0	0	1.21	0.32	47.2	470	3.8	0.4	23	1.4	10.5	6.55	0	0.45	0.38	49.1	
 ciqual:28845	ciqual	Dry-cured ham, Serrano	Jambon sec Serrano	235	30.4	0.76	0.36	12.3	5.2	0	4.975	0	54.1	0	0	5.75	1.38													
+ciqual:28858	ciqual	Pancetta	Pancetta ou poitrine roulée sèche	349	20.2	2.49	0.43	28.8	12.4	0	4.125	0	43.9	0	0	12.4	3.35	75.2	370	6.2	0.71	18	2.5	0	14.3	0.66	0.94	0.93	18.3	
 ciqual:28860	ciqual	Viande des Grisons or dried beef meat	Viande des Grisons	207	38.9	0.56	0.56	5.47	2.52	0	3.825	0	49.5	0	0	1.25	0.098	91.9	660	30.8	1.8	46.6	5.9	3	0	0	0	2.39	33.9	
 ciqual:28910	ciqual	Cooked ham, choice	Jambon cuit, choix	125	19.5	1.7	1.7	4.5	1.78	0.08	2.362	0	72.3	0	0															
 ciqual:28964	ciqual	Cooked ham, from turkey, in slices	Jambon de dinde ou blanc de dinde en tranche	99.3	20.9	0.023	0.023	1.67	0.54	0.39	1.907	0	74	0	0	0.57	0.46	49.7	370	7.1	0.35	26	0.92	0	26.3	0	0.11	0.6	17.3	
@@ -532,6 +560,7 @@ ciqual:36102	ciqual	Quail, meat and skin, cooked	Caille, viande et peau cuites	2
 ciqual:36200	ciqual	Duck, meat and skin, roasted/baked	Canard, viande et peau rôties/cuites au four	331	19	0	0	28.4	9.67	0	0.147	0	51.8	0	0	12.9	3.65	84	204	11	2.7	16	1.86	63	0	0.1	0.7	0.3	6	
 ciqual:36301	ciqual	Turkey, meat, raw	Dinde, viande crue	108	22.6	0	0	1.93	0.46	0	0.295	0	75.4	0	0	0.48	0.41	67	235	11	0.86	27	1.84	9	0	0.2	0.09	1.24	7	
 ciqual:36306	ciqual	Turkey, escalope, grilled/pan-fried	Dinde, escalope grillée/poêlée	124	28.5	0		1.09	0.51	0	0.163	0	66.3	0	0	0.33	0.26	72.5	462	5.42	0.49	44.4	1.22	1	0.75	0	0.08	0.61		
+ciqual:38104	ciqual	Prawn crackers	Chips, beignet ou pétale à la crevette	508	3.1	63.7	7.1	26.6	2.4	1	1.525	0	3.5	0	0	9.37	14.8	13	41.5	46	1.4	15.5	0	3.08		0	5.8	0.22	5.1	
 ciqual:38417	ciqual	Maize/corn chips or tortilla chips, plain	Chips de maïs ou tortilla chips, nature	488	6.1	62.6	1.1	22.5	7.5	4.33	0.875	0	2.64	0	0	5.17	9.83	0	182	106	1.52	84	1.38	0.083	0	0		0.36	12	
 ciqual:38422	ciqual	Puffed salty snacks (average)	Biscuit ou cracker apéritif, soufflé, sans précision (aliment moyen)	535	10.5	48.8	9.63	32.6	27.3	2.12	1.605	0	2.51	0	0	2.77	1.95													
 ciqual:39001	ciqual	Milkshake, from fast food	Milkshake, de restauration rapide	126	3.38	17.4	13.6	4.66	2.68	0.65	0.205	0	71.9	0		1.68	0.3	17	174	114	0.29	13	0.47	58.5	0.8	0	0.25	0.27	3	
@@ -550,16 +579,25 @@ ciqual:53101	ciqual	Plantain banana, cooked	Banane plantain, cuite	125	0.79	28.9
 ciqual:54031	ciqual	Cassava or manioc, root, raw	Manioc, racine crue	157	1.36	36.3	1.7	0.28	0.074	1.8	0.035	0	59.7	0	0	0.075	0.048	0	271	16	0.27	21	0.34	0.67	20.6	0	0.19	0	27	0
 ciqual:54034	ciqual	Cassava or manioc, root, cooked	Manioc, racine cuite	135	0.69	32.8		0.043		0.4		0	65.2	0	0			0		12.1	0.6		0.35	0	13.1					0
 fdc:167534	sr_legacy	Cream puff, eclair, custard or cream filled, iced		334	4.41	36.53	22.05	18.52	7.055	0.9	0.662	0	38.64			6.07	4.173	66	68	35	0.95	10	0.45	23	0	0.3	0.95	0.17	16	1
+fdc:167536	sr_legacy	Snacks, beef jerky, chopped and formed		410	33.2	9.2	9	25.6	10.85	1.8	4.463	0	23.36			11.305	1.011	48	597	20	5.42	51	8.11	0	0	0.3	0.49	0.99	134	0
 fdc:167552	sr_legacy	Snacks, popcorn, caramel-coated, without peanuts		431	3.8	73.9	53.19	12.8	3.61	5.2	0.515	0	2.8			2.88	4.48	0	109	43	1.74	35	0.58	2	0	0	1.2	0.01	5	0
 fdc:167558	sr_legacy	Snacks, tortilla chips, plain, white corn, salted		472	7.1	62.38	0.78	20.68	2.811	5.4	0.82	0	2.64			5.664	10.769	0	182	106	1.52	84	1.38	0	0	0	3.53	0.36	12	0
+fdc:167561	sr_legacy	Snacks, trail mix, regular		462	13.8	44.9		29.4	5.55		0.573		9.2			12.53	9.65	0	685	78	3.05	158	3.22	1	1.4			0	71	0
+fdc:167662	sr_legacy	Restaurant, Latino, pupusas con queso (pupusas, cheese)		256	11.72	19.49	1.2	13.25	6.479	2.9	1	0	50.36			3.411	1.555	32	120	325	0.56	36	1.87	89	0	1.2	0.44	0.45	3	0
+fdc:167723	sr_legacy	Alcoholic beverage, rice (sake)		134	0.5	5	0	0	0	0	0.005	16.1	78.4			0	0	0	25	5	0.1	6	0.02	0	0	0	0	0	0	0
 fdc:167746	sr_legacy	Lemons, raw, without peel		29	1.1	6.52	2.5	0.3	0.039	2.8	0.005	0	88.98			0.011	0.089	0	138	26	0.6	8	0.06	1	53	0	0.15	0	11	0
 fdc:167750	sr_legacy	Prickly pears, raw		41	0.73	5.97		0.51	0.067	3.6	0.013	0	87.55			0.075	0.213	0	220	56	0.3	85	0.12	2	14			0	6	0
+fdc:167763	sr_legacy	Tamarinds, raw		239	2.8	57.4	38.8	0.6	0.272	5.1	0.07	0	31.4			0.181	0.059	0	628	74	2.8	92	0.1	2	3.5	0	0.1	0	14	0
 fdc:167812	sr_legacy	Pork, fresh, belly, raw		518	9.34	0	0	53.01	19.33	0	0.08	0	36.74			24.7	5.65	72	185	5	0.52	4	1.02	3	0.3		0.39	0.84	1	0
 fdc:167839	sr_legacy	Pork, fresh, loin, top loin (chops), boneless, separable lean and fat, raw		155	21.55	0	0	6.94	2.45	0	0.12	0	70.38			2.985	0.878	67	373	7	0.5	26	1.55	1	0	0.4	0.13	0.53	0	0
 fdc:167844	sr_legacy	Pork, fresh, shoulder, whole, separable lean and fat, cooked, roasted		292	23.28	0	0	21.39	7.86	0	0.17	0	54.8			9.47	2.05	90	329	24	1.32	18	3.71	2	0.5	1.5	0.19	0.8	5	0
+fdc:167902	sr_legacy	Pork, fresh, ground, raw		263	16.88	0		21.19	7.87	0	0.14		61.06			9.44	1.91	72	287	14	0.88	19	2.2	2	0.7			0.7	5	0
 fdc:167903	sr_legacy	Pork, fresh, ground, cooked		297	25.69	0	0	20.77	7.72	0	0.182	0	52.75			9.25	1.87	94	362	22	1.29	24	3.21	2	0.7	0.5	0.21	0.54	6	0
 fdc:167949	sr_legacy	Snacks, corn-based, extruded, puffs or twists, cheese-flavor		567	5.46	53.74	3.57	36.54	3.749	0.8	2.32	0	0.56			0.478	17.934	7	180	53	1.69	18	0.37	13	0.1	0.1	4.18	0.2	80	0
+fdc:167959	sr_legacy	Snacks, popcorn, air-popped		387	12.94	63.28	0.87	4.54	0.637	14.5	0.02	0	3.32			0.95	2.318	0	329	7	3.19	144	3.08	10	0	0	0.29	0	31	0
 fdc:167961	sr_legacy	Snacks, pork skins, plain		544	61.3	0	0	31.3	11.37	0	4.545	0	1.8			14.78	3.64	95	127	30	0.88	11	0.56	12	0.5	0	0.53	0.64	0	0
+fdc:168067	sr_legacy	Restaurant, Latino, tamale, pork		174	7.35	13.35	0.46	9.04	2.692	2.4	1.183	0	66.03			3.244	2.052	20	152	75	0.87	26	1.2	12	16.4	0.3	0.53	0.11	9	1
+fdc:168105	sr_legacy	Frozen yogurts, flavors other than chocolate		127	3	21.6	19.92	3.6	2.326	0	0.158	0	71.2			0.986	0.1	13	156	100	0.46	10	0.28	49	0.7	0.1	0.09	0.07	4	0
 fdc:168154	sr_legacy	Kumquats, raw		71	1.88	9.4	9.36	0.86	0.103	6.5	0.025	0	80.85			0.154	0.171	0	186	62	0.86	20	0.17	15	43.9	0	0.15	0	17	0
 fdc:168192	sr_legacy	Durian, raw or frozen		147	1.47	23.29		5.33		3.8	0.005		64.99					0	436	6	0.43	30	0.28	2	19.7			0	36	
 fdc:168240	sr_legacy	Pork, fresh, loin, center loin (chops), bone-in, separable lean only, cooked, broiled		180	26.76	0	0	7.29	2.156	0	0.14	0	65.01			2.643	0.816	84	356	23	0.8	26	2.22	0	0	0.7	0.1	0.54	0	0
@@ -567,7 +605,9 @@ fdc:168250	sr_legacy	Pork, fresh, loin, tenderloin, separable lean only, cooked,
 fdc:168258	sr_legacy	Pork, fresh, shoulder, arm picnic, separable lean only, raw		120	20.26	0	0	3.77	1.206	0	0.225	0	75.51			1.638	0.712	62	427	11	0.62	20	2.41	2	0	0.6	0.17	0.55	0	0
 fdc:168322	sr_legacy	Pork, cured, bacon, pre-sliced, cooked, pan-fried		468	33.92	1.7	0	35.09	11.964	0	4.21	0	23.65			15.53	6.112	99	499	11	0.95	31	3.06	11	0	0.4	0.42	1.09	0	0
 fdc:168411	sr_legacy	Edamame, frozen, prepared		121	11.91	3.71	2.18	5.2	0.62	5.2	0.015	0	72.77			1.282	2.156	0	436	63	2.27	64	1.37	15	6.1	0	0.68	0	311	0
+fdc:168451	sr_legacy	Radishes, oriental, raw		18	0.6	2.5	2.5	0.1	0.03	1.6	0.052	0	94.62			0.017	0.045	0	227	27	0.4	16	0.15	0	22	0	0	0	28	0
 fdc:168555	sr_legacy	Potatoes, mashed, home-prepared, whole milk and butter added		113	1.86	15.31	1.43	4.22	2.613	1.5	0.792	0	75.61			1.07	0.199	11	284	24	0.26	18	0.27	38	6	0.2	0.12	0.07	8	0
+fdc:168576	sr_legacy	Peppers, jalapeno, raw		29	0.91	4.12	4.12	0.37	0.092	2.8	0.007	0	91.69			0.029	0.112	0	248	12	0.25	15	0.14	54	118.6	0	3.58	0	27	0
 fdc:168588	sr_legacy	Nuts, almond butter, plain, without salt added		614	20.96	8.52	4.43	55.5	4.152	10.3	0.018	0	1.64			32.445	13.613	0	748	347	3.49	279	3.29	0	0	0	24.21	0	53	0
 fdc:168600	sr_legacy	Nuts, mixed nuts, oil roasted, with peanuts, with salt added		607	20.04	14.05	4.15	53.95	8.711	7	0.682	0	2.08			28.488	14.612	0	632	117	2.61	229	3.36	0	0.5	0	7.82	0	83	0
 fdc:168749	sr_legacy	Alcoholic beverage, beer, light		29	0.24	1.64	0.09	0	0	0	0.01	3.1	94.88			0	0	0	21	4	0.03	5	0.01	0	0	0	0	0.02	6	0
@@ -577,32 +617,49 @@ fdc:168849	sr_legacy	Snacks, banana chips		519	2.3	50.7	35.34	33.6	28.97	7.7	0.0
 fdc:168871	sr_legacy	Millet, cooked		119	3.51	22.37	0.13	1	0.172	1.3	0.005	0	71.41			0.184	0.508	0	62	3	0.63	44	0.91	0	0	0	0.02	0	19	0
 fdc:168893	sr_legacy	Wheat flour, whole-grain (Includes foods for USDA's Food Distribution Program)		340	13.21	61.27	0.41	2.5	0.43	10.7	0.005	0	10.74			0.283	1.167	0	363	34	3.6	137	2.6	0	0	0	0.71	0	44	0
 fdc:168894	sr_legacy	Wheat flour, white, all-purpose, enriched, bleached		364	10.33	73.61	0.27	0.98	0.155	2.7	0.005	0	11.92			0.087	0.413	0	107	15	4.64	22	0.7	0	0	0	0.06	0	29	1
+fdc:168907	sr_legacy	Noodles, japanese, soba, cooked		99	5.06	21.44		0.1	0.019		0.15		73.01			0.026	0.031	0	35	4	0.48	9	0.12	0	0	0		0	7	0
 fdc:168914	sr_legacy	Rice noodles, cooked		108	1.79	23.01	0.03	0.2	0.023	1	0.048	0	73.82			0.026	0.023	0	4	4	0.14	3	0.25	0	0	0	0.03	0	1	0
+fdc:169055	sr_legacy	Salad dressing, caesar dressing, regular		542	2.17	2.81	2.81	57.85	8.789	0.5	3.022	0	34.3			13.504	32.857	39	29	48	1.08	2	0.11	9	0.3	0.1	4.74	0.03	2	0
+fdc:169089	sr_legacy	Longans, raw		60	1.31	14.04		0.1		1.1	0		82.75					0	266	1	0.13	10	0.05		84			0		
+fdc:169091	sr_legacy	Mango, dried, sweetened		319	2.45	76.18	66.27	1.18	0.287	2.4	0.405	0	16.6			0.439	0.222	0	279	0	0.23	20	0.3	67	42.3	0	4.02	0	68	0
 fdc:169092	sr_legacy	Melons, cantaloupe, raw		34	0.84	7.86	7.86	0.19	0.051	0.9	0.04	0	90.15			0.003	0.081	0	267	9	0.21	12	0.18	169	36.7	0	0.05	0	21	0
 fdc:169231	sr_legacy	Ginger root, raw		80	1.82	15.77	1.7	0.75	0.203	2	0.033	0	78.89			0.154	0.154	0	415	16	0.6	43	0.34	0	5	0	0.26	0	11	0
+fdc:169261	sr_legacy	Okra, cooked, boiled, drained, without salt		22	1.87	2.4	2.4	0.21	0.045	2.5	0.015	0	92.57			0.028	0.046	0	135	77	0.28	36	0.43	14	16.3	0	0.27	0	46	0
 fdc:169279	sr_legacy	Sauerkraut, canned, solids and liquids		19	0.91	1.78	1.78	0.14	0.034	2.9	1.653	0	92.52			0.013	0.067	0	170	30	1.47	13	0.19	1	14.7	0	0.14	0	24	0
+fdc:169302	sr_legacy	Water convolvulus, cooked, boiled, drained, without salt		20	2.08	1.8		0.24	0.039	1.9	0.305	0	92.93			0.007	0.1	0	284	54	1.32	30	0.16	260	16	0		0	35	0
+fdc:169384	sr_legacy	Tomatoes, sun-dried, packed in oil, drained		213	5.06	17.53		14.08	1.893	5.8	0.665		53.83			8.663	2.06	0	1565	47	2.68	81	0.78	64	101.8	0		0	23	0
 fdc:169418	sr_legacy	Seeds, sunflower seed kernels, dry roasted, with salt added		582	19.33	15.07	2.73	49.8	5.219	9	1.637	0	1.2			9.505	32.884	0	850	70	3.8	129	5.29	0	1.4	0	26.1	0	237	0
 fdc:169580	sr_legacy	Candies, truffles, prepared-from-recipe		510	6.21	42.38	38.31	33.76	18.488	2.5	0.17		13.47			12.636	1.013	53	297	157	1.75	48	1.55	144	0.1		1.82	0.49	9	0
 fdc:169599	sr_legacy	Gelatins, dry powder, unsweetened		335	85.6	0	0	0.1	0.07	0	0.49	0	13			0.06	0.01	0	16	55	1.11	22	0.14	0	0	0	0	0	30	0
 fdc:169641	sr_legacy	Jams and preserves		278	0.37	67.76	48.5	0.07	0.01	1.1	0.08	0	30.47			0.038	0	0	77	20	0.49	4	0.06	0	8.8	0	0.12	0	11	0
 fdc:169661	sr_legacy	Syrups, maple		260	0.04	67.04	60.46	0.06	0.007	0	0.03	0	32.39			0.011	0.017	0	212	102	0.11	21	1.47	0	0	0	0	0	0	0
 fdc:169704	sr_legacy	Rice, brown, long-grain, cooked (Includes foods for USDA's Food Distribution Program)		123	2.74	23.98	0.24	0.97	0.26	1.6	0.01	0	70.27			0.369	0.366	0	86	3	0.56	39	0.71	0	0	0	0.17	0	9	0
+fdc:169711	sr_legacy	Rice, white, glutinous, unenriched, cooked		97	2.02	20.09	0.05	0.19	0.039	1	0.013	0	76.63			0.07	0.069	0	10	2	0.14	5	0.41	0	0	0	0.04	0	1	0
 fdc:169741	sr_legacy	Oat flour, partially debranned		404	14.66	59.2	0.8	9.12	1.607	6.5	0.048	0	8.55			2.866	3.329	0	371	55	4	144	3.2	0	0	0	0.7	0	32	0
 fdc:169911	sr_legacy	Melons, honeydew, raw		36	0.54	8.29	8.12	0.14	0.038	0.8	0.045	0	89.82			0.003	0.059	0	228	6	0.17	10	0.09	3	18	0	0.02	0	19	0
+fdc:169997	sr_legacy	Coriander (cilantro) leaves, raw		23	2.13	0.87	0.87	0.52	0.014	2.8	0.115	0	92.21			0.275	0.04	0	521	67	1.77	26	0.5	337	27	0	2.5	0	62	0
 fdc:170110	sr_legacy	Peppers, sweet, red, cooked, boiled, drained, without salt		28	0.92	5.5	4.39	0.2	0.029	1.2	0.005	0	91.87			0.013	0.106	0	166	9	0.46	10	0.12	147	171	0	1.65	0	16	0
 fdc:170139	sr_legacy	Turnip greens, cooked, boiled, drained, with salt		20	1.14	0.86	0.53	0.23	0.053	3.5	0.662		93.2			0.015	0.091	0	203	137	0.8	22	0.14	381	27.4	0	1.88	0	118	0
 fdc:170247	sr_legacy	Snacks, popcorn, oil-popped, white popcorn, salt added		500	9	47.2		28.1	4.89	10	2.21		2.8			8.17	13.42	0	225	10	2.78	108	2.64	1	0.3			0	17	0
+fdc:170277	sr_legacy	Sweetener, syrup, agave		310	0.09	76.17	68.03	0.45	0	0.2	0.01	0	22.94			0	0	0	4	1	0.09	1	0.01	8	17	0	0.98	0	30	0
 fdc:170392	sr_legacy	Cabbage, kimchi		15	1.1	1.06	1.06	0.5	0.067	1.6	1.245	0	94.3			0.037	0.241	0	151	33	2.5	14	0.22	5	0	0	0.11	0	52	0
 fdc:170401	sr_legacy	Chard, swiss, cooked, boiled, drained, without salt		20	1.88	2.03	1.1	0.08	0.012	2.1	0.448	0	92.65			0.016	0.028	0	549	58	2.26	86	0.33	306	18	0	1.89	0	9	0
 fdc:170686	sr_legacy	Buckwheat groats, roasted, cooked		92	3.38	17.24	0.9	0.62	0.134	2.7	0.01	0	75.63			0.188	0.188	0	88	7	0.8	51	0.61	0	0	0	0.09	0	14	0
+fdc:170851	sr_legacy	Cheese, ricotta, whole milk		150	7.54	7.27	0.27	10.18	6.42	0	0.275	0	73.69			2.659	0.445	49	219	206	0.13	20	0.53	120	0	0.2	0.11	0.85	4	0
 fdc:170857	sr_legacy	Cream, fluid, light (coffee cream or table cream)		195	2.96	3.67	3.67	19.1	10.176	0	0.18	0	73.75			4.525	0.789	59	136	91	0.05	9	0.32	120	0.8	1.1	0.12	0.14	2	0
 fdc:170882	sr_legacy	Milk, sheep, fluid		108	5.98	5.36		7	4.603	0	0.11		80.7			1.724	0.308	27	137	193	0.1	18	0.54	44	4.2			0.71	7	0
 fdc:170894	sr_legacy	Yogurt, Greek, plain, nonfat (Includes foods for USDA's Food Distribution Program)		59	10.19	3.6	3.24	0.39	0.117	0	0.09	0	85.1			0.053	0.012	5	141	110	0.07	11	0.52	1	0	0	0.01	0.75	7	0
 fdc:170903	sr_legacy	Yogurt, Greek, plain, lowfat		73	9.95	3.94	3.56	1.92	1.23	0	0.085	0	83.56			0.486	0.076	10	141	115	0.04	11	0.6	90	0.8	0	0.04	0.52	12	0
 fdc:171009	sr_legacy	Salad dressing, mayonnaise, regular		680	0.96	0.57	0.57	74.85	11.703	0	1.587	0	21.65			16.843	44.69	42	20	8	0.21	1	0.15	16	0	0.2	3.28	0.12	5	0
 fdc:171061	sr_legacy	Chicken, liver, all classes, cooked, simmered		167	24.46	0.87	0	6.51	2.06	0	0.19	0	66.81			1.416	1.988	563	263	11	11.63	25	3.98	3981	27.9	0	0.82	16.85	578	0
+fdc:171075	sr_legacy	Chicken, broilers or fryers, breast, meat and skin, cooked, roasted		197	29.8	0	0	7.78	2.19	0	0.177	0	62.44			3.03	1.66	84	245	14	1.07	27	1.02	28	0	0.1	0.27	0.32	4	0
+fdc:171167	sr_legacy	Sauce, teriyaki, ready-to-serve		89	5.93	15.46	14.1	0.02	0	0.1	9.582	0	67.69			0	0	0	225	25	1.7	61	0.1	0	0	0	0	0	8	0
+fdc:171177	sr_legacy	Soup, ramen noodle, any flavor, dry		440	10.17	57.36	1.98	17.59	8.117	2.9	4.638	0	6.52			6.156	2.198	0	181	21	4.11	25	0.6	1	0.3	0	2.44	0.25	45	1
+fdc:171186	sr_legacy	Sauce, hot chile, sriracha		93	1.93	16.96	15.11	0.93		2.2	5.31		71.84						321	18	1.64	16	0.24	129	26.9		4.8		22	
 fdc:171206	sr_legacy	Beef, chuck for stew, separable lean and fat, all grades, raw		128	21.75	0.16	0	4.48	1.86	0	0.2	0	72.51			2.32	0.3	64	367	13	2.12	21	5.43	2	0	0.1	0.17	2.3	3	0
 fdc:171249	sr_legacy	Cheese, romano		387	31.8	3.63	0.73	26.94	17.115	0	3.583	0	30.91			7.838	0.593	104	86	1064	0.77	41	2.58	96	0	0.5	0.23	1.12	7	0
+fdc:171257	sr_legacy	Cream, sour, cultured		198	2.44	4.63	3.41	19.35	10.14	0	0.077	0	73.07			4.594	0.8	59	125	101	0.07	10	0.33	124	0.9	0	0.38	0.21	6	0
+fdc:171276	sr_legacy	Milk, canned, evaporated, with added vitamin D and without added vitamin A		134	6.81	10.04	10.04	7.56	4.591	0	0.265	0	74.04			2.335	0.245	29	303	261	0.19	24	0.77	65	1.9	2	0.14	0.16	8	0
 fdc:171284	sr_legacy	Yogurt, plain, whole milk		61	3.47	4.66	4.66	3.25	2.096	0	0.115	0	87.9			0.893	0.092	13	155	121	0.05	12	0.59	27	0.5	0.1	0.06	0.37	7	0
 fdc:171290	sr_legacy	Cheese, pasteurized process, American, without added vitamin D		371	18.13	3.7	2.26	31.79	18.057	0	4.178	0	39.61			8.236	1.286	100	132	1045	0.63	26	2.49	250	0	0.6	0.8	1.5	8	0
 fdc:171402	sr_legacy	Salad dressing, thousand island, commercial, regular		379	1.09	15.18	15.18	35.06	5.092	0.8	2.405	0	46.51			7.881	18.22	26	107	17	1.18	8	0.26	14	0	0	4	0	0	0
@@ -610,41 +667,66 @@ fdc:171417	sr_legacy	Salad dressing, home recipe, vinegar and oil		449	0	2.5	2.5
 fdc:171479	sr_legacy	Turkey, whole, meat and skin, cooked, roasted		189	28.55	0.06	0	7.39	2.155	0	0.258	0	63.52			2.647	2.119	109	239	14	1.09	30	2.48	12	0	0.4	0.07	1.02	9	0
 fdc:171506	sr_legacy	Turkey, Ground, cooked		203	27.37	0	0	10.4	2.669	0	0.195	0	62.07			3.458	2.917	93	294	28	1.52	30	3.11	24	0	0.2	0.11	1.34	7	0
 fdc:171550	sr_legacy	Soup, minestrone, canned, chunky, ready-to-serve		53	2.13	6.24	2.17	1.17	0.62	2.4	0.72	0	86.72			0.38	0.11	2	255	25	0.74	6	0.6	89	2	0	0.67	0	13	1
+fdc:171610	sr_legacy	Sauce, worcestershire		77	0	19.17	10.03	0	0	0	3.25	0	78.54			0	0	0	800	107	5.3	13	0.19	5	13	0	0.08	0	8	0
 fdc:171618	sr_legacy	Blood sausage		379	14.6	1.29	1.29	34.5	13.4	0	1.7	0	47.3			15.9	3.46	120	38	6	6.4	8	1.3	0	0	1.3	0.13	1	5	0
+fdc:171620	sr_legacy	Bratwurst, pork, cooked		333	13.72	2.85	0	29.18	9.998	0	2.115	0	51.45			14.692	2.632	74	348	28	0.53	21	3.25	2	0	1.1	0.26	0.73	3	0
 fdc:171706	sr_legacy	Avocados, raw, California		167	1.96	1.84	0.3	15.41	2.126	6.8	0.02		72.33			9.799	1.816	0	507	13	0.61	29	0.68	7	8.8	0	1.97	0	89	0
 fdc:171811	sr_legacy	Beef, tenderloin, steak, separable lean only, trimmed to 1/8" fat, all grades, cooked, broiled		200	29.04	0	0	8.39	3.195	0	0.15	0	62.93			3.35	0.319	82	370	19	1.84	25	5.38	0	0	0.1	0.4	1.66	10	0
+fdc:171821	sr_legacy	Soup, wonton, Chinese restaurant		32	2.08	5.05	0.34	0.26	0.062	0.2	1.015	0	91.18			0.077	0.071	4	32	5	0.21	3	0.12	1	0.7	0	0.06	0.09	6	1
+fdc:171831	sr_legacy	Wasabi		292	2.23	40.03	13.2	10.9	2.031	6.1	8.475	0	31.7			4.41	3.627	0	182	41	0.5	21	0.61	0	0	0	3.91	0	10	0
 fdc:171917	sr_legacy	Beverages, tea, green, brewed, regular		1	0.22	0	0	0	0	0	0.003	0	99.93			0	0	0	8	0	0.02	1	0.01	0	0	0	0	0	0	0
 fdc:171940	sr_legacy	Water, with corn syrup and/or sugar and low calorie sweetener, fruit flavored		18	0	4.5	4.5	0	0	0	0.02	0	94.44			0	0	0	0	17	0	3	0.32	32	12.7	0	1.9	0.25	0	1
 fdc:172182	sr_legacy	Cheese, cottage, lowfat, 2% milkfat		81	10.45	4.76	4	2.27	1.235	0	0.77	0	81.24			0.516	0.083	12	125	111	0.13	9	0.51	68	0	0	0.08	0.47	8	0
 fdc:172234	sr_legacy	Mustard, prepared, yellow		60	3.74	1.83	0.92	3.34	0.214	4	2.76	0	83.72			2.182	0.774	0	152	63	1.61	48	0.64	5	0.3	0	0.36	0	7	0
+fdc:172238	sr_legacy	Capers, canned		23	2.36	1.69	0.41	0.86	0.233	3.2	5.87	0	83.85			0.063	0.304	0	40	40	1.67	33	0.32	7	4.3	0	0.88	0	23	0
 fdc:172343	sr_legacy	Fish oil, salmon		902	0	0		100	19.872	0	0		0			29.037	40.324	485	0	0	0	0	0	0	0			0	0	0
 fdc:172411	sr_legacy	Duck, domesticated, meat only, cooked, roasted		201	23.48	0	0	11.2	3.951	0	0.163	0	64.22			3.858	1.487	89	252	12	2.7	20	2.6	23	0	0.1	0.7	0.4	10	0
 fdc:172420	sr_legacy	Lentils, raw		352	24.63	52.65	2.03	1.06	0.154	10.7	0.015	0	8.26			0.193	0.526	0	677	35	6.51	47	3.27	2	4.5	0	0.49	0	479	0
+fdc:172438	sr_legacy	Refried beans, canned, traditional style		90	4.98	9.85	0.54	2.01	0.631	3.7	0.925	0	77.75			0.601	0.543	0	319	29	1.44	35	0.58	0	6	0	0.09	0	11	0
+fdc:172442	sr_legacy	Miso		198	12.79	19.97	6.2	6.01	1.025	5.4	9.32	0	43.02			1.118	2.884	0	210	57	2.49	48	2.56	4	0	0	0.01	0.08	19	0
+fdc:172443	sr_legacy	Natto		211	19.4	7.28	4.89	11	1.591	5.4	0.018	0	55.02			2.43	6.21	0	729	217	8.6	115	3.03	0	13	0	0.01	0	8	0
+fdc:172451	sr_legacy	Tofu, fried		270	18.82	4.96	2.72	20.18	2.918	3.9	0.04	0	50.52			4.456	11.39	0	146	372	4.87	60	1.99	1	0	0	0.04	0	27	0
 fdc:172485	sr_legacy	Lamb, leg, shank half, separable lean and fat, trimmed to 1/4" fat, choice, cooked, roasted		225	26.41	0		12.45	5.09	0	0.163		60.66			5.29	0.88	90	326	10	1.98	25	4.66	0	0		0.16	2.67	22	0
+fdc:172544	sr_legacy	Lamb, ground, cooked, broiled		283	24.75	0	0	19.65	8.12	0	0.203	0	55.09			8.32	1.4	97	339	22	1.79	24	4.67	0	0	0.1	0.14	2.61	19	0
 fdc:172706	sr_legacy	Cake, sponge, commercially prepared		290	5.4	60.5	36.66	2.7	0.802	0.5	1.558	0	29.7			0.949	0.448	102	99	70	2.72	11	0.51	44	0	0.2	0.24	0.24	13	1
+fdc:172886	sr_legacy	Sauce, hoisin, ready-to-serve		220	3.31	41.28	27.26	3.39	0.568	2.8	4.037	0	44.23			0.963	1.698	3	119	32	1.01	24	0.32	0	0.4	0	0.28	0	23	0
 fdc:172938	sr_legacy	Salami, dry or hard, pork		407	22.58	1.6		33.72	11.89	0	5.65	0	36.18			16	3.74	79	378	13	1.3	22	4.2	0	0			2.8	2	0
+fdc:173161	sr_legacy	Rice crackers		416	10	82.64	0	5	0	0	0.583	0	0.11			3.021	1.641	0	243	0	0	156	2.2	0	0	0	1.26	0	22	0
 fdc:173176	sr_legacy	Alcoholic beverage, wine, dessert, sweet		160	0.2	13.69	7.78	0	0	0	0.022	15.3	70.51			0	0	0	92	8	0.24	9	0.07	0	0	0	0	0	0	0
 fdc:173180	sr_legacy	Beverages, Protein powder whey based		352	78.13	3.15	0	1.56	0.781	3.1	0.39	0	3.44			0.158	0.299	16	500	469	1.13	195	6.18	0	0	0	0	2.45	33	0
 fdc:173205	sr_legacy	Beverages, carbonated, lemon-lime soda, no caffeine		41	0.09	10.42	10.38	0	0	0	0.025	0	89.49			0	0	0	1	2	0.02	1	0.01	0	0	0	0	0	0	0
+fdc:173238	sr_legacy	English muffins, plain, unenriched, without calcium propionate (includes sourdough)		235	7.7	43.3		1.8	0.259	2.7	1.16		42.1			0.302	0.888	0	131	52	0.89	21	0.7	0	0.1			0.04	37	0
 fdc:173435	sr_legacy	Cheese, goat, soft type		264	18.52	0	0	21.08	14.575	0	1.147	0	60.75			4.807	0.501	46	26	140	1.9	16	0.92	288	0	0.4	0.18	0.19	12	0
 fdc:173461	sr_legacy	Dulce de Leche		315	6.84	55.35	49.74	7.35	4.534	0	0.323	0	28.71			2.143	0.375	29	350	251	0.17	22	0.79	74	2.6	0.2	0.2	0.31	11	0
 fdc:173582	sr_legacy	Margarine-like, vegetable oil spread, 60% fat, tub, with salt		533	0.17	0.86	0	59.81	12.086	0	1.538	0	37.58			19.348	26.477	1	30	21	0	2	0	819	0.1	0	21.12	10.8	1	0
 fdc:173612	sr_legacy	Chicken, broilers or fryers, drumstick, meat and skin, cooked, roasted		191	23.35	0	0	10.15	2.74	0	0.307	0	66.39			4.155	2.083	130	247	11	1.11	22	2.36	12	0	0.1	0.19	0.39	4	0
+fdc:173625	sr_legacy	Chicken, broilers or fryers, thigh, meat and skin, cooked, roasted		232	23.26	0	0	14.71	4.111	0	0.255	0	61.96			6.257	2.993	133	253	9	1.08	22	1.73	16	0	0.2	0.19	0.44	4	0
 fdc:173672	sr_legacy	Fish, mackerel, Pacific and jack, mixed species, raw		158	20.07	0	0	7.89	2.247	0	0.215	0	70.15			2.629	1.94	47	406	23	1.16	28	0.67	19	2	9.1	1	4.4	2	0
+fdc:173693	sr_legacy	Fish, salmon, sockeye, canned, drained solids		167	23.59	0	0	7.39	1.44	0	1.02	0	68.07			2.494	1.783	79	314	232	0.65	31	0.84	55	0	21	2.07	5.5	4	0
 fdc:173704	sr_legacy	Fish, swordfish, cooked, dry heat		172	23.45	0	0	7.93	1.911	0	0.242	0	68.26			3.544	1.368	78	499	6	0.45	35	0.78	43	0	16.6	2.41	1.62	2	0
 fdc:173735	sr_legacy	Beans, black, mature seeds, cooked, boiled, without salt		132	8.86	15.01	0.32	0.54	0.139	8.7	0.003	0	65.74			0.047	0.231	0	355	27	2.1	70	1.12	0	0	0	0.87	0	149	0
 fdc:173745	sr_legacy	Beans, navy, mature seeds, raw		337	22.33	45.45	3.88	1.5	0.17	15.3	0.013	0	12.1			0.128	0.873		1185	147	5.49	175	3.65	0		0	0.02	0	364	0
 fdc:173757	sr_legacy	Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt		164	8.86	19.82	4.8	2.59	0.269	7.6	0.018	0	60.21			0.583	1.156	0	291	49	2.89	48	1.53	1	1.3	0	0.35	0	172	0
 fdc:173804	sr_legacy	Lupins, mature seeds, cooked, boiled, with salt		116	15.57	6.49		2.92	0.346	2.8	0.6		71.08			1.18	0.73	0	245	51	1.2	54	1.38	0	1.1	0		0	59	0
 fdc:173864	sr_legacy	Ham, sliced, regular (approximately 11% fat)		164	16.6	2.33	1	8.8	0.5	1.3	2.035	0	67.27			4.354	0.789	57	287	24	1.02	22	1.35	0	4	0.7	0.08	0.42	7	0
+fdc:173879	sr_legacy	Kielbasa, fully cooked, unheated		325	10.84	3.72	2.05	29.63	9.684	0	2.32	0	52.82			12.186	5.3	61	217	24	0.75	14	1.29	8	19.1	0.7	0.42	0.68	1	0
+fdc:174070	sr_legacy	Sauce, peanut, made from peanut butter, water, soy sauce		257	6.31	20.22	17.07	16.02	2.907	1.8	3.345	0	51.4			6.986	4.786	0	235	22	0.91	45	0.78	0	0	0	2.23	0	22	0
+fdc:174076	sr_legacy	Bread, paratha, whole wheat, commercially prepared, frozen		326	6.36	35.75	4.15	13.2	5.826	9.6	1.13	0	33.5			3.837	2.484	1	139	25	1.61	37	0.82	2	0	0	1.35	0	10	0
 fdc:174183	sr_legacy	Fish, anchovy, european, canned in oil, drained solids		210	28.89	0	0	9.71	2.203	0	9.17	0	50.3			3.77	2.562	85	544	232	4.63	69	2.44	12	0	1.7	3.33	0.88	13	0
+fdc:174188	sr_legacy	Fish, caviar, black and red, granular		264	24.6	4	0	17.9	4.06	0	3.75	0	47.5			4.631	7.405	588	181	275	11.88	300	0.95	271	0	2.9	1.89	20	50	0
 fdc:174197	sr_legacy	Fish, flatfish (flounder and sole species), cooked, dry heat		86	15.24	0	0	2.37	0.542	0	0.907	0	81.11			0.657	0.459	56	197	25	0.23	22	0.39	12	0	3.5	0.77	1.31	6	0
+fdc:174198	sr_legacy	Fish, haddock, cooked, dry heat		90	19.99	0	0	0.55	0.111	0	0.652	0	79.65			0.074	0.204	66	351	14	0.21	26	0.4	21	0	0.6	0.55	2.13	13	0
 fdc:174210	sr_legacy	Crustaceans, shrimp, mixed species, raw (may contain additives to retain moisture)		71	13.61	0.91	0	1.01	0.261	0	1.415	0	83.01			0.181	0.295	126	113	54	0.21	22	0.97	54	0	0.1	1.32	1.11	19	0
+fdc:174237	sr_legacy	Fish, pollock, Atlantic, cooked, dry heat		118	24.92	0		1.26	0.17	0	0.275		72.03			0.143	0.622	91	456	77	0.59	86	0.6	12	0			3.68	3	0
+fdc:174258	sr_legacy	Noodles, chinese, cellophane or long rice (mung beans), dehydrated		351	0.16	85.59	0	0.06	0.017	0.5	0.025	0	13.42			0.008	0.018	0	10	25	2.17	3	0.41	0	0	0	0.13	0	2	0
 fdc:174267	sr_legacy	Peanut flour, defatted		327	52.2	18.9	8.22	0.55	0.063	15.8	0.45	0	7.8			0.225	0.143	0	1290	140	2.1	370	5.1	0	0	0	0.05	0	248	0
 fdc:174289	sr_legacy	Hummus, commercial		237	7.78	9.5	0.62	17.82	2.562	5.5	1.065	0	57.4			5.34	8.812	0	312	47	2.54	75	1.44	1	0	0	1.54	0	48	0
+fdc:174529	sr_legacy	Sauce, oyster, ready-to-serve		51	1.35	10.62	0	0.25	0.043	0.3	6.832	0	80			0.073	0.066	0	54	32	0.18	4	0.09	0	0.1	0	0	0.41	15	0
+fdc:174531	sr_legacy	Sauce, fish, ready-to-serve		35	5.06	3.64	3.64	0.01	0.003	0	19.628	0	71.07			0.002	0.003	0	288	43	0.78	175	0.2	4	0.5	0	0	0.48	51	0
 fdc:174573	sr_legacy	Mortadella, beef, pork		311	16.37	3.05	0	25.39	9.51	0	3.115	0	52.3			11.38	3.12	56	163	18	1.4	11	2.1	0	0	1	0.22	1.48	3	0
 fdc:174687	sr_legacy	Jackfruit, raw		95	1.72	21.75	19.08	0.64	0.195	1.5	0.005	0	73.46			0.155	0.094	0	448	24	0.23	29	0.13	5	13.7		0.34	0	24	0
 fdc:174769	sr_legacy	Beef, variety meats and by-products, tripe, cooked, simmered		94	11.71	1.99	0	4.05	1.357	0	0.17	0	81.65			1.604	0.208	157	42	81	0.66	15	1.71	0	0		0.14	0.72	3	0
+fdc:174808	sr_legacy	Soup, hot and sour, Chinese restaurant		39	2.58	3.85	0.42	1.21	0.229	0.5	0.94	0	90.65			0.288	0.311	21	55	19	0.64	9	0.22	9	0	0.1	0.39	0.1	8	0
 fdc:174837	sr_legacy	Alcoholic beverage, wine, table, white		82	0.07	2.6	0.96	0	0	0	0.013	10.3	86.86			0	0	0	71	9	0.27	10	0.12	0	0	0	0	0	1	0
 fdc:174846	sr_legacy	Beverages, carbonated, ginger ale		34	0	8.9	8.9	0	0	0	0.018	0	91.23			0	0	0	1	3	0.18	1	0.05	0	0	0	0	0	0	0
 fdc:174854	sr_legacy	Beverages, carbonated, orange		48	0	12.3		0	0	0	0.03	0	87.6			0	0	0	2	5	0.06	1	0.1	0	0			0	0	0
@@ -654,12 +736,15 @@ fdc:175120	sr_legacy	Fish, mackerel, Atlantic, cooked, dry heat		262	23.85	0		17
 fdc:175159	sr_legacy	Fish, tuna, fresh, yellowfin, raw		109	24.4	0	0	0.49	0.172	0	0.113	0	74.03			0.116	0.147	39	441	4	0.77	35	0.37	18	0	1.7	0.24	2.08	2	0
 fdc:175161	sr_legacy	Fish, whiting, mixed species, cooked, dry heat		116	23.48	0	0	1.69	0.4	0	0.33	0	74.71			0.445	0.587	84	434	62	0.42	27	0.53	38	0	1.8	0.38	2.6	15	0
 fdc:175168	sr_legacy	Fish, salmon, Atlantic, farmed, cooked, dry heat		206	22.1	0	0	12.35	2.397	0	0.152	0	64.75			4.181	4.553	63	384	15	0.34	30	0.43	69	3.7	13.1	1.14	2.8	34	0
+fdc:175177	sr_legacy	Fish, tilapia, cooked, dry heat		128	26.15	0	0	2.65	0.94	0	0.14	0	71.59			0.955	0.6	57	380	14	0.69	34	0.41	0	0	3.7	0.79	1.86	6	0
 fdc:175182	sr_legacy	Beans, baked, canned, plain or vegetarian		94	4.75	17.04	7.96	0.37	0.071	4.1	0.858	0	72			0.095	0.121	0	224	34	1.19	27	2.28	5	0	0	0.15	0	12	0
 fdc:175200	sr_legacy	Beans, pinto, mature seeds, cooked, boiled, without salt		143	9.01	17.22	0.34	0.65	0.136	9	0.003	0	62.95			0.133	0.235	0	436	46	2.09	50	0.98	0	0.8	0	0.94	0	172	0
 fdc:2341284	fndds	Ham, prosciutto		195	27.8	0.3	0	8.32	2.78	0	6.737	0	55.93			3.821	0.97	70	510	10	1.11	25	2.81	0	0	0.9	0.28	0.88	5	0
 fdc:2341307	fndds	Pork, belly		404	26.58	0	0	32.24	11.675	0	1.12	0	39.51			13.977	5.375	104	284	55	1.08	20	3.52	10	0	1.6	0.28	0.89	0	0
 fdc:2341355	fndds	Chicken, NS as to part, fried, coated, skin / coating eaten		251	21.75	6.94	0	15.02	3.999	0.2	1.677	0	53.52			6.838	2.796	100	264	44	0.86	24	1.26	14	0	0.1	0.49	0.4	11	1
+fdc:2341504	fndds	Chicken tenders or strips, NFS		271	19.22	16.05	0.4	13.95	2.493	1.2	1.923	0	46.64			4.83	5.783	48	373	17	0.73	28	0.71	3	1.1	0.2	3.17	0.16	13	1
 fdc:2341591	fndds	Chorizo		341	19.3	2.63	0	28.1	9.45	0	2.458	0	46.3			11.7	4.74	107	435	37	2.34	30	2.19	0	0	1.5	1.5	1.21	10	0
+fdc:2341801	fndds	Beef stroganoff		150	9.93	5.32	1.36	9.61	3.333	0.7	1.135	0	72.74			2.95	1.988	36	204	38	0.96	15	1.82	26	0.6	0.1	0.73	0.39	8	1
 fdc:2341820	fndds	Barbecue pork, with sauce		226	17.57	11.93	9.97	11.3	3.981	0.3	1.508	0	56.3			4.937	1.715	64	299	25	1.12	20	2.81	5	0.2	0.8	0.37	0.58	2	0
 fdc:2341859	fndds	Sweet and sour chicken or turkey		250	10.1	22.86	11.47	12.65	1.933	1	0.615	0	52.17			2.717	6.419	27	158	45	2.12	15	0.42	18	2.4	0.2	0.82	0.09	6	1
 fdc:2341861	fndds	Chicken curry		106	6.47	5.07	2.6	6.45	1.564	1.4	0.94	0	79.11			2.333	1.985	22	280	20	0.73	18	0.53	48	8.6	0	1.32	0.08	15	0
@@ -674,21 +759,25 @@ fdc:2342656	fndds	Egg, deviled		198	11.52	1.07	1.07	15.9	3.948	0	1.075	0	69.7			
 fdc:2342926	fndds	Textured vegetable protein, dry		366	51.1	16.42	16.42	3.33	0.136	17.5	0.005	0	6.24			0.208	0.533	0	2480	338	7.34	313	4.44	2	0	0	0.12	0	305	0
 fdc:2342931	fndds	Soybean soup, miso broth		32	2.5	1.87	0.83	1.56	0.218	0.4	1.532	0	91.81			0.453	0.622	4	57	16	0.32	8	0.3	1	0.1	0.1	0.21	0.13	6	0
 fdc:2343089	fndds	Focaccia, Italian, plain		249	8.77	34.02	1.75	7.89	0.877	1.8	1.403	0	45.91			5.67	0.994	0	114	35	3.16	20	1.33	0	0	0	1.42	0	84	1
+fdc:2343090	fndds	Bread, naan		311	11.09	45.03	3.7	7.28	3.16	5.2	1.27	0	29.24			2.115	1.367	1	201	64	1.88	74	1.35	2	0	0	1.44	0	15	0
 fdc:2343103	fndds	Garlic bread, NFS		349	8.34	39.14	3.68	16.58	5.27	2.5	1.55	0	31.72			4.66	5.426	0	103	27	3.04	23	0.87	13	0.2	0.2	1.18	0.08	122	1
 fdc:2343148	fndds	Roll, sweet, cinnamon bun, frosted		452	4.45	47.4	25.7	26.61	12.649	1.2	0.762	0	18.98			8.723	3.676	5	102	183	1.37	14	0.53	0	0.3	0	1.15	0.16	19	1
 fdc:2343288	fndds	Scone		382	6.67	46.87	13.4	18.35	9.744	1.2	1.115	0	24.02			3.767	0.814	74	118	211	2.9	17	0.53	179	0	0.5	0.1	0.2	12	1
 fdc:2343333	fndds	Cake or cupcake, NFS		352	2.84	52.6	39.53	14.77	3.484	1	0.76	0	27.13			5.751	4.542	43	98	70	1.3	15	0.37	19	0	0.3	1.87	0.11	10	1
 fdc:2343339	fndds	Cake or cupcake, carrot		373	2.49	50.63	38.49	17.51	3.217	1.1	0.718	0	26.75			6.103	7.099	47	78	74	0.91	6	0.28	100	0.5	0.3	2.47	0.12	13	1
 fdc:2343356	fndds	Cake or cupcake, gingerbread		276	3.64	44.34	28.3	9.16	2.351	1	1.028	0	40.05			5.013	1.238	32	217	62	2.98	14	0.32	14	0.1	0.2	0.2	0.06	10	1
+fdc:2343382	fndds	Cookie, biscotti		373	7.63	65.6	28.44	8.37	1.309	1.4	0.655	0	15.32			3.069	2.979	46	97	112	3.15	17	0.51	20	0.4	0.3	1.23	0.1	14	1
 fdc:2343477	fndds	Pie, apple		296	2.7	35.75	15.92	15.28	5.34	1.8	0.542	0	43.69			6.417	2.028	7	80	11	1.23	8	0.22	40	0.5	0.1	0.65	0	9	1
 fdc:2343493	fndds	Pie, pumpkin		249	4.76	34.64	24.55	9.78	4.107	1.7	0.63	0	47.77			3.776	0.967	47	204	91	1.24	19	0.51	327	2.2	0.3	0.62	0.18	15	1
 fdc:2343507	fndds	Fritter, plain		378	6.56	26.56	2.06	26.93	5.64	0.9	0.85	0	37.6			9.839	8.974	67	125	64	2.1	15	0.58	76	0	0.8	3.58	0.23	13	1
 fdc:2343522	fndds	Strudel, apple		281	1.96	36.38	21.1	14.08	7.604	0.8	0.33	0	46.03			2.823	0.501	39	67	9	0.3	6	0.18	126	0.5	0.1	0.08	0	9	1
 fdc:2343542	fndds	Danish pastry, plain or spice		403	7	43.3	19.78	22.4	5.681	1.3	1.035	0	24.3			12.515	2.933	21	125	71	1.96	19	0.72	6	0.1	0	0.39	0.1	33	1
 fdc:2343610	fndds	Nutrition bar or meal replacement bar, NFS		426	30	43	27	14	4.499	2	1.11	0	7			3.828	4.804	8	250	200	3.6	80	7.5	1050	120	0	24	4.2	0	1
+fdc:2343649	fndds	Rice paper		323	5.91	71.76	0.27	1.11	0.328	0.5	0.785	0	19.6			0.376	0.322	0	64	7	0.27	20	1.02	0	0	0	0.09	0	14	0
 fdc:2343678	fndds	Corn nuts		446	8.5	64.96	0.61	15.64	2.43	6.9	1.41	0	1.3			9.46	3.05	0	278	9	1.67	113	1.78	0	0	0	1.98	0	0	0
 fdc:2343750	fndds	Pretzels, soft, NFS		345	8.01	67.68	0.24	4	1.283	1.7	1.938	0	14.66			1.326	0.962	2	86	23	3.83	21	0.92	8	0	0	0.56	0	23	0
 fdc:2343787	fndds	Pancakes, plain		282	7.41	33.22	7.05	12.07	3.027	2.1	1.27	0	42.43			4.162	3.64	66	174	206	1.45	20	0.73	77	0	1	1.62	0.38	11	1
+fdc:2343830	fndds	Dosa, plain		210	5.7	35.24	0.3	4.05	0.587	1.8	0.772	0	51.8			1.586	1.611	0	104	16	2.19	14	0.75	0	0.3	0	0.7	0	35	1
 fdc:2343999	fndds	Taco, corn tortilla, beef, cheese		249	15.5	13.19	0.36	13.97	4.536	2.1	0.94	0	53.65			5.601	2.314	47	214	70	1.63	35	3.55	12	0	0.1	0.81	1.27	6	0
 fdc:2344061	fndds	Nachos, cheese only		265	4.56	25.76	0.45	15.61	3.003	2	1.357	0	50.14			5.159	6.419	5	79	85	0.92	32	0.7	13	0	0.1	2.3	0.06	6	1
 fdc:2344075	fndds	Quesadilla, cheese only		319	13.65	26.52	2.55	16.44	8.756	2	1.748	0	38.42			4.065	1.691	37	106	358	2.19	23	1.57	86	0	0.4	0.17	0.43	14	1
@@ -699,12 +788,15 @@ fdc:2344124	fndds	Pizza with pepperoni, from restaurant or fast food,  medium cr
 fdc:2344133	fndds	Pizza with meat other than pepperoni, from restaurant or fast food, NS as to type of crust		280	11.5	28.32	3.32	12.35	5.033	2.3	1.583	0	43.06			4.049	2.352	23	197	144	2.41	24	1.32	68	1.7	0	0.91	0.48	35	1
 fdc:2344169	fndds	Calzone, with meat and cheese		343	14.84	29.91	0.59	17.69	5.727	1.4	1.085	0	34.14			6.759	3.606	46	169	177	2.64	22	2	113	0	0.3	1.3	0.53	51	1
 fdc:2344189	fndds	Wonton, dumpling or pot sticker, fried		192	8.76	12.55	2.92	11.13	2.547	1.5	1.167	0	63.96			4.799	2.957	18	301	30	0.79	22	1.77	5	8.8	0.2	1.12	0.28	19	0
+fdc:2344192	fndds	Wonton, dumpling or pot sticker, steamed		113	6.9	9.87	2.3	4.6	1.437	1.2	0.92	0	75.78			2.099	0.652	14	237	23	0.62	18	1.39	4	6.9	0.2	0.21	0.22	15	0
+fdc:2344195	fndds	Empanada, beef		333	12.12	25.83	2.12	19.23	6.952	1.6	1.147	0	39.54			8.653	1.818	31	187	51	2.06	18	2.28	12	1.3	0.1	0.32	0.82	13	1
 fdc:2344204	fndds	Pierogi		195	5.26	28.74	1.75	6.14	1.316	0.9	1.185	0	57.25			1.243	3.236	4	107	35	1.26	16	0.44	3	5.3	0	0.98	0.08	12	1
 fdc:2344236	fndds	Lasagna with meat, from restaurant		185	10.83	9.86	3.15	10.69	4.941	1.5	1.165	0	64.87			3.313	0.788	36	255	197	0.79	22	1.32	81	0.7	0	0.91	0.66	8	1
 fdc:2344282	fndds	Lo mein, NFS		121	4.77	18.86	2.63	2.35	0.464	1.3	1.075	0	71.33			0.592	1.291	0	105	21	1.07	14	0.36	9	1.7	0.1	0.3	0	28	0
 fdc:2344288	fndds	Pad Thai, NFS		154	8.13	13.16	4.06	7.5	1.314	1.2	0.96	0	68.62			3.212	2.185	48	152	21	0.68	25	0.69	18	4.8	0.2	1.03	0.14	24	0
 fdc:2344296	fndds	Macaroni or noodles with cheese		223	8.68	21.88	2.44	10.5	5.15	1.2	0.895	0	56.08			2.408	1.095	25	103	170	1.06	20	1.08	106	0	0.5	0.51	0.27	7	1
 fdc:2344437	fndds	Rice, fried, NFS		174	3.84	31.4	0.62	3.19	0.493	1.1	0.902	0	59.3			0.588	1.13	18	69	11	0.46	10	0.69	22	3.8	0	0.13	0	6	0
+fdc:2344442	fndds	Dukboki or Tteokbokki, Korean		131	4.08	19.14	1.59	4.05	0.939	0.7	0.495	0	71.17			0.823	1.909	6	100	19	0.4	14	0.39	25	4.7	0	1.7	0.22	14	0
 fdc:2344552	fndds	Grape leaves stuffed with rice		168	2.28	10.78	2.78	11.95	1.871	3.1	0.415	0	70.85			7.872	1.313	0	152	89	1.25	26	0.34	241	5.6	0	2.87	0	24	1
 fdc:2344565	fndds	Rice pilaf		137	3.29	23.68	0.48	3.03	0.452	0.4	1.035	0	68.3			1.165	1.165	0	56	29	0.74	11	0.33	1	1	0	0.43	0.01	4	1
 fdc:2344633	fndds	Noodle soup, NFS		67	1.55	8.77	0.3	2.68	1.235	0.4	0.715	0	85.69			0.937	0.334	0	28	6	0.62	5	0.1	0	0	0	0.37	0.04	7	1
@@ -712,14 +804,17 @@ fdc:2344639	fndds	Chicken or turkey noodle soup, home recipe		61	5.56	4.53	0.93	
 fdc:2344729	fndds	Dragon fruit		57	0.36	12.13	9.75	0.14	0.022	3.1	0.003	0	83.96			0.084	0.094	0	116	9	0.18	7	0.1	1	4.3	0	0.12	0	7	0
 fdc:2344801	fndds	Guacamole, NFS		155	1.95	1.95	0.72	14.18	2.057	6.5	0.86	0	73.02			9.477	1.757	0	472	12	0.54	28	0.62	7	10.2	0	2	0	79	0
 fdc:2344971	fndds	Potato, hash brown, NFS		217	2.62	25.03	0.27	11.48	0.925	3.2	0.995	0	55.4			7.223	2.757	0	491	17	0.54	28	0.38	0	6.6	0	2.17	0	16	0
+fdc:2345137	fndds	Palak Paneer		100	5.24	2.94	1.89	7.06	1.518	1	0.575	0	82.41			2.384	2.118	7	238	59	0.6	38	0.34	123	9.2	0	1.64	0.08	32	0
 fdc:2345250	fndds	Salsa, pico de gallo		17	0.71	2.6	2.13	0.14	0.023	1.1	1.107	0	93.93			0.02	0.057	0	157	11	0.23	9	0.13	25	10.8	0	0.32	0	12	0
 fdc:2345325	fndds	Seaweed, raw		41	3.51	7.24	0.58	0.49	0.146	0.7	0.96	0	82.2			0.06	0.125	0	165	129	2.28	77	0.89	95	15	0	0.96	0	174	0
 fdc:2345335	fndds	Coleslaw		113	1.14	8.12	7.44	7.89	1.233	1.9	0.7	0	79.73			1.686	4.394	9	151	32	0.41	10	0.18	79	24.5	0	0.85	0.02	31	0
 fdc:2345582	fndds	Fried onion rings		352	4.19	37.34	4.96	19.82	3.172	2.6	1.438	0	33.96			4.877	9.864	0	151	72	0.96	20	0.55	0	1.5	0	2.74	0	36	0
 fdc:2345592	fndds	Vegetable tempura		238	3.81	18.82	1.55	15.81	2.359	1.6	0.033	0	59.4			6.228	6.056	38	175	22	1.57	15	0.39	60	15	0.2	2.63	0.06	19	1
+fdc:2345725	fndds	Ghee, clarified butter		876	0.28	0	0	99.48	61.924	0	0.005	0	0.24			28.732	3.694	256	5	4	0	0	0.01	840	0	0	2.8	0.01	0	0
 fdc:2345732	fndds	Pesto sauce		580	8.61	4.67	0.7	59.17	10.306	1	2.47	0	22.76			33.265	10.071	16	199	207	1.87	61	2.08	91	3.6	0.1	10.63	0.25	19	0
 fdc:2345870	fndds	Gelatin dessert		60	1.22	14.19	13.49	0	0	0	0.188	0	84.39			0	0	0	1	3	0.02	1	0.01	0	0	0	0	0	1	0
 fdc:2345970	fndds	Coffee, Cafe Mocha		64	2.56	10.22	9.3	1.47	0.855	0	0.115	0	85.07			0.303	0.058	6	149	96	0.02	25	0.38	63	0.2	0.8	0.02	0.33	2	0
+fdc:2346078	fndds	Tea, bubble		55	0.39	10.25	3.5	1.39	0.844	0.1	0.022	0	86.24			0.399	0.067	4	17	15	0.13	1	0.06	12	0.1	0	0.03	0.02	1	0
 fdc:2346178	fndds	Horchata beverage, made with water		88	1.09	19.95	8.07	0.13	0.029	0.5	0.01	0	78.13			0.032	0.027	0	20	13	0.7	5	0.18	0	0	0	0.03	0	1	1
 fdc:2346191	fndds	Sports drink, dry concentrate, not reconstituted		380	0	97.9	97.15	1.01	0.183	0	0.325	0	0.52			0.129	0.531	0	39	11	0.17	165	0.03	0	40.6	0	0.08	0	0	0
 fdc:2346206	fndds	Daiquiri		119	0.09	15.54	14.93	0.1	0.008	0.1	0.16	8.1	75.9			0.004	0.021	0	28	3	0.11	2	0.06	0	2.5	0	0.02	0	1	0

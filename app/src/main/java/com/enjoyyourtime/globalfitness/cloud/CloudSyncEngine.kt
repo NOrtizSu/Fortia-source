@@ -85,6 +85,9 @@ class CloudSyncEngine(
 ) {
     private val trainingSync = training?.let { TrainingSync(it.repository, it.photos, remote.training, store, clock) }
     private val foodSync = food?.let { FoodSync(it.repository, it.deletePhotos, remote.food, store, clock) }
+    private val trainingRepository = training?.repository
+    private val foodRepository = food?.repository
+    private val ownership = SyncOwnership(identityStore.ownershipRecord, store.baseFiles)
     private val mutex = Mutex()
     private val requests = Channel<Unit>(Channel.CONFLATED)
     private var stamps: EditStamps? = null
@@ -123,8 +126,16 @@ class CloudSyncEngine(
 
     /** The user's answer to [CloudSyncStatus.conflict]. */
     fun resolveConflict(choice: ConflictChoice) {
-        pendingChoice = choice
         _status.update { it.copy(conflict = null) }
+        if (choice == ConflictChoice.SIGN_OUT) {
+            // Nothing was uploaded to this account; the data stays on this phone.
+            scope.launch {
+                signOut()
+                _messages.value = UiText.res(R.string.account_signed_out)
+            }
+            return
+        }
+        pendingChoice = choice
         requests.trySend(Unit)
     }
 
@@ -171,7 +182,13 @@ class CloudSyncEngine(
                         Log.w(TAG, "Cloud deletion failed", e)
                         return@withLock AuthResult.Failure(UiText.res(R.string.cloud_delete_failed, CloudErrors.message(e)))
                     }
-                    account.deleteUser().also { if (it == AuthResult.Success) store.setDeletionPending(uid, false) }
+                    account.deleteUser().also {
+                        if (it == AuthResult.Success) {
+                            store.setDeletionPending(uid, false)
+                            // The account is gone: the next account signed in is not "another" one.
+                            withContext(Dispatchers.IO) { ownership.accountGone(uid) }
+                        }
+                    }
                 }
                 _messages.value = when (result) {
                     AuthResult.Success -> UiText.res(R.string.cloud_deleted)
@@ -277,12 +294,13 @@ class CloudSyncEngine(
             _status.update { it.copy(deletionPending = true) }
             return@withLock null
         }
-        val local = prepare(source.snapshot())
+        val local = prepare(source.snapshot()).copy(hasLoggedData = hasLoggedData())
         val base = store.loadBase(uid)
         val trusted = SyncMerge.isBaseTrusted(base, local)
         var remoteSnapshot = remote.fetch(uid, if (trusted) base?.lastPullAt else null)
         val choice = pendingChoice
-        val mode = DatasetGate.decide(local, remoteSnapshot, base, choice)
+        val switched = withContext(Dispatchers.IO) { ownership.accountSwitched(uid, local.datasetId) }
+        val mode = DatasetGate.decide(local, remoteSnapshot, base, choice, switched)
         if ((mode == SyncMode.AdoptCloud || mode == SyncMode.ReplaceCloud) && !remoteSnapshot.complete) {
             remoteSnapshot = remote.fetch(uid, null)
         }
@@ -339,6 +357,8 @@ class CloudSyncEngine(
         var next = SyncMerge.nextBase(base, local.copy(datasetId = datasetId), remoteSnapshot, plan, after, now)
         if (isPremium.value && !next.premiumMirrored && !deleting) next = next.copy(premiumMirrored = mirrorPremium(uid))
         store.saveBase(uid, next)
+        // This phone's data is now this account's: signing into another one asks first.
+        withContext(Dispatchers.IO) { ownership.synced(uid, mode) }
         pendingChoice = null
         _status.update { it.copy(conflict = null) }
         val trainingQueued = trainingSync?.sync(uid, datasetId) ?: false
@@ -349,6 +369,7 @@ class CloudSyncEngine(
     /** The cloud copy this phone synced is gone (account deleted elsewhere): stop and sign out, keep local data. */
     private suspend fun onRemoteWiped(uid: String) {
         store.clearBase(uid)
+        withContext(Dispatchers.IO) { ownership.accountGone(uid) }
         _messages.value = UiText.res(R.string.cloud_copy_gone)
         // Outside this coroutine: signing out cancels the sync worker that is running here.
         scope.launch { account.signOut() }
@@ -361,6 +382,25 @@ class CloudSyncEngine(
     } catch (e: Exception) {
         Log.w(TAG, "Could not mirror the premium flag; retried on the next sync", e)
         false
+    }
+
+    /**
+     * Workouts, own exercises, meals, water, saved meals or own foods the user created on this phone
+     * ([LocalSnapshot.hasLoggedData]; products cached by a barcode scan do not count, see
+     * [SyncOwnership.foodLogged]). Data that cannot be read in time counts as present.
+     */
+    private suspend fun hasLoggedData(): Boolean {
+        val training = trainingRepository?.let { r ->
+            SyncOwnership.presentOnceLoaded(r.loaded, r.loadError, LOGGED_DATA_WAIT_MS) {
+                r.workouts.value.isNotEmpty() || r.customExercises.value.isNotEmpty()
+            }
+        } ?: false
+        if (training) return true
+        return foodRepository?.let { r ->
+            SyncOwnership.presentOnceLoaded(r.loaded, r.loadError, LOGGED_DATA_WAIT_MS) {
+                SyncOwnership.foodLogged(r.entries.value, r.customFoods.value, r.water.value, r.savedMeals.value)
+            }
+        } ?: false
     }
 
     /** Dataset identity (and deletion journal) plus profile / settings edit times. Call under [mutex]. */
@@ -405,5 +445,6 @@ class CloudSyncEngine(
         const val TRAINING_CHANGE_DEBOUNCE_MS = 10_000L
         const val TRAINING_SYNC_MIN_INTERVAL_MS = 60_000L
         const val FOREGROUND_SYNC_MIN_INTERVAL_MS = 60_000L
+        const val LOGGED_DATA_WAIT_MS = 30_000L
     }
 }

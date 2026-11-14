@@ -29,6 +29,8 @@ import com.enjoyyourtime.globalfitness.ui.Fmt
 import com.enjoyyourtime.globalfitness.ui.training.TrainingFormat
 import com.enjoyyourtime.globalfitness.ui.training.TrainingSummaries
 import com.enjoyyourtime.globalfitness.ui.training.workoutTitle
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.ProcessLifecycleOwner
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -51,7 +53,8 @@ import kotlinx.coroutines.launch
  * workout or its rest changes and when the process starts with a workout in progress (or [refresh]),
  * and cancelled once the workout is finished or discarded, the setting is off or notifications are
  * not allowed. Android 14+ lets the user swipe it away: it comes back at once (its delete intent),
- * a rest countdown at the rest's end.
+ * a rest countdown at the rest's end (at once too while the "rest over" alert is on: its timeout
+ * is what announces the end on time).
  *
  * The end of a rest: Android's countdown goes on below zero, so the running clock must be posted
  * again when the rest ends, also while Android keeps the app frozen in the background (Android 14+
@@ -69,6 +72,14 @@ import kotlinx.coroutines.launch
  * before such an update ([WorkoutNotice.mustCancelFirst]; a fresh process asks Android what it
  * shows), and every version has the delete intent as a safety net: one taken away without a
  * timeout of its own is posted again at once.
+ *
+ * The ongoing notification is silent. While the app is not on screen (phone locked, app in the
+ * background) the end of a rest is also announced by a second notification on its own channel
+ * ([REST_CHANNEL_ID]: high importance, vibration and the channel's sound, which the user can change
+ * in Android's settings), when the "Alert when the rest is over" setting is on ([RestOverAlert]).
+ * It goes out from the same places: the countdown's timeout (its delete intent carries the rest's
+ * end, so a process started by it knows which rest ended), the backup alarm and, while the process
+ * runs, a coroutine waiting for the end.
  */
 class WorkoutNotifications(
     private val context: Context,
@@ -85,6 +96,9 @@ class WorkoutNotifications(
     /** What is on screen (main thread only); null when nothing is known to be, or it must be posted again. */
     private var posted: WorkoutNotice? = null
 
+    /** The end of the rest last announced by the "rest over" notification (main thread only). */
+    private var announcedRest: Long? = null
+
     /**
      * What the state asks for, worked out without asking Android anything: null when no notification
      * should show. [refresh] makes a [refresh] call pass even when the content is the same.
@@ -93,9 +107,8 @@ class WorkoutNotifications(
 
     private val texts = object : WorkoutNoticeTexts {
         override fun running(workingSets: Int): String {
-            val label = context.getString(R.string.training_in_progress)
-            if (workingSets <= 0) return label
-            return label + " · " + context.resources.getQuantityString(R.plurals.training_sets_count, workingSets, Fmt.count(workingSets.toLong()))
+            if (workingSets <= 0) return context.getString(R.string.training_in_progress)
+            return context.resources.getQuantityString(R.plurals.workout_running_sets, workingSets, Fmt.count(workingSets.toLong()))
         }
 
         override fun paused(activeMs: Long): String =
@@ -121,6 +134,39 @@ class WorkoutNotifications(
                 .distinctUntilChanged()
                 .collectLatest(::show)
         }
+        // While the process runs, each rest is announced when it ends.
+        scope.launch { RestOverAlert.follow(rest.state, clock, ::announceRestEnd) }
+    }
+
+    /**
+     * The rest that ended at [endsAt] is over: announced with vibration and sound when
+     * [RestOverAlert.shouldAnnounce] says so (once per rest, however many ways report its end).
+     */
+    private fun announceRestEnd(endsAt: Long) {
+        val visible = ProcessLifecycleOwner.get().lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)
+        val active = repository.workouts.value.lastOrNull { it.inProgress }
+        if (!RestOverAlert.shouldAnnounce(endsAt, clock(), settings.restOverAlert.value, visible, active != null, announcedRest)) return
+        if (active == null || !manager.areNotificationsEnabled()) return
+        announcedRest = endsAt
+        createChannel()
+        val notification = NotificationCompat.Builder(context, REST_CHANNEL_ID)
+            .setSmallIcon(R.drawable.ic_notification_workout)
+            .setContentTitle(context.getString(R.string.rest_over_title))
+            .setContentText(context.getString(R.string.rest_over_text))
+            .setCategory(NotificationCompat.CATEGORY_REMINDER)
+            // Heads-up, also on the lock screen.
+            .setPriority(NotificationCompat.PRIORITY_HIGH)
+            .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
+            .setLocalOnly(true)
+            .setAutoCancel(true)
+            .setTimeoutAfter(RestOverAlert.SHOWN_MS)
+            .setContentIntent(openIntent(active.id))
+            .build()
+        try {
+            manager.notify(REST_NOTIFICATION_ID, notification)
+        } catch (e: SecurityException) {
+            // The permission was revoked meanwhile.
+        }
     }
 
     /**
@@ -131,17 +177,22 @@ class WorkoutNotifications(
         createChannel()
         posted = null
         refreshes.update { it + 1 }
+        // The app is in front: the rest that ended is on screen now.
+        manager.cancel(REST_NOTIFICATION_ID)
     }
 
     /**
      * The rest shown may be over, or the notification is gone: Android removed it ([removed]: the
      * countdown's timeout at the rest's end, a stale timeout, or the user swiped it away; a countdown
-     * swiped away during the rest is left alone until the rest ends, see
-     * [WorkoutNotice.repostAfterRemoval]) or the backup alarm went off. Call once the training data
-     * is loaded.
+     * swiped away during the rest is left alone until the rest ends unless the "rest over" alert
+     * needs its timeout, see
+     * [WorkoutNotice.repostAfterRemoval]) or the backup alarm went off. [restEndsAt]: the end of
+     * the rest that countdown showed (null: it showed none), announced if it is over. Call once the
+     * training data is loaded.
      */
-    fun onRestEnd(removed: Boolean) {
-        if (removed && !WorkoutNotice.repostAfterRemoval(posted, clock())) return
+    fun onRestEnd(removed: Boolean, restEndsAt: Long?) {
+        restEndsAt?.let(::announceRestEnd)
+        if (removed && !WorkoutNotice.repostAfterRemoval(posted, clock(), keepCountdown = settings.restOverAlert.value)) return
         posted = null
         showNow()
     }
@@ -207,7 +258,7 @@ class WorkoutNotifications(
             .setLocalOnly(true)
             .setContentIntent(openIntent(notice.workoutId))
             // Every version: one taken away by a stale timeout comes back at once (see the class comment).
-            .setDeleteIntent(removedIntent())
+            .setDeleteIntent(removedIntent(notice.changesAt))
             .addAction(
                 if (paused) R.drawable.ic_notification_resume else R.drawable.ic_notification_pause,
                 context.getString(if (paused) R.string.workout_resume else R.string.workout_pause),
@@ -261,24 +312,28 @@ class WorkoutNotifications(
         PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
     )
 
-    private fun restEndIntent(): PendingIntent = PendingIntent.getBroadcast(
+    /** [restEndsAt]: the end of the rest it reports (extras do not tell PendingIntents apart: [cancelRestAlarm] matches every version). */
+    private fun restEndIntent(restEndsAt: Long? = null): PendingIntent = PendingIntent.getBroadcast(
         context,
         REQUEST_REST_END,
-        WorkoutNotificationReceiver.intent(context, WorkoutNotificationReceiver.ACTION_REST_END),
+        WorkoutNotificationReceiver.intent(context, WorkoutNotificationReceiver.ACTION_REST_END).withRestEnd(restEndsAt),
         PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
     )
 
-    private fun removedIntent(): PendingIntent = PendingIntent.getBroadcast(
+    /** [restEndsAt]: the end of the rest the countdown shows (null: the version shows none). */
+    private fun removedIntent(restEndsAt: Long?): PendingIntent = PendingIntent.getBroadcast(
         context,
         REQUEST_REST_REMOVED,
-        WorkoutNotificationReceiver.intent(context, WorkoutNotificationReceiver.ACTION_REST_REMOVED),
+        WorkoutNotificationReceiver.intent(context, WorkoutNotificationReceiver.ACTION_REST_REMOVED).withRestEnd(restEndsAt),
         PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
     )
+
+    private fun Intent.withRestEnd(at: Long?): Intent = if (at == null) this else putExtra(WorkoutNotificationReceiver.EXTRA_REST_ENDS_AT, at)
 
     /** The backup of the rest's end: inexact and not waking the phone up; replaces the previous one. */
     private fun scheduleRestAlarm(at: Long) {
         val alarms = context.getSystemService(AlarmManager::class.java) ?: return
-        alarms.set(AlarmManager.ELAPSED_REALTIME, SystemClock.elapsedRealtime() + (at - clock()).coerceAtLeast(0), restEndIntent())
+        alarms.set(AlarmManager.ELAPSED_REALTIME, SystemClock.elapsedRealtime() + (at - clock()).coerceAtLeast(0), restEndIntent(at))
     }
 
     private fun cancelRestAlarm() {
@@ -293,6 +348,16 @@ class WorkoutNotifications(
                 .setShowBadge(false)
                 .setVibrationEnabled(false)
                 .setSound(null, null)
+                .build(),
+        )
+        // The default notification sound; the user can change the sound and vibration in Android's settings.
+        manager.createNotificationChannel(
+            NotificationChannelCompat.Builder(REST_CHANNEL_ID, NotificationManagerCompat.IMPORTANCE_HIGH)
+                .setName(context.getString(R.string.rest_over_channel))
+                .setDescription(context.getString(R.string.rest_over_channel_text))
+                .setShowBadge(false)
+                .setVibrationEnabled(true)
+                .setVibrationPattern(REST_VIBRATION)
                 .build(),
         )
     }
@@ -321,7 +386,12 @@ class WorkoutNotifications(
 
     companion object {
         const val CHANNEL_ID = "workout_in_progress"
+        const val REST_CHANNEL_ID = "rest_over"
         private const val NOTIFICATION_ID = 1001
+        private const val REST_NOTIFICATION_ID = 1002
+
+        /** Two firm pulses (off, on, off, on in ms), felt through a pocket. */
+        private val REST_VIBRATION = longArrayOf(0, 400, 200, 400)
         private const val REQUEST_OPEN = 1
         private const val REQUEST_PAUSE = 2
         private const val REQUEST_RESUME = 3

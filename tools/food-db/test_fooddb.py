@@ -473,11 +473,54 @@ class RepoFilesTest(unittest.TestCase):
             self.assertEqual(sorted({n for n in names if names.count(n) > 1}), [], lang)
 
 
-def normalize(s):
-    """FoodSearch.normalize of the app (Latin scripts): lowercase, no accents, letters and digits, single spaces."""
+def search_plain(s):
+    """SearchFolding.plain of the app: NFD; the optional marks (dropped_mark), nuktas, tatweel and format characters
+    removed; lower case; the folded letters replaced, hiragana as katakana."""
     import unicodedata
-    plain = ''.join(c for c in unicodedata.normalize('NFD', s) if unicodedata.category(c) != 'Mn').lower()
-    return ' '.join(''.join(c if c.isalnum() else ' ' for c in plain).split())
+    kept = []
+    for c in unicodedata.normalize('NFD', s):
+        cat = unicodedata.category(c)
+        if (cat == 'Mn' and dropped_mark(ord(c))) or cat == 'Cf' or c == 'ـ':
+            continue
+        kept.append(c)
+    return ''.join(fold_letter(c) for c in ''.join(kept).lower())
+
+
+def fold_letter(c):
+    """SearchFolding.fold of one letter: SEARCH_FOLDING, and hiragana ぁ to ゖ as its katakana (0x60 further)."""
+    if 'ぁ' <= c <= 'ゖ':
+        return chr(ord(c) + 0x60)
+    return SEARCH_FOLDING.get(c, c)
+
+
+def dropped_mark(cp):
+    """SearchFolding.dropsMark of a nonspacing mark: a nukta, or a mark of a script whose marks are optional
+    diacritics (Latin, Greek, Cyrillic, Armenian, Arabic, Hebrew, Syriac and the script-neutral combining marks),
+    but not the kana voicing marks. The app asks Character.UnicodeScript; these ranges are that answer for every
+    nonspacing mark of Java 17's Unicode data (SearchFoldingTest checks they agree)."""
+    return cp in NUKTAS or any(a <= cp <= b for a, b in DROPPED_MARK_RANGES)
+
+
+DROPPED_MARK_RANGES = ((0x0300, 0x074A), (0x08D3, 0x08FF), (0x0951, 0x0954), (0x1AB0, 0x1AC0), (0x1CD0, 0x20F0),
+                       (0x2DE0, 0x302D), (0xA66F, 0xA69F), (0xFB1E, 0x102E0), (0x1133B, 0x1133B), (0x1D167, 0x1D244),
+                       (0xE0100, 0xE01EF))
+NUKTAS = {0x093C, 0x09BC, 0x0A3C, 0x0ABC, 0x0B3C, 0x0C3C, 0x0CBC}
+
+
+def normalize(s):
+    """FoodSearch.normalize of the app: search_plain, then words of letters (L*), marks (M*, the ones search_plain
+    keeps: Devanagari vowel signs, the kana voicing marks) and decimal digits (Nd, as Kotlin's isLetterOrDigit: not
+    ² or ½), single spaces."""
+    import unicodedata
+    out = []
+    for c in search_plain(s):
+        cat = unicodedata.category(c)
+        out.append(c if cat[0] in 'LM' or cat == 'Nd' else ' ')
+    return ' '.join(''.join(out).split())
+
+
+# SearchFolding of the app: letters searched as another one, as users type them interchangeably
+SEARCH_FOLDING = {'ı': 'i', 'ł': 'l', 'đ': 'd', 'ß': 'ss', 'œ': 'oe', 'ة': 'ه', 'ى': 'ي', 'ँ': 'ं'}
 
 
 def tier(name, query):
@@ -492,8 +535,172 @@ def tier(name, query):
     return 1 if all(t in name for t in terms) else 0
 
 
-# What people type (Spanish first, then English) -> the food it must find. The app has no synonyms: a food is
-# found by the words of its name in the user's language, so names carry the common alternatives ("o latte").
+ALIASES = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'i18n', 'src', 'master', '97_food_aliases.txt')
+
+
+def read_aliases(path=ALIASES):
+    """fda_<id> = English ||| Spanish lines -> {id: {'en': text, 'es': text}} (every header's lines)."""
+    out = {}
+    with open(path, encoding='utf-8') as f:
+        for n, raw in enumerate(f, 1):
+            line = raw.strip()
+            if not line or line.startswith('#'):
+                continue
+            key, _, text = line.partition(' = ')
+            if not key.startswith('fda_') or ' ||| ' not in text:
+                raise AssertionError(f'{path}:{n}: bad line {line!r}')
+            fid = key[len('fda_'):]
+            if fid in out:
+                raise AssertionError(f'{path}:{n}: duplicate {key}')
+            en, es = (t.strip() for t in text.split(' ||| ', 1))
+            out[fid] = {'en': en, 'es': es}
+    return out
+
+
+def alias_list(text, name):
+    """FoodSearch.Entry.aliases: comma-separated, normalised, without empty ones ("-"), the name itself or repeats."""
+    out = []
+    for a in (text or '').split(','):
+        a = normalize(a)
+        if a and a != name and a not in out:
+            out.append(a)
+    return out
+
+
+def alias_tier(name, aliases, query):
+    """FoodSearch.aliasTier: the best search word, or at most 2 for words spread over the name and the search words."""
+    if not aliases:
+        return 0
+    best = min(2, tier(' '.join([name] + aliases), query))
+    for a in aliases:
+        best = max(best, tier(a, query))
+    return best
+
+
+EXACT = 4
+
+
+def script(text):
+    """FoodSearch.script: the script of the first letter (unicodedata's name stands for Character.UnicodeScript;
+    only equal or not matters), '' without letters."""
+    import unicodedata
+    for c in text:
+        if unicodedata.category(c)[0] == 'L':
+            words = unicodedata.name(c, '').split(' ')
+            return 'LATIN' if 'LATIN' in words[:2] else words[0]  # FULLWIDTH LATIN too, as UnicodeScript.LATIN
+    return ''
+
+
+def name_aliases(name, aliases):
+    """FoodSearch.Entry.nameAliases: the search words that are the name written in Latin letters (the "palak
+    paneer" of पालक पनीर): a Latin search word of a name in another script, as many words as the name. Nothing
+    else (not the kana of a kanji name: those are other words as often as readings)."""
+    s, n = script(name), len(name.split(' '))
+    if s in ('', 'LATIN'):
+        return []
+    return [a for a in aliases if script(a) == 'LATIN' and len(a.split(' ')) == n]
+
+
+def search(foods, query, latin_names=True):
+    """FoodSearch.search without usage: [(id, name, aliases, variant_of)] -> ranked ids. The variants of a food
+    found follow it when the query finds them too, at tier 2 or better or passing no food of a better tier; the
+    others come after every food the query finds, in their base's order."""
+    q = normalize(query)
+    hits = []
+    for row, (fid, name, aliases, _) in enumerate(foods):
+        # FoodSearch.EXACT (4): the whole query is the name or one search word
+        t = EXACT if name == q else tier(name, q)
+        if t == EXACT:
+            a = 0
+        elif q in aliases:
+            a = EXACT
+        else:
+            a = 0 if t == 3 else alias_tier(name, aliases, q)
+        if t or a:
+            # the name in another script counts as the name at a tie
+            # (latin_names=False: without it, for the tests that measure it)
+            by_name = t >= a or latin_names and any((EXACT if w == q else tier(w, q)) >= a for w in name_aliases(name, aliases))
+            # Kotlin's sort is stable: equal hits keep the catalog's order (the row in foods.tsv)
+            hits.append(((-max(t, a), 0 if by_name else 1, len(name), name, row), fid))
+    hits.sort()
+    ranked = [fid for _, fid in hits]
+    tiers = [-key[0] for key, _ in hits]
+    place = {fid: k for k, fid in enumerate(ranked)}
+    variants = {}
+    for fid, _, _, base in foods:
+        if base:
+            variants.setdefault(base, []).append(fid)
+    # strong[k]: the first place after k of a food with a word starting with the query (tier 2 or better)
+    strong, nxt = [0] * len(ranked), len(ranked)
+    for k in range(len(ranked) - 1, -1, -1):
+        strong[k] = nxt
+        if tiers[k] >= 2:
+            nxt = k
+    out, seen = [], set()
+    for k, fid in enumerate(ranked):
+        if fid in seen:
+            continue
+        seen.add(fid)
+        out.append(fid)
+        # a variant the query finds too follows its base when a word of it starts with the query (tier 2 or
+        # better: "whole milk" under Milk), or, found only inside a word (tier 1), when it passes no better food
+        for v in variants.get(fid, []):
+            p = place.get(v)
+            if p is not None and v not in seen and (tiers[p] >= 2 or strong[k] >= p):
+                seen.add(v)
+                out.append(v)
+    for fid in ranked:
+        for v in variants.get(fid, []):
+            if v not in seen:
+                seen.add(v)
+                out.append(v)
+    return out
+
+
+FOODS_TSV = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'app', 'src', 'main', 'assets', 'food', 'foods.tsv')
+
+
+I18N_SRC = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'i18n', 'src')
+# The app's 17 languages: English and Spanish (master), then the folders of tools/i18n/src
+LANGS = ['en', 'es', 'ar', 'de', 'fr', 'hi', 'id', 'it', 'ja', 'ko', 'pl', 'pt-BR', 'pt-PT', 'ru', 'tr', 'vi', 'zh-CN']
+
+
+def locale_strings(lang):
+    """food_<id> and fda_<id> lines of a translation folder: {key: text}."""
+    out = {}
+    folder = os.path.join(I18N_SRC, lang)
+    for fname in sorted(os.listdir(folder)):
+        with open(os.path.join(folder, fname), encoding='utf-8') as f:
+            for raw in f:
+                line = raw.strip()
+                if line.startswith(('food_', 'fda_')) and ' = ' in line:
+                    key, _, text = line.partition(' = ')
+                    out[key.strip()] = text.strip()
+    return out
+
+
+def searched(lang):
+    """The catalog as the app's search sees it in [lang]: (id, normalised name, search words, variant of). A
+    translation without a food's line shows and searches the English one, as Android does."""
+    rows = build.read_mapping()
+    names = {r['id']: r['es' if lang == 'es' else 'en'] for r in rows}
+    aliases = {fid: a['es' if lang == 'es' else 'en'] for fid, a in read_aliases().items()}
+    if lang not in ('en', 'es'):
+        own = locale_strings(lang)
+        names = {fid: own.get(f'food_{fid}', n) for fid, n in names.items()}
+        aliases = {fid: own.get(f'fda_{fid}', a) for fid, a in aliases.items()}
+    out = []
+    with open(FOODS_TSV, encoding='utf-8') as f:
+        header = f.readline().rstrip('\r\n').split('\t')
+        for line in f:
+            r = dict(zip(header, line.rstrip('\r\n').split('\t')))
+            name = normalize(names[r['id']])
+            out.append((r['id'], name, alias_list(aliases.get(r['id']), name), r.get('variant_of') or None))
+    return out
+
+
+# What people type (Spanish first, then English) -> the food it must find by the words of its name. Other words
+# for a food are its search words (ALIAS_SEARCHES); a few older names still carry an alternative ("o latte").
 SEARCHES = [
     ('proteina', 'whey_protein'), ('whey', 'whey_protein'), ('proteina vegetal', 'vegan_protein'),
     ('batido de proteinas', 'protein_shake'), ('batido proteinas agua', 'protein_shake_water'),
@@ -550,6 +757,72 @@ SEARCHES = [
 ]
 
 
+# What people type that is not in the food's name -> the food its search words (97_food_aliases.txt) must bring
+# within the first TOP results in that language: regional words, US and UK English, the other number.
+ALIAS_SEARCHES = [
+    ('es', 'papa', 'potato'), ('es', 'papas', 'potato'), ('es', 'papa cruda', 'potato_raw'), ('es', 'durazno', 'peach'),
+    ('es', 'jugo', 'juice'), ('es', 'jugo de naranja', 'orange_juice'), ('es', 'jugo naranja', 'orange_juice'),
+    ('es', 'jugo de manzana', 'apple_juice'), ('es', 'ejotes', 'green_beans'), ('es', 'vainitas', 'green_beans'),
+    ('es', 'chauchas', 'green_beans'), ('es', 'frutilla', 'strawberry'), ('es', 'palta', 'avocado'),
+    ('es', 'aguacates', 'avocado'), ('es', 'choclo', 'corn'), ('es', 'elote', 'corn'), ('es', 'poroto', 'beans'),
+    ('es', 'frijol', 'beans'), ('es', 'frijoles negros', 'black_beans'), ('es', 'habichuelas', 'beans'),
+    ('es', 'porotos rojos', 'kidney_beans'), ('es', 'camarones', 'prawns'), ('es', 'camarones al ajillo', 'gambas_al_ajillo'),
+    ('es', 'banana', 'banana'), ('es', 'guineo', 'banana'), ('es', 'anana', 'pineapple'), ('es', 'zapallo', 'pumpkin'),
+    ('es', 'calabacita', 'zucchini'), ('es', 'zucchini', 'zucchini'), ('es', 'betabel', 'beetroot'),
+    ('es', 'jitomate', 'tomato'), ('es', 'tomates', 'tomato'), ('es', 'chicharos', 'peas'), ('es', 'arvejas', 'peas'),
+    ('es', 'camote', 'sweet_potato'), ('es', 'batata', 'sweet_potato'), ('es', 'mandioca', 'cassava'),
+    ('es', 'mani', 'peanuts'), ('es', 'mantequilla de mani', 'peanut_butter'), ('es', 'carne molida', 'minced_beef'),
+    ('es', 'milanesa', 'breaded_cutlet'), ('es', 'milanesa de pollo', 'breaded_chicken'), ('es', 'tocino', 'bacon'),
+    ('es', 'panqueques', 'pancakes'), ('es', 'hot cakes', 'pancakes'), ('es', 'pochoclo', 'popcorn'),
+    ('es', 'cotufas', 'popcorn'), ('es', 'gaseosa', 'soft_drink'), ('es', 'chela', 'beer'), ('es', 'licuado', 'smoothie'),
+    ('es', 'malteada', 'milkshake'), ('es', 'medialuna', 'croissant'), ('es', 'dona', 'donut'),
+    ('es', 'perro caliente', 'hot_dog'), ('es', 'pancho', 'hot_dog'), ('es', 'papas fritas', 'french_fries'),
+    ('es', 'yogurt', 'yogurt'), ('es', 'yogurt griego', 'greek_yogurt'), ('es', 'leche descremada', 'skimmed_milk'),
+    ('es', 'leche de almendras', 'almond_drink'), ('es', 'huevos', 'egg'), ('es', 'huevo duro', 'boiled_egg'),
+    ('es', 'manzanas', 'apple'), ('es', 'bistec', 'steak'), ('es', 'bife', 'steak'), ('es', 'torta', 'cake'),
+    ('es', 'pastel de chocolate', 'chocolate_cake'), ('es', 'bocata', 'baguette_sandwich'), ('es', 'bocata de atun', 'tuna_baguette'),
+    ('es', 'cafe latte', 'coffee_with_milk'), ('es', 'expreso', 'espresso'), ('es', 'manzanilla', 'herbal_tea'),
+    ('es', 'salsa de tomate', 'tomato_sauce'), ('es', 'mayo', 'mayonnaise'), ('es', 'proteina', 'whey_protein'),
+    ('es', 'aove', 'olive_oil'), ('es', 'champana', 'sparkling_wine'), ('es', 'ricota', 'ricotta'),
+    ('es', 'crema de leche', 'cooking_cream'), ('es', 'queso blanco', 'fresh_cheese'), ('es', 'chicharrones', 'pork_rinds'),
+    ('es', 'pan de caja', 'sliced_bread'), ('es', 'espaguetis', 'pasta'), ('es', 'macarrones', 'pasta'),
+    ('es', 'tallarines', 'pasta'), ('es', 'hongos', 'mushrooms'), ('es', 'arroz chaufa', 'fried_rice'),
+    ('en', 'zucchini', 'zucchini'), ('en', 'eggplant', 'eggplant'), ('en', 'shrimp', 'prawns'), ('en', 'prawn', 'prawns'),
+    ('en', 'garlic shrimp', 'gambas_al_ajillo'), ('en', 'arugula', 'arugula'), ('en', 'scallions', 'spring_onion'),
+    ('en', 'green onion', 'spring_onion'), ('en', 'fries', 'french_fries'), ('en', 'potato chips', 'potato_chips'),
+    ('en', 'cookies', 'cookie'), ('en', 'candy', 'candy'), ('en', 'popsicle', 'ice_pop'), ('en', 'ground beef', 'minced_beef'),
+    ('en', 'garbanzo', 'chickpeas'), ('en', 'fava beans', 'broad_beans'), ('en', 'yoghurt', 'yogurt'),
+    ('en', 'greek yoghurt', 'greek_yogurt'), ('en', 'apples', 'apple'), ('en', 'tangerine', 'mandarin'),
+    ('en', 'cornstarch', 'corn_starch'), ('en', 'soda', 'soft_drink'), ('en', 'burger', 'hamburger'),
+    ('en', 'mayo', 'mayonnaise'), ('en', 'oatmeal', 'oatmeal'), ('en', 'jello', 'jelly'), ('en', 'bell pepper', 'bell_pepper'),
+    ('en', 'chili', 'chili_pepper'), ('en', 'sweet potatoes', 'sweet_potato'), ('en', 'yam', 'sweet_potato'),
+    ('en', 'oat milk', 'oat_drink'), ('en', 'soy milk', 'soy_drink'), ('en', 'skim milk', 'skimmed_milk'),
+    ('en', 'potatoes', 'potato'), ('en', 'eggs', 'egg'), ('en', 'hard boiled egg', 'boiled_egg'), ('en', 'scampi', 'langoustines'),
+    ('en', 'strawberry', 'strawberry'), ('en', 'cherry', 'cherries'), ('en', 'beet', 'beetroot'),
+    ('en', 'flour', 'wheat_flour'), ('en', 'spaghetti', 'pasta'), ('en', 'ribeye', 'entrecote'), ('en', 'escalope', 'breaded_cutlet'),
+    ('en', 'cream', 'cooking_cream'), ('en', 'heavy cream', 'heavy_cream'), ('en', 'lasagna', 'lasagna'),
+    ('en', 'doughnuts', 'donut'), ('en', 'goat s cheese', 'goat_cheese'), ('en', 'flaxseed', 'flax_seeds'),
+    ('en', 'black coffee', 'black_coffee'), ('en', 'flat white', 'coffee_with_milk'), ('en', 'champagne', 'sparkling_wine'),
+]
+TOP = 10
+
+# The everyday word for a basic food -> that food first (FoodSearch.EXACT: the whole query is a name or search word).
+BASIC_FIRST = [
+    ('es', 'huevos', 'egg'), ('es', 'huevo', 'egg'), ('es', 'arroz', 'rice'), ('es', 'queso', 'cheese'), ('es', 'pan', 'bread'),
+    ('es', 'patatas', 'potato'), ('es', 'papas', 'potato'), ('es', 'papa', 'potato'), ('es', 'leche', 'milk'),
+    ('en', 'eggs', 'egg'), ('en', 'egg', 'egg'), ('en', 'rice', 'rice'), ('en', 'bread', 'bread'), ('en', 'cheese', 'cheese'),
+    ('en', 'potatoes', 'potato'), ('en', 'milk', 'milk'), ('en', 'burger', 'hamburger'), ('en', 'pasta', 'pasta'),
+    ('es', 'cafe', 'black_coffee'), ('es', 'yogur', 'yogurt'), ('es', 'atun', 'canned_tuna'), ('es', 'zumo', 'juice'),
+    ('es', 'tarta', 'cake'), ('es', 'alubias', 'beans'), ('es', 'pechuga', 'grilled_chicken'), ('es', 'pescado', 'grilled_fish'),
+    ('es', 'ternera', 'steak'), ('es', 'sopa', 'soup'), ('es', 'ensalada', 'ensalada_mixta'), ('es', 'aceite', 'olive_oil'),
+    ('es', 'asado', 'mixed_grill'), ('es', 'cabra', 'kid'), ('es', 'kombu', 'seaweed'), ('es', 'torta', 'cake'),
+    ('es', 'pastel', 'cake'), ('es', 'fideos', 'pasta'), ('es', 'te', 'tea'), ('es', 'cerveza', 'beer'),
+    ('en', 'coffee', 'black_coffee'), ('en', 'yogurt', 'yogurt'), ('en', 'tuna', 'canned_tuna'), ('en', 'chicken', 'grilled_chicken'),
+    ('en', 'wine', 'red_wine'), ('en', 'fish', 'grilled_fish'), ('en', 'cereal', 'cereal'), ('en', 'lentils', 'cooked_lentils'),
+    ('en', 'salad', 'green_salad'), ('en', 'kombu', 'seaweed'), ('en', 'protein', 'whey_protein'), ('en', 'soup', 'soup'),
+]
+
+
 class SearchTest(unittest.TestCase):
     def test_common_names_find_the_food(self):
         rows = build.read_mapping()
@@ -561,9 +834,228 @@ class SearchTest(unittest.TestCase):
             self.assertTrue(tier(normalize(r['es']), q) or tier(normalize(r['en']), q),
                             f'{query!r} does not find {fid} ({r["en"]} / {r["es"]})')
 
+    def test_search_words_find_the_food(self):
+        cats = {lang: searched(lang) for lang in ('en', 'es')}
+        for lang, query, fid in ALIAS_SEARCHES:
+            found = search(cats[lang], query)
+            self.assertIn(fid, found[:TOP], f'{lang} {query!r}: {fid} not in the first {TOP}: {found[:TOP]}')
+
+    def test_search_words_name_foods(self):
+        ids = {fid for fid, _, _, _ in searched("en")}
+        aliases = read_aliases()
+        self.assertEqual(sorted(set(aliases) - ids), [], 'fda_ keys of no food')
+        empty = [fid for fid, a in aliases.items() if not alias_list(a['en'], '') and not alias_list(a['es'], '')]
+        self.assertEqual(empty, [], 'lines without a search word in any language')
+
+    def test_search_words_are_no_other_food_name(self):
+        # A food's search word that is another food's displayed name would bring the wrong food first; one
+        # that is its own name adds nothing. Two foods may share a search word ("pepper", "papa"): both are
+        # found by it, in the usual order (usage, then the shorter name).
+        aliases = read_aliases()
+        for lang in ('en', 'es'):
+            cat = searched(lang)
+            names = {}
+            for fid, name, _, _ in cat:
+                names.setdefault(name, fid)
+            for fid, name, _, _ in cat:
+                for a in (normalize(w) for w in aliases.get(fid, {}).get(lang, '').split(',')):
+                    self.assertNotEqual(a, name, f'{lang}: fda_{fid} repeats its name {a!r}')
+                    other = names.get(a)
+                    self.assertTrue(other is None or other == fid, f'{lang}: fda_{fid} {a!r} is the name of {other}')
+
+    def test_names_rank_before_search_words(self):
+        foods = [('a', 'papaya', [], None), ('b', 'patata', ['papas'], None), ('c', 'papas arrugadas', [], None)]
+        self.assertEqual(search(foods, 'papa'), ['a', 'c', 'b'], 'a search word that only starts with the query')
+        self.assertEqual(search(foods, 'pata'), ['b'])
+        # a search word starting with the query beats a name that only has a word starting with it
+        foods = [('a', 'ensalada de patata', [], None), ('b', 'patata', ['papa'], None), ('c', 'tortilla', ['papa frita'], None)]
+        self.assertEqual(search(foods, 'papa'), ['b', 'c'])
+        self.assertEqual(search(foods, 'pat')[:2], ['b', 'a'])
+        # words spread over the name and a search word: at most "every word starts a word"
+        foods = [('a', 'zumo de naranja', ['jugo'], None), ('b', 'naranja', [], None)]
+        self.assertEqual(search(foods, 'jugo naranja'), ['a'])
+        self.assertEqual(alias_tier('zumo de naranja', ['jugo'], 'jugo naranja'), 2)
+        # the spread text starts with this query (3 uncapped); the cap keeps it at 2
+        self.assertEqual(tier('zumo de naranja jugo', 'zumo de naranja ju'), 3)
+        self.assertEqual(alias_tier('zumo de naranja', ['jugo'], 'zumo de naranja ju'), 2)
+        # a name match at tier 2 before an alias-only match at tier 2, though its name is longer
+        foods = [('coffee', 'cafe con leche', ['latte'], None), ('shake', 'batido', ['batido de leche'], None)]
+        self.assertEqual(search(foods, 'leche'), ['coffee', 'shake'])
+        # equal hits keep the catalog's order
+        self.assertEqual(search([('b', 'te', [], None), ('a', 'te', [], None)], 'te'), ['b', 'a'])
+        self.assertEqual(alias_list('papa, -, Papa ,patata', 'patata'), ['papa'])
+
+    def test_the_whole_query_as_a_name_or_search_word_comes_first(self):
+        # the same cases as FoodAliasSearchTest.theWholeQueryAsANameOrASearchWordComesFirst
+        foods = [('huevos_rancheros', 'huevos rancheros', [], None), ('huevos_rotos', 'huevos rotos', ['huevos estrellados'], None),
+                 ('egg', 'huevo', ['huevos'], None), ('benedict', 'huevos benedict', [], None)]
+        order = ['egg', 'huevos_rotos', 'benedict', 'huevos_rancheros']
+        self.assertEqual(search(foods, 'huevos'), order)
+        self.assertEqual(search(foods, 'HUÉVOS'), order)
+        self.assertEqual(search(foods, 'huevo'), order, 'an exact name is the top tier too')
+        tie = [('short', 'pan', [], None), ('bread', 'pan blanco', ['pan de barra'], None), ('toast', 'tostada', ['pan'], None)]
+        self.assertEqual(search(tie, 'pan'), ['short', 'toast', 'bread'], 'exact name before exact search word')
+        self.assertEqual(search(tie, 'pa'), ['short', 'bread', 'toast'], 'a search word that only starts with the query')
+        # a custom food named exactly like the query (by its name) before the catalog food with that search word
+        mine = [('mine', 'papa', [], None), ('potato', 'patata', ['papa', 'papas'], None), ('raw', 'patata en crudo', ['papa'], None)]
+        self.assertEqual(search(mine, 'papa'), ['mine', 'potato', 'raw'])
+
+    def test_basic_foods_come_first(self):
+        # the everyday word for a basic food lists it first, before the dishes whose names start with it
+        cats = {lang: searched(lang) for lang in ('en', 'es')}
+        for lang, query, fid in BASIC_FIRST:
+            found = search(cats[lang], query)
+            self.assertEqual(found[:1], [fid], f'{lang} {query!r}: {found[:5]}')
+
+    def test_variants_and_their_base(self):
+        # the same cases as FoodSearchOrderTest.variantsFollowTheirBaseByTheRule
+        # (a) a variant with a word starting with the query (tier 2) follows its base, past a tier-3 food
+        foods = [('milk', 'milk', [], None), ('shake', 'milkshake', [], None), ('whole', 'whole milk', [], 'milk')]
+        self.assertEqual(search(foods, 'milk'), ['milk', 'whole', 'shake'])
+        # (b) a variant found only inside a word (tier 1) does not pass foods of tier 2 or 3 ...
+        foods = [('fish', 'fish', [], None), ('sauce', 'fish sauce', [], None), ('cake', 'thai fish cake', [], None),
+                 ('monk', 'monkfish', [], 'fish')]
+        self.assertEqual(search(foods, 'fish'), ['fish', 'sauce', 'cake', 'monk'])
+        # ... but follows its base when only tier-1 foods are in between
+        foods = [('a', 'xfish', [], None), ('b', 'yfish', [], None), ('c', 'zzfish', [], 'a')]
+        self.assertEqual(search(foods, 'fish'), ['a', 'c', 'b'])
+        # (c) variants the query does not find come after every food it finds, grouped in their base's order
+        foods = [('coffee', 'cafe', [], None), ('cortado', 'cortado', [], 'coffee'), ('tea', 'te', [], None),
+                 ('latte', 'cafe con leche', [], 'coffee'), ('cake', 'pastel de cafe', [], None),
+                 ('ristretto', 'ristretto', [], 'coffee'), ('flan', 'flan', [], 'cake')]
+        self.assertEqual(search(foods, 'café'), ['coffee', 'latte', 'cake', 'cortado', 'ristretto', 'flan'])
+        self.assertEqual(search(foods, 'cortado'), ['cortado'], 'a variant found on its own stays where it ranks')
+        # FoodAliasSearchTest.usageTiersAndVariantsGiveTheOrder without usage: d ("arroz con pollo", tier 2) follows
+        # its base a past c (tier 3) as at 7baa121; for "asa" d does not have the text: after c, which has it
+        foods = [('a', 'pollo asado', [], None), ('b', 'pechuga de pollo', [], None), ('c', 'pollo de casa', [], None),
+                 ('d', 'arroz con pollo', [], 'a')]
+        self.assertEqual(search(foods, 'pollo'), ['a', 'd', 'c', 'b'])
+        self.assertEqual(search(foods, 'asa'), ['a', 'c', 'd'])
+        foods = [('bread', 'pan', [], None), ('panga', 'panga', [], None), ('sliced', 'pan de molde', [], 'bread')]
+        self.assertEqual(search(foods, 'pan'), ['bread', 'sliced', 'panga'])
+
+    def test_latin_names_of_names_in_another_script(self):
+        # (d) a Latin search word of a non-Latin name, as many words, is the name at a tie; nothing else is
+        self.assertEqual(name_aliases(normalize('पालक पनीर'), ['palak paneer', 'saag paneer']), ['palak paneer', 'saag paneer'])
+        self.assertEqual(name_aliases(normalize('टोफ़ू'), ['tofu', 'soya paneer', normalize('सोया पनीर')]), ['tofu'])
+        self.assertEqual(name_aliases('patata', ['papa']), [], 'a Latin name: none')
+        self.assertEqual(name_aliases(normalize('豆腐'), [normalize('とうふ'), 'tofu']), ['tofu'], 'kana is not the name')
+        self.assertEqual(name_aliases(normalize('ミルク'), ['123']), [], 'no letters: never')
+        self.assertEqual(name_aliases('123', ['abc']), [], 'a name without letters: none')
+        foods = [('tofu', normalize('टोफ़ू'), ['soya paneer'], None), ('palak', normalize('पालक पनीर'), ['palak paneer'], None)]
+        self.assertEqual(search(foods, 'paneer'), ['palak', 'tofu'])
+        self.assertEqual(search(foods, 'paneer', latin_names=False), ['tofu', 'palak'])
+
+    def test_turkish_izgara_lists_the_grilled_dishes_before_the_plain_fish(self):
+        # Izgara balık (grilled fish) has 13 variants, the plain fish; most do not have the word in Turkish
+        cat = searched('tr')
+        by_id = {f[0]: f for f in cat}
+        for query in ('izgara', 'ızgara', 'IZGARA'):
+            found = search(cat, query)
+            has = [fid for fid in found if 'izgara' in by_id[fid][1] or any('izgara' in a for a in by_id[fid][2])]
+            self.assertEqual(found[:len(has)], has, f'{query}: the foods with the word first: {found[:20]}')
+            self.assertLess(found.index('kofte'), found.index('hake'), 'Izgara köfte above the plain hake')
+            self.assertLess(found.index('grilled_chicken'), found.index('cod'))
+
+    def test_hindi_paneer(self):
+        cat = searched('hi')
+        found = search(cat, 'paneer')
+        self.assertEqual(found[0], 'fresh_cheese', 'the paneer-like cheese has the search word "paneer"')
+        self.assertLess(found.index('palak_paneer'), found.index('tofu'), 'its Latin name before the "soya paneer" of tofu')
+        found = search(cat, 'पनीर')
+        self.assertLess(found.index('palak_paneer'), found.index('tofu'), 'names with पनीर before a search word with it')
+        self.assertLess(found.index('fresh_cheese'), found.index('tofu'))
+
+    def test_latin_names_never_bring_a_food_without_the_shown_text_first(self):
+        # test of the rule above, every language: each word of the names and search words and its first 2-5 letters,
+        # searched with and without it; it never adds to the first 8 a pair where a food whose shown name lacks the
+        # query comes before one whose shown name has it
+        for lang in LANGS:
+            cat = searched(lang)
+            by_id = {f[0]: f for f in cat}
+            latin = [w for _, name, al, _ in cat for w in name_aliases(name, al)]
+            queries = set()
+            for _, name, al, _ in cat:
+                for t in [name] + al:
+                    for w in t.split(' '):
+                        queries.update([w] + [w[:n] for n in (2, 3, 4, 5) if len(w) > n])
+            bad = []
+            for q in sorted(queries):
+                qn = normalize(q)
+                if not qn or not any(tier(w, qn) for w in latin):
+                    continue  # the rule cannot change this search
+                a, b = search(cat, q)[:8], search(cat, q, latin_names=False)[:8]
+                if a == b:
+                    continue
+
+                def pairs(lst):
+                    shown = [tier(by_id[x][1], qn) > 0 for x in lst]
+                    return {(lst[i], lst[j]) for i in range(len(lst)) for j in range(i + 1, len(lst)) if not shown[i] and shown[j]}
+                bad += [(q, p) for p in sorted(pairs(a) - pairs(b))]
+            self.assertEqual(bad, [], lang)
+
+    def test_no_food_without_the_word_comes_before_one_with_it(self):
+        # every language: each word that starts two names or more, searched; a food without it (in its name or its
+        # own search words) never comes before one with it
+        for lang in LANGS:
+            cat = searched(lang)
+            by_id = {f[0]: f for f in cat}
+            firsts = {}
+            for f in cat:
+                firsts[f[1].split(' ')[0]] = firsts.get(f[1].split(' ')[0], 0) + 1
+            for w in (w for w, n in firsts.items() if n >= 2 and w):
+                found = search(cat, w)[:50]
+                has = [any(x.startswith(w) for t in [by_id[i][1]] + by_id[i][2] for x in t.split(' ')) for i in found]
+                last = max((k for k, h in enumerate(has) if h), default=-1)
+                self.assertEqual([found[k] for k in range(last) if not has[k]], [], f'{lang} {w!r}: {found[:last + 1]}')
+
     def test_normalize_matches_the_app(self):
         self.assertEqual(normalize('Café con leche o latte'), 'cafe con leche o latte')
         self.assertEqual(normalize('Gin-tonic'), 'gin tonic')
+        self.assertEqual(normalize('Leche 1½ l, m²'), 'leche 1 l m', 'only letters and decimal digits, as isLetterOrDigit')
+        self.assertEqual(normalize('ぴざ'), normalize('ピザ'))
+        # SearchFolding: dotless ı, ł, đ, ß and œ (SearchFoldingTest has the same cases)
+        self.assertEqual(normalize('ISIRGAN'), normalize('ısırgan'))
+        self.assertEqual(normalize('isirgan'), normalize('İSIRGAN'))
+        self.assertEqual(normalize('Kayısı'), 'kayisi')
+        self.assertEqual(normalize('Żółty ser'), 'zolty ser')
+        self.assertEqual(normalize('Đậu phụ'), 'dau phu')
+        self.assertEqual(normalize('Weißbrot'), 'weissbrot')
+        self.assertEqual(normalize('Œuf'), 'oeuf')
+        # Devanagari keeps its vowel signs (Mn and Mc) inside the word; nukta and chandrabindu as in SearchFoldingTest
+        self.assertEqual(normalize('पनीर'), 'पनीर')
+        self.assertEqual(tier(normalize('पनीर टिक्का'), normalize('पन')), 3)
+        hindi = [('paneer', normalize('पनीर'), [], None), ('pan', normalize('पन'), [], None),
+                 ('tikka', normalize('पनीर टिक्का'), [], None)]
+        self.assertEqual(search(hindi, 'पन'), ['pan', 'paneer', 'tikka'])
+        self.assertEqual(search(hindi, 'पनीर'), ['paneer', 'tikka'])
+        for a, b in (('ककड़ी', 'केकड़ा'), ('ब्रेड', 'ब्रैंडी'), ('टॉफ़ी', 'टोफ़ू'), ('जल', 'जेली'), ('पुलाव', 'प्लोव')):
+            self.assertNotEqual(normalize(a), normalize(b))
+        self.assertEqual(normalize('सब्ज़ी'), normalize('सब्जी'))
+        self.assertEqual(normalize('बड़ा'), normalize('बडा'))
+        self.assertEqual(normalize('चाँद'), normalize('चांद'))
+        self.assertNotEqual(normalize('पक्का'), normalize('पकका'))
+        # Arabic: ة as ه, ى as ي, tatweel and harakat dropped, hamza forms as before
+        self.assertEqual(normalize('قهوة'), normalize('قهوه'))
+        self.assertEqual(normalize('مستشفى'), normalize('مستشفي'))
+        self.assertEqual(normalize('قهـــوة'), normalize('قهوه'))
+        self.assertEqual(normalize('خُبْز'), normalize('خبز'))
+        self.assertEqual(normalize('أرز'), normalize('ارز'))
+        # the other scripts as before
+        self.assertEqual(normalize('Crème brûlée'), 'creme brulee')
+        self.assertEqual(normalize('Йогурт с черникой'), 'иогурт с черникои')
+        self.assertEqual(normalize('Phở bò'), 'pho bo')
+        self.assertNotEqual(normalize('パン'), normalize('ハン'))
+        # hiragana as katakana is part of search_plain (SearchFolding.plain): the exercise and scale searches too
+        self.assertEqual(search_plain('そり引き'), search_plain('ソリ引き'))
+        self.assertEqual(search_plain('ぴざ'), search_plain('ピザ'))
+        self.assertNotEqual(search_plain('パン'), search_plain('ハン'))
+        self.assertNotEqual(search_plain('ぱん'), search_plain('はん'))
+        self.assertEqual(normalize('米饭'), '米饭')
+        self.assertEqual(normalize('ice­cream'), 'icecream')
+        foods = [('grilled_fish', normalize('Izgara balık'), [], None), ('apricot', normalize('Kayısı'), [], None)]
+        self.assertEqual(search(foods, 'ızgara'), ['grilled_fish'])
+        self.assertEqual(search(foods, 'kayisi'), ['apricot'])
         self.assertEqual(tier('proteina whey en polvo', 'whey'), 2)
         self.assertEqual(tier('bocadillo de atun', 'atun boca'), 2)
 

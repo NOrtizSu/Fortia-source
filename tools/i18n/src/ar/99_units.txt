@@ -1,0 +1,54 @@
+# Body weight in pounds and height in feet and inches ("body units"): only what is shown and typed changes, values are stored in kg and cm.
+# The pound symbol after a body weight, a field or a large number (kept apart from the training loads' unit_lb)
+unit_body_lb = رطل
+# A body weight in pounds. %1$s = the number ("159.8")
+value_body_lb = %1$s رطل
+# The suffixes of the two height fields
+unit_ft = قدم
+unit_in = بوصة
+# A height in feet and inches. %1$s = the feet ("5"), %2$s = the inches ("10.5")
+value_ft_in = %1$s قدم %2$s بوصة
+# What TalkBack reads for a height. %1$s = the feet with their word ("5 feet"), %2$s = the inches with theirs ("10.5 inches")
+value_ft_in_spoken = %1$s و%2$s
+# What TalkBack reads for a body weight in pounds. %1$s = the number ("159.8"). A number with decimals takes the form its language gives it (CLDR: "1,5" is "one" in French); where no whole number has that form (Russian, Polish), value_lb_spoken_decimal is read instead
+value_lb_spoken{zero} = %1$s رطل
+value_lb_spoken{one} = رطل واحد
+value_lb_spoken{two} = رطلان
+value_lb_spoken{few} = %1$s أرطال
+value_lb_spoken{many} = %1$s رطلًا
+value_lb_spoken{other} = %1$s رطل
+# A body weight in pounds with decimals, for languages where such a number takes a form no whole number has (Russian "159,8 фунта"). %1$s = the number ("159.8")
+value_lb_spoken_decimal = %1$s رطل
+# What TalkBack reads for the feet of a height. %1$s = the number ("5")
+value_ft_spoken{zero} = %1$s قدم
+value_ft_spoken{one} = قدم واحد
+value_ft_spoken{two} = قدمان
+value_ft_spoken{few} = %1$s أقدام
+value_ft_spoken{many} = %1$s قدمًا
+value_ft_spoken{other} = %1$s قدم
+# What TalkBack reads for the inches of a height. %1$s = the number ("10.5"). Numbers with decimals as in value_lb_spoken
+value_in_spoken{zero} = %1$s بوصة
+value_in_spoken{one} = بوصة واحدة
+value_in_spoken{two} = بوصتان
+value_in_spoken{few} = %1$s بوصات
+value_in_spoken{many} = %1$s بوصة
+value_in_spoken{other} = %1$s بوصة
+# The inches with decimals where no whole number has their form (as value_lb_spoken_decimal). %1$s = the number ("10.5")
+value_in_spoken_decimal = %1$s بوصة
+# Message after only the units were changed in Perfil → Edit profile (nothing else to save)
+msg_body_units_changed = تم تغيير الوحدات
+# Profile form (onboarding and Perfil → Edit profile): the choice of units, above the height
+body_units_title = الوحدات
+body_units_metric = كغ، سم
+body_units_imperial = رطل، قدم، بوصة
+# What TalkBack reads for the two choices
+body_units_metric_spoken = الكيلوغرام والسنتيمتر
+body_units_imperial_spoken = الرطل والقدم والبوصة
+body_units_text = لا يتغير إلا طريقة عرض الأوزان والطول؛ ويمكنك التبديل متى شئت.
+# The two height fields in feet and inches
+profile_height_feet = الطول (قدم)
+profile_height_inches = بوصة
+# Errors with the bounds already in the chosen unit. %1$s and %2$s = "2 ft 8 in" and "8 ft 2 in"
+profile_height_error_range = بين %1$s و%2$s
+# %1$s and %2$s = "45 lb" and "661 lb"
+profile_target_weight_error_range = بين %1$s و%2$s، أو اتركه فارغًا

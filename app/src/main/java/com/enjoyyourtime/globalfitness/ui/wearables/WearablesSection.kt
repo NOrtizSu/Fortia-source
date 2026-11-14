@@ -45,6 +45,7 @@ import com.enjoyyourtime.globalfitness.ui.Fmt
 import com.enjoyyourtime.globalfitness.ui.components.AppCard
 import com.enjoyyourtime.globalfitness.ui.components.AppIcons
 import com.enjoyyourtime.globalfitness.ui.components.ExperimentalBadge
+import com.enjoyyourtime.globalfitness.ui.components.InputDialog
 import com.enjoyyourtime.globalfitness.wearable.WearableDetection
 import com.enjoyyourtime.globalfitness.wearable.WearableDriver
 import com.enjoyyourtime.globalfitness.wearable.WearableSummary
@@ -277,21 +278,23 @@ private fun WearableCatalogDialog(
     onPick: (WearableDriver) -> Unit,
     onDismiss: () -> Unit,
 ) {
-    AlertDialog(
+    InputDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.wearables_catalog_title)) },
+        header = {
+            OutlinedTextField(
+                value = query,
+                onValueChange = onQuery,
+                leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null) },
+                placeholder = { Text(stringResource(R.string.scales_catalog_search)) },
+                singleLine = true,
+                modifier = Modifier.fillMaxWidth(),
+            )
+        },
         text = {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                OutlinedTextField(
-                    value = query,
-                    onValueChange = onQuery,
-                    leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null) },
-                    placeholder = { Text(stringResource(R.string.scales_catalog_search)) },
-                    singleLine = true,
-                    modifier = Modifier.fillMaxWidth(),
-                )
+            Column(Modifier.padding(top = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(pluralStringResource(R.plurals.scales_catalog_count, drivers.size, drivers.size), style = MaterialTheme.typography.labelMedium)
-                LazyColumn(Modifier.heightIn(max = 420.dp)) {
+                LazyColumn(Modifier.weight(1f, fill = false).heightIn(max = 420.dp)) {
                     items(drivers, key = { it.id }) { d ->
                         Column(
                             Modifier
@@ -318,6 +321,7 @@ private fun WearableCatalogDialog(
             }
         },
         confirmButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_close)) } },
+        scrollable = false,
     )
 }
 

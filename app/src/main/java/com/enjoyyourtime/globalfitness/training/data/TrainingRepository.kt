@@ -23,6 +23,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
@@ -102,11 +103,14 @@ class TrainingRepository(
     /** Emitted after every successful write. */
     val changes: SharedFlow<ChangeOrigin> = _changes.asSharedFlow()
 
-    /** Every exercise by id: catalog + custom ones, with the user's notes. */
+    /**
+     * Every exercise by id: catalog + custom ones, with the user's notes. Empty for the first moments
+     * (the map is built on [compute], not on the thread that creates the repository); [loaded] waits for it.
+     */
     val exercises: StateFlow<Map<String, Exercise>> =
         combine(_custom, _notes) { custom, notes -> buildExercises(catalog, custom, notes) }
             .flowOn(compute)
-            .stateIn(scope, SharingStarted.Eagerly, buildExercises(catalog, emptyList(), emptyMap()))
+            .stateIn(scope, SharingStarted.Eagerly, emptyMap())
 
     /** Every routine to choose from: the user's own first (newest first), then the built-in ones. */
     val routineTemplates: StateFlow<List<RoutineTemplate>> =
@@ -131,7 +135,7 @@ class TrainingRepository(
                     _routines.value = r
                     // [exercises] is derived on another dispatcher: loaded only once it has the custom
                     // exercises, so nothing loaded meets them as unknown (another kind, no muscles).
-                    exercises.first { map -> c.all { it.id in map } }
+                    exercises.first { map -> catalog.all { it.id in map } && c.all { it.id in map } }
                     _loaded.value = true
                 } catch (e: CancellationException) {
                     throw e
@@ -146,11 +150,17 @@ class TrainingRepository(
         loaded.first { it }
     }
 
+    /**
+     * Runs [block] under the write lock, then tells [changes]. Waiting for the lock can be cancelled
+     * (a broadcast's time limit, a screen that closes: nothing is written then); once it holds the
+     * lock it is not: a caller cancelled right after the store committed still gets the StateFlows
+     * updated and the change sent, so memory, the file and the backup never disagree.
+     */
     private suspend fun <T> write(origin: ChangeOrigin = ChangeOrigin.LOCAL, block: suspend () -> T): T {
         awaitLoaded()
-        val result = mutex.withLock { block() }
-        _changes.tryEmit(origin)
-        return result
+        return mutex.withLock {
+            withContext(NonCancellable) { block().also { _changes.tryEmit(origin) } }
+        }
     }
 
     fun workout(id: String): Workout? = _workouts.value.firstOrNull { it.id == id }
@@ -242,17 +252,19 @@ class TrainingRepository(
     }
 
     /**
-     * Ends the workout (empty workouts are deleted instead). Decided under the write lock. Finished
-     * while paused, the pause ends with it: the paused stretch does not count.
+     * Ends the workout (empty workouts are deleted instead), after [prepare] (the last tidy-up of
+     * its sets), in one write: it is never left tidied but still in progress. Decided under the write
+     * lock. Finished while paused, the pause ends with it: the paused stretch does not count.
      */
-    suspend fun finishWorkout(id: String, at: Long = clock()): Workout? = write {
+    suspend fun finishWorkout(id: String, at: Long = clock(), prepare: (Workout) -> Workout = { it }): Workout? = write {
         val current = _workouts.value.firstOrNull { it.id == id } ?: return@write null
-        if (current.entries.none { e -> e.sets.any { it.done } }) {
+        val prepared = prepare(current)
+        if (prepared.entries.none { e -> e.sets.any { it.done } }) {
             deleteWorkoutLocked(id)
             null
         } else {
-            val end = maxOf(at, current.startedAt)
-            storeWorkoutLocked(current, current.copy(endedAt = end, pauses = WorkoutTime.closed(current.pauses, end)))
+            val end = maxOf(at, prepared.startedAt)
+            storeWorkoutLocked(current, prepared.copy(endedAt = end, pauses = WorkoutTime.closed(prepared.pauses, end)))
         }
     }
 

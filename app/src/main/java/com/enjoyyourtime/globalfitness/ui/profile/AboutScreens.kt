@@ -34,6 +34,7 @@ import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.enjoyyourtime.globalfitness.R
+import com.enjoyyourtime.globalfitness.ui.components.PageWidth
 import com.enjoyyourtime.globalfitness.ui.Fmt
 import com.enjoyyourtime.globalfitness.ui.components.AppCard
 import com.enjoyyourtime.globalfitness.ui.components.TopBarTitle
@@ -84,8 +85,10 @@ fun PrivacyPolicyScreen(onBack: () -> Unit) {
                 stringResource(R.string.privacy_policy_open_failed),
                 modifier = Modifier.padding(padding).padding(16.dp),
             )
-            is PolicyState.Loaded -> LazyColumn(contentPadding = PaddingValues(16.dp), modifier = Modifier.padding(padding)) {
-                item { MarkdownDocument(p.blocks) }
+            is PolicyState.Loaded -> PageWidth(Modifier.padding(padding)) { margin ->
+                LazyColumn(contentPadding = PaddingValues(horizontal = margin, vertical = 16.dp)) {
+                    item { MarkdownDocument(p.blocks) }
+                }
             }
         }
     }
@@ -180,10 +183,10 @@ private val FOOD_DATA = listOf(
 fun OpenSourceScreen(onBack: () -> Unit) {
     val uriHandler = LocalUriHandler.current
     SubPage(title = stringResource(R.string.open_source_title), onBack = onBack) { padding ->
+        PageWidth(Modifier.padding(padding)) { margin ->
         LazyColumn(
-            contentPadding = PaddingValues(16.dp),
+            contentPadding = PaddingValues(horizontal = margin, vertical = 16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
-            modifier = Modifier.padding(padding),
         ) {
             item {
                 AppCard(containerColor = MaterialTheme.colorScheme.primaryContainer) {
@@ -218,6 +221,7 @@ fun OpenSourceScreen(onBack: () -> Unit) {
                 Text(stringResource(R.string.open_source_food_data), style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(top = 8.dp))
             }
             items(FOOD_DATA) { NoticeItem(it, onOpen = { runCatching { uriHandler.openUri(it.url) } }) }
+        }
         }
     }
 }

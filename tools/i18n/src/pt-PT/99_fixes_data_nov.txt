@@ -1,0 +1,15 @@
+# Correções de segurança dos dados (novembro de 2026)
+msg_csv_too_large = Este ficheiro é demasiado grande para ser importado (mais de %1$d MB). Escolha um CSV mais pequeno.
+conflict_new_account_title = Esta conta não tem dados deste telemóvel
+conflict_new_account_text = Os dados deste telemóvel eram copiados para outra conta. Nada é copiado para esta conta até escolher.
+conflict_upload_here = Copiar os dados deste telemóvel para esta conta
+conflict_upload_here_confirm = Os dados deste telemóvel vão ser copiados para esta conta. O que já registou nesta conta (treinos, refeições e o resto) é mantido e também vai aparecer neste telemóvel; apenas as medições e balanças que restem nela são substituídas pelas deste telemóvel. Nada é eliminado neste telemóvel nem na conta para a qual os dados eram copiados antes.
+conflict_sign_out_keep = Terminar sessão e manter os dados neste telemóvel
+conflict_different_text_logs = Este telemóvel e a sua cópia na nuvem têm dados diferentes (medições, treinos ou refeições de outro telemóvel ou de outro perfil). Para não misturar dados de pessoas diferentes, não são juntados automaticamente: escolha que dados manter.
+conflict_restore_cloud_confirm_all = Os dados deste telemóvel vão ser substituídos pelos da nuvem. Tudo o que estiver apenas neste telemóvel vai ser eliminado: medições, balanças, treinos, rotinas, máquinas com as respetivas notas e fotos, refeições, os seus próprios alimentos e tudo o resto que tenha registado.
+conflict_replace_cloud_confirm_all = A sua cópia na nuvem vai ser substituída pelos dados deste telemóvel. Tudo o que estiver apenas na nuvem vai ser eliminado: medições, balanças, treinos, rotinas, máquinas com as respetivas notas e fotos, refeições, os seus próprios alimentos e tudo o resto que tenha registado.
+conflict_account_data_title = Esta conta já tem dados
+conflict_account_data_text = Os treinos e as refeições deste telemóvel eram copiados para outra conta. Não são adicionados a esta conta até escolher.
+conflict_adopt_add = Usar os dados desta conta e adicionar os registos deste telemóvel
+conflict_adopt_add_confirm = O perfil, as definições e as balanças desta conta substituem os deste telemóvel. Tudo o que registou neste telemóvel (treinos, refeições e o resto) é mantido e adicionado a esta conta; quando ambos têm o mesmo elemento, como uma nota numa máquina do catálogo, fica a versão da conta.
+foodlog_food_options_for = Editar ou eliminar %1$s

@@ -10,6 +10,8 @@ import com.enjoyyourtime.globalfitness.food.model.CustomFood
 import com.enjoyyourtime.globalfitness.food.model.FoodEntry
 import com.enjoyyourtime.globalfitness.food.model.FoodTombstones
 import com.enjoyyourtime.globalfitness.food.model.Nutrient
+import com.enjoyyourtime.globalfitness.food.model.SavedMeal
+import com.enjoyyourtime.globalfitness.food.model.WaterEntry
 import com.enjoyyourtime.globalfitness.training.model.Tombstone
 
 /**
@@ -33,9 +35,23 @@ import com.enjoyyourtime.globalfitness.training.model.Tombstone
  * gave, "" for none; `image`, the downloaded file; local only), after the version 3 columns. 1.7.0
  * opens such a file as it is; a row it rewrites loses them, so that photo is downloaded again at the
  * product's next lookup (the file left behind goes with the next clean-up of unused photos).
+ *
+ * Version 5: water. Each drink in `water_entries` (its tombstones in `tombstones`, kind
+ * [FoodTombstones.WATER]) and what this phone wrote of them to Health Connect in `hc_water_export`
+ * (apart from the meals' ledger: each exporter deletes the records of the rows its entries no longer
+ * have). New tables only; 1.9.1 opens such a file as it is and never touches them, so the drinks are
+ * still there when this version opens it again.
+ *
+ * Version 6: saved meals. Each in `saved_meals`, its foods in its `items` column ([SavedMealColumn]),
+ * its tombstones in `tombstones` (kind [FoodTombstones.SAVED_MEAL]). A new table only, like version 5:
+ * an older version opens the file as it is and never touches it.
  */
 object FoodSchema {
-    const val VERSION = 4
+    const val VERSION = 6
+
+    val SAVED_MEAL_COLUMNS = listOf("id", "name", "items", "created_at", "updated_at")
+
+    val WATER_COLUMNS = listOf("id", "drunk_at", "zone_offset", "ml", "created_at", "updated_at")
 
     /** The eight nutrient columns of version 1, in [Nutrient] order. */
     val NUTRIENT_COLUMNS = Nutrient.LABEL.map { it.code }
@@ -140,6 +156,36 @@ object FoodSchema {
             device TEXT NOT NULL
         )
         """.trimIndent(),
+        """
+        CREATE TABLE IF NOT EXISTS water_entries (
+            id TEXT PRIMARY KEY,
+            drunk_at INTEGER NOT NULL,
+            zone_offset INTEGER NOT NULL,
+            ml INTEGER NOT NULL,
+            created_at INTEGER NOT NULL,
+            updated_at INTEGER NOT NULL
+        )
+        """.trimIndent(),
+        "CREATE INDEX IF NOT EXISTS idx_water_entries_drunk ON water_entries(drunk_at)",
+        // Health Connect: the drinks this phone wrote (never backed up to the cloud).
+        """
+        CREATE TABLE IF NOT EXISTS hc_water_export (
+            entry_id TEXT PRIMARY KEY,
+            version INTEGER NOT NULL,
+            record_id TEXT,
+            exported_at INTEGER NOT NULL,
+            device TEXT NOT NULL
+        )
+        """.trimIndent(),
+        """
+        CREATE TABLE IF NOT EXISTS saved_meals (
+            id TEXT PRIMARY KEY,
+            name TEXT NOT NULL,
+            items TEXT NOT NULL,
+            created_at INTEGER NOT NULL,
+            updated_at INTEGER NOT NULL
+        )
+        """.trimIndent(),
     )
 
     /** What [upgrade] needs of a database: run a statement, list a table's columns. */
@@ -168,7 +214,7 @@ object FoodSchema {
 
 /**
  * The food log in its own SQLite file (food.db), like training.db: entries, custom foods and
- * cached barcode products, tombstones for the cloud backup and the Health Connect ledger. All
+ * cached barcode products, drinks of water, saved meals, tombstones for the cloud backup and the Health Connect ledger. All
  * methods are blocking.
  */
 class FoodDatabase(context: Context) : SQLiteOpenHelper(context, DB_NAME, null, FoodSchema.VERSION), FoodStore {
@@ -217,8 +263,30 @@ class FoodDatabase(context: Context) : SQLiteOpenHelper(context, DB_NAME, null, 
             buildList { while (c.moveToNext()) add(Tombstone(c.getString(0), c.getString(1), c.getLong(2))) }
         }
 
-    override fun loadExportLedger(): Map<String, ExportLedgerEntry> =
-        readableDatabase.rawQuery("SELECT entry_id, version, record_id, exported_at, device FROM hc_export", null).use { c ->
+    override fun loadWater(): List<WaterEntry> =
+        readableDatabase.rawQuery("SELECT ${FoodSchema.WATER_COLUMNS.joinToString()} FROM water_entries ORDER BY drunk_at, id", null).use { c ->
+            val row = c.row(FoodSchema.WATER_COLUMNS)
+            buildList { while (c.moveToNext()) add(FoodRows.waterOf(row)) }
+        }
+
+    override fun loadSavedMeals(): SavedMealRows =
+        readableDatabase.rawQuery("SELECT ${FoodSchema.SAVED_MEAL_COLUMNS.joinToString()} FROM saved_meals ORDER BY created_at, id", null).use { c ->
+            val row = c.row(FoodSchema.SAVED_MEAL_COLUMNS)
+            val meals = ArrayList<SavedMeal>()
+            val unreadable = LinkedHashSet<String>()
+            while (c.moveToNext()) {
+                val meal = FoodRows.savedMealOf(row)
+                if (meal != null) meals += meal else unreadable += FoodRows.savedMealId(row)
+            }
+            SavedMealRows(meals, unreadable)
+        }
+
+    override fun loadExportLedger(): Map<String, ExportLedgerEntry> = loadLedger("hc_export")
+
+    override fun loadWaterLedger(): Map<String, ExportLedgerEntry> = loadLedger("hc_water_export")
+
+    private fun loadLedger(table: String): Map<String, ExportLedgerEntry> =
+        readableDatabase.rawQuery("SELECT entry_id, version, record_id, exported_at, device FROM $table", null).use { c ->
             buildMap {
                 while (c.moveToNext()) put(c.getString(0), ExportLedgerEntry(c.getString(0), c.getLong(1), if (c.isNull(2)) null else c.getString(2), c.getLong(3), c.getString(4)))
             }
@@ -237,6 +305,22 @@ class FoodDatabase(context: Context) : SQLiteOpenHelper(context, DB_NAME, null, 
         }
     }
 
+    override fun deleteEntries(ids: Collection<String>, deletedAt: Long) {
+        if (ids.isEmpty()) return
+        writableDatabase.transaction { FoodWrites.deleteEntries(writer(), ids, deletedAt) }
+    }
+
+    override fun upsertSavedMeal(meal: SavedMeal) {
+        writableDatabase.transaction { writeSavedMeal(meal) }
+    }
+
+    override fun deleteSavedMeal(id: String, deletedAt: Long) {
+        writableDatabase.transaction {
+            delete("saved_meals", "id = ?", arrayOf(id))
+            tombstone(FoodTombstones.SAVED_MEAL, id, deletedAt)
+        }
+    }
+
     override fun upsertCustomFood(food: CustomFood) {
         writableDatabase.transaction { writeCustomFood(food) }
     }
@@ -245,6 +329,17 @@ class FoodDatabase(context: Context) : SQLiteOpenHelper(context, DB_NAME, null, 
         writableDatabase.transaction {
             delete("custom_foods", "id = ?", arrayOf(id))
             tombstone(FoodTombstones.CUSTOM_FOOD, id, deletedAt)
+        }
+    }
+
+    override fun upsertWater(entry: WaterEntry) {
+        writableDatabase.transaction { writeWater(entry) }
+    }
+
+    override fun deleteWater(id: String, deletedAt: Long) {
+        writableDatabase.transaction {
+            delete("water_entries", "id = ?", arrayOf(id))
+            tombstone(FoodTombstones.WATER, id, deletedAt)
         }
     }
 
@@ -257,20 +352,23 @@ class FoodDatabase(context: Context) : SQLiteOpenHelper(context, DB_NAME, null, 
 
     override fun applyBatch(batch: FoodBatch) {
         if (batch.isEmpty) return
-        writableDatabase.transaction {
-            batch.upsertCustomFoods.forEach { writeCustomFood(it) }
-            batch.upsertEntries.forEach { writeEntry(it) }
-            batch.removeEntries.forEach { delete("food_entries", "id = ?", arrayOf(it)) }
-            batch.removeCustomFoods.forEach { delete("custom_foods", "id = ?", arrayOf(it)) }
-        }
+        writableDatabase.transaction { FoodWrites.batch(writer(), batch) }
     }
 
-    override fun putExportLedger(entries: Collection<ExportLedgerEntry>) {
+    override fun putExportLedger(entries: Collection<ExportLedgerEntry>) = putLedger("hc_export", entries)
+
+    override fun removeExportLedger(entryIds: Collection<String>) = removeLedger("hc_export", entryIds)
+
+    override fun putWaterLedger(entries: Collection<ExportLedgerEntry>) = putLedger("hc_water_export", entries)
+
+    override fun removeWaterLedger(entryIds: Collection<String>) = removeLedger("hc_water_export", entryIds)
+
+    private fun putLedger(table: String, entries: Collection<ExportLedgerEntry>) {
         if (entries.isEmpty()) return
         writableDatabase.transaction {
             for (e in entries) {
                 insertWithOnConflict(
-                    "hc_export",
+                    table,
                     null,
                     ContentValues().apply {
                         put("entry_id", e.entryId)
@@ -285,33 +383,30 @@ class FoodDatabase(context: Context) : SQLiteOpenHelper(context, DB_NAME, null, 
         }
     }
 
-    override fun removeExportLedger(entryIds: Collection<String>) {
+    private fun removeLedger(table: String, entryIds: Collection<String>) {
         if (entryIds.isEmpty()) return
-        writableDatabase.transaction { for (id in entryIds) delete("hc_export", "entry_id = ?", arrayOf(id)) }
+        writableDatabase.transaction { for (id in entryIds) delete(table, "entry_id = ?", arrayOf(id)) }
     }
 
-    private fun SQLiteDatabase.writeEntry(e: FoodEntry) {
-        insertWithOnConflict("food_entries", null, FoodRows.entryRow(e).toContentValues(), SQLiteDatabase.CONFLICT_REPLACE)
-        // An entry restored (undo) or recreated after a deletion is live again.
-        delete("tombstones", "kind = ? AND id = ?", arrayOf(FoodTombstones.ENTRY, e.id))
-    }
+    private fun SQLiteDatabase.writeWater(w: WaterEntry) = FoodWrites.water(writer(), w)
 
-    private fun SQLiteDatabase.writeCustomFood(f: CustomFood) {
-        insertWithOnConflict("custom_foods", null, FoodRows.customFoodRow(f).toContentValues(), SQLiteDatabase.CONFLICT_REPLACE)
-        delete("tombstones", "kind = ? AND id = ?", arrayOf(FoodTombstones.CUSTOM_FOOD, f.id))
-    }
+    private fun SQLiteDatabase.writeSavedMeal(m: SavedMeal) = FoodWrites.savedMeal(writer(), m)
 
-    private fun SQLiteDatabase.tombstone(kind: String, id: String, at: Long) {
-        insertWithOnConflict(
-            "tombstones",
-            null,
-            ContentValues().apply {
-                put("kind", kind)
-                put("id", id)
-                put("deleted_at", at)
-            },
-            SQLiteDatabase.CONFLICT_REPLACE,
-        )
+    private fun SQLiteDatabase.writeEntry(e: FoodEntry) = FoodWrites.entry(writer(), e)
+
+    private fun SQLiteDatabase.writeCustomFood(f: CustomFood) = FoodWrites.customFood(writer(), f)
+
+    private fun SQLiteDatabase.tombstone(kind: String, id: String, at: Long) = FoodWrites.tombstone(writer(), kind, id, at)
+
+    /** [FoodWrites] on this database (inside the caller's transaction). */
+    private fun SQLiteDatabase.writer() = object : FoodWrites.Writer {
+        override fun replace(table: String, row: Map<String, Any?>) {
+            insertWithOnConflict(table, null, row.toContentValues(), SQLiteDatabase.CONFLICT_REPLACE)
+        }
+
+        override fun delete(table: String, where: String, args: Array<String>) {
+            this@writer.delete(table, where, args)
+        }
     }
 
     /** A row of [FoodRows] as the values of an insert. */

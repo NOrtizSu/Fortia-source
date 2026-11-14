@@ -12,8 +12,8 @@ import com.google.zxing.common.HybridBinarizer
 import com.google.zxing.oned.UPCEReader
 
 /**
- * Reads the product barcode (EAN-13, EAN-8, UPC-A, UPC-E) in a photo with ZXing, no live camera
- * preview: the photo is tried as it is and turned 90° (bars may run either way), with two
+ * Reads the product barcode (EAN-13, EAN-8, UPC-A, UPC-E) in a photo or a live camera frame
+ * ([Session], see [LiveFrame]) with ZXing: the image is tried as it is and turned 90° (bars may run either way), with two
  * binarizers (uneven light, glossy packaging). Pure Java/Kotlin: [luminance] is one byte per pixel.
  */
 object BarcodeReader {
@@ -27,29 +27,41 @@ object BarcodeReader {
     val MEAL_PHOTO_FORMATS = listOf(BarcodeFormat.EAN_13, BarcodeFormat.EAN_8, BarcodeFormat.UPC_A)
 
     /** The digits of the barcode of one of [formats] in the [width]×[height] grey image, or null when none is found. */
-    fun decode(luminance: ByteArray, width: Int, height: Int, formats: List<BarcodeFormat> = FORMATS): String? {
-        require(luminance.size >= width * height)
-        val hints = mapOf(
-            DecodeHintType.POSSIBLE_FORMATS to formats,
-            DecodeHintType.TRY_HARDER to true,
-        )
-        val reader = MultiFormatReader().apply { setHints(hints) }
-        val sources = sequenceOf(GreySource(luminance, width, height), GreySource(rotate90(luminance, width, height), height, width))
-        for (source in sources) {
-            for (bitmap in sequenceOf(BinaryBitmap(HybridBinarizer(source)), BinaryBitmap(GlobalHistogramBinarizer(source)))) {
-                try {
-                    val result = reader.decodeWithState(bitmap)
-                    return normalize(result.text, result.barcodeFormat)
-                } catch (e: NotFoundException) {
-                    // try the next way
-                } catch (e: ReaderException) {
-                    // checksum or format error: try the next way
-                } finally {
-                    reader.reset()
+    fun decode(luminance: ByteArray, width: Int, height: Int, formats: List<BarcodeFormat> = FORMATS): String? =
+        Session(formats).decode(luminance, width, height)
+
+    /**
+     * [decode] for many images in a row (the live scanner's frames): the reader and the turned copy of
+     * the image are kept from one call to the next (the turned copy while the size stays). Same result as
+     * [decode] for each image. Not thread-safe: one thread at a time.
+     */
+    class Session(formats: List<BarcodeFormat> = FORMATS) {
+        private val reader = MultiFormatReader().apply {
+            setHints(mapOf(DecodeHintType.POSSIBLE_FORMATS to formats, DecodeHintType.TRY_HARDER to true))
+        }
+        private var turned = ByteArray(0)
+
+        fun decode(luminance: ByteArray, width: Int, height: Int): String? {
+            require(luminance.size >= width * height)
+            if (turned.size != width * height) turned = ByteArray(width * height)
+            rotate90(luminance, width, height, turned)
+            val sources = sequenceOf(GreySource(luminance, width, height), GreySource(turned, height, width))
+            for (source in sources) {
+                for (bitmap in sequenceOf(BinaryBitmap(HybridBinarizer(source)), BinaryBitmap(GlobalHistogramBinarizer(source)))) {
+                    try {
+                        val result = reader.decodeWithState(bitmap)
+                        return normalize(result.text, result.barcodeFormat)
+                    } catch (e: NotFoundException) {
+                        // try the next way
+                    } catch (e: ReaderException) {
+                        // checksum or format error: try the next way
+                    } finally {
+                        reader.reset()
+                    }
                 }
             }
+            return null
         }
-        return null
     }
 
     /** Grey levels of ARGB pixels (ITU-R BT.601 luma). */
@@ -94,10 +106,8 @@ object BarcodeReader {
         return (10 - sum % 10) % 10 == digits.last()
     }
 
-    private fun rotate90(src: ByteArray, w: Int, h: Int): ByteArray {
-        val out = ByteArray(w * h)
+    private fun rotate90(src: ByteArray, w: Int, h: Int, out: ByteArray) {
         for (y in 0 until h) for (x in 0 until w) out[x * h + (h - 1 - y)] = src[y * w + x]
-        return out
     }
 
     private class GreySource(private val data: ByteArray, width: Int, height: Int) : LuminanceSource(width, height) {

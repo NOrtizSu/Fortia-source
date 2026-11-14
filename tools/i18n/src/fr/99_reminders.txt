@@ -1,0 +1,27 @@
+# Reminders: optional notices to weigh in, log breakfast, lunch and dinner, and train (Profile → Reminders)
+reminders_title = Rappels
+reminders_off = Désactivés
+reminders_intro = Des rappels facultatifs à l'heure de votre choix. Un rappel ne s'affiche pas un jour où vous l'avez déjà fait.
+reminders_weight = Pesée
+reminders_meals = Repas
+reminders_workout = Entraînement
+reminders_weight_switch = Me rappeler de me peser
+reminders_weight_text = Pas les jours qui ont déjà un poids, de la balance ou ajouté à la main.
+reminders_meals_text = Tous les jours à son heure, sauf si ce repas contient déjà un aliment enregistré.
+reminders_workout_switch = Me rappeler de m'entraîner
+reminders_workout_text = Pas les jours où vous commencez ou terminez un entraînement.
+reminders_meal_other_window = À cette heure-ci, Fortia classe généralement les aliments dans « %1$s ». Si vous touchez ce rappel, ils sont quand même ajoutés à « %2$s ».
+reminders_days_none = Aucun jour choisi : ce rappel est désactivé jusqu'à ce que vous en choisissiez un.
+reminders_delay_note = Android décide du moment exact pour économiser la batterie : un rappel peut arriver quelques minutes après son heure, et plus tard encore avec l'économiseur de batterie activé ou si vous ouvrez rarement Fortia.
+reminders_blocked = Les notifications de Fortia sont désactivées, vos rappels ne peuvent donc pas s'afficher.
+reminders_channel_blocked = Les notifications « Rappels » de Fortia sont désactivées dans les paramètres d'Android, vos rappels ne peuvent donc pas s'afficher.
+reminders_channel = Rappels
+reminders_channel_text = Vos rappels pour vous peser, enregistrer vos repas et vous entraîner.
+reminder_weight_title = C'est l'heure de vous peser
+reminder_weight_text = Montez sur la balance ou ajoutez votre poids.
+reminder_breakfast_title = Enregistrez votre petit-déjeuner
+reminder_lunch_title = Enregistrez votre déjeuner
+reminder_dinner_title = Enregistrez votre dîner
+reminder_meal_text = Ajoutez ce que vous avez mangé pour que votre journée soit complète.
+reminder_workout_title = C'est l'heure de vous entraîner
+reminder_workout_text = Votre entraînement vous attend dans Fortia.

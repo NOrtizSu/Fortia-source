@@ -50,7 +50,6 @@ account_never_synced = Henüz senkronize edilmedi.
 account_pending_upload = Bağlantı olduğunda yüklenecek kayıtlı değişiklikler var.
 account_error_retrying = %1$s (yeniden deneniyor)
 conflict_different_title = Bulut kopyanızda başka veriler var
-conflict_different_text = Bu telefon ile bulut kopyanızda farklı ölçümler var (başka bir telefondan veya başka bir profilden). Farklı kişilerin verileri karışmasın diye otomatik olarak birleştirilmezler: hangi verilerin saklanacağını seçin.
 conflict_restore_cloud = Bulut kopyasını bu telefona geri yükle
 conflict_replace_cloud = Bulut kopyasını bu telefonun verileriyle değiştir
 conflict_mass_delete_title{one} = Bu telefonda %1$d ölçüm sildiniz

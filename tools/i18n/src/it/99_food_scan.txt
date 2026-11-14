@@ -1,0 +1,24 @@
+# Live barcode scanner (Comida → + → Barcode) and the camera permission before any photo
+foodlog_add_barcode_scan_text = Inquadra il codice a barre della confezione con la fotocamera
+foodlog_scan_title = Scansiona codice a barre
+foodlog_scan_starting = Avvio della fotocamera…
+foodlog_scan_point = Inquadra il codice a barre
+foodlog_scan_point_text = Tieni le barre dentro la cornice. Vengono lette sul tuo telefono: le immagini della fotocamera non vengono salvate né inviate.
+foodlog_scan_read = Codice letto: %1$s
+foodlog_scan_camera_view = Vista della fotocamera con una cornice per il codice a barre
+foodlog_scan_torch = Torcia
+foodlog_scan_failed = Impossibile avviare la fotocamera
+foodlog_scan_failed_text = Forse la sta usando un'altra app. Riprova, oppure fai una foto del codice a barre.
+foodlog_scan_permission = Consenti la fotocamera per scansionare
+foodlog_scan_permission_text = Fortia usa la fotocamera solo per leggere il codice a barre, sul tuo telefono. Le immagini non vengono salvate né inviate.
+foodlog_scan_allow = Consenti fotocamera
+foodlog_scan_blocked = L'accesso alla fotocamera è disattivato
+foodlog_scan_blocked_text = Attiva la fotocamera per Fortia nelle impostazioni di sistema, oppure scegli una foto del codice a barre dalla galleria.
+foodlog_scan_denied_text = Senza la fotocamera non è possibile scansionare il codice a barre. Consentila, scegli una foto del codice a barre dalla galleria o scrivi il numero.
+foodlog_scan_settings = Apri impostazioni
+foodlog_scan_photo = Fai invece una foto
+foodlog_scan_type = Scrivi il numero
+photo_camera_refused = Non puoi scattare la foto senza accesso alla fotocamera. Puoi sceglierne una dalla galleria.
+photo_camera_blocked = L'accesso alla fotocamera è disattivato per Fortia. Attivalo nelle impostazioni di sistema per scattare foto.
+photo_camera_gallery = Galleria
+photo_camera_settings = Impostazioni

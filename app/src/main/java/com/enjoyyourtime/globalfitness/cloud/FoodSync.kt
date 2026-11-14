@@ -61,11 +61,16 @@ class FoodSync(
         val pendingSince = stored?.pendingSince.takeIf { mode != TrainingMode.MERGE }
 
         val local = repository.snapshot()
-        val seen = FoodVersions(local.entries.associate { it.id to it.updatedAt }, local.customFoods.associate { it.id to it.updatedAt })
+        val seen = FoodVersions(
+            local.entries.associate { it.id to it.updatedAt },
+            local.customFoods.associate { it.id to it.updatedAt },
+            local.water.associate { it.id to it.updatedAt },
+            local.savedMeals.associate { it.id to it.updatedAt },
+        )
         val remote = cloud.fetchFood(uid, previous?.cursorsOrFull(trusted = true) ?: FoodCursors.FULL)
         val now = clock()
         val plan = withContext(compute) {
-            FoodMerge.plan(mode, FoodLocal(local.entries, local.customFoods, local.tombstones), remote, previous, now, pendingSince)
+            FoodMerge.plan(mode, FoodLocal(local.entries, local.customFoods, local.tombstones, local.water, local.savedMeals, local.unreadableSavedMeals), remote, previous, now, pendingSince)
         }
 
         val refused = HashSet<FoodDocKey>()
@@ -93,6 +98,12 @@ class FoodSync(
             FoodKind.CUSTOM_FOOD,
             plan.apply.upsertCustomFoods.map { it.id } + plan.apply.removeCustomFoods,
             applied.upsertCustomFoods.map { it.id } + applied.removeCustomFoods,
+        )
+        leftOut(FoodKind.WATER, plan.apply.upsertWater.map { it.id } + plan.apply.removeWater, applied.upsertWater.map { it.id } + applied.removeWater)
+        leftOut(
+            FoodKind.SAVED_MEAL,
+            plan.apply.upsertSavedMeals.map { it.id } + plan.apply.removeSavedMeals,
+            applied.upsertSavedMeals.map { it.id } + applied.removeSavedMeals,
         )
         // A refused document keeps what was agreed before (the cursor moves on: it is not read again and again).
         val overrides = refused.associateWith { previous?.entries?.get(it) }
@@ -127,11 +138,19 @@ class FoodSync(
         for (e in batch.upsertEntries) one(FoodDocKey(FoodKind.ENTRY, e.id), FoodBatch(upsertEntries = listOf(e)))
         for (id in batch.removeEntries) one(FoodDocKey(FoodKind.ENTRY, id), FoodBatch(removeEntries = listOf(id)))
         for (id in batch.removeCustomFoods) one(FoodDocKey(FoodKind.CUSTOM_FOOD, id), FoodBatch(removeCustomFoods = listOf(id)))
+        for (w in batch.upsertWater) one(FoodDocKey(FoodKind.WATER, w.id), FoodBatch(upsertWater = listOf(w)))
+        for (id in batch.removeWater) one(FoodDocKey(FoodKind.WATER, id), FoodBatch(removeWater = listOf(id)))
+        for (m in batch.upsertSavedMeals) one(FoodDocKey(FoodKind.SAVED_MEAL, m.id), FoodBatch(upsertSavedMeals = listOf(m)))
+        for (id in batch.removeSavedMeals) one(FoodDocKey(FoodKind.SAVED_MEAL, id), FoodBatch(removeSavedMeals = listOf(id)))
         val applied = FoodBatch(
             upsertEntries = done.flatMap { it.upsertEntries },
             removeEntries = done.flatMap { it.removeEntries },
             upsertCustomFoods = done.flatMap { it.upsertCustomFoods },
             removeCustomFoods = done.flatMap { it.removeCustomFoods },
+            upsertWater = done.flatMap { it.upsertWater },
+            removeWater = done.flatMap { it.removeWater },
+            upsertSavedMeals = done.flatMap { it.upsertSavedMeals },
+            removeSavedMeals = done.flatMap { it.removeSavedMeals },
         )
         return applied to photos.distinct()
     }

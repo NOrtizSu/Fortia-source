@@ -1,0 +1,26 @@
+# Body weight in pounds and height in feet and inches: only what is shown and typed changes, values are stored in kg and cm
+unit_body_lb = lb
+value_body_lb = %1$s lb
+unit_ft = ft
+unit_in = in
+value_ft_in = %1$s ft %2$s in
+value_ft_in_spoken = %1$s %2$s
+value_lb_spoken{one} = %1$s libre
+value_lb_spoken{other} = %1$s libre
+value_lb_spoken_decimal = %1$s libre
+value_ft_spoken{one} = %1$s fit
+value_ft_spoken{other} = %1$s fit
+value_in_spoken{one} = %1$s inç
+value_in_spoken{other} = %1$s inç
+value_in_spoken_decimal = %1$s inç
+msg_body_units_changed = Birimler değiştirildi
+body_units_title = Birimler
+body_units_metric = kg, cm
+body_units_imperial = lb, ft, in
+body_units_metric_spoken = Kilogram ve santimetre
+body_units_imperial_spoken = Libre, fit ve inç
+body_units_text = Yalnızca kilonun ve boyun gösterilme şekli değişir; istediğiniz zaman geçiş yapabilirsiniz.
+profile_height_feet = Boy (fit)
+profile_height_inches = İnç
+profile_height_error_range = %1$s ile %2$s arası
+profile_target_weight_error_range = %1$s ile %2$s arası veya boş bırakın

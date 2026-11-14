@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- MainActivity's theme until its first data is loaded (androidx.core.splashscreen); then Theme.GlobalFitness. -->
+    <style name="Theme.GlobalFitness.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@android:color/system_neutral1_10</item>
+        <item name="windowSplashScreenAnimatedIcon">@mipmap/ic_launcher</item>
+        <item name="postSplashScreenTheme">@style/Theme.GlobalFitness</item>
+    </style>
+</resources>

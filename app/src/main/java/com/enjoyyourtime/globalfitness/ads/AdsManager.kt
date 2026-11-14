@@ -45,16 +45,19 @@ class AdsManager(
     /** False until the "remove ads" ownership is known (or a short timeout passed). */
     entitlementKnown: StateFlow<Boolean>,
     val suppression: AdSuppression,
-    /** Emits when a measurement was saved (no interstitial in the next 30 s). */
-    measurementSaved: Flow<Unit>,
+    /**
+     * When the user last accomplished something (a measurement or a meal saved, a workout finished; see
+     * [Accomplishments]): no interstitial in the next 30 s. Recorded from the app's start, read when built.
+     */
+    accomplishedAt: StateFlow<Long?>,
     /** True while a scale weighing or a GATT scale session is in progress. */
     scaleBusy: Flow<Boolean>,
     /** False while the first-launch onboarding is on screen: no consent form, SDK or ads yet. */
     private val onboardingCompleted: StateFlow<Boolean>,
 ) {
     /** Premium, or not known yet: no ads in both cases. */
-    private val isPremium: StateFlow<Boolean> = combine(premium, entitlementKnown) { p, known -> p || !known }
-        .stateIn(scope, SharingStarted.Eagerly, premium.value || !entitlementKnown.value)
+    private val isPremium: StateFlow<Boolean> = combine(premium, entitlementKnown) { p, known -> AdsGate.noAds(p, known) }
+        .stateIn(scope, SharingStarted.Eagerly, AdsGate.noAds(premium.value, entitlementKnown.value))
 
     private val consentInformation = UserMessagingPlatform.getConsentInformation(application)
     private val initStarted = AtomicBoolean(false)
@@ -88,7 +91,7 @@ class AdsManager(
         .stateIn(scope, SharingStarted.Eagerly, false)
 
     /** A banner may be requested now. */
-    val bannerAllowed: StateFlow<Boolean> = combine(adsReady, isPremium) { ready, premium -> ready && !premium }
+    val bannerAllowed: StateFlow<Boolean> = combine(adsReady, isPremium) { ready, noAds -> AdsGate.bannerAllowed(ready, noAds) }
         .stateIn(scope, SharingStarted.Eagerly, false)
 
     val interstitials = InterstitialController(
@@ -98,15 +101,14 @@ class AdsManager(
         isPremium = isPremium,
         adsReady = adsReady,
         suppression = suppression,
+        accomplishedAt = accomplishedAt,
     )
 
     init {
         application.registerActivityLifecycleCallbacks(
             object : Application.ActivityLifecycleCallbacks {
                 override fun onActivityResumed(activity: Activity) {
-                    if (activity !is MainActivity) return
-                    resumedMain = WeakReference(activity)
-                    maybeGatherConsent()
+                    if (activity is MainActivity) onMainActivityResumed(activity)
                 }
 
                 override fun onActivityPaused(activity: Activity) {
@@ -134,7 +136,7 @@ class AdsManager(
         // Premium known while the app is on screen: no form, the step is over.
         scope.launch { premium.collect { p -> if (p) maybeGatherConsent() } }
         scope.launch {
-            combine(_canRequestAds, isPremium, onboardingCompleted) { can, noAds, done -> can && !noAds && done }.first { it }
+            combine(_canRequestAds, isPremium, onboardingCompleted) { can, noAds, done -> AdsGate.mayInitialize(can, noAds, done) }.first { it }
             initializeMobileAds()
         }
         scope.launch {
@@ -143,8 +145,16 @@ class AdsManager(
         scope.launch {
             isPremium.collect { premium -> if (premium) interstitials.clear() }
         }
-        scope.launch { measurementSaved.collect { interstitials.noteMeasurementSaved() } }
         scope.launch { scaleBusy.collect { suppression.set(AdSuppression.SCALE_MEASUREMENT, it) } }
+    }
+
+    /**
+     * [activity] is on screen: the consent step may run. Also called by the app container when this
+     * manager is built after the activity resumed (it is built after the first frame).
+     */
+    fun onMainActivityResumed(activity: MainActivity) {
+        resumedMain = WeakReference(activity)
+        maybeGatherConsent()
     }
 
     /** Re-opens the consent choices ("Ad privacy options"). */

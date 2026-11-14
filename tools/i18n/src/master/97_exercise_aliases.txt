@@ -3,7 +3,7 @@
 # brand names, verbs, the singular or plural). Comma-separated, lower case is fine; translate the idea, not word for word.
 
 # Walking, running and the other activities
-exa_outdoor_walk = walk, walking, stroll, brisk walk, power walk ||| andar, paseo, pasear, caminata, marcha, caminar rápido
+exa_outdoor_walk = walk, stroll, brisk walk, power walk ||| andar, paseo, pasear, caminata, marcha, caminar rápido
 exa_hiking = hike, trek, trekking, mountain walk ||| excursión, trekking, montaña, caminata por la montaña
 exa_nordic_walking = nordic walk, pole walking, walking poles ||| nordic walking, bastones, caminar con bastones
 exa_stair_climbing = stairs, stair walking, steps ||| escaleras, escalones, subir escalones
@@ -37,7 +37,7 @@ exa_t_bar_row_machine = t-bar machine ||| remo t, remo en barra t con apoyo
 exa_standing_leg_curl_machine = hamstring curl ||| curl de isquiotibiales, femoral de pie
 exa_lat_pulldown_machine = pulldown, lat pull ||| jalón, polea alta, dorsales
 exa_seated_cable_row = low row, cable row ||| remo bajo, remo gironda
-exa_cable_crossover = crossover, cable fly ||| cruces, cruce de poleas
+exa_cable_crossover = crossover, cable fly ||| cruces
 exa_face_pull = rope pull to face ||| tirón a la cara
 exa_reverse_grip_lat_pulldown = underhand pulldown, supinated pulldown ||| jalón supino, jalón agarre invertido
 exa_cable_chest_press = standing chest press ||| press de pecho en polea
@@ -134,7 +134,7 @@ exa_rowing = crew, sculling, row, boat ||| remar, trainera, barco, piragua de re
 exa_kayaking = canoe, canoeing, paddling, sup, paddle board ||| canoa, piragua, remar, paddle surf
 exa_open_water_swimming = sea swimming, lake swimming, triathlon swim, swim ||| nadar en el mar, mar, triatlón, nadar
 exa_rugby = rugby union, rugby league, sevens ||| rugby a siete
-exa_table_tennis = ping pong, ping-pong ||| ping pong, pimpón
+exa_table_tennis = ping pong ||| ping pong, pimpón
 exa_squash = racquet, racket ||| raqueta
 exa_inline_skating = roller skating, rollerblading, rollerblade, skates ||| patines, patinar, rollers, patines en línea
 exa_ice_skating = skates, skating rink ||| patinar, patines de hielo, pista de hielo

@@ -50,7 +50,6 @@ account_never_synced = Ainda não sincronizado.
 account_pending_upload = Há alterações guardadas que serão carregadas quando houver ligação.
 account_error_retrying = %1$s (a tentar novamente)
 conflict_different_title = A sua cópia na nuvem tem outros dados
-conflict_different_text = Este telemóvel e a sua cópia na nuvem têm medições diferentes (de outro telemóvel ou de outro perfil). Para não misturar dados de pessoas diferentes, não são combinados automaticamente: escolha que dados manter.
 conflict_restore_cloud = Restaurar a cópia na nuvem neste telemóvel
 conflict_replace_cloud = Substituir a cópia na nuvem pelos dados deste telemóvel
 conflict_mass_delete_title{one} = Eliminou %1$d medição neste telemóvel

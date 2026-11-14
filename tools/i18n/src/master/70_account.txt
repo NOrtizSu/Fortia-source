@@ -50,7 +50,6 @@ account_never_synced = Not synced yet. ||| Aún no se ha sincronizado.
 account_pending_upload = There are saved changes that will be uploaded when there is a connection. ||| Hay cambios guardados que se subirán cuando haya conexión.
 account_error_retrying = %1$s (retrying) ||| %1$s (reintentando)
 conflict_different_title = Your cloud copy has other data ||| Tu copia en la nube tiene otros datos
-conflict_different_text = This phone and your cloud copy have different measurements (from another phone or another profile). To avoid mixing different people's data they are not merged automatically: choose which data to keep. ||| Este teléfono y tu copia en la nube tienen mediciones distintas (de otro móvil o de otro perfil). Para no mezclar datos de personas distintas no se juntan solas: elige qué datos conservar.
 conflict_restore_cloud = Restore the cloud copy on this phone ||| Restaurar la copia de la nube en este móvil
 conflict_replace_cloud = Replace the cloud copy with this phone's data ||| Sustituir la copia de la nube por los datos de este móvil
 conflict_mass_delete_title{one} = You deleted %1$d measurement on this phone ||| Has borrado %1$d medición en este teléfono

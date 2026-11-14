@@ -1,0 +1,37 @@
+# Reminders ("Recordatorios"): optional notices to weigh in, log breakfast, lunch and dinner, and train, at the time the user chooses. Profile → Reminders. Meal names reuse foodlog_meal_* (99_food.txt); "Workout"/"Entreno" as in 96_training.txt
+# Page title and Profile's row; the row's subtitle when every reminder is off
+reminders_title = Lời nhắc
+reminders_off = Đã tắt
+# Under the page title
+reminders_intro = Thông báo tùy chọn vào giờ bạn chọn. Lời nhắc không hiện vào ngày bạn đã làm việc đó.
+# Section titles (also the names listed in Profile's subtitle, with the meal names)
+reminders_weight = Cân nặng
+reminders_meals = Bữa ăn
+reminders_workout = Buổi tập
+# Switches and their explanations
+reminders_weight_switch = Nhắc tôi cân
+reminders_weight_text = Không hiện vào những ngày đã có cân nặng, từ cân hoặc nhập tay.
+reminders_meals_text = Mỗi ngày vào giờ của bữa đó, trừ khi bữa đó đã có món được ghi.
+reminders_workout_switch = Nhắc tôi tập luyện
+reminders_workout_text = Không hiện vào những ngày bạn bắt đầu hoặc kết thúc một buổi tập.
+# Under a meal's time when the clock files food under another meal at that time. %1$s: that meal ("Snack"), %2$s: the reminder's meal ("Dinner")
+reminders_meal_other_window = Vào giờ này Fortia thường ghi món vào “%1$s”. Nhấn vào lời nhắc này vẫn thêm món vào “%2$s”.
+# Under the day chips when none is selected: the reminder is then off (also in Profile's subtitle)
+reminders_days_none = Chưa chọn ngày nào: lời nhắc này tắt cho đến khi bạn chọn một ngày.
+# At the bottom of the page: Android, not the app, decides the exact moment of a reminder
+reminders_delay_note = Android quyết định thời điểm chính xác để tiết kiệm pin: lời nhắc có thể đến muộn vài phút so với giờ đã đặt, và muộn hơn khi bật trình tiết kiệm pin hoặc khi bạn ít mở Fortia.
+# A card at the top of the page while a reminder is on but cannot show: all of Fortia's notifications are off, or only the "Reminders" category is (Android's settings)
+reminders_blocked = Thông báo của Fortia đang tắt nên lời nhắc của bạn không thể hiện.
+reminders_channel_blocked = Thông báo “Lời nhắc” của Fortia đang tắt trong cài đặt Android nên lời nhắc của bạn không thể hiện.
+# Android's name and description of the notification channel (Settings → Apps → Fortia → Notifications)
+reminders_channel = Lời nhắc
+reminders_channel_text = Lời nhắc cân, ghi bữa ăn và tập luyện của bạn.
+# The notifications: title and text. Tapping opens where the user acts
+reminder_weight_title = Đến giờ cân rồi
+reminder_weight_text = Bước lên cân hoặc thêm cân nặng của bạn.
+reminder_breakfast_title = Ghi bữa sáng của bạn
+reminder_lunch_title = Ghi bữa trưa của bạn
+reminder_dinner_title = Ghi bữa tối của bạn
+reminder_meal_text = Thêm những gì bạn đã ăn để ngày của bạn được tính đầy đủ.
+reminder_workout_title = Đến giờ tập rồi
+reminder_workout_text = Buổi tập của bạn đang chờ trong Fortia.

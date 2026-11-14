@@ -4,7 +4,7 @@
 
 # Walking, running and the other activities
 exa_outdoor_walk = jalan, berjalan, jalan-jalan, jalan santai, jalan cepat, jalan pagi, jalan sehat, walking
-exa_hiking = hiking, mendaki, naik gunung, pendakian, trekking, jalan di gunung
+exa_hiking = hiking, naik gunung, pendakian, trekking, jalan di gunung
 exa_nordic_walking = nordic walk, jalan nordik, jalan dengan tongkat, tongkat jalan
 exa_stair_climbing = tangga, naik turun tangga, menaiki tangga, anak tangga
 exa_outdoor_run = lari, berlari, jogging, joging, lari pagi, running
@@ -48,7 +48,7 @@ exa_cable_upright_row = upright row, tarik ke dagu
 # Free weights
 exa_barbell_bench_press = bench, bench press, press dada, dada
 exa_barbell_back_squat = squat, back squat, jongkok
-exa_barbell_deadlift = deadlift, deadlift konvensional
+exa_barbell_deadlift = deadlift konvensional
 exa_barbell_overhead_press = military press, ohp, shoulder press, press bahu
 exa_skull_crusher = lying triceps extension, ekstensi trisep berbaring, french press
 exa_barbell_hip_thrust = hip thrust, hipthrust, dorong pinggul, angkat pinggul, bokong
@@ -58,7 +58,7 @@ exa_smith_reverse_lunge = reverse lunge, lunge mundur
 exa_landmine_squat = landmine goblet squat, squat landmine
 exa_overhead_squat = ohs, squat di atas kepala
 exa_thruster = thrusters, thruster
-exa_push_press = push press, press dengan dorongan kaki
+exa_push_press = press dengan dorongan kaki
 exa_power_clean = clean, angkat besi, olympic lifting, weightlifting
 exa_hang_clean = clean, angkat besi, olympic lifting, weightlifting
 exa_power_snatch = snatch, angkat besi, olympic lifting, weightlifting
@@ -70,8 +70,8 @@ exa_kettlebell_snatch = kb snatch, snatch satu tangan, one-arm snatch, kettlebel
 exa_kettlebell_high_pull = sumo high pull, high pull
 
 # Bodyweight and calisthenics
-exa_push_up = push up, pushup, press up
-exa_pull_up = pull up, pullup, tarik badan, palang tunggal
+exa_push_up = pushup, press up
+exa_pull_up = pullup, tarik badan, palang tunggal
 exa_parallel_bar_dip = dips, dip, palang sejajar, paralel
 exa_burpee = burpees, burpi, squat thrust
 exa_mountain_climber = mountain climbers, climbers, lari di posisi plank
@@ -82,8 +82,8 @@ exa_ring_dip = ring, ring dips, gelang-gelang
 exa_neutral_grip_pull_up = hammer grip pull-up, pegangan paralel, pull up netral
 exa_suspension_row = trx, ring row, row ring
 exa_sissy_squat = sissy
-exa_toes_to_bar = t2b, toes to bar, kaki ke palang
-exa_ghd_sit_up = ghd, glute ham developer, sit up ghd
+exa_toes_to_bar = t2b, kaki ke palang
+exa_ghd_sit_up = ghd, glute ham developer
 
 # Conditioning and HIIT
 exa_jump_rope = skipping, lompat tali, tali skipping, double under, tali
@@ -128,13 +128,13 @@ exa_foam_roll_lats = foam rolling, foam roll, roller, myofascial release, smr, p
 # Sports and activities added in 1.8
 exa_alpine_skiing = ski, main ski, bermain ski, lereng ski, salju
 exa_cross_country_skiing = nordic ski, xc ski, ski touring, ski, salju
-exa_snowboarding = snowboard, papan salju, board, salju
+exa_snowboarding = papan salju, board, salju
 exa_surfing = surfing, surf, papan selancar, bodyboard, ombak
 exa_rowing = mendayung, perahu dayung, rowing, sculling, perahu
 exa_kayaking = kano, kayak, mendayung, paddling, sup, paddle board
 exa_open_water_swimming = renang di laut, renang di danau, triatlon, berenang
 exa_rugby = rugby, rugby union, rugby league, rugby sevens
-exa_table_tennis = pingpong, ping pong, ping-pong, bet
+exa_table_tennis = pingpong, ping pong, bet
 exa_squash = raket, lapangan squash
 exa_inline_skating = sepatu roda, main sepatu roda, rollerblade, inline skate
 exa_ice_skating = sepatu es, seluncur, arena es, ice skating

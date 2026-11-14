@@ -1,0 +1,37 @@
+# Reminders ("Recordatorios"): optional notices to weigh in, log breakfast, lunch and dinner, and train, at the time the user chooses. Profile → Reminders. Meal names reuse foodlog_meal_* (99_food.txt); "Workout"/"Entreno" as in 96_training.txt
+# Page title and Profile's row; the row's subtitle when every reminder is off
+reminders_title = रिमाइंडर
+reminders_off = बंद
+# Under the page title
+reminders_intro = आपके चुने हुए समय पर वैकल्पिक सूचनाएं। जिस दिन आप वह काम पहले ही कर चुके हों, उस दिन रिमाइंडर नहीं दिखता।
+# Section titles (also the names listed in Profile's subtitle, with the meal names)
+reminders_weight = वज़न मापना
+reminders_meals = भोजन
+reminders_workout = वर्कआउट
+# Switches and their explanations
+reminders_weight_switch = मुझे वज़न मापने की याद दिलाएं
+reminders_weight_text = उन दिनों नहीं दिखता जिनमें पहले से वज़न दर्ज है, चाहे स्केल से हो या हाथ से जोड़ा गया हो।
+reminders_meals_text = हर दिन उसके समय पर, जब तक उस भोजन में पहले से कुछ दर्ज न हो।
+reminders_workout_switch = मुझे ट्रेनिंग की याद दिलाएं
+reminders_workout_text = उन दिनों नहीं दिखता जिनमें आप कोई वर्कआउट शुरू या पूरा करते हैं।
+# Under a meal's time when the clock files food under another meal at that time. %1$s: that meal ("Snack"), %2$s: the reminder's meal ("Dinner")
+reminders_meal_other_window = इस समय Fortia आमतौर पर खाना “%1$s” में दर्ज करता है। इस रिमाइंडर पर टैप करने से वह फिर भी “%2$s” में जुड़ता है।
+# Under the day chips when none is selected: the reminder is then off (also in Profile's subtitle)
+reminders_days_none = कोई दिन नहीं चुना गया: जब तक आप कोई दिन नहीं चुनते, यह रिमाइंडर बंद रहेगा।
+# At the bottom of the page: Android, not the app, decides the exact moment of a reminder
+reminders_delay_note = बैटरी बचाने के लिए सही समय Android तय करता है: रिमाइंडर अपने समय से कुछ मिनट बाद आ सकता है, और बैटरी सेवर चालू होने पर या Fortia कम खोलने पर और भी देर से।
+# A card at the top of the page while a reminder is on but cannot show: all of Fortia's notifications are off, or only the "Reminders" category is (Android's settings)
+reminders_blocked = Fortia की सूचनाएं बंद हैं, इसलिए आपके रिमाइंडर नहीं दिख सकते।
+reminders_channel_blocked = Android की सेटिंग में Fortia की “रिमाइंडर” सूचनाएं बंद हैं, इसलिए आपके रिमाइंडर नहीं दिख सकते।
+# Android's name and description of the notification channel (Settings → Apps → Fortia → Notifications)
+reminders_channel = रिमाइंडर
+reminders_channel_text = वज़न मापने, भोजन दर्ज करने और ट्रेनिंग के लिए आपके रिमाइंडर।
+# The notifications: title and text. Tapping opens where the user acts
+reminder_weight_title = वज़न मापने का समय
+reminder_weight_text = स्केल पर खड़े हों या अपना वज़न जोड़ें।
+reminder_breakfast_title = अपना नाश्ता दर्ज करें
+reminder_lunch_title = अपना लंच दर्ज करें
+reminder_dinner_title = अपना डिनर दर्ज करें
+reminder_meal_text = आपने जो खाया उसे जोड़ें, ताकि आपके दिन का हिसाब पूरा रहे।
+reminder_workout_title = ट्रेनिंग का समय
+reminder_workout_text = Fortia में आपका वर्कआउट इंतज़ार कर रहा है।

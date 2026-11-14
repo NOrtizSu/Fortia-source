@@ -1,6 +1,6 @@
 package com.enjoyyourtime.globalfitness.scale
 
-import java.text.Normalizer
+import com.enjoyyourtime.globalfitness.domain.SearchFolding
 import java.util.Locale
 
 /** One driver that recognised an advertisement. [order] is the registry position (tie breaker). */
@@ -50,11 +50,8 @@ class ScaleRegistry(val drivers: List<ScaleDriver>) {
                 null
             }
 
-        fun normalize(s: String): String =
-            Normalizer.normalize(s, Normalizer.Form.NFD)
-                .replace(Regex("\\p{M}+"), "")
-                .lowercase(Locale.ROOT)
-                .trim()
+        /** Lower case without optional accents, as the other searches read text ([SearchFolding.plain]). */
+        fun normalize(s: String): String = SearchFolding.plain(s).trim()
     }
 }
 

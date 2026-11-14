@@ -1,0 +1,23 @@
+# Layout and accessibility fixes (November 2026 audit).
+# Progreso → Cuerpo, what TalkBack reads for the trend chart (replaces chart_trend_desc there). %1$s = the metric ("Weight"), %2$d = how many measurements the chart shows, %3$s and %4$s = the dates of the first and the last one ("3 Oct 2026"), %5$s and %6$s = the first and the last value with its unit ("72.50 kg"), %7$s = the change from the first to the last, signed with its unit ("−1.20 kg"), %8$s and %9$s = the lowest and the highest value
+chart_trend_summary{zero} = رسم %1$s البياني بـ%2$d قياس، من %3$s إلى %4$s. تغيّر من %5$s إلى %6$s، بفارق %7$s. الأدنى %8$s، والأعلى %9$s.
+chart_trend_summary{one} = رسم %1$s البياني بقياس واحد، من %3$s إلى %4$s. تغيّر من %5$s إلى %6$s، بفارق %7$s. الأدنى %8$s، والأعلى %9$s.
+chart_trend_summary{two} = رسم %1$s البياني بقياسين، من %3$s إلى %4$s. تغيّر من %5$s إلى %6$s، بفارق %7$s. الأدنى %8$s، والأعلى %9$s.
+chart_trend_summary{few} = رسم %1$s البياني بـ%2$d قياسات، من %3$s إلى %4$s. تغيّر من %5$s إلى %6$s، بفارق %7$s. الأدنى %8$s، والأعلى %9$s.
+chart_trend_summary{many} = رسم %1$s البياني بـ%2$d قياسًا، من %3$s إلى %4$s. تغيّر من %5$s إلى %6$s، بفارق %7$s. الأدنى %8$s، والأعلى %9$s.
+chart_trend_summary{other} = رسم %1$s البياني بـ%2$d قياس، من %3$s إلى %4$s. تغيّر من %5$s إلى %6$s، بفارق %7$s. الأدنى %8$s، والأعلى %9$s.
+# Progreso → Cuerpo, history: the heading of one month's group of weighings. %1$s = the month ("November 2026"), %2$s = how many measurements that month has ("5")
+body_history_month{zero} = %1$s · %2$s قياس
+body_history_month{one} = %1$s · قياس واحد
+body_history_month{two} = %1$s · قياسان
+body_history_month{few} = %1$s · %2$s قياسات
+body_history_month{many} = %1$s · %2$s قياسًا
+body_history_month{other} = %1$s · %2$s قياس
+# Progreso → Cuerpo, what TalkBack reads for a trend chart with a single measurement. %1$s = the metric ("Weight"), %2$s = the value with its unit ("72.50 kg"), %3$s = its date ("3 Oct 2026")
+chart_trend_single = رسم %1$s البياني بقياس واحد: %2$s في %3$s.
+# "Add weight manually" dialog: asked before saving a weight more than 15 % away from the last one (often a typo). Title; the button that saves is "Save" (action_save)
+manual_weight_confirm_title = حفظ هذا الوزن؟
+# The text of that question. %1$s = the weight typed ("7.0 kg"), %2$s = the last weight ("72.50 kg")
+manual_weight_confirm_text = يختلف %1$s كثيرًا عن آخر وزن لك، %2$s.
+# Message after saving a weight by hand, next to an "Undo" button. %1$s = the weight saved ("72.50 kg")
+msg_weight_added_value = تمت إضافة الوزن: %1$s

@@ -19,6 +19,23 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 
+/** What a background embedding pass depends on: the model's embedding space and each product's photo name. */
+internal data class PassKey(val space: String, val photos: List<Pair<String, String?>>)
+
+/**
+ * Remembers the inputs of the last pass that finished with nothing left to do, so the same inputs do
+ * not start another pass (which reads every product's photo file). Not thread safe: callers serialize.
+ */
+internal class PassGate<K : Any> {
+    private var done: K? = null
+
+    fun needed(key: K): Boolean = key != done
+
+    fun completed(key: K) {
+        done = key
+    }
+}
+
 /** A photo's embeddings (the whole photo first, then its items) and what they look like among the scanned products. */
 class PackLook(val queries: List<FloatArray>, val find: PackFind?)
 
@@ -40,6 +57,9 @@ class ProductPacks(
     private val embeddingSpec: () -> EmbeddingSpec? = { recognizer.embeddingSpec },
 ) {
     private val syncMutex = Mutex()
+
+    /** The last background pass that left nothing to do (in this process; guarded by [syncMutex]). */
+    private val passes = PassGate<PassKey>()
 
     /** Meal photos being recognized right now: the background embedding waits for them (it shares the model). */
     private val holds = MutableStateFlow(0)
@@ -72,8 +92,12 @@ class ProductPacks(
             try {
                 repository.loaded.first { it }
                 syncMutex.withLock {
+                    // Nothing changed since a pass that left nothing to do: no photo file is checked again.
+                    val key = PassKey(space, repository.customFoods.value.map { it.id to it.image })
+                    if (!passes.needed(key)) return@withLock
                     var done = 0
                     var skipped = 0
+                    var complete = false
                     try {
                         val images = images()
                         store.retain(images)
@@ -108,8 +132,12 @@ class ProductPacks(
                             store.setConfirmed(space, id, photo, vector, persist = false)
                             if (++done % BATCH == 0) store.flush()
                         }
+                        // Done for these products only if every photo was there and embedded (a photo still
+                        // downloading, or a failed run, is tried at the next opening as before).
+                        complete = skipped == 0 && key.photos.none { (id, image) -> image != null && images[id] == null }
                     } finally {
                         store.flush()
+                        if (complete) passes.completed(key)
                         if (done > 0 || skipped > 0) Log.i(TAG, "Embedded $done product photos ($skipped failed, tried again next time)")
                     }
                 }

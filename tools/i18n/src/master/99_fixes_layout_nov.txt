@@ -1,0 +1,15 @@
+# Layout and accessibility fixes (November 2026 audit).
+# Progreso → Cuerpo, what TalkBack reads for the trend chart (replaces chart_trend_desc there). %1$s = the metric ("Weight"), %2$d = how many measurements the chart shows, %3$s and %4$s = the dates of the first and the last one ("3 Oct 2026"), %5$s and %6$s = the first and the last value with its unit ("72.50 kg"), %7$s = the change from the first to the last, signed with its unit ("−1.20 kg"), %8$s and %9$s = the lowest and the highest value
+chart_trend_summary{one} = %1$s chart with %2$d measurement, %3$s to %4$s. From %5$s to %6$s, a change of %7$s. Lowest %8$s, highest %9$s. ||| Gráfico de %1$s con %2$d medición, del %3$s al %4$s. De %5$s a %6$s, un cambio de %7$s. Mínimo %8$s, máximo %9$s.
+chart_trend_summary{other} = %1$s chart with %2$d measurements, %3$s to %4$s. From %5$s to %6$s, a change of %7$s. Lowest %8$s, highest %9$s. ||| Gráfico de %1$s con %2$d mediciones, del %3$s al %4$s. De %5$s a %6$s, un cambio de %7$s. Mínimo %8$s, máximo %9$s.
+# Progreso → Cuerpo, history: the heading of one month's group of weighings. %1$s = the month ("November 2026"), %2$s = how many measurements that month has ("5")
+body_history_month{one} = %1$s · %2$s measurement ||| %1$s · %2$s medición
+body_history_month{other} = %1$s · %2$s measurements ||| %1$s · %2$s mediciones
+# Progreso → Cuerpo, what TalkBack reads for a trend chart with a single measurement. %1$s = the metric ("Weight"), %2$s = the value with its unit ("72.50 kg"), %3$s = its date ("3 Oct 2026")
+chart_trend_single = %1$s chart with one measurement: %2$s on %3$s. ||| Gráfico de %1$s con una medición: %2$s el %3$s.
+# "Add weight manually" dialog: asked before saving a weight more than 15 % away from the last one (often a typo). Title; the button that saves is "Save" (action_save)
+manual_weight_confirm_title = Save this weight? ||| ¿Guardar este peso?
+# The text of that question. %1$s = the weight typed ("7.0 kg"), %2$s = the last weight ("72.50 kg")
+manual_weight_confirm_text = %1$s is very different from your last weight, %2$s. ||| %1$s es muy distinto de tu último peso, %2$s.
+# Message after saving a weight by hand, next to an "Undo" button. %1$s = the weight saved ("72.50 kg")
+msg_weight_added_value = Weight added: %1$s ||| Peso añadido: %1$s

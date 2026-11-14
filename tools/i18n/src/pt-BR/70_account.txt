@@ -50,7 +50,6 @@ account_never_synced = Ainda não sincronizado.
 account_pending_upload = Há alterações salvas que serão enviadas quando houver conexão.
 account_error_retrying = %1$s (tentando novamente)
 conflict_different_title = Seu backup na nuvem tem outros dados
-conflict_different_text = Este celular e seu backup na nuvem têm medições diferentes (de outro celular ou de outro perfil). Para não misturar dados de pessoas diferentes, eles não são combinados automaticamente: escolha quais dados manter.
 conflict_restore_cloud = Restaurar o backup da nuvem neste celular
 conflict_replace_cloud = Substituir o backup na nuvem pelos dados deste celular
 conflict_mass_delete_title{one} = Você excluiu %1$d medição neste celular

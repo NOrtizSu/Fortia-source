@@ -5,12 +5,14 @@ import com.enjoyyourtime.globalfitness.food.model.CustomFood
 import com.enjoyyourtime.globalfitness.food.model.FoodEntry
 import com.enjoyyourtime.globalfitness.food.model.Nutrient
 import com.enjoyyourtime.globalfitness.food.model.Nutrients
+import com.enjoyyourtime.globalfitness.food.model.SavedMeal
+import com.enjoyyourtime.globalfitness.food.model.WaterEntry
 import com.enjoyyourtime.globalfitness.training.model.Tombstone as LocalTombstone
 
 /**
- * Pure merge of the food log (meal entries, custom foods and cached products) with the cloud copy:
- * the training data's per-document last-writer-wins rules ([TrainingMerge.mergeKind]) and dataset
- * transitions, for two collections without photos. Meal photos are never part of a document (they
+ * Pure merge of the food log (meal entries, custom foods and cached products, drinks of water, saved
+ * meals) with the cloud copy: the training data's per-document last-writer-wins rules
+ * ([TrainingMerge.mergeKind]) and dataset transitions, for four collections without photos. Meal photos are never part of a document (they
  * stay on the phone), so an entry's version ignores them. No Android, no Firebase; unit-tested.
  */
 object FoodMerge {
@@ -66,6 +68,24 @@ object FoodMerge {
         return "${f.updatedAt}.${c.digest()}"
     }
 
+    fun versionOf(w: WaterEntry): String {
+        val c = TrainingMerge.Canon().l(w.drunkAt).l(w.zoneOffsetSeconds.toLong()).l(w.ml.toLong()).l(w.createdAt)
+        return "${w.updatedAt}.${c.digest()}"
+    }
+
+    /** A saved meal is one document: its name and every food (an edit of any of them is a new version). */
+    fun versionOf(m: SavedMeal): String {
+        val c = TrainingMerge.Canon().s(m.name).l(m.createdAt).l(m.items.size.toLong())
+        for (i in m.items) {
+            c.s(i.foodId).s(i.customFoodId).s(i.name).d(i.amount).s(i.unit.code).s(i.portionKey?.code).d(i.portionCount)
+            for (n in Nutrient.entries) c.d(i.nutrients[n])
+            c.l(i.adjustments.size.toLong())
+            for (a in i.adjustments) c.s(a.ingredient).d(a.baseGrams).d(a.grams).d(a.factor)
+            c.s(if (i.valuesEdited) "edited" else "")
+        }
+        return "${m.updatedAt}.${c.digest()}"
+    }
+
     private fun nutrients(c: TrainingMerge.Canon, n: Nutrients) {
         for (nutrient in Nutrient.LABEL) c.d(n[nutrient])
     }
@@ -94,6 +114,8 @@ object FoodMerge {
         }
         val roEntries = readOnlyIds(FoodKind.ENTRY, remote.entries) { it.id }
         val roFoods = readOnlyIds(FoodKind.CUSTOM_FOOD, remote.customFoods) { it.id }
+        val roWater = readOnlyIds(FoodKind.WATER, remote.water) { it.id }
+        val roMeals = readOnlyIds(FoodKind.SAVED_MEAL, remote.savedMeals) { it.id }
 
         val f = TrainingMerge.mergeKind(
             mode, local.customFoods, dead[FoodKind.CUSTOM_FOOD].orEmpty(), remote.customFoods, baseOf(FoodKind.CUSTOM_FOOD), now,
@@ -103,26 +125,44 @@ object FoodMerge {
             mode, local.entries, dead[FoodKind.ENTRY].orEmpty(), remote.entries, baseOf(FoodKind.ENTRY), now,
             id = { it.id }, updatedAt = { it.updatedAt }, version = ::versionOf, since = since, readOnly = roEntries,
         )
+        val w = TrainingMerge.mergeKind(
+            mode, local.water, dead[FoodKind.WATER].orEmpty(), remote.water, baseOf(FoodKind.WATER), now,
+            id = { it.id }, updatedAt = { it.updatedAt }, version = ::versionOf, since = since, readOnly = roWater,
+        )
+        // A meal without foods is never uploaded; one food.db cannot read is left out (it keeps its agreed version).
+        val m = TrainingMerge.mergeKind(
+            mode, local.savedMeals.filter { it.items.isNotEmpty() }, dead[FoodKind.SAVED_MEAL].orEmpty(), remote.savedMeals, baseOf(FoodKind.SAVED_MEAL), now,
+            id = { it.id }, updatedAt = { it.updatedAt }, version = ::versionOf, since = since, readOnly = roMeals,
+            skip = local.unreadableSavedMeals + local.savedMeals.filter { it.items.isEmpty() }.map { it.id },
+        )
         val writes = ArrayList<FoodWrite>()
         f.put.mapTo(writes) { FoodWrite.PutCustomFood(it) }
         e.put.mapTo(writes) { FoodWrite.PutEntry(it) }
+        w.put.mapTo(writes) { FoodWrite.PutWater(it) }
+        m.put.mapTo(writes) { FoodWrite.PutSavedMeal(it) }
         f.delete.mapTo(writes) { FoodWrite.Delete(FoodKind.CUSTOM_FOOD, it.id, it.deletedAt) }
         e.delete.mapTo(writes) { FoodWrite.Delete(FoodKind.ENTRY, it.id, it.deletedAt) }
+        w.delete.mapTo(writes) { FoodWrite.Delete(FoodKind.WATER, it.id, it.deletedAt) }
+        m.delete.mapTo(writes) { FoodWrite.Delete(FoodKind.SAVED_MEAL, it.id, it.deletedAt) }
 
         val settled = LinkedHashMap<FoodDocKey, String?>()
         val onConfirm = LinkedHashMap<FoodDocKey, String?>()
         val dropOnConfirm = LinkedHashMap<FoodDocKey, LocalTombstone>()
-        for ((kind, m) in listOf(FoodKind.ENTRY to e, FoodKind.CUSTOM_FOOD to f)) {
-            m.settled.forEach { (id, v) -> settled[FoodDocKey(kind, id)] = v }
-            m.onConfirm.forEach { (id, v) -> onConfirm[FoodDocKey(kind, id)] = v }
-            m.dropOnConfirm.forEach { (id, t) -> dropOnConfirm[FoodDocKey(kind, id)] = t }
+        for ((kind, k) in listOf(FoodKind.ENTRY to e, FoodKind.CUSTOM_FOOD to f, FoodKind.WATER to w, FoodKind.SAVED_MEAL to m)) {
+            k.settled.forEach { (id, v) -> settled[FoodDocKey(kind, id)] = v }
+            k.onConfirm.forEach { (id, v) -> onConfirm[FoodDocKey(kind, id)] = v }
+            k.dropOnConfirm.forEach { (id, t) -> dropOnConfirm[FoodDocKey(kind, id)] = t }
         }
         val refetch = HashSet<FoodKind>()
         if (e.lost) refetch += FoodKind.ENTRY
         if (f.lost) refetch += FoodKind.CUSTOM_FOOD
+        if (w.lost) refetch += FoodKind.WATER
+        if (m.lost) refetch += FoodKind.SAVED_MEAL
         val readOnly = HashSet<FoodDocKey>()
         roEntries.mapTo(readOnly) { FoodDocKey(FoodKind.ENTRY, it) }
         roFoods.mapTo(readOnly) { FoodDocKey(FoodKind.CUSTOM_FOOD, it) }
+        roWater.mapTo(readOnly) { FoodDocKey(FoodKind.WATER, it) }
+        roMeals.mapTo(readOnly) { FoodDocKey(FoodKind.SAVED_MEAL, it) }
         return Plan(
             mode = mode,
             apply = FoodBatch(
@@ -130,9 +170,13 @@ object FoodMerge {
                 removeEntries = e.removeLocal.toList(),
                 upsertCustomFoods = f.apply.toList(),
                 removeCustomFoods = f.removeLocal.toList(),
+                upsertWater = w.apply.toList(),
+                removeWater = w.removeLocal.toList(),
+                upsertSavedMeals = m.apply.toList(),
+                removeSavedMeals = m.removeLocal.toList(),
             ),
             writes = writes,
-            dropNow = e.dropNow + f.dropNow,
+            dropNow = e.dropNow + f.dropNow + w.dropNow + m.dropNow,
             dropOnConfirm = dropOnConfirm,
             settled = settled,
             onConfirm = onConfirm,
@@ -168,7 +212,7 @@ object FoodMerge {
 
         val skippedKinds = skipped.mapTo(HashSet()) { it.kind }
         val cursors = LinkedHashMap<FoodKind, Long>()
-        for ((kind, docs) in listOf(FoodKind.ENTRY to remote.entries, FoodKind.CUSTOM_FOOD to remote.customFoods)) {
+        for ((kind, docs) in listOf(FoodKind.ENTRY to remote.entries, FoodKind.CUSTOM_FOOD to remote.customFoods, FoodKind.WATER to remote.water, FoodKind.SAVED_MEAL to remote.savedMeals)) {
             val before = previous?.cursors?.get(kind)
             val cursor = when {
                 kind in plan.refetch -> null

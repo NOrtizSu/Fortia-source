@@ -4,6 +4,8 @@ import com.enjoyyourtime.globalfitness.domain.BodyComposition
 import com.enjoyyourtime.globalfitness.scale.CompositionSource
 import com.enjoyyourtime.globalfitness.scale.DeviceComposition
 import com.enjoyyourtime.globalfitness.scale.FormulaLib
+import java.io.ByteArrayOutputStream
+import java.io.InputStream
 import java.nio.ByteBuffer
 import java.nio.charset.CharacterCodingException
 import java.nio.charset.Charset
@@ -236,6 +238,24 @@ object CsvCodec {
         val datePart = t.substringBefore(' ')
         if (datePart != t) return parseLocalDate(datePart)
         return null
+    }
+
+    /** Largest CSV the import reads (about 25 000 rows of this app's export): bigger files are refused unread. */
+    const val MAX_IMPORT_BYTES = 5 * 1024 * 1024
+
+    /**
+     * Reads [input] whole when it holds at most [limit] bytes, or returns null as soon as it holds more
+     * (never more than [limit] + one buffer is in memory).
+     */
+    fun readLimited(input: InputStream, limit: Int = MAX_IMPORT_BYTES): ByteArray? {
+        val out = ByteArrayOutputStream()
+        val buffer = ByteArray(64 * 1024)
+        while (true) {
+            val n = input.read(buffer)
+            if (n < 0) return out.toByteArray()
+            if (out.size() + n > limit) return null
+            out.write(buffer, 0, n)
+        }
     }
 
     /**

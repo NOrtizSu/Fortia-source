@@ -1,0 +1,35 @@
+# Water (hydration): the card on Comida (follows the day shown), the compact card on Hoy, the goal and Health Connect
+water_title = 물
+water_today_title = 오늘의 물
+# Drunk / goal, both in millilitres ("750 / 2,000 ml")
+water_amount_of = %1$s / %2$s ml
+# What TalkBack says about the progress bar
+water_progress_desc = %2$s ml 중 %1$s ml
+water_left = %1$s ml 남음
+water_reached = 목표 달성
+water_add_glass = 컵, %1$s ml
+water_add_bottle = 병, %1$s ml
+water_add_other = 다른 양
+water_added = 물 %1$s ml를 추가했습니다
+water_deleted = 물 %1$s ml를 삭제했습니다
+water_custom_title = 물 추가
+water_amount_label = 밀리리터
+water_amount_error = %1$s~%2$s ml 사이로 입력하세요
+water_add = 추가
+water_goal_title = 일일 물 목표
+water_goal_text = 매일 마시고 싶은 물의 양입니다. 음식으로 기록한 음료는 여기에 포함되지 않습니다.
+water_goal_edit = 물 목표 변경
+water_drinks_show{other} = 마신 기록 %1$d개 보기
+water_drinks_hide = 마신 기록 숨기기
+water_drink_delete = %2$s에 마신 %1$s ml 삭제
+water_empty_day = 이날 기록된 물이 없습니다.
+hc_type_hydration = 수분 섭취
+hc_water_export_title = Health Connect에 물 저장
+hc_water_export_text = 기록한 각 음료는 수분 섭취로 저장됩니다. 삭제하면 Health Connect에도 반영됩니다. Fortia는 다른 앱의 수분 섭취 데이터를 읽지 않습니다.
+hc_water_export_missing_permission = 물을 Health Connect에 저장하려면 Fortia가 Health Connect에 수분 섭취 데이터를 쓸 수 있도록 허용하세요.
+hc_water_export_denied = 권한 창이 열리지 않으면 Health Connect에서 Fortia에 ‘수분 섭취’를 허용하세요.
+hc_water_export_off = 새로 마신 기록은 저장되지 않습니다. 이미 Health Connect에 있는 기록은 그대로 유지됩니다.
+hc_water_export_count_none = 아직 Health Connect에 마신 기록이 없습니다.
+hc_water_export_count{other} = Health Connect에 마신 기록 %1$d개가 있습니다.
+# The account deletion dialog: everything the cloud copy holds now, the food log and the water included
+account_delete_text_all = 클라우드 백업(프로필, 설정, 측정 기록, 체중계, 운동, 루틴, 머신과 그 사진, 기록한 음식, 내 음식과 저장한 식사, 물 기록)과 Fortia 계정이 영구적으로 삭제됩니다. 이 휴대전화의 데이터는 삭제되지 않습니다.\n\n보안을 위해 Google에서 계정을 선택하고 확인하라고 요청합니다.

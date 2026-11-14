@@ -466,4 +466,6 @@ data class FoodEntry(
 object FoodTombstones {
     const val ENTRY = "food_entry"
     const val CUSTOM_FOOD = "custom_food"
+    const val WATER = "water_entry"
+    const val SAVED_MEAL = "saved_meal"
 }

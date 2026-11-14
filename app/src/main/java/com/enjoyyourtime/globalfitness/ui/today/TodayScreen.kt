@@ -1,6 +1,7 @@
 package com.enjoyyourtime.globalfitness.ui.today
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.IntrinsicSize
@@ -13,6 +14,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.text.BasicText
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Warning
@@ -22,23 +24,33 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.Stable
+import androidx.compose.runtime.State
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.enjoyyourtime.globalfitness.R
 import com.enjoyyourtime.globalfitness.account.AccountUser
 import com.enjoyyourtime.globalfitness.ble.GattSessionInfo
@@ -64,9 +76,16 @@ import com.enjoyyourtime.globalfitness.ui.components.SectionTitle
 import com.enjoyyourtime.globalfitness.ui.components.Sparkline
 import com.enjoyyourtime.globalfitness.ui.components.StatusChip
 import com.enjoyyourtime.globalfitness.ui.components.TabPage
+import com.enjoyyourtime.globalfitness.ui.components.WholeWordsAutoSize
+import com.enjoyyourtime.globalfitness.ui.components.HyphenatedWhereNeededText
+import com.enjoyyourtime.globalfitness.ui.components.digitTemplate
+import com.enjoyyourtime.globalfitness.ui.components.fitsBeside
+import com.enjoyyourtime.globalfitness.ui.components.fitsWholeWords
+import com.enjoyyourtime.globalfitness.ui.components.oneLineWidth
 import com.enjoyyourtime.globalfitness.ui.devices.ScaleSuggestionCard
 import com.enjoyyourtime.globalfitness.ui.food.FoodTodayCard
 import com.enjoyyourtime.globalfitness.ui.food.FoodTodayUi
+import com.enjoyyourtime.globalfitness.ui.food.WaterTodayCard
 import com.enjoyyourtime.globalfitness.ui.wearables.wearableStatus
 import com.enjoyyourtime.globalfitness.ui.health.HealthDashboard
 import com.enjoyyourtime.globalfitness.ui.health.HealthFormat
@@ -85,19 +104,52 @@ private val HIGHLIGHTS = listOf(Metric.FAT_PERCENT, Metric.MUSCLE, Metric.WATER,
 private const val SLEEP_GOAL_MINUTES = 8 * 60
 private const val SPARKLINE_DAYS = 30
 
-/** Everything Hoy shows that does not come from the measurements. */
-data class TodayStatus(
-    val scanStatus: ScanStatus,
-    val live: LiveScale,
-    val sessions: Map<String, GattSessionInfo>,
-    val health: HealthUiState,
-    val dashboard: HealthDashboard?,
-    val user: AccountUser?,
-    val cloud: CloudSyncStatus,
-    val wearable: WearableSummary?,
+/** The smallest a highlight tile's metric name shrinks to (labelLarge is 14 sp). */
+private val TILE_LABEL_MIN = 11.sp
+
+/** The smallest a ring's caption shrinks to (labelSmall is 11 sp). */
+private val RING_CAPTION_MIN = 9.sp
+
+/** A ring's size on Hoy (ProgressRing's own default), and the gap between rings that wrap. */
+private val RING_SIZE = 96.dp
+private val RING_GAP = 8.dp
+
+/** The weight card's 30-day line, the gap before it, and the gaps in its weight and trend lines. */
+private val SPARKLINE_WIDTH = 112.dp
+private val SPARKLINE_GAP = 16.dp
+private val WEIGHT_UNIT_GAP = 4.dp
+private val TREND_ICON = 18.dp
+private val TREND_GAP = 6.dp
+
+/**
+ * Everything Hoy shows that does not come from the measurements. Each value is read where it is shown,
+ * so a change (the live weight, several times a second while weighing) recomposes the card that shows
+ * it, not the whole page.
+ */
+@Stable
+class TodayStatus(
+    private val scanState: State<ScanStatus>,
+    private val liveState: State<LiveScale>,
+    private val sessionsState: State<Map<String, GattSessionInfo>>,
+    private val healthState: State<HealthUiState>,
+    private val dashboardState: State<HealthDashboard?>,
+    private val userState: State<AccountUser?>,
+    private val cloudState: State<CloudSyncStatus>,
+    private val wearableState: State<WearableSummary?>,
+    private val suggestionState: State<ScaleSuggestion?>,
+) {
+    val scanStatus: ScanStatus get() = scanState.value
+    val live: LiveScale get() = liveState.value
+    val sessions: Map<String, GattSessionInfo> get() = sessionsState.value
+    val health: HealthUiState get() = healthState.value
+    val dashboard: HealthDashboard? get() = dashboardState.value
+    val user: AccountUser? get() = userState.value
+    val cloud: CloudSyncStatus get() = cloudState.value
+    val wearable: WearableSummary? get() = wearableState.value
+
     /** A nearby scale waiting for "Is this your scale?" (same as in Devices). */
-    val suggestion: ScaleSuggestion? = null,
-)
+    val suggestion: ScaleSuggestion? get() = suggestionState.value
+}
 
 /**
  * Today: greeting with today's rings (Health Connect), quick status chips, the weighing in progress,
@@ -111,6 +163,8 @@ fun TodayScreen(
     muscles: MusclesUiState,
     /** The food card, null while hidden (nothing logged, no goal set). */
     food: FoodTodayUi?,
+    /** Today, for the water card; null while it is hidden. */
+    waterDate: LocalDate?,
     onOpenFood: () -> Unit,
     access: BleAccess,
     onRetryScan: () -> Unit,
@@ -128,17 +182,19 @@ fun TodayScreen(
     onAcceptSuggestion: () -> Unit,
     onDeclineSuggestion: () -> Unit,
 ) {
-    // Keeps relative times and the visibility of a failed session fresh.
-    var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
-    LaunchedEffect(Unit) {
-        while (true) {
-            delay(30_000)
-            now = System.currentTimeMillis()
-        }
-    }
+    // Keeps relative times and the visibility of a failed session fresh. Read only by the items that
+    // show a time: the tick does not recompose the page.
+    val clock = rememberClock()
     val entries = state.entries
-    val session = visibleSession(status.sessions, now)
     val music = musicSuggestions()
+    // The list changes shape only when these change, not on every status update.
+    val conflict by remember(status) {
+        derivedStateOf { status.user != null && (status.cloud.conflict != null || status.cloud.deletionPending) }
+    }
+    val scaleVisible by remember(status) {
+        derivedStateOf { scaleCardVisible(status.scanStatus, status.live, visibleSession(status.sessions, clock.value)) }
+    }
+    val latestComposition = remember(entries) { entries.lastOrNull { it.composition.fatPercent != null } }
 
     TabPage(title = stringResource(R.string.nav_today)) {
         item(key = "hero") {
@@ -151,7 +207,6 @@ fun TodayScreen(
                 onOpenActivity = onOpenActivity,
             )
         }
-        val conflict = status.user != null && (status.cloud.conflict != null || status.cloud.deletionPending)
         if (conflict) {
             item(key = "conflict") {
                 AppCard(
@@ -185,8 +240,10 @@ fun TodayScreen(
         status.suggestion?.let { s ->
             item(key = "scale-suggestion") { ScaleSuggestionCard(s, onAccept = onAcceptSuggestion, onDecline = onDeclineSuggestion) }
         }
-        if (scaleCardVisible(status.scanStatus, status.live, session)) {
-            item(key = "scale") { ScaleLiveCard(status.scanStatus, status.live, session, access, onRetryScan) }
+        if (scaleVisible) {
+            item(key = "scale") {
+                ScaleLiveCard(status.scanStatus, status.live, visibleSession(status.sessions, clock.value), access, onRetryScan)
+            }
         }
         // Only for people who train (any workout, the one in progress included): a scale-only user
         // keeps the weight near the top. Below the cloud, suggestion and weighing cards, which need
@@ -200,15 +257,16 @@ fun TodayScreen(
         }
         // Only once the user logs food or set a goal: Hoy stays as it was for everyone else.
         food?.let { f -> item(key = "food") { FoodTodayCard(f, onOpen = onOpenFood) } }
-        item(key = "weight") { WeightCard(entries, now, onOpen = { onOpenMetric(Metric.WEIGHT) }, onAddWeight = onAddWeight) }
+        waterDate?.let { d -> item(key = "water") { WaterTodayCard(d, onOpen = onOpenFood) } }
+        item(key = "weight") { WeightCard(entries, clock.value, onOpen = { onOpenMetric(Metric.WEIGHT) }, onAddWeight = onAddWeight) }
         if (entries.isNotEmpty()) {
-            val latest = entries.lastOrNull { it.composition.fatPercent != null }
+            val latest = latestComposition
             item(key = "composition-title") {
                 Column {
                     SectionTitle(stringResource(R.string.body_composition))
                     if (latest != null && latest != entries.last()) {
                         Text(
-                            stringResource(R.string.today_last_composition, Fmt.relative(latest.measurement.timestamp, now)),
+                            stringResource(R.string.today_last_composition, Fmt.relative(latest.measurement.timestamp, clock.value)),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.padding(start = 4.dp),
@@ -218,7 +276,8 @@ fun TodayScreen(
             }
             if (latest == null) {
                 item(key = "composition-empty") {
-                    Text(
+                    // "Keine Körperzusammensetzung: …" at a large font: hyphenated rather than split.
+                    HyphenatedWhereNeededText(
                         stringResource(R.string.body_no_composition_hint),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -245,6 +304,15 @@ fun TodayScreen(
                 modifier = Modifier.padding(horizontal = 4.dp),
             )
         }
+    }
+}
+
+/** The time now, moved on every 30 seconds while Hoy is shown. */
+@Composable
+private fun rememberClock(): State<Long> = produceState(System.currentTimeMillis()) {
+    while (true) {
+        delay(30_000)
+        value = System.currentTimeMillis()
     }
 }
 
@@ -306,11 +374,48 @@ private fun Rings(d: HealthDashboard?, onOpenActivity: () -> Unit) {
     val steps = d?.todaySummary?.steps
     val sleep = d?.lastNight?.asleepMinutes
     val resting = d?.todaySummary?.restingHr ?: d?.restingTrend?.current?.average?.let { Math.round(it).toInt() }
-    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-        RingColumn(
-            label = stringResource(R.string.today_steps),
-            caption = stringResource(R.string.today_goal_of, HealthFormat.count(HealthViewModel.STEPS_GOAL)),
-            ring = {
+    val labels = listOf(stringResource(R.string.today_steps), stringResource(R.string.today_sleep), stringResource(R.string.today_resting_hr))
+    val captions = listOf(
+        stringResource(R.string.today_goal_of, HealthFormat.count(HealthViewModel.STEPS_GOAL)),
+        stringResource(R.string.today_sleep_goal),
+        stringResource(R.string.unit_bpm),
+    )
+    val base = LocalTextStyle.current
+    val labelStyle = base.merge(MaterialTheme.typography.labelLarge)
+    val captionStyle = base.merge(MaterialTheme.typography.labelSmall)
+    val measurer = rememberTextMeasurer()
+    val density = LocalDensity.current
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        val max = constraints.maxWidth
+        // How the three rings share the card ([ringLayout]): each with its label and caption on one line
+        // while they fit at their natural widths; else three equal columns, the texts wrapped between
+        // words (at 360 dp and 1.0 a long label such as "Пульс в покое"); else, a large font or a narrow
+        // phone, wrapped 2 + 1, centred and RING_GAP apart, each text at most half the card wide. A ring
+        // is always at its full size, so its value is never cut.
+        val layout = remember(labels, captions, max, measurer, density) {
+            with(density) {
+                val ring = RING_SIZE.roundToPx()
+                val natural = labels.indices.map { i ->
+                    maxOf(ring, measurer.oneLineWidth(labels[i], labelStyle), measurer.oneLineWidth(captions[i], captionStyle))
+                }
+                val third = max / labels.size
+                val fitsAtThird = labels.indices.map { i ->
+                    measurer.fitsWholeWords(labels[i], labelStyle, third, aloneWidth = max) &&
+                        measurer.fitsWholeWords(captions[i], captionStyle, third, aloneWidth = max)
+                }
+                when (ringLayout(max, ring, natural, fitsAtThird)) {
+                    RingLayout.NATURAL -> null
+                    RingLayout.THIRDS -> RingColumns(List(labels.size) { third.toDp() }, wrap = false)
+                    RingLayout.WRAP -> {
+                        val half = (max - RING_GAP.roundToPx()) / 2
+                        RingColumns(natural.map { maxOf(ring, minOf(it, half)).toDp() }, wrap = true)
+                    }
+                }
+            }
+        }
+        val widths = layout?.widths
+        val rings = @Composable {
+            RingColumn(labels[0], captions[0], labelStyle, captionStyle, widths?.get(0)) {
                 ProgressRing(
                     progress = steps?.let { it.toFloat() / HealthViewModel.STEPS_GOAL },
                     value = steps?.let { HealthFormat.count(it) } ?: "—",
@@ -321,12 +426,8 @@ private fun Rings(d: HealthDashboard?, onOpenActivity: () -> Unit) {
                         stringResource(R.string.today_steps_desc, HealthFormat.count(it), HealthFormat.count(HealthViewModel.STEPS_GOAL))
                     } ?: stringResource(R.string.today_steps_desc_none),
                 )
-            },
-        )
-        RingColumn(
-            label = stringResource(R.string.today_sleep),
-            caption = stringResource(R.string.today_sleep_goal),
-            ring = {
+            }
+            RingColumn(labels[1], captions[1], labelStyle, captionStyle, widths?.get(1)) {
                 ProgressRing(
                     progress = sleep?.let { it.toFloat() / SLEEP_GOAL_MINUTES },
                     value = sleep?.let { HealthFormat.hoursMinutes(it) } ?: "—",
@@ -336,12 +437,8 @@ private fun Rings(d: HealthDashboard?, onOpenActivity: () -> Unit) {
                     description = sleep?.let { stringResource(R.string.today_sleep_desc, HealthFormat.minutes(it)) }
                         ?: stringResource(R.string.today_sleep_desc_none),
                 )
-            },
-        )
-        RingColumn(
-            label = stringResource(R.string.today_resting_hr),
-            caption = stringResource(R.string.unit_bpm),
-            ring = {
+            }
+            RingColumn(labels[2], captions[2], labelStyle, captionStyle, widths?.get(2)) {
                 // Scale: a full ring is 100 bpm, the upper end of the normal resting range.
                 ProgressRing(
                     progress = resting?.let { it / 100f },
@@ -352,8 +449,17 @@ private fun Rings(d: HealthDashboard?, onOpenActivity: () -> Unit) {
                     description = resting?.let { pluralStringResource(R.plurals.today_resting_hr_desc, it, it) }
                         ?: stringResource(R.string.today_resting_hr_desc_none),
                 )
-            },
-        )
+            }
+        }
+        if (layout == null || !layout.wrap) {
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) { rings() }
+        } else {
+            FlowRow(
+                Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(RING_GAP, Alignment.CenterHorizontally),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) { rings() }
+        }
     }
     if (d != null && !d.hasData) {
         Text(
@@ -372,12 +478,59 @@ private fun Rings(d: HealthDashboard?, onOpenActivity: () -> Unit) {
     ) { Text(stringResource(R.string.today_view_activity)) }
 }
 
+/** The rings' column widths when they do not keep their natural ones, in one row or [wrap]ped. */
+private data class RingColumns(val widths: List<Dp>, val wrap: Boolean)
+
+/** How Hoy's three activity rings share the card. */
+internal enum class RingLayout { NATURAL, THIRDS, WRAP }
+
+/**
+ * The rings' layout in a card [max] px wide: at their [natural] widths (the ring or its one-line
+ * label or caption, whichever is widest) while those fit; else in three equal columns, if a third is
+ * at least the [ring]'s size and every ring's label and caption keeps its words whole there
+ * ([fitsAtThird]); else wrapped onto two lines.
+ */
+internal fun ringLayout(max: Int, ring: Int, natural: List<Int>, fitsAtThird: List<Boolean>): RingLayout = when {
+    natural.sum() <= max + RING_ROW_TOLERANCE_PX -> RingLayout.NATURAL
+    max / natural.size >= ring - RING_THIRD_TOLERANCE_PX && fitsAtThird.all { it } -> RingLayout.THIRDS
+    else -> RingLayout.WRAP
+}
+
+// Margins and paddings are rounded to whole px one by one: at 360 dp and a fractional density the card
+// can be a px or two short of three rings (945 px at 2.625: 755 px for 3 x 252). The row then squeezes
+// the last ring by that px, as it always did, instead of wrapping.
+private const val RING_ROW_TOLERANCE_PX = 2
+private const val RING_THIRD_TOLERANCE_PX = 1
+
+/**
+ * One ring with its label and caption. [width] null: as wide as its content, the texts on one line
+ * (they fit: [Rings] measured them). Otherwise at most [width], the texts wrapped between words and,
+ * for a word too wide even so, a little smaller ([WholeWordsAutoSize]).
+ */
 @Composable
-private fun RingColumn(label: String, caption: String, ring: @Composable () -> Unit) {
-    Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
+private fun RingColumn(label: String, caption: String, labelStyle: TextStyle, captionStyle: TextStyle, width: Dp?, ring: @Composable () -> Unit) {
+    val color = MaterialTheme.colorScheme.onPrimaryContainer
+    Column(
+        if (width != null) Modifier.width(width) else Modifier,
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
         ring()
-        Text(label, style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onPrimaryContainer, textAlign = TextAlign.Center)
-        Text(caption, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onPrimaryContainer)
+        if (width == null) {
+            Text(label, style = labelStyle, color = color, textAlign = TextAlign.Center)
+            Text(caption, style = captionStyle, color = color)
+        } else {
+            BasicText(
+                label,
+                style = labelStyle.copy(color = color, textAlign = TextAlign.Center),
+                autoSize = WholeWordsAutoSize(min = TILE_LABEL_MIN, max = labelStyle.fontSize),
+            )
+            BasicText(
+                caption,
+                style = captionStyle.copy(color = color, textAlign = TextAlign.Center),
+                autoSize = WholeWordsAutoSize(min = RING_CAPTION_MIN, max = captionStyle.fontSize),
+            )
+        }
     }
 }
 
@@ -419,7 +572,8 @@ private fun StatusChips(
 private fun StatusAssistChip(text: String, icon: ImageVector, onClick: () -> Unit) {
     AssistChip(
         onClick = onClick,
-        label = { Text(text, maxLines = 1) },
+        // One line ending in "…" when the chip is wider than the page; TalkBack still reads all of it.
+        label = { Text(text, maxLines = 1, overflow = TextOverflow.Ellipsis) },
         leadingIcon = { Icon(icon, contentDescription = null, modifier = Modifier.size(AssistChipDefaults.IconSize)) },
     )
 }
@@ -448,41 +602,97 @@ private fun WeightCard(entries: List<Entry>, now: Long, onOpen: () -> Unit, onAd
     val m = latest.measurement
     val points = remember(entries) { entries.map { TimePoint(it.measurement.timestamp, it.measurement.weightKg) } }
     val weekly = remember(points) { Trends.weeklyTrend(Trends.movingAverage(points)) }
-    val recent = points.filter { it.t >= now - SPARKLINE_DAYS * Trends.DAY_MS }.map { it.v }
+    val recent = remember(points, now) { points.filter { it.t >= now - SPARKLINE_DAYS * Trends.DAY_MS }.map { it.v } }
+    val base = LocalTextStyle.current
+    val labelStyle = base.merge(MaterialTheme.typography.labelLarge)
+    val numberStyle = base.merge(MaterialTheme.typography.displaySmall.merge(TabularNumbers))
+    val unitStyle = base.merge(MaterialTheme.typography.titleMedium)
+    val trendStyle = base.merge(MaterialTheme.typography.bodyMedium.merge(TabularNumbers))
+    val timeStyle = base.merge(MaterialTheme.typography.bodySmall)
+    val captionStyle = base.merge(MaterialTheme.typography.labelSmall)
+    val label = stringResource(R.string.metric_weight)
+    val number = Fmt.bodyWeightNumber(m.weightKg)
+    val unit = Fmt.bodyWeightUnit()
+    val (icon, trend) = when {
+        weekly == null -> AppIcons.TrendFlat to stringResource(R.string.today_weekly_change_none)
+        abs(weekly) < 0.1 -> AppIcons.TrendFlat to
+            stringResource(R.string.today_weekly_stable, Fmt.bodyWeightChange(weekly, 2))
+        else -> (if (weekly > 0) AppIcons.TrendUp else AppIcons.TrendDown) to
+            stringResource(R.string.today_weekly_change, Fmt.bodyWeightChange(weekly, 2))
+    }
+    val time = Fmt.relative(m.timestamp, now)
+    val caption = pluralStringResource(R.plurals.common_days, SPARKLINE_DAYS, SPARKLINE_DAYS)
+    val details = @Composable { modifier: Modifier ->
+        Column(modifier, verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(label, style = labelStyle, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            val spokenWeight = Fmt.bodyWeightSpoken(m.weightKg)
+            Row(verticalAlignment = Alignment.Bottom, modifier = Modifier.clearAndSetSemantics { contentDescription = spokenWeight }) {
+                Text(number, style = numberStyle)
+                Spacer(Modifier.width(WEIGHT_UNIT_GAP))
+                Text(unit, style = unitStyle, modifier = Modifier.padding(bottom = 6.dp))
+            }
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Icon(icon, contentDescription = null, modifier = Modifier.size(TREND_ICON), tint = MaterialTheme.colorScheme.primary)
+                Spacer(Modifier.width(TREND_GAP))
+                Text(trend, style = trendStyle)
+            }
+            Text(time, style = timeStyle, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+    }
+    val sparkline = @Composable { alignment: Alignment.Horizontal ->
+        Column(horizontalAlignment = alignment) {
+            Sparkline(recent, MaterialTheme.colorScheme.primary, Modifier.width(SPARKLINE_WIDTH).height(56.dp))
+            Text(caption, style = captionStyle, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+    }
+    val measurer = rememberTextMeasurer()
+    val density = LocalDensity.current
     AppCard(onClick = onOpen, onClickLabel = stringResource(R.string.today_view_weight_trend)) {
-        Row(Modifier.padding(20.dp), verticalAlignment = Alignment.CenterVertically) {
-            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text(stringResource(R.string.metric_weight), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                Row(verticalAlignment = Alignment.Bottom) {
-                    Text(Fmt.num(m.weightKg, 2), style = MaterialTheme.typography.displaySmall.merge(TabularNumbers))
-                    Spacer(Modifier.width(4.dp))
-                    Text(stringResource(R.string.unit_kg), style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(bottom = 6.dp))
+        val padding = Modifier.padding(start = 20.dp, top = 20.dp, end = 20.dp)
+        if (recent.size < 2) {
+            Row(padding, verticalAlignment = Alignment.CenterVertically) { details(Modifier.weight(1f)) }
+        } else {
+            // The 30-day line beside the weight while every text there keeps whole words, else under it.
+            BoxWithConstraints(padding) {
+                val max = constraints.maxWidth
+                // Measured with every digit as "0": a new weight or the clock never flips the layout by its figures alone.
+                val numberShape = digitTemplate(number)
+                val trendShape = digitTemplate(trend)
+                val timeShape = digitTemplate(time)
+                val beside = remember(label, numberShape, unit, trendShape, timeShape, caption, max, measurer, density) {
+                    with(density) {
+                        val sparkWidth = maxOf(SPARKLINE_WIDTH.roundToPx(), measurer.oneLineWidth(caption, captionStyle))
+                        fitsBeside(sparkWidth, SPARKLINE_GAP.roundToPx(), max) { room ->
+                            val trendIcon = (TREND_ICON + TREND_GAP).roundToPx()
+                            measurer.fitsWholeWords(label, labelStyle, room, aloneWidth = max) &&
+                                measurer.oneLineWidth(numberShape, numberStyle) + WEIGHT_UNIT_GAP.roundToPx() + measurer.oneLineWidth(unit, unitStyle) <= room &&
+                                measurer.fitsWholeWords(trendShape, trendStyle, room - trendIcon, aloneWidth = max - trendIcon) &&
+                                measurer.fitsWholeWords(timeShape, timeStyle, room, aloneWidth = max)
+                        }
+                    }
                 }
-                val (icon, trend) = when {
-                    weekly == null -> AppIcons.TrendFlat to stringResource(R.string.today_weekly_change_none)
-                    abs(weekly) < 0.1 -> AppIcons.TrendFlat to
-                        stringResource(R.string.today_weekly_stable, stringResource(R.string.value_kg, Fmt.signed(weekly, 2)))
-                    else -> (if (weekly > 0) AppIcons.TrendUp else AppIcons.TrendDown) to
-                        stringResource(R.string.today_weekly_change, stringResource(R.string.value_kg, Fmt.signed(weekly, 2)))
+                if (beside) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        details(Modifier.weight(1f))
+                        Spacer(Modifier.width(SPARKLINE_GAP))
+                        sparkline(Alignment.End)
+                    }
+                } else {
+                    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                        details(Modifier)
+                        sparkline(Alignment.Start)
+                    }
                 }
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Icon(icon, contentDescription = null, modifier = Modifier.size(18.dp), tint = MaterialTheme.colorScheme.primary)
-                    Spacer(Modifier.width(6.dp))
-                    Text(trend, style = MaterialTheme.typography.bodyMedium.merge(TabularNumbers))
-                }
-                Text(
-                    Fmt.relative(m.timestamp, now),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
             }
-            if (recent.size >= 2) {
-                Spacer(Modifier.width(16.dp))
-                Column(horizontalAlignment = Alignment.End) {
-                    Sparkline(recent, MaterialTheme.colorScheme.primary, Modifier.width(112.dp).height(56.dp))
-                    Text(pluralStringResource(R.plurals.common_days, SPARKLINE_DAYS, SPARKLINE_DAYS), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                }
-            }
+        }
+        // Straight to the dialog: no trip through Progreso → Cuerpo.
+        FilledTonalButton(
+            onClick = onAddWeight,
+            modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 12.dp, bottom = 16.dp).heightIn(min = 48.dp),
+        ) {
+            Icon(Icons.Filled.Add, contentDescription = null)
+            Spacer(Modifier.width(8.dp))
+            Text(stringResource(R.string.action_add_manual_weight))
         }
     }
 }
@@ -493,8 +703,22 @@ private fun HighlightTile(metric: Metric, latest: Entry, onClick: () -> Unit, mo
     val value = metric.extract(c)
     AppCard(modifier, onClick = onClick, onClickLabel = stringResource(R.string.common_view_trend)) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Text(metric.label(), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
-            Text(value?.let { Fmt.metric(metric, it) } ?: "—", style = MaterialTheme.typography.titleLarge.merge(TabularNumbers), maxLines = 1)
+            // Long names ("Viszeralfett", "Висцеральный жир") and large text take two lines, broken between
+            // words: a word too long for the tile shrinks a little instead of being split.
+            val labelStyle = MaterialTheme.typography.labelLarge
+            BasicText(
+                metric.label(),
+                style = labelStyle.copy(color = MaterialTheme.colorScheme.onSurfaceVariant),
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+                autoSize = WholeWordsAutoSize(min = TILE_LABEL_MIN, max = labelStyle.fontSize),
+            )
+            Text(
+                value?.let { Fmt.metric(metric, it) } ?: "—",
+                style = MaterialTheme.typography.titleLarge.merge(TabularNumbers),
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+            )
             if (value != null) metric.classify(c)?.let { StatusChip(it) }
         }
     }

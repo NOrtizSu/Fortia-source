@@ -154,6 +154,18 @@ object BodyShapeModel {
     }
 
     /**
+     * [readings] from compositions already read with the profile ([compositions] in the order of
+     * [measurements]): the same result without reading every weighing again.
+     */
+    fun readings(measurements: List<Measurement>, compositions: List<BodyComposition>): BodyReadings {
+        require(measurements.size == compositions.size) { "One composition per measurement" }
+        val withFat = measurements.indices.sortedByDescending { measurements[it].timestamp }.mapNotNull { i ->
+            compositions[i].takeIf { it.fatPercent != null }?.let { measurements[i].timestamp to it }
+        }
+        return BodyReadings(LongArray(withFat.size) { withFat[it].first }, withFat.map { it.second })
+    }
+
+    /**
      * The shape at [time] from the weighings ([readings]), workouts and sets at or before it (later
      * data is ignored, so a past moment is drawn as it was). [load] gives bodyweight exercises their
      * load for the strength trend, as on the muscle map.

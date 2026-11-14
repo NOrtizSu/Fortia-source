@@ -11,6 +11,7 @@ import androidx.health.connect.client.records.ExerciseSessionRecord
 import androidx.health.connect.client.records.HeartRateRecord
 import androidx.health.connect.client.records.HeartRateVariabilityRmssdRecord
 import androidx.health.connect.client.records.LeanBodyMassRecord
+import androidx.health.connect.client.records.HydrationRecord
 import androidx.health.connect.client.records.NutritionRecord
 import androidx.health.connect.client.records.OxygenSaturationRecord
 import androidx.health.connect.client.records.Record
@@ -60,6 +61,7 @@ class HealthPermissionsTest {
             HealthDataType.BODY_WATER_MASS to BodyWaterMassRecord::class,
             HealthDataType.EXERCISE to ExerciseSessionRecord::class,
             HealthDataType.NUTRITION to NutritionRecord::class,
+            HealthDataType.HYDRATION to HydrationRecord::class,
         )
         writes.forEach { (type, record) -> assertEquals(type.name, HealthPermission.getWritePermission(record), type.writePermission) }
         assertEquals(HealthPermission.PERMISSION_READ_HEALTH_DATA_HISTORY, HealthPermissions.READ_HISTORY)
@@ -67,16 +69,21 @@ class HealthPermissionsTest {
         assertEquals(HealthPermission.getWritePermission(NutritionRecord::class), HealthPermissions.WRITE_NUTRITION)
         // Nutrition is written only: the app never asks to read it.
         assertNull(HealthDataType.NUTRITION.readPermission)
+        assertEquals("android.permission.health.WRITE_HYDRATION", HealthPermissions.WRITE_HYDRATION)
+        assertEquals(HealthPermission.getWritePermission(HydrationRecord::class), HealthPermissions.WRITE_HYDRATION)
+        // Hydration is written only: reading other apps' drinks would count them twice.
+        assertNull(HealthDataType.HYDRATION.readPermission)
     }
 
     @Test
-    fun requestedSetHas13ReadsAnd8WritesPlusOptionalHistory() {
+    fun requestedSetHas13ReadsAnd9WritesPlusOptionalHistory() {
         assertEquals(13, HealthPermissions.readPermissions.size)
-        assertEquals(8, HealthPermissions.writePermissions.size)
-        // Nutrition is asked in context only (after the first meal saved, or by the meals switch).
+        assertEquals(9, HealthPermissions.writePermissions.size)
+        // Nutrition and hydration are asked in context only (after the first meal or drink saved, or by their switches).
         assertEquals(20, HealthPermissions.requested(historyAvailable = false).size)
         assertTrue(HealthPermissions.WRITE_EXERCISE in HealthPermissions.requested(historyAvailable = false))
         assertFalse(HealthPermissions.WRITE_NUTRITION in HealthPermissions.requested(historyAvailable = false))
+        assertFalse(HealthPermissions.WRITE_HYDRATION in HealthPermissions.requested(historyAvailable = false))
         val withHistory = HealthPermissions.requested(historyAvailable = true)
         assertEquals(21, withHistory.size)
         assertFalse(HealthPermissions.WRITE_NUTRITION in withHistory)
@@ -98,6 +105,18 @@ class HealthPermissionsTest {
         assertTrue(HealthPermissions.connectedFully(connected - HealthPermissions.WRITE_EXERCISE, historyAvailable = false))
         // Granted in context, it changes nothing about the connection either.
         assertTrue(HealthPermissions.missing(connected + HealthPermissions.WRITE_NUTRITION, historyAvailable = false).isEmpty())
+    }
+
+    @Test
+    fun hydrationWritePermissionIsSeparateFromNutrition() {
+        val granted = writeOf(HealthDataType.HYDRATION)
+        assertTrue(HealthPermissions.canExportWater(granted))
+        assertFalse(HealthPermissions.canExportMeals(granted))
+        assertFalse(HealthPermissions.canExportWater(writeOf(HealthDataType.NUTRITION)))
+        assertFalse(HealthPermissions.canWriteAnyScaleValue(granted))
+        val connected = HealthPermissions.requested(historyAvailable = false)
+        assertTrue(HealthPermissions.missing(connected + HealthPermissions.WRITE_HYDRATION, historyAvailable = false).isEmpty())
+        assertTrue(HealthPermissions.connectedFully(connected, historyAvailable = false))
     }
 
     @Test

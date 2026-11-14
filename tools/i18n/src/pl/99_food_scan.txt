@@ -1,0 +1,24 @@
+# Skaner kodów kreskowych na żywo (Jedzenie → + → Kod kreskowy)
+foodlog_add_barcode_scan_text = Skieruj aparat na kod kreskowy na opakowaniu
+foodlog_scan_title = Skanuj kod kreskowy
+foodlog_scan_starting = Uruchamianie aparatu…
+foodlog_scan_point = Skieruj aparat na kod kreskowy
+foodlog_scan_point_text = Trzymaj kreski wewnątrz ramki. Kod jest odczytywany na telefonie: obraz z aparatu nie jest zapisywany ani wysyłany.
+foodlog_scan_read = Odczytano kod: %1$s
+foodlog_scan_camera_view = Podgląd z aparatu z ramką na kod kreskowy
+foodlog_scan_torch = Latarka
+foodlog_scan_failed = Nie udało się uruchomić aparatu
+foodlog_scan_failed_text = Może używa go inna aplikacja. Spróbuj ponownie lub zrób zdjęcie kodu kreskowego.
+foodlog_scan_permission = Zezwól na dostęp do aparatu, aby skanować
+foodlog_scan_permission_text = Fortia używa aparatu tylko do odczytania kodu kreskowego, na Twoim telefonie. Obraz nie jest zapisywany ani wysyłany.
+foodlog_scan_allow = Zezwól na aparat
+foodlog_scan_blocked = Dostęp do aparatu jest wyłączony
+foodlog_scan_blocked_text = Włącz aparat dla aplikacji Fortia w ustawieniach systemu lub wybierz zdjęcie kodu kreskowego z galerii.
+foodlog_scan_denied_text = Bez aparatu nie można zeskanować kodu kreskowego. Zezwól na dostęp, wybierz zdjęcie kodu z galerii lub wpisz numer.
+foodlog_scan_settings = Otwórz ustawienia
+foodlog_scan_photo = Zrób zdjęcie
+foodlog_scan_type = Wpisz numer
+photo_camera_refused = Bez dostępu do aparatu nie można zrobić zdjęcia. Możesz wybrać zdjęcie z galerii.
+photo_camera_blocked = Dostęp do aparatu jest wyłączony dla aplikacji Fortia. Włącz go w ustawieniach systemu, aby robić zdjęcia.
+photo_camera_gallery = Galeria
+photo_camera_settings = Ustawienia

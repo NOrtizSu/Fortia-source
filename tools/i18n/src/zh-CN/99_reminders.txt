@@ -1,0 +1,37 @@
+# Reminders ("Recordatorios"): optional notices to weigh in, log breakfast, lunch and dinner, and train, at the time the user chooses. Profile → Reminders. Meal names reuse foodlog_meal_* (99_food.txt); "Workout"/"Entreno" as in 96_training.txt
+# Page title and Profile's row; the row's subtitle when every reminder is off
+reminders_title = 提醒
+reminders_off = 已关闭
+# Under the page title
+reminders_intro = 在你选择的时间发送的可选通知。如果当天已经完成，就不会显示相应提醒。
+# Section titles (also the names listed in Profile's subtitle, with the meal names)
+reminders_weight = 称重
+reminders_meals = 餐食
+reminders_workout = 训练
+# Switches and their explanations
+reminders_weight_switch = 提醒我称重
+reminders_weight_text = 当天已有体重记录（来自体重秤或手动添加）时不显示。
+reminders_meals_text = 每天在设定时间提醒，除非该餐已经记录了食物。
+reminders_workout_switch = 提醒我训练
+reminders_workout_text = 当天开始或完成训练时不显示。
+# Under a meal's time when the clock files food under another meal at that time. %1$s: that meal ("Snack"), %2$s: the reminder's meal ("Dinner")
+reminders_meal_other_window = 在这个时间，Fortia 通常会把食物记入“%1$s”。点按此提醒仍会添加到“%2$s”。
+# Under the day chips when none is selected: the reminder is then off (also in Profile's subtitle)
+reminders_days_none = 未选择任何日期：在你选择之前，此提醒处于关闭状态。
+# At the bottom of the page: Android, not the app, decides the exact moment of a reminder
+reminders_delay_note = 为了节省电量，确切的提醒时间由 Android 决定：提醒可能会比设定时间晚几分钟送达；开启省电模式或你很少打开 Fortia 时，可能会更晚。
+# A card at the top of the page while a reminder is on but cannot show: all of Fortia's notifications are off, or only the "Reminders" category is (Android's settings)
+reminders_blocked = Fortia 的通知已关闭，因此无法显示你的提醒。
+reminders_channel_blocked = Fortia 的“提醒”通知已在 Android 设置中关闭，因此无法显示你的提醒。
+# Android's name and description of the notification channel (Settings → Apps → Fortia → Notifications)
+reminders_channel = 提醒
+reminders_channel_text = 提醒你称重、记录餐食和训练。
+# The notifications: title and text. Tapping opens where the user acts
+reminder_weight_title = 该称重了
+reminder_weight_text = 站上体重秤，或添加你的体重。
+reminder_breakfast_title = 记录你的早餐
+reminder_lunch_title = 记录你的午餐
+reminder_dinner_title = 记录你的晚餐
+reminder_meal_text = 添加你吃了什么，让今天的记录更完整。
+reminder_workout_title = 该训练了
+reminder_workout_text = 你的训练正在 Fortia 中等着你。

@@ -12,7 +12,9 @@ import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.TextUnit
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.isSpecified
 import androidx.compose.ui.unit.sp
@@ -73,17 +75,48 @@ private const val TOP_BAR_STEP = 1f
  * down to [min] at which the text fits in the text's maxLines with every line break between words,
  * so a word too long for its column ("Подход", "المجموعة") shrinks instead of being split in the
  * middle. Chinese, Japanese and Korean text, which breaks between characters, keeps [max].
+ *
+ * The rule: the text never splits a word, and it is never smaller than it would be at font scale
+ * 1.0 in the same space. [min] is the smallest size at scale 1.0; at a larger scale the floor is
+ * [normalScaleFloor] of it (the same size on screen), as [min] in sp would not fit where it fits at
+ * 1.0. Only a text that reached [min] still splitting a word or overflowing gets below [min].
  */
 data class WholeWordsAutoSize(val min: TextUnit, val max: TextUnit) : TextAutoSize {
     override fun TextAutoSizeLayoutScope.getFontSize(constraints: Constraints, text: AnnotatedString): TextUnit {
-        var size = max.value
-        while (size > min.value) {
+        val floor = normalScaleFloor(min).value
+        return largestFitting(max.value, floor, WHOLE_WORDS_STEP) { size ->
             val layout = performLayout(constraints, text, size.sp)
-            if (!layout.hasVisualOverflow && breaksBetweenWords(text.text, layout.lineEnds())) return size.sp
-            size -= WHOLE_WORDS_STEP
-        }
-        return min
+            !layout.hasVisualOverflow && breaksBetweenWords(text.text, layout.lineEnds())
+        }.sp
     }
+}
+
+/**
+ * The smallest size a shrinking label may take: [min] at font scale 1.0 and below; at a larger
+ * scale, the size in sp that is as large on screen as [min] is at 1.0 ([min]'s value in dp, through
+ * the non-linear scaling of Android 14+). A label that fits at 1.0 then fits at any scale.
+ */
+fun Density.normalScaleFloor(min: TextUnit): TextUnit = normalScaleFloor(min.value, min.value.dp.toSp().value).sp
+
+/** [normalScaleFloor] on plain values: [minSp] and the same value in dp converted to sp. */
+internal fun normalScaleFloor(minSp: Float, minDpAsSp: Float): Float = minOf(minSp, minDpAsSp)
+
+/**
+ * The largest of the sizes [max], [max] − [step], … above [floor] for which [fits] holds, else
+ * [floor]. A binary search: it takes [fits] to be true from some size down (a smaller text does not
+ * fit worse), so it lays the text out about log2 of the steps times instead of once per step.
+ */
+internal fun largestFitting(max: Float, floor: Float, step: Float, fits: (Float) -> Boolean): Float {
+    var count = 0
+    while (max - count * step > floor) count++
+    // Smallest index (largest size) that fits, among 0 until count; count stands for the floor.
+    var low = 0
+    var high = count
+    while (low < high) {
+        val mid = (low + high) ushr 1
+        if (fits(max - mid * step)) high = mid else low = mid + 1
+    }
+    return if (low < count) max - low * step else floor
 }
 
 private const val WHOLE_WORDS_STEP = 0.5f
@@ -92,20 +125,43 @@ private fun TextLayoutResult.lineEnds(): List<Int> = (0 until lineCount - 1).map
 
 /**
  * Whether every line break of [text] (each line's end offset in [lineEnds]) falls between words:
- * at a space or a hyphen, or between characters of scripts written without spaces.
+ * at a space or a hyphen, or between characters of scripts written without spaces. A break next to
+ * a combining mark (a Devanagari vowel sign or virama), a zero-width joiner or non-joiner, or a
+ * no-break space is inside a word, and so is one inside a number ("2.|410"). With [hangulBreaksAnywhere]
+ * false, Korean, which separates its words with spaces, must break at them too.
  */
-internal fun breaksBetweenWords(text: String, lineEnds: List<Int>): Boolean = lineEnds.all { end ->
+internal fun breaksBetweenWords(text: String, lineEnds: List<Int>, hangulBreaksAnywhere: Boolean = true): Boolean = lineEnds.all { end ->
     if (end <= 0 || end >= text.length) return@all true
     val before = text.codePointBefore(end)
     val after = text.codePointAt(end)
-    !(Character.isLetterOrDigit(before) && Character.isLetterOrDigit(after)) || breaksBetweenCharacters(before) || breaksBetweenCharacters(after)
+    if (before in NO_BREAK_SPACES || after in NO_BREAK_SPACES) return@all false
+    if (insideNumber(text, end)) return@all false
+    !(isWordCharacter(before) && isWordCharacter(after)) ||
+        breaksBetweenCharacters(before, hangulBreaksAnywhere) || breaksBetweenCharacters(after, hangulBreaksAnywhere)
 }
 
-private fun breaksBetweenCharacters(codePoint: Int): Boolean = Character.UnicodeScript.of(codePoint) in UNSPACED_SCRIPTS
+private fun isWordCharacter(codePoint: Int): Boolean =
+    Character.isLetterOrDigit(codePoint) || codePoint == ZWNJ || codePoint == ZWJ || Character.getType(codePoint).toByte() in COMBINING_MARKS
+
+/** A break right after the "." or "," of "2.410" / "1,5". */
+private fun insideNumber(text: String, end: Int): Boolean {
+    if (end < 2) return false
+    val separator = text[end - 1]
+    return (separator == '.' || separator == ',') && text[end - 2].isDigit() && text[end].isDigit()
+}
+
+private fun breaksBetweenCharacters(codePoint: Int, hangulBreaksAnywhere: Boolean): Boolean {
+    val script = Character.UnicodeScript.of(codePoint)
+    return script in UNSPACED_SCRIPTS || (hangulBreaksAnywhere && script == Character.UnicodeScript.HANGUL)
+}
 
 private val UNSPACED_SCRIPTS = setOf(
     Character.UnicodeScript.HAN,
     Character.UnicodeScript.HIRAGANA,
     Character.UnicodeScript.KATAKANA,
-    Character.UnicodeScript.HANGUL,
 )
+
+private val COMBINING_MARKS = setOf(Character.NON_SPACING_MARK, Character.COMBINING_SPACING_MARK, Character.ENCLOSING_MARK)
+private const val ZWNJ = 0x200C
+private const val ZWJ = 0x200D
+private val NO_BREAK_SPACES = setOf(0x00A0, 0x2007, 0x202F, 0x2060)

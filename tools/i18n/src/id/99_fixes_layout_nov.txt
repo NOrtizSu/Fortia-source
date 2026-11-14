@@ -1,0 +1,7 @@
+# Layout and accessibility fixes (November 2026 audit)
+chart_trend_summary{other} = Grafik %1$s dengan %2$d pengukuran, dari %3$s hingga %4$s. Dari %5$s ke %6$s, perubahan %7$s. Terendah %8$s, tertinggi %9$s.
+body_history_month{other} = %1$s · %2$s pengukuran
+chart_trend_single = Grafik %1$s dengan satu pengukuran: %2$s pada %3$s.
+manual_weight_confirm_title = Simpan berat badan ini?
+manual_weight_confirm_text = %1$s sangat berbeda dari berat badan terakhir Anda, %2$s.
+msg_weight_added_value = Berat badan ditambahkan: %1$s

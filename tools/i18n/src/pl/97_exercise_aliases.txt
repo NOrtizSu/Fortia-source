@@ -3,8 +3,8 @@
 # brand names, verbs, the singular or plural). Comma-separated, lower case is fine; translate the idea, not word for word.
 
 # Walking, running and the other activities
-exa_outdoor_walk = spacer, spacerować, chodzenie, chodzić, chód, marsz, maszerować, szybki marsz, przechadzka, walking
-exa_hiking = wędrówka, wędrówki, trekking, turystyka piesza, chodzenie po górach, góry, szlak, hiking
+exa_outdoor_walk = spacerować, chodzenie, chodzić, chód, marsz, maszerować, szybki marsz, przechadzka, walking
+exa_hiking = wędrówki, trekking, turystyka piesza, chodzenie po górach, góry, szlak, hiking
 exa_nordic_walking = nordic, kijki, marsz z kijkami, chodzenie z kijkami, kije
 exa_stair_climbing = schody, schodki, wchodzenie na schody, stopnie, piętra
 exa_outdoor_run = bieganie, biegać, bieg, jogging, trucht, truchtać, running
@@ -33,7 +33,7 @@ exa_hip_abductor_machine = odwodziciele, odwodzenie, zewnętrzna strona ud, poś
 exa_hip_adductor_machine = przywodziciele, przywodzenie, wewnętrzna strona ud, adduktory
 exa_iso_lateral_chest_press = hammer, hammer strength, wyciskanie na hammerze, maszyna na talerze
 exa_high_row_machine = hammer, hammer strength, high row, wiosłowanie na hammerze
-exa_t_bar_row_machine = t-bar, t bar, maszyna t-bar, wiosłowanie z podparciem
+exa_t_bar_row_machine = t-bar, maszyna t-bar, wiosłowanie z podparciem
 exa_standing_leg_curl_machine = leg curl, tył uda, uginanie na stojąco, jednonóż
 exa_lat_pulldown_machine = wyciąg górny, lat pulldown, ściąganie, plecy, drążek wyciągu
 exa_seated_cable_row = przyciąganie linki, low row, cable row, wiosłowanie na wyciągu
@@ -80,7 +80,7 @@ exa_archer_push_up = łucznik, archer, pompki łucznicze
 exa_ring_dip = kółka, kółka gimnastyczne, dipy na kółkach, ring dips
 exa_neutral_grip_pull_up = chwyt neutralny, chwyt młotkowy, podciąganie młotkowe, uchwyty równoległe
 exa_suspension_row = trx, taśmy, wiosłowanie na taśmach, ring row
-exa_sissy_squat = sissy, sissy squat, przysiad sissy, ławka sissy
+exa_sissy_squat = sissy, sissy squat, ławka sissy
 exa_toes_to_bar = t2b, toes to bar, nogi do drążka
 exa_ghd_sit_up = ghd, glute ham developer, brzuszki ghd
 
@@ -105,7 +105,7 @@ exa_sandbag_carry = sandbag, worek z piaskiem, noszenie worka, bear hug
 
 # Stretching, mobility and foam rolling
 exa_ankle_dorsiflexion_mobilization = mobilność kostki, mobilizacja stawu skokowego, zgięcie grzbietowe, kostka
-exa_hip_90_90 = 90 90, 90/90, mobilność bioder, biodra
+exa_hip_90_90 = 90 90, mobilność bioder, biodra
 exa_deep_squat_hold = przysiad azjatycki, głęboki przysiad, kucanie, kucki
 exa_hip_cars = krążenia bioder, cars, kontrolowane rotacje, rotacje biodra
 exa_shoulder_cars = krążenia ramion, krążenia barków, cars, rotacje barku
@@ -124,7 +124,7 @@ exa_foam_roll_it_band = roller, foam roller, wałek, rolowanie, automasaż, masa
 exa_foam_roll_upper_back = roller, foam roller, wałek, rolowanie, automasaż, masaż powięziowy, plecy, odcinek piersiowy
 exa_foam_roll_lats = roller, foam roller, wałek, rolowanie, automasaż, masaż powięziowy
 
-exa_kettlebell_snatch = rwanie kettlebell, kb snatch, rwanie jednorącz, snatch
+exa_kettlebell_snatch = kb snatch, rwanie jednorącz, snatch
 
 # Sports and activities added in 1.8
 exa_alpine_skiing = narty, narciarstwo, jazda na nartach, stok, zjazd, ski
@@ -135,7 +135,7 @@ exa_rowing = wiosłowanie, łódź, łódka, regaty, wiosła
 exa_kayaking = kajak, kajaki, kanadyjka, spływ kajakowy, sup, paddle board
 exa_open_water_swimming = pływanie w morzu, morze, jezioro, wody otwarte, triathlon, pływanie
 exa_rugby = rugby 7, siódemki, rugby league
-exa_table_tennis = ping pong, ping-pong, pingpong, paletka, paletki
+exa_table_tennis = ping pong, pingpong, paletka, paletki
 exa_squash = rakieta, rakietka
 exa_inline_skating = rolki, rolkarstwo, wrotki, łyżworolki, rolkowanie
 exa_ice_skating = łyżwy, lodowisko, łyżwiarstwo, ślizgawka

@@ -36,6 +36,9 @@ object Routes {
     const val PRIVACY_POLICY = "privacidad"
     const val LICENSES = "codigo-abierto"
 
+    /** Optional reminders to weigh in, log meals and train (from Perfil). */
+    const val REMINDERS = "recordatorios"
+
     /** Scales, bands and watches, Health Connect and BLE diagnostics (from Perfil and Hoy's chips). */
     const val DEVICES = "dispositivos"
 }

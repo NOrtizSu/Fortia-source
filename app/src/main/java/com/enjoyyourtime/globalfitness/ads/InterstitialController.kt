@@ -28,6 +28,8 @@ class InterstitialController(
     /** Consent obtained and the Mobile Ads SDK initialized. */
     private val adsReady: StateFlow<Boolean>,
     private val suppression: AdSuppression,
+    /** The latest accomplishment time on [clock] (see [Accomplishments]), null before any. */
+    private val accomplishedAt: StateFlow<Long?>,
     private val policy: InterstitialPolicy = InterstitialPolicy(),
     private val clock: () -> Long = SystemClock::elapsedRealtime,
 ) {
@@ -43,7 +45,6 @@ class InterstitialController(
 
     private var sessionStartedAt = clock()
     private var lastShownAt: Long? = null
-    private var lastMeasurementSavedAt: Long? = null
 
     /** The app came to the foreground: no interstitial during the first minute; loading may resume. */
     fun onSessionStart() {
@@ -59,10 +60,6 @@ class InterstitialController(
         retryJob?.cancel()
     }
 
-    fun noteMeasurementSaved() {
-        lastMeasurementSavedAt = clock()
-    }
-
     /**
      * Call on every section/tab change. Shows the preloaded interstitial if the frequency policy
      * allows it; returns true when one was shown.
@@ -75,7 +72,7 @@ class InterstitialController(
                 now = clock(),
                 sessionStartedAt = sessionStartedAt,
                 lastShownAt = lastShownAt,
-                lastMeasurementSavedAt = lastMeasurementSavedAt,
+                lastAccomplishmentAt = accomplishedAt.value,
                 suppressed = suppression.adsSuppressed.value,
                 premium = isPremium.value,
                 canRequestAds = adsReady.value,

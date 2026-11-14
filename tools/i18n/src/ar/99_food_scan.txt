@@ -1,0 +1,29 @@
+# Live barcode scanner (Comida → + → Barcode): the camera preview reads the code without taking a photo
+foodlog_add_barcode_scan_text = وجّه الكاميرا إلى الرمز الشريطي على العبوة
+foodlog_scan_title = مسح الرمز الشريطي
+foodlog_scan_starting = جارٍ تشغيل الكاميرا…
+foodlog_scan_point = وجّه الكاميرا إلى الرمز الشريطي
+foodlog_scan_point_text = أبقِ الخطوط داخل الإطار. تتم قراءتها على هاتفك: لا تُحفظ صور الكاميرا ولا تُرسل.
+foodlog_scan_read = تمت قراءة الرمز الشريطي: %1$s
+# The live camera view, for TalkBack (the framing guide is drawn on it)
+foodlog_scan_camera_view = عرض الكاميرا مع إطار للرمز الشريطي
+foodlog_scan_torch = الكشاف
+foodlog_scan_failed = تعذّر تشغيل الكاميرا
+foodlog_scan_failed_text = ربما يستخدمها تطبيق آخر. أعد المحاولة، أو التقط صورة للرمز الشريطي بدلًا من ذلك.
+foodlog_scan_permission = اسمح باستخدام الكاميرا للمسح
+foodlog_scan_permission_text = يستخدم Fortia الكاميرا فقط لقراءة الرمز الشريطي، على هاتفك. لا تُحفظ الصور ولا تُرسل.
+foodlog_scan_allow = السماح بالكاميرا
+foodlog_scan_blocked = الوصول إلى الكاميرا متوقف
+foodlog_scan_blocked_text = فعّل الكاميرا لتطبيق Fortia في إعدادات النظام، أو اختر صورة للرمز الشريطي من المعرض.
+# Refused once: the scanner can ask again
+foodlog_scan_denied_text = لا يمكن مسح الرمز الشريطي بدون الكاميرا. اسمح بها، أو اختر صورة للرمز الشريطي من المعرض، أو اكتب الرقم.
+foodlog_scan_settings = فتح الإعدادات
+foodlog_scan_photo = التقاط صورة بدلًا من ذلك
+foodlog_scan_type = كتابة الرقم
+# "Take a photo" anywhere in the app (meals, barcodes, exercises): the app declares the camera permission for the
+# scanner, so Android asks for it before the camera app can open. Refused once (or the camera app can't start):
+photo_camera_refused = لا يمكن التقاط الصورة بدون الوصول إلى الكاميرا. يمكنك اختيار صورة من المعرض.
+# Refused with "don't ask again": only the system settings can turn it on
+photo_camera_blocked = الوصول إلى الكاميرا متوقف لتطبيق Fortia. فعّله في إعدادات النظام لالتقاط الصور.
+photo_camera_gallery = المعرض
+photo_camera_settings = الإعدادات

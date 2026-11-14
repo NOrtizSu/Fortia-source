@@ -5,6 +5,7 @@ package com.enjoyyourtime.globalfitness.ui.progress
 import androidx.annotation.StringRes
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
@@ -31,6 +32,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.enjoyyourtime.globalfitness.R
 import com.enjoyyourtime.globalfitness.ui.components.TopBarTitle
+import com.enjoyyourtime.globalfitness.ui.components.pageMargin
 import com.enjoyyourtime.globalfitness.ui.theme.AppMotion
 
 /** The tabs of Progreso. Cuerpo and Actividad are the former Body and Activity sections. */
@@ -119,11 +121,15 @@ fun ProgressTabContent(
     itemSpacing: Dp = 12.dp,
     content: LazyListScope.() -> Unit,
 ) {
-    LazyColumn(
-        state = listState,
-        contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = topPadding, bottom = bottomPadding),
-        verticalArrangement = Arrangement.spacedBy(itemSpacing),
-        modifier = modifier.fillMaxSize(),
-        content = content,
-    )
+    // At most PageMaxWidth wide, centred on wide windows.
+    BoxWithConstraints(modifier.fillMaxSize()) {
+        val margin = pageMargin(maxWidth)
+        LazyColumn(
+            state = listState,
+            contentPadding = PaddingValues(start = margin, end = margin, top = topPadding, bottom = bottomPadding),
+            verticalArrangement = Arrangement.spacedBy(itemSpacing),
+            modifier = Modifier.fillMaxSize(),
+            content = content,
+        )
+    }
 }

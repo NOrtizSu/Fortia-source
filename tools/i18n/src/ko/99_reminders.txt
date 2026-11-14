@@ -1,0 +1,37 @@
+# Reminders ("Recordatorios"): optional notices to weigh in, log breakfast, lunch and dinner, and train, at the time the user chooses. Profile → Reminders. Meal names reuse foodlog_meal_* (99_food.txt); "Workout"/"Entreno" as in 96_training.txt
+# Page title and Profile's row; the row's subtitle when every reminder is off
+reminders_title = 리마인더
+reminders_off = 사용 안함
+# Under the page title
+reminders_intro = 원하는 시간에 받는 선택 알림입니다. 그날 이미 한 일에 대한 리마인더는 표시되지 않습니다.
+# Section titles (also the names listed in Profile's subtitle, with the meal names)
+reminders_weight = 체중 측정
+reminders_meals = 식사
+reminders_workout = 운동
+# Switches and their explanations
+reminders_weight_switch = 체중 측정 알림 받기
+reminders_weight_text = 체중계로 측정했거나 직접 추가한 체중이 이미 있는 날에는 표시되지 않습니다.
+reminders_meals_text = 매일 설정한 시간에 표시됩니다. 단, 해당 식사에 이미 기록된 음식이 있으면 표시되지 않습니다.
+reminders_workout_switch = 운동 알림 받기
+reminders_workout_text = 운동을 시작하거나 완료한 날에는 표시되지 않습니다.
+# Under a meal's time when the clock files food under another meal at that time. %1$s: that meal ("Snack"), %2$s: the reminder's meal ("Dinner")
+reminders_meal_other_window = 이 시간에는 Fortia가 보통 음식을 ‘%1$s’에 기록합니다. 이 리마인더를 탭하면 그래도 ‘%2$s’에 추가됩니다.
+# Under the day chips when none is selected: the reminder is then off (also in Profile's subtitle)
+reminders_days_none = 선택한 요일이 없습니다. 요일을 선택할 때까지 이 리마인더는 꺼져 있습니다.
+# At the bottom of the page: Android, not the app, decides the exact moment of a reminder
+reminders_delay_note = 배터리를 절약하기 위해 정확한 시점은 Android가 정합니다. 리마인더는 설정한 시간보다 몇 분 늦게 도착할 수 있으며, 절전 모드가 켜져 있거나 Fortia를 자주 열지 않으면 더 늦어질 수 있습니다.
+# A card at the top of the page while a reminder is on but cannot show: all of Fortia's notifications are off, or only the "Reminders" category is (Android's settings)
+reminders_blocked = Fortia 알림이 꺼져 있어 리마인더를 표시할 수 없습니다.
+reminders_channel_blocked = Android 설정에서 Fortia의 ‘리마인더’ 알림이 꺼져 있어 리마인더를 표시할 수 없습니다.
+# Android's name and description of the notification channel (Settings → Apps → Fortia → Notifications)
+reminders_channel = 리마인더
+reminders_channel_text = 체중 측정, 식사 기록, 운동을 위한 리마인더입니다.
+# The notifications: title and text. Tapping opens where the user acts
+reminder_weight_title = 체중을 잴 시간입니다
+reminder_weight_text = 체중계에 올라가거나 체중을 추가하세요.
+reminder_breakfast_title = 아침 식사를 기록하세요
+reminder_lunch_title = 점심 식사를 기록하세요
+reminder_dinner_title = 저녁 식사를 기록하세요
+reminder_meal_text = 먹은 음식을 추가해 하루 기록을 완성하세요.
+reminder_workout_title = 운동할 시간입니다
+reminder_workout_text = Fortia에서 운동이 기다리고 있습니다.

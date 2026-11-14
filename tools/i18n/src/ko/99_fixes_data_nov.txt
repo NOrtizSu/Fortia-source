@@ -1,0 +1,27 @@
+# Data-safety fixes (November 2026). Use the account and cloud words of 70_account.txt ("cloud copy", "sync", "Sign out").
+# Profile → Import CSV: the picked file is bigger than the limit, it was not read. %1$d is the limit in megabytes (MB)
+msg_csv_too_large = 파일이 너무 커서 가져올 수 없습니다(%1$d MB 초과). 더 작은 CSV를 선택하세요.
+# Account screen: signed into a different account than the one this phone's data was backed up to, and that account holds no data yet. Sync waits for one of the two buttons below
+conflict_new_account_title = 이 계정에는 이 휴대전화의 데이터가 없습니다
+conflict_new_account_text = 이 휴대전화의 데이터는 다른 계정에 백업되었습니다. 선택하기 전까지는 이 계정에 아무것도 복사되지 않습니다.
+# Button: copy everything on this phone into the account just signed in
+conflict_upload_here = 이 휴대전화의 데이터를 이 계정에 복사
+# Confirmation dialog of conflict_upload_here. "The account it was backed up to before" is the other account. What is logged in the account just signed in is kept (and comes to this phone); only its leftover measurements and paired scales are replaced
+conflict_upload_here_confirm = 이 휴대전화의 데이터가 이 계정에 복사됩니다. 이 계정에 이미 기록된 내용(운동, 식사 등)은 유지되며 이 휴대전화에도 표시됩니다. 이 계정에 남아 있는 측정 기록과 체중계만 이 휴대전화의 것으로 대체됩니다. 이 휴대전화와 이전에 백업하던 계정에서는 아무것도 삭제되지 않습니다.
+# Button: sign out of the account just signed in; the data stays on this phone and nothing is uploaded
+conflict_sign_out_keep = 로그아웃하고 데이터를 이 휴대전화에 유지
+# Account screen, under conflict_different_title: this phone and the cloud copy hold different data (replaces the older text that only spoke of measurements)
+conflict_different_text_logs = 이 휴대전화와 클라우드 백업의 데이터가 다릅니다(다른 휴대전화나 다른 프로필의 측정 기록, 운동 또는 식사). 서로 다른 사람의 데이터가 섞이지 않도록 자동으로 병합되지 않습니다. 보관할 데이터를 선택하세요.
+# Confirmation of conflict_restore_cloud ("Restore the cloud copy on this phone")
+conflict_restore_cloud_confirm_all = 이 휴대전화의 데이터가 클라우드 데이터로 대체됩니다. 이 휴대전화에만 있는 모든 것이 삭제됩니다: 측정 기록, 체중계, 운동, 루틴, 머신과 그 메모 및 사진, 식사, 내 음식, 그 밖에 기록한 모든 것.
+# Confirmation of conflict_replace_cloud ("Replace the cloud copy with this phone's data")
+conflict_replace_cloud_confirm_all = 클라우드 백업이 이 휴대전화의 데이터로 대체됩니다. 클라우드에만 있는 모든 것이 삭제됩니다: 측정 기록, 체중계, 운동, 루틴, 머신과 그 메모 및 사진, 식사, 내 음식, 그 밖에 기록한 모든 것.
+# Account screen: signed into an account that has data, while this phone's workouts and meals were backed up to another account. Sync waits for one of the two buttons below (conflict_adopt_add, conflict_sign_out_keep)
+conflict_account_data_title = 이 계정에 이미 데이터가 있습니다
+conflict_account_data_text = 이 휴대전화의 운동과 식사는 다른 계정에 백업되었습니다. 선택하기 전까지는 이 계정에 추가되지 않습니다.
+# Button: take the signed-in account's data on this phone and add this phone's workouts and meals to it
+conflict_adopt_add = 이 계정의 데이터를 사용하고 이 휴대전화의 기록 추가
+# Confirmation dialog of conflict_adopt_add
+conflict_adopt_add_confirm = 이 계정의 프로필, 설정, 체중계가 이 휴대전화의 것을 대체합니다. 이 휴대전화에서 기록한 모든 것(운동, 식사 등)은 유지되고 이 계정에 추가됩니다. 기본 제공 머신의 메모처럼 양쪽에 같은 항목이 있으면 계정의 버전이 유지됩니다.
+# Food search: TalkBack label of the menu button at the end of one of the user's own foods. %1$s is the food's name
+foodlog_food_options_for = %1$s 편집 또는 삭제

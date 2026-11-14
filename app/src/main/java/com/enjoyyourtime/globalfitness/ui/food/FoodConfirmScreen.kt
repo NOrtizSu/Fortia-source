@@ -79,8 +79,10 @@ import com.enjoyyourtime.globalfitness.ui.components.AppIcons
 import com.enjoyyourtime.globalfitness.ui.components.DatePickerModal
 import com.enjoyyourtime.globalfitness.ui.components.InfoRow
 import com.enjoyyourtime.globalfitness.ui.components.TimeInputDialog
+import com.enjoyyourtime.globalfitness.ui.components.pageContentWidth
 import com.enjoyyourtime.globalfitness.ui.theme.TabularNumbers
 import java.time.LocalDate
+import java.time.ZoneId
 import kotlin.math.abs
 
 /**
@@ -117,6 +119,8 @@ fun FoodConfirmScreen(editId: String?, onSaved: (fromPhoto: Boolean) -> Unit, on
     var count by rememberSaveable(key) { mutableDoubleStateOf(d.portionCount ?: 1.0) }
     var mealCode by rememberSaveable(key) { mutableStateOf(d.meal.code) }
     var eatenAt by rememberSaveable(key) { mutableLongStateOf(d.eatenAt) }
+    // An entry logged in another zone keeps its own day and time (see FoodDraft.zone).
+    val zone = d.zone ?: ZoneId.systemDefault()
     var more by rememberSaveable(key) { mutableStateOf(false) }
     var choicesCode by rememberSaveable(key) { mutableStateOf(IngredientChoices.encode(d.startChoices)) }
     var ingredientsOpen by rememberSaveable(key) { mutableStateOf(d.startChoices.isNotEmpty()) }
@@ -278,7 +282,7 @@ fun FoodConfirmScreen(editId: String?, onSaved: (fromPhoto: Boolean) -> Unit, on
         },
     ) { padding ->
         Column(
-            Modifier.padding(padding).imePadding().verticalScroll(rememberScrollState()).padding(16.dp),
+            Modifier.padding(padding).imePadding().verticalScroll(rememberScrollState()).pageContentWidth().padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -410,9 +414,9 @@ fun FoodConfirmScreen(editId: String?, onSaved: (fromPhoto: Boolean) -> Unit, on
                 OutlinedButton(onClick = { pickDate = true }, modifier = Modifier.heightIn(min = 48.dp)) {
                     Icon(Icons.Filled.DateRange, contentDescription = null)
                     Spacer(Modifier.width(8.dp))
-                    Text(Fmt.relativeDay(FoodViewModel.dateOf(eatenAt), LocalDate.now()).replaceFirstChar { it.titlecase(Fmt.locale) })
+                    Text(Fmt.relativeDay(FoodViewModel.dateOf(eatenAt, zone), LocalDate.now()).replaceFirstChar { it.titlecase(Fmt.locale) })
                 }
-                OutlinedButton(onClick = { pickTime = true }, modifier = Modifier.heightIn(min = 48.dp)) { Text(Fmt.time(eatenAt)) }
+                OutlinedButton(onClick = { pickTime = true }, modifier = Modifier.heightIn(min = 48.dp)) { Text(Fmt.time(FoodViewModel.timeOf(eatenAt, zone))) }
             }
 
             AppCard {
@@ -484,16 +488,16 @@ fun FoodConfirmScreen(editId: String?, onSaved: (fromPhoto: Boolean) -> Unit, on
 
     if (pickDate) {
         DatePickerModal(
-            initial = FoodViewModel.dateOf(eatenAt),
-            onPick = { date -> eatenAt = FoodViewModel.at(date, FoodViewModel.timeOf(eatenAt)) },
+            initial = FoodViewModel.dateOf(eatenAt, zone),
+            onPick = { date -> eatenAt = FoodViewModel.at(date, FoodViewModel.timeOf(eatenAt, zone), zone) },
             onDismiss = { pickDate = false },
         )
     }
     if (pickTime) {
         TimeInputDialog(
-            initial = FoodViewModel.timeOf(eatenAt),
+            initial = FoodViewModel.timeOf(eatenAt, zone),
             onPick = { time ->
-                eatenAt = FoodViewModel.at(FoodViewModel.dateOf(eatenAt), time)
+                eatenAt = FoodViewModel.at(FoodViewModel.dateOf(eatenAt, zone), time, zone)
                 // A new entry follows the time chosen unless the meal was picked by hand.
                 if (d.editingId == null && !mealPicked) mealCode = FoodMath.mealFor(time).code
             },

@@ -13,12 +13,15 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.text.BasicText
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LocalContentColor
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
@@ -28,10 +31,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.enjoyyourtime.globalfitness.R
+import com.enjoyyourtime.globalfitness.ui.components.WholeWordsAutoSize
+import com.enjoyyourtime.globalfitness.ui.components.HyphenatedWhereNeededText
 import com.enjoyyourtime.globalfitness.ble.GattSessionInfo
 import com.enjoyyourtime.globalfitness.ble.LiveScale
 import com.enjoyyourtime.globalfitness.ble.ScanStatus
@@ -43,6 +50,9 @@ import com.enjoyyourtime.globalfitness.ui.devices.scanErrorRes
 import com.enjoyyourtime.globalfitness.ui.devices.text
 import com.enjoyyourtime.globalfitness.ui.theme.ChartTheme
 import com.enjoyyourtime.globalfitness.ui.theme.TabularNumbers
+
+/** The smallest a problem's title shrinks to (at font scale 1.0; titleMedium is 16 sp). */
+private val PROBLEM_TITLE_MIN = 12.sp
 
 private val BUSY_SESSION = setOf(SessionStatus.CONNECTING, SessionStatus.CONNECTED, SessionStatus.MEASURING)
 
@@ -136,7 +146,7 @@ private fun LiveContent(live: LiveScale) {
                 stringResource(R.string.live_dont_step_off_yet),
             )
             is LiveScale.SaveFailed -> Problem(
-                title = stringResource(R.string.live_save_failed, Fmt.kg(state.weightKg)),
+                title = stringResource(R.string.live_save_failed, Fmt.bodyWeight(state.weightKg)),
                 text = state.notice.text(),
             )
             is LiveScale.Saved -> {
@@ -152,7 +162,7 @@ private fun LiveContent(live: LiveScale) {
                     Column(Modifier.semantics { liveRegion = LiveRegionMode.Polite }) {
                         Text(title, style = MaterialTheme.typography.titleMedium)
                         Text(
-                            "${Fmt.kg(state.weightKg)} · $sub",
+                            "${Fmt.bodyWeight(state.weightKg)} · $sub",
                             style = MaterialTheme.typography.bodySmall.merge(TabularNumbers),
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -201,7 +211,13 @@ private fun WeightLine(title: String, weightKg: Double, subtitle: String?) {
     val animated by animateFloatAsState(weightKg.toFloat(), animationSpec = tween(250), label = "weight")
     Column(Modifier.semantics { liveRegion = LiveRegionMode.Polite }) {
         Text(title, style = MaterialTheme.typography.titleMedium)
-        Text(Fmt.kg(animated.toDouble()), style = MaterialTheme.typography.displaySmall.merge(TabularNumbers))
+        // Pounds when chosen in Perfil, whatever the scale's own display shows; TalkBack reads the settled value.
+        val spoken = Fmt.bodyWeightSpoken(weightKg)
+        Text(
+            Fmt.bodyWeight(animated.toDouble()),
+            style = MaterialTheme.typography.displaySmall.merge(TabularNumbers),
+            modifier = Modifier.semantics { contentDescription = spoken },
+        )
         if (subtitle != null) {
             Text(subtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
@@ -220,9 +236,18 @@ private fun Problem(
         Row(verticalAlignment = Alignment.CenterVertically) {
             Icon(Icons.Filled.Warning, contentDescription = null, tint = ChartTheme.colors.warning)
             Spacer(Modifier.width(12.dp))
-            Text(title, style = MaterialTheme.typography.titleMedium)
+            // Wraps between words; a word too long for the line ("Bluetooth-Berechtigung" at a large
+            // font on a narrow phone) shrinks a little instead of being split.
+            val titleStyle = LocalTextStyle.current.merge(MaterialTheme.typography.titleMedium)
+            BasicText(
+                title,
+                style = titleStyle.copy(color = LocalContentColor.current),
+                autoSize = WholeWordsAutoSize(min = PROBLEM_TITLE_MIN, max = titleStyle.fontSize),
+            )
         }
-        Text(text, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        // Hyphenated only where a word would otherwise be split ("Standortberechtigung" at a large font
+        // on a narrow phone): wherever the words fit, the text looks as it always did.
+        HyphenatedWhereNeededText(text, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         if (actionLabel != null && onAction != null) {
             if (tonal) OutlinedButton(onClick = onAction) { Text(actionLabel) } else Button(onClick = onAction) { Text(actionLabel) }
         }

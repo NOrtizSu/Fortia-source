@@ -1,0 +1,37 @@
+# Water (hydration): the card on Comida (follows the day shown), the compact card on Hoy, the goal and Health Connect
+water_title = Water ||| Agua
+water_today_title = Water today ||| Agua de hoy
+# Drunk / goal, both in millilitres ("750 / 2,000 ml")
+water_amount_of = %1$s / %2$s ml ||| %1$s / %2$s ml
+# What TalkBack says about the progress bar
+water_progress_desc = %1$s of %2$s ml ||| %1$s de %2$s ml
+water_left = %1$s ml to go ||| Faltan %1$s ml
+water_reached = Goal reached ||| Objetivo alcanzado
+water_add_glass = Glass, %1$s ml ||| Vaso, %1$s ml
+water_add_bottle = Bottle, %1$s ml ||| Botella, %1$s ml
+water_add_other = Other amount ||| Otra cantidad
+water_added = %1$s ml of water added ||| %1$s ml de agua añadidos
+water_deleted = %1$s ml of water deleted ||| %1$s ml de agua eliminados
+water_custom_title = Add water ||| Añadir agua
+water_amount_label = Millilitres ||| Mililitros
+water_amount_error = Enter between %1$s and %2$s ml ||| Escribe entre %1$s y %2$s ml
+water_add = Add ||| Añadir
+water_goal_title = Daily water goal ||| Objetivo diario de agua
+water_goal_text = How much water you want to drink each day. Drinks you log as food do not count here. ||| Cuánta agua quieres beber cada día. Las bebidas que anotas como comida no cuentan aquí.
+water_goal_edit = Change the water goal ||| Cambiar el objetivo de agua
+water_drinks_show{one} = Show %1$d drink ||| Ver %1$d bebida
+water_drinks_show{other} = Show %1$d drinks ||| Ver %1$d bebidas
+water_drinks_hide = Hide drinks ||| Ocultar bebidas
+water_drink_delete = Delete %1$s ml drunk at %2$s ||| Eliminar %1$s ml bebidos a las %2$s
+water_empty_day = No water logged this day. ||| No hay agua anotada este día.
+hc_type_hydration = Hydration ||| Hidratación
+hc_water_export_title = Save water to Health Connect ||| Guardar agua en Health Connect
+hc_water_export_text = Each drink you log is saved as hydration. If you delete it, Health Connect is updated too. Fortia never reads hydration from other apps. ||| Cada bebida que anotas se guarda como hidratación. Si la borras, también se actualiza en Health Connect. Fortia nunca lee la hidratación de otras apps.
+hc_water_export_missing_permission = Allow Fortia to write hydration in Health Connect to save your water there. ||| Permite que Fortia escriba hidratación en Health Connect para guardar ahí tu agua.
+hc_water_export_denied = If no permission window opens, allow "Hydration" for Fortia in Health Connect. ||| Si no se abre la ventana de permisos, permite «Hidratación» para Fortia en Health Connect.
+hc_water_export_off = New drinks are not saved. The ones already in Health Connect stay there. ||| Las bebidas nuevas no se guardan. Las que ya están en Health Connect se quedan allí.
+hc_water_export_count_none = No drinks in Health Connect yet. ||| Ninguna bebida en Health Connect todavía.
+hc_water_export_count{one} = %1$d drink in Health Connect. ||| %1$d bebida en Health Connect.
+hc_water_export_count{other} = %1$d drinks in Health Connect. ||| %1$d bebidas en Health Connect.
+# The account deletion dialog: everything the cloud copy holds now, the food log and the water included
+account_delete_text_all = Your cloud copy (profile, settings, measurements, scales, workouts, routines, machines and their photos, the foods you logged, your own foods and saved meals, and your water) and your Fortia account will be deleted forever. The data on this phone is not deleted.\n\nFor security, Google will ask you to choose and confirm the account. ||| Se borrarán para siempre tu copia en la nube (perfil, ajustes, mediciones, básculas, entrenos, rutinas, máquinas y sus fotos, los alimentos que anotaste, tus alimentos propios y comidas guardadas, y tu agua) y tu cuenta de Fortia. Los datos de este teléfono no se borran.\n\nPor seguridad, Google te pedirá que elijas y confirmes la cuenta.

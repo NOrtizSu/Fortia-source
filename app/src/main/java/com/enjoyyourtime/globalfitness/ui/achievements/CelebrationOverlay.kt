@@ -105,7 +105,8 @@ fun CelebrationHost(onOpenAchievements: () -> Unit, content: @Composable () -> U
     var closed by remember(pending) { mutableStateOf(false) }
     val haptic = LocalHapticFeedback.current
     val activity = LocalActivity.current
-    val reviews = (LocalContext.current.applicationContext as GlobalFitnessApp).container.reviews
+    // Read when the card is closed, not while composing (the rating card is built after the first frame).
+    val container = (LocalContext.current.applicationContext as GlobalFitnessApp).container
 
     // No interstitial or rating card over the celebration, nor just before it (while it waits behind a summary).
     if (waiting || visible) SuppressInterstitials(AdSuppression.CELEBRATION)
@@ -132,7 +133,7 @@ fun CelebrationHost(onOpenAchievements: () -> Unit, content: @Composable () -> U
                 unit = unit,
                 active = visible && !closed,
                 // A good moment to ask for a rating (the policy decides; not when the user goes on to the page).
-                onClose = { close { activity?.let(reviews::onGoodMoment) } },
+                onClose = { close { activity?.let { container.reviews.onGoodMoment(it) } } },
                 onOpen = { close(onOpenAchievements) },
             )
         }

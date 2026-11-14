@@ -2,6 +2,7 @@ package com.enjoyyourtime.globalfitness.food.catalog
 
 import android.annotation.SuppressLint
 import android.content.Context
+import android.content.res.Resources
 import android.util.Log
 import com.enjoyyourtime.globalfitness.food.model.CatalogFood
 import com.enjoyyourtime.globalfitness.food.model.FoodGroup
@@ -13,16 +14,20 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import java.io.FileNotFoundException
-import java.util.Locale
 
 /**
  * The offline food catalog (`assets/food/foods.tsv`) and the ingredients of its dishes
  * (`assets/food/recipes.tsv`, optional), read on first use off the main thread. Names are the string
- * resources `food_<id>` (and `food_group_<group>`) in the current language, found by name so the
- * catalog file and its strings can grow without code changes (res/raw/food_keep.xml keeps them
- * through resource shrinking).
+ * resources `food_<id>` (and `food_group_<group>`) in the current language, the search words
+ * `fda_<id>`, found by name so the catalog file and its strings can grow without code changes
+ * (res/raw/food_keep.xml keeps them through resource shrinking). [resources] gives the strings in the
+ * language the screens show (the app passes Fmt's, which follow a language changed in the background).
  */
-class FoodCatalog(private val context: Context, private val io: CoroutineDispatcher = Dispatchers.IO) {
+class FoodCatalog(
+    private val context: Context,
+    private val io: CoroutineDispatcher = Dispatchers.IO,
+    private val resources: () -> Resources = { context.resources },
+) {
     private val mutex = Mutex()
 
     @Volatile
@@ -31,8 +36,7 @@ class FoodCatalog(private val context: Context, private val io: CoroutineDispatc
     @Volatile
     private var recipes: Map<String, List<RecipeIngredient>>? = null
 
-    @Volatile
-    private var named: Pair<String, List<FoodItem>>? = null
+    private val named = LanguageCache<Named>(::language) { it.language }
 
     private val nameIds = HashMap<String, Int>()
 
@@ -73,27 +77,52 @@ class FoodCatalog(private val context: Context, private val io: CoroutineDispatc
     }
 
     /** The catalog as items named in the current language (cached per language). */
-    suspend fun items(): List<FoodItem> {
-        val language = Locale.getDefault().toLanguageTag()
-        named?.takeIf { it.first == language }?.let { return it.second }
+    suspend fun items(): List<FoodItem> = named().items
+
+    /**
+     * The catalog in the current language: its items and their search index (names and search words
+     * normalised once), both from the same strings. Cached per language: the first call after a change
+     * of language (the language of the resources the strings come from) reads them again. A build whose
+     * language changed meanwhile is neither kept nor returned ([LanguageCache]).
+     */
+    suspend fun named(): Named {
         val all = foods()
-        val list = withContext(io) { all.values.map { FoodItem.of(it, name(it.id)) } }
-        named = language to list
-        return list
+        return named.get { language ->
+            withContext(io) {
+                val res = resources()
+                val items = all.values.map { FoodItem.of(it, name(it.id, res)) }
+                Named(language, items, FoodSearch.entries(items) { item -> item.foodId?.let { aliases(it, res) } })
+            }
+        }
     }
+
+    /** The language the catalog's strings are read in now (the resources' locales). */
+    fun language(): String = resources().configuration.locales.toLanguageTags()
+
+    /** [items] named in [language] (resource locales), with their [search] entries. */
+    class Named(val language: String, val items: List<FoodItem>, val search: List<FoodSearch.Entry>)
 
     /** The name of catalog food [id] in the current language (a readable form of the id if it has none). */
-    fun name(id: String): String = localName(id) ?: id.replace('_', ' ').replaceFirstChar { it.titlecase() }
+    fun name(id: String): String = name(id, resources())
+
+    private fun name(id: String, res: Resources): String = string("food_$id", res) ?: id.replace('_', ' ').replaceFirstChar { it.titlecase() }
 
     /** The name of catalog food [id] in the current language, or null when the catalog has no such food (any more). */
-    fun localName(id: String): String? {
-        val res = resId("food_$id")
-        return if (res != 0) context.getString(res) else null
-    }
+    fun localName(id: String): String? = string("food_$id", resources())
 
-    fun groupName(group: FoodGroup): String {
-        val res = resId("food_group_${group.code}")
-        return if (res != 0) context.getString(res) else group.code.replace('_', ' ')
+    /**
+     * The search words of catalog food [id] in the current language (comma-separated string resource
+     * `fda_<id>`, never shown), or null when it has none.
+     */
+    fun aliases(id: String): String? = aliases(id, resources())
+
+    private fun aliases(id: String, res: Resources): String? = string("fda_$id", res)
+
+    fun groupName(group: FoodGroup): String = string("food_group_${group.code}", resources()) ?: group.code.replace('_', ' ')
+
+    private fun string(name: String, res: Resources): String? {
+        val id = resId(name)
+        return if (id != 0) res.getString(id) else null
     }
 
     @SuppressLint("DiscouragedApi")

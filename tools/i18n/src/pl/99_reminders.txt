@@ -1,0 +1,27 @@
+# Przypomnienia: opcjonalne powiadomienia o ważeniu, zapisaniu śniadania, obiadu i kolacji oraz o treningu. Profil → Przypomnienia
+reminders_title = Przypomnienia
+reminders_off = Wyłączone
+reminders_intro = Opcjonalne powiadomienia o wybranej godzinie. Przypomnienie nie pojawia się w dniu, w którym masz to już za sobą.
+reminders_weight = Ważenie
+reminders_meals = Posiłki
+reminders_workout = Trening
+reminders_weight_switch = Przypominaj mi o ważeniu
+reminders_weight_text = Nie pojawia się w dni, w których masz już zapisaną wagę, z wagi lub dodaną ręcznie.
+reminders_meals_text = Codziennie o ustawionej godzinie, chyba że w tym posiłku jest już coś zapisane.
+reminders_workout_switch = Przypominaj mi o treningu
+reminders_workout_text = Nie pojawia się w dni, w których zaczynasz lub kończysz trening.
+reminders_meal_other_window = O tej godzinie Fortia zwykle zapisuje jedzenie w posiłku „%1$s”. Po dotknięciu tego przypomnienia jedzenie i tak zostanie dodane do posiłku „%2$s”.
+reminders_days_none = Nie wybrano żadnego dnia: to przypomnienie jest wyłączone, dopóki nie wybierzesz dnia.
+reminders_delay_note = Android sam decyduje o dokładnym momencie, aby oszczędzać baterię: przypomnienie może przyjść kilka minut po ustawionej godzinie, a później przy włączonym oszczędzaniu baterii lub gdy rzadko otwierasz aplikację Fortia.
+reminders_blocked = Powiadomienia Fortia są wyłączone, więc Twoje przypomnienia nie mogą się pojawić.
+reminders_channel_blocked = Powiadomienia Fortia z kategorii „Przypomnienia” są wyłączone w ustawieniach Androida, więc Twoje przypomnienia nie mogą się pojawić.
+reminders_channel = Przypomnienia
+reminders_channel_text = Twoje przypomnienia o ważeniu, zapisywaniu posiłków i treningu.
+reminder_weight_title = Czas się zważyć
+reminder_weight_text = Stań na wadze lub dodaj swoją wagę.
+reminder_breakfast_title = Zapisz śniadanie
+reminder_lunch_title = Zapisz obiad
+reminder_dinner_title = Zapisz kolację
+reminder_meal_text = Dodaj swój posiłek, aby bilans dnia się zgadzał.
+reminder_workout_title = Czas na trening
+reminder_workout_text = Twój trening czeka na Ciebie w aplikacji Fortia.

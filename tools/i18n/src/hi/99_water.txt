@@ -1,0 +1,37 @@
+# Water (hydration): the card on Comida (follows the day shown), the compact card on Hoy, the goal and Health Connect
+water_title = पानी
+water_today_title = आज का पानी
+# Drunk / goal, both in millilitres ("750 / 2,000 ml")
+water_amount_of = %1$s / %2$s ml
+# What TalkBack says about the progress bar
+water_progress_desc = %2$s ml में से %1$s
+water_left = %1$s ml बाकी
+water_reached = लक्ष्य पूरा हुआ
+water_add_glass = गिलास, %1$s ml
+water_add_bottle = बोतल, %1$s ml
+water_add_other = दूसरी मात्रा
+water_added = %1$s ml पानी जोड़ा गया
+water_deleted = %1$s ml पानी मिटाया गया
+water_custom_title = पानी जोड़ें
+water_amount_label = मिलीलीटर
+water_amount_error = %1$s से %2$s ml के बीच डालें
+water_add = जोड़ें
+water_goal_title = रोज़ का पानी का लक्ष्य
+water_goal_text = आप हर दिन कितना पानी पीना चाहते हैं। जो ड्रिंक आप खाने के रूप में दर्ज करते हैं, वे यहां नहीं गिनी जातीं।
+water_goal_edit = पानी का लक्ष्य बदलें
+water_drinks_show{one} = %1$d ड्रिंक दिखाएं
+water_drinks_show{other} = %1$d ड्रिंक दिखाएं
+water_drinks_hide = ड्रिंक छिपाएं
+water_drink_delete = %2$s बजे पिया गया %1$s ml मिटाएं
+water_empty_day = इस दिन कोई पानी दर्ज नहीं किया गया।
+hc_type_hydration = हाइड्रेशन
+hc_water_export_title = पानी को Health Connect में सेव करें
+hc_water_export_text = आपकी दर्ज की गई हर ड्रिंक हाइड्रेशन के रूप में सेव होती है। अगर आप उसे मिटाते हैं, तो Health Connect भी अपडेट हो जाता है। Fortia कभी भी दूसरे ऐप से हाइड्रेशन नहीं पढ़ता।
+hc_water_export_missing_permission = अपना पानी Health Connect में सेव करने के लिए Fortia को वहां हाइड्रेशन लिखने की अनुमति दें।
+hc_water_export_denied = अगर अनुमति वाली विंडो नहीं खुलती, तो Health Connect में Fortia के लिए “हाइड्रेशन” की अनुमति दें।
+hc_water_export_off = नई ड्रिंक सेव नहीं होतीं। जो पहले से Health Connect में हैं, वे वहीं रहती हैं।
+hc_water_export_count_none = अभी तक Health Connect में कोई ड्रिंक नहीं है।
+hc_water_export_count{one} = Health Connect में %1$d ड्रिंक है।
+hc_water_export_count{other} = Health Connect में %1$d ड्रिंक हैं।
+# The account deletion dialog: everything the cloud copy holds now, the food log and the water included
+account_delete_text_all = आपकी क्लाउड कॉपी (प्रोफ़ाइल, सेटिंग, माप, स्केल, वर्कआउट, रूटीन, मशीनें और उनकी फ़ोटो, आपके दर्ज किए गए फ़ूड आइटम, आपके अपने फ़ूड आइटम और सेव किए गए भोजन, और आपका पानी) और आपका Fortia खाता हमेशा के लिए मिटा दिए जाएंगे। इस फ़ोन का डेटा नहीं मिटाया जाता।\n\nसुरक्षा के लिए, Google आपसे खाता चुनने और उसकी पुष्टि करने को कहेगा।

@@ -1,0 +1,35 @@
+# Water (hydration): the card on Comida (follows the day shown), the compact card on Hoy, the goal and Health Connect
+water_title = 饮水
+water_today_title = 今日饮水
+# Drunk / goal, both in millilitres ("750 / 2,000 ml")
+water_amount_of = %1$s / %2$s 毫升
+# What TalkBack says about the progress bar
+water_progress_desc = 已喝 %1$s 毫升，目标 %2$s 毫升
+water_left = 还差 %1$s 毫升
+water_reached = 已达成目标
+water_add_glass = 一杯，%1$s 毫升
+water_add_bottle = 一瓶，%1$s 毫升
+water_add_other = 其他量
+water_added = 已添加 %1$s 毫升水
+water_deleted = 已删除 %1$s 毫升水
+water_custom_title = 添加饮水
+water_amount_label = 毫升
+water_amount_error = 请输入 %1$s 至 %2$s 毫升
+water_add = 添加
+water_goal_title = 每日饮水目标
+water_goal_text = 你每天想喝多少水。作为食物记录的饮品不计入这里。
+water_goal_edit = 更改饮水目标
+water_drinks_show{other} = 显示 %1$d 条饮水记录
+water_drinks_hide = 隐藏饮水记录
+water_drink_delete = 删除 %2$s 喝的 %1$s 毫升
+water_empty_day = 这一天没有饮水记录。
+hc_type_hydration = 饮水量
+hc_water_export_title = 将饮水保存到 Health Connect
+hc_water_export_text = 你记录的每次饮水都会作为饮水量数据保存。如果你删除某条记录，Health Connect 中的数据也会随之更新。Fortia 从不读取其他应用的饮水量数据。
+hc_water_export_missing_permission = 请允许 Fortia 向 Health Connect 写入饮水量数据，以便将你的饮水保存到那里。
+hc_water_export_denied = 如果没有打开权限窗口，请在 Health Connect 中为 Fortia 允许“饮水量”。
+hc_water_export_off = 新的饮水记录不会被保存。已在 Health Connect 中的记录会保留。
+hc_water_export_count_none = Health Connect 中还没有饮水记录。
+hc_water_export_count{other} = Health Connect 中有 %1$d 条饮水记录。
+# The account deletion dialog: everything the cloud copy holds now, the food log and the water included
+account_delete_text_all = 你的云备份（个人资料、设置、测量记录、体重秤、训练、训练计划、器械及其照片、你记录的食物、自定义食物和常用餐，以及你的饮水记录）和你的 Fortia 账号将被永久删除。这部手机上的数据不会被删除。\n\n出于安全考虑，Google 会要求你选择并确认账号。

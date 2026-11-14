@@ -1,0 +1,54 @@
+# Repeating meals: a meal or a day copied to another day, "Same as yesterday" on an empty meal, saved meals added in one tap
+# Shown under the name of an empty meal (the meal's name is its heading) when the day before had it
+repeat_same_as_yesterday = 昨日と同じ
+repeat_same_as_day_before = 前日と同じ
+# How many foods and their kcal ("3 foods · 450 kcal")
+repeat_preview{other} = 食品 %1$d 件 · %2$s kcal
+# What TalkBack says a tap does on "Same as yesterday" and on a saved meal
+repeat_add = 追加
+# The menu of a meal of the day (the meal's name, e.g. "Breakfast: options")
+repeat_meal_options = %1$s：オプション
+repeat_copy_to = 別の日にコピー…
+repeat_save_meal = 保存した食事に登録…
+repeat_day_options = この日のオプション
+repeat_copy_day = この日を別の日にコピー…
+# Title of the copy dialog: the meal's name ("Copy Breakfast")
+repeat_copy_meal_title = %1$s をコピー
+repeat_copy_day_title = 1 日分をすべてコピー
+# The day copied (e.g. "Mon 9 Nov")
+repeat_copy_day_text = %1$s のすべての食事が、選んだ日の同じ食事に追加されます。
+repeat_to_day = 日付
+# The day chosen, for TalkBack on its button
+repeat_change_day = 日付：%1$s。変更
+repeat_copy = コピー
+# After a copy, a "Same as yesterday" or a saved meal: the meal's name and how many foods
+repeat_added{other} = %2$s：食品 %1$d 件を追加しました
+# After copying a whole day: how many foods and the day (e.g. "Fri 13 Nov")
+repeat_copied_day{other} = 食品 %1$d 件を %2$s にコピーしました
+repeat_saved = 「%1$s」を保存しました
+repeat_too_many = 保存した食事は %1$d 件までです。別の食事を保存するには、1 件削除してください。
+repeat_save_title = この食事を保存
+repeat_save_text = 「食事を追加」から、いつでもワンタップですべての食品をもう一度追加できます。
+repeat_name_label = 名前
+repeat_name_error = %1$d 文字以内で名前を入力してください
+repeat_too_many_foods = 保存した食事に含められる食品は %1$d 件までです。
+saved_meals_title = 保存した食事
+saved_meals_manage = 管理
+saved_meals_manage_desc = 保存した食事を管理
+# The meal the saved meals are added to (a meal's name), on the button that changes it
+saved_meals_add_to = 追加先：%1$s
+saved_meals_empty = その日の食事のオプションから保存するか、ここで作成してください。
+saved_meals_new = 保存した食事を新規作成
+saved_meal_title = 保存した食事
+saved_meal_foods = 食品
+saved_meal_add_food = 食品を追加
+saved_meal_no_foods = 食品を 1 つ以上追加してください。
+saved_meal_remove_food = %1$s を外す
+saved_meal_change_amount = %1$s の量を変更
+saved_meal_amount_title = %1$s の量
+saved_meal_amount_label = 量
+saved_meal_amount_error = 0 より大きく %1$s 未満の値を入力してください
+saved_meal_delete = 保存した食事を削除
+saved_meal_delete_title = 「%1$s」を削除しますか？
+saved_meal_delete_text = これを使ってすでに記録した食品は、各日にそのまま残ります。
+saved_meal_pick_title = 保存した食事に追加

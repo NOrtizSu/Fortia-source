@@ -16,21 +16,27 @@ import com.enjoyyourtime.globalfitness.ads.AdSuppression
 import com.enjoyyourtime.globalfitness.cloud.CloudSyncStatus
 import com.enjoyyourtime.globalfitness.cloud.ConflictChoice
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
 enum class AccountAction { SIGN_IN, SIGN_OUT }
 
+@OptIn(ExperimentalCoroutinesApi::class)
 class AccountViewModel(private val container: AppContainer) : ViewModel() {
-    private val engine = container.cloudSync
+    // The account and its cloud sync are built right after the first frame (the onboarding shows this view model
+    // in it): until then signed out and idle, and they are built at the latest when a button uses them.
+    private val engine get() = container.cloudSync
 
-    val user: StateFlow<AccountUser?> = container.account.user
-    val status: StateFlow<CloudSyncStatus> = engine.status
+    val user: StateFlow<AccountUser?> = afterDeferred(null) { container.account.user }
+    val status: StateFlow<CloudSyncStatus> = afterDeferred(CloudSyncStatus(signedIn = false)) { container.cloudSync.status }
 
     private val _busy = MutableStateFlow<AccountAction?>(null)
     val busy: StateFlow<AccountAction?> = _busy.asStateFlow()
@@ -38,7 +44,7 @@ class AccountViewModel(private val container: AppContainer) : ViewModel() {
     private val _message = MutableStateFlow<UiText?>(null)
 
     /** One-shot feedback (this screen's actions and sync notices), cleared with [consumeMessage]. */
-    val message: StateFlow<UiText?> = combine(_message, engine.messages) { own, engineMessage -> own ?: engineMessage }
+    val message: StateFlow<UiText?> = combine(_message, afterDeferred(null) { container.cloudSync.messages }) { own, engineMessage -> own ?: engineMessage }
         .stateIn(viewModelScope, SharingStarted.Eagerly, null)
 
     fun signIn(activity: Activity) = perform(AccountAction.SIGN_IN, AdSuppression.SIGN_IN) {
@@ -83,6 +89,12 @@ class AccountViewModel(private val container: AppContainer) : ViewModel() {
             }
         }
     }
+
+    /** [module]'s flow once the deferred modules are built, [neutral] before. */
+    private fun <T> afterDeferred(neutral: T, module: () -> StateFlow<T>): StateFlow<T> =
+        container.deferredReady
+            .flatMapLatest { ready -> if (ready) module() else flowOf(neutral) }
+            .stateIn(viewModelScope, SharingStarted.Eagerly, neutral)
 
     companion object {
         val Factory = viewModelFactory {

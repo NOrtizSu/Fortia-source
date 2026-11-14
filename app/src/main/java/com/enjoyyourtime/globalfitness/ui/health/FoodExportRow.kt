@@ -1,6 +1,8 @@
 package com.enjoyyourtime.globalfitness.ui.health
 
 import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.annotation.PluralsRes
+import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
@@ -84,6 +86,49 @@ class FoodExportViewModel(private val health: HealthModule) : ViewModel() {
     }
 }
 
+/** State of the "Save water to Health Connect" switch ([WaterExportRow]), like the meals'. */
+class WaterExportViewModel(private val health: HealthModule) : ViewModel() {
+    val uiState: StateFlow<FoodExportUiState> = combine(
+        health.gateway.availability,
+        health.gateway.granted,
+        health.waterExporter.choice,
+        health.waterExporter.state,
+    ) { availability, granted, choice, export ->
+        val canWrite = HealthPermissions.canExportWater(granted)
+        FoodExportUiState(availability, canWrite, HealthSettings.exportEnabled(choice, canWrite), export)
+    }.stateIn(viewModelScope, SharingStarted.Eagerly, FoodExportUiState())
+
+    val permissionContract = health.gateway.permissionContract()
+
+    /** Only the hydration permission. */
+    val missingPermissions: Set<String> = setOf(HealthPermissions.WRITE_HYDRATION)
+
+    fun setEnabled(enabled: Boolean) = health.waterExporter.setEnabled(enabled)
+
+    fun onPermissionsResult() {
+        viewModelScope.launch(Dispatchers.IO) { health.gateway.refresh() }
+    }
+
+    fun openHealthConnect(): Boolean = health.gateway.openSettings()
+
+    companion object {
+        val Factory = viewModelFactory {
+            initializer { WaterExportViewModel((this[APPLICATION_KEY] as GlobalFitnessApp).container.health) }
+        }
+    }
+}
+
+/** The texts of one "Save … to Health Connect" row. */
+private class ExportTexts(
+    @StringRes val title: Int,
+    @StringRes val text: Int,
+    @StringRes val missingPermission: Int,
+    @StringRes val denied: Int,
+    @StringRes val off: Int,
+    @StringRes val countNone: Int,
+    @PluralsRes val count: Int,
+)
+
 /**
  * "Save meals to Health Connect" next to the workouts switch (and in the food goal page), with its
  * own request of the nutrition write permission; same states as [WorkoutExportRow].
@@ -91,37 +136,87 @@ class FoodExportViewModel(private val health: HealthModule) : ViewModel() {
 @Composable
 fun FoodExportRow(modifier: Modifier = Modifier, vm: FoodExportViewModel = viewModel(factory = FoodExportViewModel.Factory)) {
     val state by vm.uiState.collectAsStateWithLifecycle()
-    var requested by rememberSaveable { mutableStateOf(false) }
     val permissions = rememberLauncherForActivityResult(vm.permissionContract) { vm.onPermissionsResult() }
+    ExportRow(
+        state,
+        ExportTexts(
+            R.string.hc_meals_export_title,
+            R.string.hc_meals_export_text,
+            R.string.hc_meals_export_missing_permission,
+            R.string.hc_meals_export_denied,
+            R.string.hc_meals_export_off,
+            R.string.hc_meals_export_count_none,
+            R.plurals.hc_meals_export_count,
+        ),
+        onEnabled = vm::setEnabled,
+        onAllow = { permissions.launch(vm.missingPermissions) },
+        onOpenHealthConnect = { vm.openHealthConnect() },
+        modifier = modifier,
+    )
+}
+
+/** "Save water to Health Connect", below the meals' switch: the hydration write permission only. */
+@Composable
+fun WaterExportRow(modifier: Modifier = Modifier, vm: WaterExportViewModel = viewModel(factory = WaterExportViewModel.Factory)) {
+    val state by vm.uiState.collectAsStateWithLifecycle()
+    val permissions = rememberLauncherForActivityResult(vm.permissionContract) { vm.onPermissionsResult() }
+    ExportRow(
+        state,
+        ExportTexts(
+            R.string.hc_water_export_title,
+            R.string.hc_water_export_text,
+            R.string.hc_water_export_missing_permission,
+            R.string.hc_water_export_denied,
+            R.string.hc_water_export_off,
+            R.string.hc_water_export_count_none,
+            R.plurals.hc_water_export_count,
+        ),
+        onEnabled = vm::setEnabled,
+        onAllow = { permissions.launch(vm.missingPermissions) },
+        onOpenHealthConnect = { vm.openHealthConnect() },
+        modifier = modifier,
+    )
+}
+
+@Composable
+private fun ExportRow(
+    state: FoodExportUiState,
+    texts: ExportTexts,
+    onEnabled: (Boolean) -> Unit,
+    onAllow: () -> Unit,
+    onOpenHealthConnect: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    var requested by rememberSaveable { mutableStateOf(false) }
     val available = state.availability == HcAvailability.AVAILABLE
 
     Column(modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
         val switchable = available && state.canWrite
         Row(
-            Modifier.toggleable(value = state.enabled, enabled = switchable, role = Role.Switch, onValueChange = vm::setEnabled),
+            Modifier.toggleable(value = state.enabled, enabled = switchable, role = Role.Switch, onValueChange = onEnabled),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text(stringResource(R.string.hc_meals_export_title), style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
+            Text(stringResource(texts.title), style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
             Switch(checked = state.enabled, onCheckedChange = null, enabled = switchable)
         }
-        Supporting(stringResource(R.string.hc_meals_export_text))
+        Supporting(stringResource(texts.text))
         when {
             !available -> Supporting(stringResource(R.string.hc_not_available))
             !state.canWrite -> {
-                Supporting(stringResource(R.string.hc_meals_export_missing_permission))
-                if (requested) Supporting(stringResource(R.string.hc_meals_export_denied))
+                Supporting(stringResource(texts.missingPermission))
+                if (requested) Supporting(stringResource(texts.denied))
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     FilledTonalButton(onClick = {
                         requested = true
-                        permissions.launch(vm.missingPermissions)
+                        onAllow()
                     }) { Text(stringResource(R.string.hc_workouts_export_allow)) }
-                    if (requested) OutlinedButton(onClick = { vm.openHealthConnect() }) { Text(stringResource(R.string.hc_open)) }
+                    if (requested) OutlinedButton(onClick = onOpenHealthConnect) { Text(stringResource(R.string.hc_open)) }
                 }
             }
-            !state.enabled -> Small(stringResource(R.string.hc_meals_export_off))
+            !state.enabled -> Small(stringResource(texts.off))
             else -> {
                 val count = state.export.savedCount
-                Small(if (count == 0) stringResource(R.string.hc_meals_export_count_none) else pluralStringResource(R.plurals.hc_meals_export_count, count, count))
+                Small(if (count == 0) stringResource(texts.countNone) else pluralStringResource(texts.count, count, count))
             }
         }
         state.export.error?.let { Text(it.asString(), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error) }

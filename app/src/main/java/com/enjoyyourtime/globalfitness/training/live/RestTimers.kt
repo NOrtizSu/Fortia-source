@@ -20,7 +20,8 @@ data class RestTimer(val id: Long, val workoutId: String, val endsAt: Long, val 
 /**
  * The rest timer of the workout in progress, one for the whole app: the workout's page, the cards
  * and the ongoing notification show it, and pausing the workout (in the app or from the
- * notification) pauses it too. Kept in memory, as before: a process that dies loses it.
+ * notification) pauses it too. Kept in memory and saved by the training module ([RestTimerCodec]):
+ * a process that dies mid-rest gets it back with [restore].
  */
 class RestTimers(private val clock: () -> Long = System::currentTimeMillis) {
     private val _state = MutableStateFlow<RestTimer?>(null)
@@ -64,6 +65,24 @@ class RestTimers(private val clock: () -> Long = System::currentTimeMillis) {
         return r.id == id && _state.compareAndSet(r, null)
     }
 
+    /**
+     * The rest a process that died had running ([RestTimerCodec]): back as it was, unless another
+     * rest runs already or it ended meanwhile (a paused one waits however long it stood still).
+     */
+    fun restore(timer: RestTimer) {
+        if (!timer.paused && timer.endsAt <= clock()) return
+        seq.updateAndGet { maxOf(it, timer.id) }
+        _state.compareAndSet(null, timer)
+    }
+
+    /**
+     * Once the workouts are loaded after a [restore]: a rest of a workout that is no longer in
+     * progress ([inProgress]: the ids of those that are) goes.
+     */
+    fun keepOnlyFor(inProgress: Set<String>) {
+        _state.update { r -> r?.takeIf { it.workoutId in inProgress } }
+    }
+
     /** The workout [workoutId] paused at [at]: its rest, if still running, stands still. */
     fun pause(workoutId: String, at: Long = clock()) {
         _state.update { r ->
@@ -77,5 +96,23 @@ class RestTimers(private val clock: () -> Long = System::currentTimeMillis) {
             val left = r?.pausedLeftMs
             if (r == null || r.workoutId != workoutId || left == null) r else r.copy(endsAt = at + left, pausedLeftMs = null)
         }
+    }
+}
+
+/** A [RestTimer] as one line of text ("id;workoutId;endsAt;totalSec;pausedLeftMs"), to survive a process death. */
+object RestTimerCodec {
+    fun encode(timer: RestTimer): String =
+        listOf(timer.id, timer.workoutId, timer.endsAt, timer.totalSec, timer.pausedLeftMs?.toString().orEmpty()).joinToString(";")
+
+    /** Null for text this version cannot read (a newer or damaged one): no rest rather than a wrong one. */
+    fun decode(text: String?): RestTimer? {
+        val parts = text?.split(';') ?: return null
+        if (parts.size != 5) return null
+        val id = parts[0].toLongOrNull() ?: return null
+        val workoutId = parts[1].takeIf { it.isNotEmpty() } ?: return null
+        val endsAt = parts[2].toLongOrNull() ?: return null
+        val total = parts[3].toIntOrNull()?.takeIf { it > 0 } ?: return null
+        val pausedLeft = parts[4].takeIf { it.isNotEmpty() }?.let { it.toLongOrNull() ?: return null }
+        return RestTimer(id, workoutId, endsAt, total, pausedLeft)
     }
 }

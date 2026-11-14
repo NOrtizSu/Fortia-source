@@ -3,13 +3,13 @@
 # brand names, verbs, the singular or plural). Comma-separated, lower case is fine; translate the idea, not word for word.
 
 # Walking, running and the other activities
-exa_outdoor_walk = 걷기, 걷다, 걸음, 산책, 워킹, 파워워킹, 빠르게 걷기, 속보
-exa_hiking = 등산, 산행, 트레킹, 둘레길, 산길 걷기, 하이킹
+exa_outdoor_walk = 걷다, 걸음, 산책, 워킹, 파워워킹, 빠르게 걷기, 속보
+exa_hiking = 등산, 산행, 트레킹, 둘레길, 산길 걷기
 exa_nordic_walking = 노르딕워킹, 노르딕 걷기, 폴워킹, 스틱 워킹, 스틱 걷기
-exa_stair_climbing = 계단, 계단 오르기, 계단 걷기, 계단운동, 층계
+exa_stair_climbing = 계단, 계단 걷기, 계단운동, 층계
 exa_outdoor_run = 달리기, 달리다, 뛰기, 러닝, 런닝, 조깅
 exa_outdoor_cycling = 자전거, 자전거 타기, 라이딩, 사이클, 로드바이크, 산악자전거, mtb
-exa_swimming = 수영, 수영장, 헤엄, 자유형, 평영, 배영
+exa_swimming = 수영장, 헤엄, 자유형, 평영, 배영
 
 # Cardio machines
 exa_treadmill = 런닝머신, 트레드밀, 달리기, 뛰기, 러닝, 조깅

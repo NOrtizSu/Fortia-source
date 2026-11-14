@@ -19,6 +19,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -54,6 +55,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.enjoyyourtime.globalfitness.R
 import com.enjoyyourtime.globalfitness.food.model.FoodItem
 import com.enjoyyourtime.globalfitness.ui.components.ConfirmDialog
+import com.enjoyyourtime.globalfitness.ui.components.PageWidth
+import com.enjoyyourtime.globalfitness.ui.components.pageContentWidth
 import com.enjoyyourtime.globalfitness.ui.theme.TabularNumbers
 import kotlinx.coroutines.flow.drop
 
@@ -95,58 +98,63 @@ fun FoodSearchScreen(onOpen: (String) -> Unit, onBack: () -> Unit) {
                     }
                 },
                 keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences, imeAction = ImeAction.Search),
-                modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp).focusRequester(focus),
+                modifier = Modifier.pageContentWidth().fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp).focusRequester(focus),
             )
-            LazyColumn(state = listState, contentPadding = PaddingValues(bottom = 24.dp), modifier = Modifier.weight(1f)) {
-                if (query.isBlank() && results.isNotEmpty()) {
-                    item(key = "recent") {
-                        Text(
-                            stringResource(R.string.foodlog_search_recent),
-                            style = MaterialTheme.typography.titleSmall,
-                            color = MaterialTheme.colorScheme.primary,
-                            modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp).semantics { heading() },
-                        )
-                    }
-                }
-                if (query.isNotBlank() && results.isEmpty()) {
-                    item(key = "none") {
-                        FoodSupporting(stringResource(R.string.foodlog_search_none, query.trim()), Modifier.padding(16.dp))
-                    }
-                }
-                items(results, key = { it.ref.toString() }) { item ->
-                    ResultRow(
-                        item,
-                        onClick = {
-                            // For an item of a plate the food goes back to it; otherwise it is confirmed.
-                            if (vm.chooseItem(item)) onOpen(FoodRoutes.CONFIRM) else onBack()
-                        },
-                        onEdit = {
-                            vm.editCustomFood(item)
-                            onOpen(FoodRoutes.MANUAL)
-                        },
-                        onDelete = { deleting = item },
-                    )
-                    HorizontalDivider(color = MaterialTheme.colorScheme.surfaceContainerHighest)
-                }
-                if (!forItem) item(key = "manual") {
-                    Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        OutlinedButton(
-                            onClick = {
-                                vm.startManual(name = query.trim())
-                                onOpen(FoodRoutes.MANUAL)
-                            },
-                            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
-                        ) {
-                            Icon(Icons.Filled.Edit, contentDescription = null)
-                            Text(stringResource(R.string.foodlog_add_manual), modifier = Modifier.padding(start = 8.dp))
+            // At most PageMaxWidth wide and centred on a wide window; the list still scrolls from the edges.
+            PageWidth(Modifier.weight(1f), min = 0.dp) { margin ->
+                LazyColumn(state = listState, contentPadding = PaddingValues(start = margin, end = margin, bottom = 24.dp), modifier = Modifier.fillMaxSize()) {
+                    // The saved meals first (found by their name too): one tap adds all their foods to the day shown.
+                    if (!forItem) item(key = "saved") { SavedMealsAddBlock(vm.day.value, query, onAdded = onBack, onManage = { onOpen(FoodRoutes.SAVED_MEALS) }) }
+                    if (query.isBlank() && results.isNotEmpty()) {
+                        item(key = "recent") {
+                            Text(
+                                stringResource(R.string.foodlog_search_recent),
+                                style = MaterialTheme.typography.titleSmall,
+                                color = MaterialTheme.colorScheme.primary,
+                                modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp).semantics { heading() },
+                            )
                         }
-                        OutlinedButton(
+                    }
+                    if (query.isNotBlank() && results.isEmpty()) {
+                        item(key = "none") {
+                            FoodSupporting(stringResource(R.string.foodlog_search_none, query.trim()), Modifier.padding(16.dp))
+                        }
+                    }
+                    items(results, key = { it.ref.toString() }) { item ->
+                        ResultRow(
+                            item,
                             onClick = {
-                                vm.startManual(name = query.trim(), saveAsFood = true)
+                                // For an item of a plate the food goes back to it; otherwise it is confirmed.
+                                if (vm.chooseItem(item)) onOpen(FoodRoutes.CONFIRM) else onBack()
+                            },
+                            onEdit = {
+                                vm.editCustomFood(item)
                                 onOpen(FoodRoutes.MANUAL)
                             },
-                            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
-                        ) { Text(stringResource(R.string.foodlog_create_food)) }
+                            onDelete = { deleting = item },
+                        )
+                        HorizontalDivider(color = MaterialTheme.colorScheme.surfaceContainerHighest)
+                    }
+                    if (!forItem) item(key = "manual") {
+                        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            OutlinedButton(
+                                onClick = {
+                                    vm.startManual(name = query.trim())
+                                    onOpen(FoodRoutes.MANUAL)
+                                },
+                                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+                            ) {
+                                Icon(Icons.Filled.Edit, contentDescription = null)
+                                Text(stringResource(R.string.foodlog_add_manual), modifier = Modifier.padding(start = 8.dp))
+                            }
+                            OutlinedButton(
+                                onClick = {
+                                    vm.startManual(name = query.trim(), saveAsFood = true)
+                                    onOpen(FoodRoutes.MANUAL)
+                                },
+                                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+                            ) { Text(stringResource(R.string.foodlog_create_food)) }
+                        }
                     }
                 }
             }
@@ -168,8 +176,8 @@ fun FoodSearchScreen(onOpen: (String) -> Unit, onBack: () -> Unit) {
 
 /**
  * A food of the results, led like the day's entries by its product photo or the meal glyph (every row
- * starts its text at the same place); the user's own foods (and kept products) also have a menu on a
- * long press: edit, delete.
+ * starts its text at the same place); the user's own foods (and kept products) also have a menu, from
+ * the button at the row's end or a long press: edit, delete.
  */
 @Composable
 private fun ResultRow(item: FoodItem, onClick: () -> Unit, onEdit: () -> Unit, onDelete: () -> Unit) {
@@ -182,11 +190,20 @@ private fun ResultRow(item: FoodItem, onClick: () -> Unit, onEdit: () -> Unit, o
             headlineContent = { Text(item.name, maxLines = 2, overflow = TextOverflow.Ellipsis) },
             supportingContent = { Text(detail, style = MaterialTheme.typography.bodyMedium.merge(TabularNumbers), maxLines = 1, overflow = TextOverflow.Ellipsis) },
             leadingContent = { MealThumbnail(null, 48.dp, customFoodId = item.customFoodId) },
+            trailingContent = if (own) {
+                {
+                    IconButton(onClick = { menu = true }) {
+                        Icon(Icons.Filled.MoreVert, contentDescription = stringResource(R.string.foodlog_food_options_for, item.name))
+                    }
+                }
+            } else {
+                null
+            },
             colors = ListItemDefaults.colors(containerColor = Color.Transparent),
             modifier = if (own) {
                 Modifier.combinedClickable(
                     role = Role.Button,
-                    onLongClickLabel = stringResource(R.string.foodlog_food_options),
+                    onLongClickLabel = stringResource(R.string.foodlog_food_options_for, item.name),
                     onLongClick = { menu = true },
                     onClick = onClick,
                 )

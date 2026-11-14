@@ -2,9 +2,13 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <!-- Optional: food and workouts work without it; scales and wearables then show "not available". -->
     <uses-feature
         android:name="android.hardware.bluetooth_le"
-        android:required="true" />
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.bluetooth"
+        android:required="false" />
 
     <!-- Android 11 (API 30) and lower -->
     <uses-permission
@@ -47,6 +51,7 @@
     <uses-permission android:name="android.permission.health.WRITE_BODY_WATER_MASS" />
     <uses-permission android:name="android.permission.health.WRITE_EXERCISE" />
     <uses-permission android:name="android.permission.health.WRITE_NUTRITION" />
+    <uses-permission android:name="android.permission.health.WRITE_HYDRATION" />
 
     <!-- Health Connect app (Android 13 and lower) and installed Mi Fitness variant (band settings shortcut) -->
     <queries>
@@ -66,6 +71,26 @@
     </queries>
     <!-- The ongoing notification of the workout in progress (Android 13+ asks for it when a workout starts) -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Reminders: their alarm is set again after a reboot (the receiver is on only while a reminder is) -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
+    <!-- Comida's live barcode scanner: the preview's frames are read on the phone, never saved or sent.
+         Asked when the scanner opens or "take a photo" is tapped (once declared, Android refuses the
+         camera app to an app without it, see ui/CameraAccess.kt). The gallery and a barcode photo work
+         without a camera, so Play keeps the app for devices without one. -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature
+        android:name="android.hardware.camera"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.camera.any"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.camera.autofocus"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.camera.flash"
+        android:required="false" />
 
     <!-- Optional cloud backup (Firebase), ads (AdMob) and Google Play Billing. -->
     <uses-permission android:name="android.permission.INTERNET" />
@@ -96,6 +121,7 @@
             android:name=".MainActivity"
             android:exported="true"
             android:launchMode="singleTop"
+            android:theme="@style/Theme.GlobalFitness.Starting"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -145,6 +171,25 @@
             android:name=".ui.training.notification.WorkoutNotificationReceiver"
             android:exported="false" />
 
+        <!-- Reminders (weigh in, meals, workout): their inexact alarm (only this app's immutable PendingIntent reaches it) -->
+        <receiver
+            android:name=".reminders.ReminderReceiver"
+            android:exported="false" />
+
+        <!-- Reminders: set the alarm again after a reboot, an app update or a change of the clock or time
+             zone. Off until a reminder is turned on (Reminders enables it); only the system sends these. -->
+        <receiver
+            android:name=".reminders.ReminderSystemReceiver"
+            android:enabled="false"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+            </intent-filter>
+        </receiver>
+
         <!-- Health Connect privacy policy / permissions rationale (Android 13 and lower) -->
         <activity
             android:name=".ui.health.HealthPermissionsRationaleActivity"
@@ -155,7 +200,7 @@
             </intent-filter>
         </activity>
 
-        <!-- Machine and meal photos: the camera app writes into the cache folders shared here (no storage or camera permission) -->
+        <!-- Machine and meal photos: the camera app writes into the cache folders shared here (no storage permission; the camera permission is asked before, see above) -->
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"

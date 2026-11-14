@@ -1,0 +1,45 @@
+# Water (hydration): the card on Comida (follows the day shown), the compact card on Hoy, the goal and Health Connect
+water_title = الماء
+water_today_title = ماء اليوم
+# Drunk / goal, both in millilitres ("750 / 2,000 ml")
+water_amount_of = %1$s / %2$s مل
+# What TalkBack says about the progress bar
+water_progress_desc = %1$s من %2$s مل
+water_left = متبقٍ %1$s مل
+water_reached = تم بلوغ الهدف
+water_add_glass = كوب، %1$s مل
+water_add_bottle = زجاجة، %1$s مل
+water_add_other = كمية أخرى
+water_added = تمت إضافة %1$s مل من الماء
+water_deleted = تم حذف %1$s مل من الماء
+water_custom_title = إضافة ماء
+water_amount_label = مليلتر
+water_amount_error = أدخل قيمة بين %1$s و%2$s مل
+water_add = إضافة
+water_goal_title = الهدف اليومي من الماء
+water_goal_text = كمية الماء التي تريد شربها كل يوم. المشروبات التي تسجّلها كطعام لا تُحتسب هنا.
+water_goal_edit = تغيير هدف الماء
+water_drinks_show{zero} = عرض %1$d مشروب
+water_drinks_show{one} = عرض مشروب واحد
+water_drinks_show{two} = عرض مشروبين
+water_drinks_show{few} = عرض %1$d مشروبات
+water_drinks_show{many} = عرض %1$d مشروبًا
+water_drinks_show{other} = عرض %1$d مشروب
+water_drinks_hide = إخفاء المشروبات
+water_drink_delete = حذف %1$s مل شربتها في الساعة %2$s
+water_empty_day = لم يُسجَّل أي ماء في هذا اليوم.
+hc_type_hydration = الترطيب
+hc_water_export_title = حفظ الماء في Health Connect
+hc_water_export_text = يُحفظ كل مشروب تسجّله كبيانات ترطيب. إذا حذفته، فسيُحدَّث Health Connect أيضًا. لا يقرأ Fortia أبدًا بيانات الترطيب من التطبيقات الأخرى.
+hc_water_export_missing_permission = اسمح لتطبيق Fortia بكتابة الترطيب في Health Connect لحفظ الماء الذي تشربه هناك.
+hc_water_export_denied = إذا لم تُفتح نافذة الأذونات، فاسمح بـ«الترطيب» لتطبيق Fortia في Health Connect.
+hc_water_export_off = لا تُحفظ المشروبات الجديدة. أما الموجودة في Health Connect فتبقى هناك.
+hc_water_export_count_none = لا توجد مشروبات في Health Connect بعد.
+hc_water_export_count{zero} = لا توجد مشروبات في Health Connect بعد.
+hc_water_export_count{one} = مشروب واحد في Health Connect.
+hc_water_export_count{two} = مشروبان في Health Connect.
+hc_water_export_count{few} = %1$d مشروبات في Health Connect.
+hc_water_export_count{many} = %1$d مشروبًا في Health Connect.
+hc_water_export_count{other} = %1$d مشروب في Health Connect.
+# The account deletion dialog: everything the cloud copy holds now, the food log and the water included
+account_delete_text_all = ستُحذف نهائيًا نسختك في السحابة (الملف الشخصي والإعدادات والقياسات والموازين والحصص التدريبية والروتينات وأجهزة التمرين وصورها، والأطعمة التي سجّلتها، وأطعمتك الخاصة والوجبات المحفوظة، والماء الذي سجّلته) وحسابك في Fortia. لا تُحذف البيانات الموجودة على هذا الهاتف.\n\nلدواعٍ أمنية، سيطلب منك Google اختيار الحساب وتأكيده.

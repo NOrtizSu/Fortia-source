@@ -4,6 +4,8 @@ package com.enjoyyourtime.globalfitness.ui.food
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -36,12 +38,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -56,6 +60,7 @@ import com.enjoyyourtime.globalfitness.food.model.FoodEntry
 import com.enjoyyourtime.globalfitness.food.model.Meal
 import com.enjoyyourtime.globalfitness.food.model.Nutrient
 import com.enjoyyourtime.globalfitness.food.model.Nutrients
+import com.enjoyyourtime.globalfitness.ui.CameraAccess
 import com.enjoyyourtime.globalfitness.ui.Fmt
 import com.enjoyyourtime.globalfitness.ui.components.AppCard
 import com.enjoyyourtime.globalfitness.ui.components.AppIcons
@@ -78,12 +83,16 @@ fun FoodScreen(onOpen: (String) -> Unit, adding: Boolean, onAdding: (Boolean) ->
     val vm = foodViewModel()
     val state by vm.dayUi.collectAsStateWithLifecycle()
     val deleted by vm.deleted.collectAsStateWithLifecycle()
+    val todayDate by vm.todayDate.collectAsStateWithLifecycle()
     val snackbar = LocalAppSnackbar.current
     val resources = LocalResources.current
+    val context = LocalContext.current
     var pickDate by rememberSaveable { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
     val unavailable = stringResource(R.string.foodlog_camera_unavailable)
     val showUnavailable: () -> Unit = { scope.launch { snackbar.showSnackbar(unavailable) } }
+    // "Same as yesterday" on an empty meal that the day before had.
+    val dayBefore = rememberDayBeforeMeals(state.date)
 
     val mealPhoto = rememberImageLauncher(
         vm.cameraTarget,
@@ -134,6 +143,7 @@ fun FoodScreen(onOpen: (String) -> Unit, adding: Boolean, onAdding: (Boolean) ->
             IconButton(onClick = { onOpen(FoodRoutes.GOAL) }) {
                 Icon(AppIcons.Flag, contentDescription = stringResource(R.string.foodlog_goal_title))
             }
+            DayMenuButton(state.date, hasEntries = !state.log.isEmpty, onShowDay = vm::showDay, onSavedMeals = { onOpen(FoodRoutes.SAVED_MEALS) })
         },
     ) {
         item(key = "day") {
@@ -148,6 +158,8 @@ fun FoodScreen(onOpen: (String) -> Unit, adding: Boolean, onAdding: (Boolean) ->
         item(key = "summary") {
             SummaryCard(state.log.total, state.log.partial, state.goal.targets, needsGoal = state.goal.targets == null, onOpenGoal = { onOpen(FoodRoutes.GOAL) })
         }
+        // Water follows the day shown, like the meals (drinks logged as foods do not count).
+        if (state.error == null) item(key = "water") { WaterCard(state.date, today = todayDate) }
         val error = state.error
         if (error != null) {
             item(key = "error") {
@@ -179,9 +191,17 @@ fun FoodScreen(onOpen: (String) -> Unit, adding: Boolean, onAdding: (Boolean) ->
                 )
             }
         }
-        for ((meal, entries) in state.log.meals) {
-            item(key = "meal-${meal.code}") {
-                MealSection(meal, entries, state.log.mealTotals[meal] ?: Nutrients.NONE, onOpenEntry = { onOpen(FoodRoutes.edit(it.id)) })
+        for (meal in Meal.entries) {
+            val entries = state.log.meals[meal]
+            val before = dayBefore[meal]
+            if (entries != null) {
+                item(key = "meal-${meal.code}") {
+                    MealSection(meal, entries, state.log.mealTotals[meal] ?: Nutrients.NONE, onOpenEntry = { onOpen(FoodRoutes.edit(it.id)) }) {
+                        MealMenuButton(state.date, meal, entries, onShowDay = vm::showDay)
+                    }
+                }
+            } else if (before != null && state.loaded && state.error == null) {
+                item(key = "repeat-${meal.code}") { SameAsBeforeRow(state.date, meal, before) }
             }
         }
         item(key = "note") {
@@ -195,8 +215,21 @@ fun FoodScreen(onOpen: (String) -> Unit, adding: Boolean, onAdding: (Boolean) ->
     }
 
     if (adding) {
+        val liveScan = remember(context) { CameraAccess.hasCamera(context) }
         AddSheet(
             canTakePhoto = mealPhoto.canTakePhoto,
+            savedMeals = {
+                SavedMealsAddBlock(
+                    state.date,
+                    query = "",
+                    limit = SHEET_SAVED_MEALS,
+                    onAdded = { onAdding(false) },
+                    onManage = {
+                        onAdding(false)
+                        onOpen(FoodRoutes.SAVED_MEALS)
+                    },
+                )
+            },
             onDismiss = { onAdding(false) },
             onPhoto = {
                 onAdding(false)
@@ -206,9 +239,15 @@ fun FoodScreen(onOpen: (String) -> Unit, adding: Boolean, onAdding: (Boolean) ->
                 onAdding(false)
                 pickMealPhoto()
             },
+            liveScan = liveScan,
             onBarcode = {
                 onAdding(false)
-                if (barcodePhoto.canTakePhoto) barcodePhoto.takePhoto() else barcodePhoto.pickPhoto()
+                when {
+                    // The live scanner (it asks for the camera itself); a phone without a camera keeps the photo.
+                    liveScan -> onOpen(FoodRoutes.SCAN)
+                    barcodePhoto.canTakePhoto -> barcodePhoto.takePhoto()
+                    else -> barcodePhoto.pickPhoto()
+                }
             },
             onBarcodeGallery = {
                 onAdding(false)
@@ -327,15 +366,18 @@ private fun SummaryCard(total: Nutrients, partial: Set<Nutrient>, targets: Nutri
 }
 
 @Composable
-private fun MealSection(meal: Meal, entries: List<FoodEntry>, total: Nutrients, onOpenEntry: (FoodEntry) -> Unit) {
+private fun MealSection(meal: Meal, entries: List<FoodEntry>, total: Nutrients, onOpenEntry: (FoodEntry) -> Unit, menu: @Composable () -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        Row(Modifier.padding(start = 4.dp, end = 4.dp, top = 8.dp).semantics(mergeDescendants = true) { heading() }, verticalAlignment = Alignment.CenterVertically) {
-            Text(stringResource(FoodFormat.mealRes(meal)), style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
-            Text(
-                stringResource(R.string.value_kcal, FoodFormat.kcal(total.kcal ?: 0.0)),
-                style = MaterialTheme.typography.titleSmall.merge(TabularNumbers),
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
+        Row(Modifier.padding(start = 4.dp, top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+            Row(Modifier.weight(1f).semantics(mergeDescendants = true) { heading() }, verticalAlignment = Alignment.CenterVertically) {
+                Text(stringResource(FoodFormat.mealRes(meal)), style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
+                Text(
+                    stringResource(R.string.value_kcal, FoodFormat.kcal(total.kcal ?: 0.0)),
+                    style = MaterialTheme.typography.titleSmall.merge(TabularNumbers),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            menu()
         }
         AppCard {
             entries.forEachIndexed { i, e ->
@@ -375,6 +417,8 @@ private fun EntryRow(e: FoodEntry, onClick: () -> Unit) {
 @Composable
 private fun AddSheet(
     canTakePhoto: Boolean,
+    liveScan: Boolean,
+    savedMeals: @Composable () -> Unit,
     onDismiss: () -> Unit,
     onPhoto: () -> Unit,
     onGallery: () -> Unit,
@@ -384,18 +428,20 @@ private fun AddSheet(
     onManual: () -> Unit,
 ) {
     ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
-        Column(Modifier.navigationBarsPadding().padding(bottom = 16.dp)) {
+        // Scrolls: at a large font size with saved meals at the top, every way to add stays reachable.
+        Column(Modifier.verticalScroll(rememberScrollState()).navigationBarsPadding().padding(bottom = 16.dp)) {
             Text(
                 stringResource(R.string.foodlog_add_title),
                 style = MaterialTheme.typography.titleLarge,
                 modifier = Modifier.padding(horizontal = 24.dp, vertical = 8.dp).semantics { heading() },
             )
+            savedMeals()
             if (canTakePhoto) SheetRow(TrainingIcons.PhotoCamera, stringResource(R.string.foodlog_add_photo), stringResource(R.string.foodlog_add_photo_text), onPhoto)
             SheetRow(TrainingIcons.Image, stringResource(R.string.foodlog_add_gallery), stringResource(R.string.foodlog_add_gallery_text), onGallery)
             SheetRow(
                 AppIcons.Barcode,
                 stringResource(R.string.foodlog_add_barcode),
-                stringResource(R.string.foodlog_add_barcode_text),
+                stringResource(if (liveScan) R.string.foodlog_add_barcode_scan_text else R.string.foodlog_add_barcode_text),
                 onBarcode,
                 trailing = if (canTakePhoto) {
                     {

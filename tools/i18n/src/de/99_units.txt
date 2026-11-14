@@ -1,0 +1,26 @@
+# Body weight in pounds and height in feet and inches: only what is shown and typed changes, values are stored in kg and cm
+unit_body_lb = lb
+value_body_lb = %1$s lb
+unit_ft = ft
+unit_in = in
+value_ft_in = %1$s ft %2$s in
+value_ft_in_spoken = %1$s %2$s
+value_lb_spoken{one} = %1$s Pfund
+value_lb_spoken{other} = %1$s Pfund
+value_lb_spoken_decimal = %1$s Pfund
+value_ft_spoken{one} = %1$s Fuß
+value_ft_spoken{other} = %1$s Fuß
+value_in_spoken{one} = %1$s Zoll
+value_in_spoken{other} = %1$s Zoll
+value_in_spoken_decimal = %1$s Zoll
+msg_body_units_changed = Einheiten geändert
+body_units_title = Einheiten
+body_units_metric = kg, cm
+body_units_imperial = lb, ft, in
+body_units_metric_spoken = Kilogramm und Zentimeter
+body_units_imperial_spoken = Pfund, Fuß und Zoll
+body_units_text = Nur die Anzeige von Gewicht und Größe ändert sich; du kannst jederzeit wechseln.
+profile_height_feet = Größe (Fuß)
+profile_height_inches = Zoll
+profile_height_error_range = Zwischen %1$s und %2$s
+profile_target_weight_error_range = Zwischen %1$s und %2$s oder leer lassen

@@ -25,6 +25,7 @@ val HealthDataType.labelRes: Int
         HealthDataType.BASAL_METABOLIC_RATE -> R.string.hc_type_bmr
         HealthDataType.BODY_WATER_MASS -> R.string.hc_type_body_water
         HealthDataType.NUTRITION -> R.string.hc_type_nutrition
+        HealthDataType.HYDRATION -> R.string.hc_type_hydration
     }
 
 @get:StringRes

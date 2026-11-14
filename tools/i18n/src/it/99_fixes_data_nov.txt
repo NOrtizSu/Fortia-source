@@ -1,0 +1,15 @@
+# Data-safety fixes (November 2026)
+msg_csv_too_large = Questo file è troppo grande per essere importato (più di %1$d MB). Scegli un CSV più piccolo.
+conflict_new_account_title = Questo account non ha dati di questo telefono
+conflict_new_account_text = I dati di questo telefono venivano salvati in un altro account. Non viene copiato nulla in questo account finché non scegli.
+conflict_upload_here = Copia i dati di questo telefono in questo account
+conflict_upload_here_confirm = I dati di questo telefono verranno copiati in questo account. Ciò che hai già registrato in questo account (allenamenti, pasti e tutto il resto) viene conservato e comparirà anche su questo telefono; solo le misurazioni e le bilance rimaste nell'account vengono sostituite da quelle di questo telefono. Non viene eliminato nulla né su questo telefono né nell'account in cui venivano salvati prima.
+conflict_sign_out_keep = Esci e lascia i dati su questo telefono
+conflict_different_text_logs = Questo telefono e il tuo backup sul cloud hanno dati diversi (misurazioni, allenamenti o pasti di un altro telefono o di un altro profilo). Per non mescolare i dati di persone diverse non vengono uniti automaticamente: scegli quali dati conservare.
+conflict_restore_cloud_confirm_all = I dati di questo telefono verranno sostituiti da quelli del cloud. Verrà eliminato tutto ciò che è solo su questo telefono: misurazioni, bilance, allenamenti, schede, macchine con le loro note e foto, pasti, i tuoi alimenti e tutto il resto che hai registrato.
+conflict_replace_cloud_confirm_all = Il tuo backup sul cloud verrà sostituito dai dati di questo telefono. Verrà eliminato tutto ciò che è solo nel cloud: misurazioni, bilance, allenamenti, schede, macchine con le loro note e foto, pasti, i tuoi alimenti e tutto il resto che hai registrato.
+conflict_account_data_title = Questo account ha già dei dati
+conflict_account_data_text = Gli allenamenti e i pasti di questo telefono venivano salvati in un altro account. Non vengono aggiunti a questo account finché non scegli.
+conflict_adopt_add = Usa i dati di questo account e aggiungi quelli di questo telefono
+conflict_adopt_add_confirm = Il profilo, le impostazioni e le bilance di questo account sostituiscono quelli di questo telefono. Tutto ciò che hai registrato su questo telefono (allenamenti, pasti e tutto il resto) viene conservato e aggiunto a questo account; se entrambi hanno lo stesso elemento, come una nota su una macchina del catalogo, viene mantenuta la versione dell'account.
+foodlog_food_options_for = Modifica o elimina %1$s

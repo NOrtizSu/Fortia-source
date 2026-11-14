@@ -1,0 +1,15 @@
+# Data-safety fixes (November 2026): account, cloud copy and CSV import
+msg_csv_too_large = Bu dosya içe aktarmak için çok büyük (%1$d MB'den fazla). Daha küçük bir CSV seçin.
+conflict_new_account_title = Bu hesapta bu telefonun verileri yok
+conflict_new_account_text = Bu telefonun verileri başka bir hesaba yedekleniyordu. Siz seçene kadar bu hesaba hiçbir şey kopyalanmaz.
+conflict_upload_here = Bu telefonun verilerini bu hesaba kopyala
+conflict_upload_here_confirm = Bu telefonun verileri bu hesaba kopyalanacak. Bu hesapta zaten kaydettikleriniz (antrenmanlar, öğünler ve diğerleri) korunur ve bu telefonda da görünür; yalnızca hesapta kalan ölçümler ve tartılar bu telefonunkilerle değiştirilir. Bu telefonda veya verilerinin daha önce yedeklendiği hesapta hiçbir şey silinmez.
+conflict_sign_out_keep = Oturumu kapat ve verileri bu telefonda bırak
+conflict_different_text_logs = Bu telefonda ve bulut kopyanızda farklı veriler var (başka bir telefondan veya başka bir profilden ölçümler, antrenmanlar ya da öğünler). Farklı kişilerin verilerini karıştırmamak için otomatik olarak birleştirilmezler: hangi verilerin saklanacağını seçin.
+conflict_restore_cloud_confirm_all = Bu telefondaki veriler buluttaki verilerle değiştirilecek. Yalnızca bu telefonda olan her şey silinecek: ölçümler, tartılar, antrenmanlar, programlar, notları ve fotoğraflarıyla makineler, öğünler, kendi yiyecekleriniz ve kaydettiğiniz diğer her şey.
+conflict_replace_cloud_confirm_all = Bulut kopyanız bu telefondaki verilerle değiştirilecek. Yalnızca bulutta olan her şey silinecek: ölçümler, tartılar, antrenmanlar, programlar, notları ve fotoğraflarıyla makineler, öğünler, kendi yiyecekleriniz ve kaydettiğiniz diğer her şey.
+conflict_account_data_title = Bu hesapta zaten veri var
+conflict_account_data_text = Bu telefonun antrenmanları ve öğünleri başka bir hesaba yedekleniyordu. Siz seçene kadar bu hesaba eklenmezler.
+conflict_adopt_add = Bu hesabın verilerini kullan ve bu telefonun kayıtlarını ekle
+conflict_adopt_add_confirm = Bu hesabın profili, ayarları ve tartıları bu telefondakilerin yerini alır. Bu telefonda kaydettiğiniz her şey (antrenmanlar, öğünler ve diğerleri) korunur ve bu hesaba eklenir; ikisinde de aynı öğe varsa, örneğin katalogdaki bir makineye ait bir not, hesaptaki sürüm korunur.
+foodlog_food_options_for = Düzenle veya sil: %1$s

@@ -1,0 +1,69 @@
+# Repeating meals: a meal or a day copied to another day, "Same as yesterday" on an empty meal, saved meals added in one tap
+# Shown under the name of an empty meal (the meal's name is its heading) when the day before had it
+repeat_same_as_yesterday = مثل الأمس
+repeat_same_as_day_before = مثل اليوم السابق
+# How many foods and their kcal ("3 foods · 450 kcal")
+repeat_preview{zero} = %1$d طعام · %2$s سعرة حرارية
+repeat_preview{one} = طعام واحد · %2$s سعرة حرارية
+repeat_preview{two} = طعامان · %2$s سعرة حرارية
+repeat_preview{few} = %1$d أطعمة · %2$s سعرة حرارية
+repeat_preview{many} = %1$d طعامًا · %2$s سعرة حرارية
+repeat_preview{other} = %1$d طعام · %2$s سعرة حرارية
+# What TalkBack says a tap does on "Same as yesterday" and on a saved meal
+repeat_add = إضافة
+# The menu of a meal of the day (the meal's name, e.g. "Breakfast: options")
+repeat_meal_options = %1$s: خيارات
+repeat_copy_to = نسخ إلى…
+repeat_save_meal = حفظ كوجبة محفوظة…
+repeat_day_options = خيارات اليوم
+repeat_copy_day = نسخ هذا اليوم إلى…
+# Title of the copy dialog: the meal's name ("Copy Breakfast")
+repeat_copy_meal_title = نسخ %1$s
+repeat_copy_day_title = نسخ اليوم كاملًا
+# The day copied (e.g. "Mon 9 Nov")
+repeat_copy_day_text = تُضاف كل وجبات %1$s إلى الوجبات نفسها في اليوم الذي تختاره.
+repeat_to_day = اليوم
+# The day chosen, for TalkBack on its button
+repeat_change_day = اليوم: %1$s. تغيير
+repeat_copy = نسخ
+# After a copy, a "Same as yesterday" or a saved meal: the meal's name and how many foods
+repeat_added{zero} = %2$s: تمت إضافة %1$d طعام
+repeat_added{one} = %2$s: تمت إضافة طعام واحد
+repeat_added{two} = %2$s: تمت إضافة طعامين
+repeat_added{few} = %2$s: تمت إضافة %1$d أطعمة
+repeat_added{many} = %2$s: تمت إضافة %1$d طعامًا
+repeat_added{other} = %2$s: تمت إضافة %1$d طعام
+# After copying a whole day: how many foods and the day (e.g. "Fri 13 Nov")
+repeat_copied_day{zero} = تم نسخ %1$d طعام إلى %2$s
+repeat_copied_day{one} = تم نسخ طعام واحد إلى %2$s
+repeat_copied_day{two} = تم نسخ طعامين إلى %2$s
+repeat_copied_day{few} = تم نسخ %1$d أطعمة إلى %2$s
+repeat_copied_day{many} = تم نسخ %1$d طعامًا إلى %2$s
+repeat_copied_day{other} = تم نسخ %1$d طعام إلى %2$s
+repeat_saved = تم حفظ «%1$s»
+repeat_too_many = يمكنك الاحتفاظ بعدد أقصاه %1$d من الوجبات المحفوظة. احذف واحدة لحفظ أخرى.
+repeat_save_title = حفظ هذه الوجبة
+repeat_save_text = أعد إضافة كل أطعمتها في أي يوم بنقرة واحدة، من «إضافة طعام».
+repeat_name_label = الاسم
+repeat_name_error = اكتب اسمًا لا يتجاوز %1$d من الأحرف
+repeat_too_many_foods = تتسع الوجبة المحفوظة لعدد أقصاه %1$d من الأطعمة.
+saved_meals_title = الوجبات المحفوظة
+saved_meals_manage = إدارة
+saved_meals_manage_desc = إدارة الوجبات المحفوظة
+# The meal the saved meals are added to (a meal's name), on the button that changes it
+saved_meals_add_to = الإضافة إلى: %1$s
+saved_meals_empty = احفظ وجبة من خياراتها في اليوم، أو أنشئ واحدة هنا.
+saved_meals_new = وجبة محفوظة جديدة
+saved_meal_title = وجبة محفوظة
+saved_meal_foods = الأطعمة
+saved_meal_add_food = إضافة طعام
+saved_meal_no_foods = أضف طعامًا واحدًا على الأقل.
+saved_meal_remove_food = إزالة %1$s
+saved_meal_change_amount = تغيير كمية %1$s
+saved_meal_amount_title = كمية %1$s
+saved_meal_amount_label = الكمية
+saved_meal_amount_error = أدخل قيمة أكبر من 0 وأقل من %1$s
+saved_meal_delete = حذف الوجبة المحفوظة
+saved_meal_delete_title = حذف «%1$s»؟
+saved_meal_delete_text = تبقى في أيامك الأطعمة التي سجّلتها بها من قبل.
+saved_meal_pick_title = إضافة إلى الوجبة المحفوظة

@@ -28,6 +28,9 @@ enum class HealthDataType(val readPermission: String?, val writePermission: Stri
 
     /** Write only: the meals of the food log ([FoodExporter]); the app never reads nutrition. */
     NUTRITION(null, write("NUTRITION")),
+
+    /** Write only: the drinks of water ([WaterExporter]); the app never reads hydration (other apps' drinks would count twice). */
+    HYDRATION(null, write("HYDRATION")),
 }
 
 private fun read(name: String) = "android.permission.health.READ_$name"
@@ -73,11 +76,15 @@ object HealthPermissions {
     /** Write permission for the meals of the food log (nutrition records). */
     val WRITE_NUTRITION: String = checkNotNull(HealthDataType.NUTRITION.writePermission)
 
+    /** Write permission for the drinks of water (hydration records). */
+    val WRITE_HYDRATION: String = checkNotNull(HealthDataType.HYDRATION.writePermission)
+
     /**
      * Asked only in context, never by "Connect Health Connect": nutrition after the first meal saved
-     * (and by the meals switch), so connecting for the scale or the band does not ask about meals.
+     * (and by the meals switch), so connecting for the scale or the band does not ask about meals;
+     * hydration the same way, after the first drink saved (and by the water switch).
      */
-    val contextOnly: Set<String> = setOf(WRITE_NUTRITION)
+    val contextOnly: Set<String> = setOf(WRITE_NUTRITION, WRITE_HYDRATION)
 
     /** Everything the connect request asks for (not [contextOnly]); the history permission only when the device supports it. */
     fun requested(historyAvailable: Boolean): Set<String> =
@@ -106,6 +113,9 @@ object HealthPermissions {
 
     /** Meals are saved as nutrition records (and deleted again) only with this permission. */
     fun canExportMeals(granted: Set<String>): Boolean = canWrite(granted, HealthDataType.NUTRITION)
+
+    /** Drinks are saved as hydration records (and deleted again) only with this permission. */
+    fun canExportWater(granted: Set<String>): Boolean = canWrite(granted, HealthDataType.HYDRATION)
 
     fun historyGranted(granted: Set<String>): Boolean = READ_HISTORY in granted
 

@@ -5,7 +5,8 @@ default portions and dish variants), `app/src/main/assets/food/recipes.tsv` (the
 user can adjust them when logging) and `tools/i18n/src/master/97_foods.txt` (English and Spanish names) from two
 open food composition tables, USDA FoodData Central (CC0) and Anses CIQUAL 2025 (Etalab 2.0), plus recipes of ours.
 Sources, licences and attributions: `docs/third-party/food-data/README.md`. What was checked and fixed in 1.6.0,
-and what 1.8.0 added (595 → 917 foods, the supplements group): `AUDIT.md`.
+what 1.8.0 added (595 → 917 foods, the supplements group) and the November 2026 round (917 → 1083 foods: everyday
+gaps and staples of the app's cuisines): `AUDIT.md`.
 
 ## Reproduce end to end
 

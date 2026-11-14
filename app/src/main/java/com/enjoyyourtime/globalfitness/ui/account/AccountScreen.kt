@@ -2,7 +2,6 @@
 
 package com.enjoyyourtime.globalfitness.ui.account
 
-import android.graphics.BitmapFactory
 import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
@@ -53,9 +52,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.ImageBitmap
-import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -63,6 +62,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.enjoyyourtime.globalfitness.GlobalFitnessApp
 import com.enjoyyourtime.globalfitness.R
+import com.enjoyyourtime.globalfitness.ui.components.pageContentWidth
 import com.enjoyyourtime.globalfitness.account.AccountUser
 import com.enjoyyourtime.globalfitness.ads.AdSuppression
 import com.enjoyyourtime.globalfitness.cloud.CloudSyncStatus
@@ -70,10 +70,6 @@ import com.enjoyyourtime.globalfitness.cloud.ConflictChoice
 import com.enjoyyourtime.globalfitness.ui.Fmt
 import com.enjoyyourtime.globalfitness.ui.asString
 import com.enjoyyourtime.globalfitness.ui.components.TopBarTitle
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
-import java.net.HttpURLConnection
-import java.net.URL
 
 /** Optional Google account and cloud backup. No ads are shown on this screen. */
 @Composable
@@ -87,6 +83,9 @@ fun AccountScreen(onBack: () -> Unit, vm: AccountViewModel = viewModel(factory =
     val snackbar = remember { SnackbarHostState() }
 
     SuppressInterstitials(AdSuppression.ACCOUNT_SCREEN)
+    // Signed out: the cached profile photo goes too.
+    val signedOut = user == null
+    LaunchedEffect(signedOut) { if (signedOut) AvatarCache.clear(context.applicationContext) }
     LaunchedEffect(message) {
         message?.let {
             snackbar.showSnackbar(it.resolve(context), withDismissAction = true)
@@ -112,6 +111,7 @@ fun AccountScreen(onBack: () -> Unit, vm: AccountViewModel = viewModel(factory =
                 .padding(padding)
                 .fillMaxSize()
                 .verticalScroll(rememberScrollState())
+                .pageContentWidth()
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
@@ -262,7 +262,7 @@ private fun SignedIn(
         AlertDialog(
             onDismissRequest = { confirmDelete = false },
             title = { Text(stringResource(R.string.account_delete_title)) },
-            text = { Text(stringResource(R.string.account_delete_text_training)) },
+            text = { Text(stringResource(R.string.account_delete_text_all)) },
             confirmButton = {
                 TextButton(
                     onClick = {
@@ -313,11 +313,13 @@ private fun SyncStatusLine(status: CloudSyncStatus) {
     }
 }
 
-/** Google profile photo, loaded without an image library; falls back to a generic icon. */
+/** Google profile photo, loaded without an image library (cached, see [AvatarCache]); falls back to a generic icon. */
 @Composable
 private fun AccountPhoto(url: String?, size: Dp) {
-    val bitmap by produceState<ImageBitmap?>(initialValue = null, url) {
-        value = url?.let { loadBitmap(it) }
+    val context = LocalContext.current
+    val sizePx = with(LocalDensity.current) { size.roundToPx() }
+    val bitmap by produceState<ImageBitmap?>(initialValue = null, url, sizePx) {
+        value = url?.let { AvatarCache.load(context.applicationContext, it, sizePx) }
     }
     val image = bitmap
     if (image != null) {
@@ -329,21 +331,6 @@ private fun AccountPhoto(url: String?, size: Dp) {
         )
     } else {
         Icon(Icons.Filled.AccountCircle, contentDescription = null, modifier = Modifier.size(size), tint = MaterialTheme.colorScheme.primary)
-    }
-}
-
-private suspend fun loadBitmap(url: String): ImageBitmap? = withContext(Dispatchers.IO) {
-    try {
-        val connection = URL(url).openConnection() as HttpURLConnection
-        connection.connectTimeout = 10_000
-        connection.readTimeout = 10_000
-        try {
-            connection.inputStream.use { BitmapFactory.decodeStream(it) }?.asImageBitmap()
-        } finally {
-            connection.disconnect()
-        }
-    } catch (e: java.io.IOException) {
-        null
     }
 }
 

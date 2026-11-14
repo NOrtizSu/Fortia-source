@@ -33,11 +33,14 @@ import com.enjoyyourtime.globalfitness.health.domain.SleepQuality
 import com.enjoyyourtime.globalfitness.health.domain.Trend
 import com.enjoyyourtime.globalfitness.health.domain.WindowAverage
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
@@ -148,8 +151,10 @@ data class DeviceHrSeries(val name: String?, val samples: List<HrSample>)
 class HealthViewModel(
     private val health: HealthModule,
     private val repository: Repository,
-    /** Direct-mode heart rate in [from, to] per device (blocking). */
+    /** Direct-mode heart rate in [from, to] per device (blocking; empty while the wearables are not built). */
     private val bandHeartRate: (Long, Long) -> List<DeviceHrSeries>,
+    /** Changes when the wearables are built (the dashboard reads their heart rate again). */
+    bandsBuilt: Flow<Boolean> = flowOf(true),
 ) : ViewModel() {
 
     private val zone: ZoneId get() = ZoneId.systemDefault()
@@ -196,7 +201,7 @@ class HealthViewModel(
         selectedHrDay,
         today,
         repository.profiles,
-        resumes,
+        combine(resumes, bandsBuilt) { resumed, built -> resumed to built },
     ) { _, hrDay, day, profiles, _ -> Triple(hrDay, day, profiles.firstOrNull()) }
         .map { (hrDay, day, profile) -> load(day, hrDay ?: day, profile) }
         .flowOn(Dispatchers.IO)
@@ -348,11 +353,17 @@ class HealthViewModel(
             initializer {
                 val app = this[APPLICATION_KEY] as GlobalFitnessApp
                 val container = app.container
-                HealthViewModel(container.health, container.repository) { from, to ->
-                    container.wearables.recordedHeartRateByDevice(from, to).map { series ->
-                        DeviceHrSeries(series.name, series.samples.map { HrSample(it.timestampMs, it.bpm) })
-                    }
-                }
+                HealthViewModel(
+                    container.health,
+                    container.repository,
+                    // Called on an IO thread: never builds the wearables (they must be built on the main thread).
+                    bandHeartRate = { from, to ->
+                        container.builtWearables.value?.recordedHeartRateByDevice(from, to).orEmpty().map { series ->
+                            DeviceHrSeries(series.name, series.samples.map { HrSample(it.timestampMs, it.bpm) })
+                        }
+                    },
+                    bandsBuilt = container.builtWearables.map { it != null }.distinctUntilChanged(),
+                )
             }
         }
     }

@@ -1,0 +1,24 @@
+# Leitor de código de barras em direto (Comida → + → Código de barras)
+foodlog_add_barcode_scan_text = Aponte a câmara para o código de barras da embalagem
+foodlog_scan_title = Ler código de barras
+foodlog_scan_starting = A abrir a câmara…
+foodlog_scan_point = Aponte a câmara para o código de barras
+foodlog_scan_point_text = Mantenha as barras dentro da moldura. A leitura é feita no seu telemóvel: as imagens da câmara não são guardadas nem enviadas.
+foodlog_scan_read = Código lido: %1$s
+foodlog_scan_camera_view = Imagem da câmara com uma moldura para o código de barras
+foodlog_scan_torch = Lanterna
+foodlog_scan_failed = Não foi possível abrir a câmara
+foodlog_scan_failed_text = Talvez outra app a esteja a usar. Tente novamente ou tire uma foto ao código de barras.
+foodlog_scan_permission = Permita a câmara para ler o código
+foodlog_scan_permission_text = O Fortia usa a câmara apenas para ler o código de barras, no seu telemóvel. As imagens não são guardadas nem enviadas.
+foodlog_scan_allow = Permitir câmara
+foodlog_scan_blocked = O acesso à câmara está desativado
+foodlog_scan_blocked_text = Ative a câmara para o Fortia nas definições do sistema ou escolha uma foto do código de barras na galeria.
+foodlog_scan_denied_text = Sem a câmara não é possível ler o código de barras. Permita o acesso, escolha uma foto do código na galeria ou escreva o número.
+foodlog_scan_settings = Abrir definições
+foodlog_scan_photo = Tirar uma foto
+foodlog_scan_type = Escrever o número
+photo_camera_refused = Não é possível tirar a foto sem acesso à câmara. Pode escolher uma da galeria.
+photo_camera_blocked = O acesso à câmara está desativado para o Fortia. Ative-o nas definições do sistema para tirar fotos.
+photo_camera_gallery = Galeria
+photo_camera_settings = Definições

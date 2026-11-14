@@ -7,6 +7,7 @@ plugins {
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.protobuf)
     alias(libs.plugins.google.services)
+    alias(libs.plugins.androidx.baselineprofile)
 }
 
 // AdMob ids. Debug builds always use Google's official TEST ids. Release builds read the real ids
@@ -170,13 +171,50 @@ val privacyPolicyAssets = tasks.register<PrivacyPolicyAssetTask>("privacyPolicyA
 }
 
 androidComponents {
+    // The baseline profile plugin copies release's Kotlin source folders into the build types it derives from
+    // release, but with AGP 8.13 one of them arrives as an unresolved "provider(?)" path that breaks their Kotlin
+    // compilation. Give those build types their folders explicitly: their own, then release's.
+    // They inherit release's signing too (the Play upload key when its properties are set): they run on test
+    // devices, so they are always signed with the debug key, as the plugin's documentation shows.
+    finalizeDsl { android ->
+        listOf("nonMinifiedRelease", "benchmarkRelease").forEach { name ->
+            android.buildTypes.findByName(name)?.signingConfig = android.signingConfigs.getByName("debug")
+            val sourceSet = android.sourceSets.findByName(name) ?: return@forEach
+            // The legacy type is the only one with setSrcDirs. If a newer AGP stops implementing it, the build
+            // fails here instead of the generation's Kotlin compilation failing on the "provider(?)" folder.
+            val kotlinDirs = checkNotNull(sourceSet.kotlin as? com.android.build.gradle.api.AndroidSourceDirectorySet) {
+                "Cannot set the Kotlin folders of the $name build type with this AGP"
+            }
+            kotlinDirs.setSrcDirs(listOf("src/$name/kotlin", "src/$name/java", "src/release/kotlin", "src/release/java"))
+        }
+    }
     onVariants { variant ->
         variant.sources.assets?.addGeneratedSourceDirectory(privacyPolicyAssets, PrivacyPolicyAssetTask::outputDir)
+        // Only the real release may carry the real AdMob ids. The build types the baseline profile plugin
+        // derives from release (nonMinifiedRelease to generate the profile, benchmarkRelease to measure it)
+        // run on test devices: they always take the TEST ids, whatever the properties say.
+        if (variant.buildType != "release") {
+            variant.manifestPlaceholders.put("admobAppId", admobTestIds.getValue("ADMOB_APP_ID"))
+            listOf("ADMOB_BANNER_ID", "ADMOB_INTERSTITIAL_ID").forEach { key ->
+                variant.buildConfigFields?.put(
+                    key,
+                    com.android.build.api.variant.BuildConfigField("String", "\"${admobTestIds.getValue(key)}\"", null),
+                )
+            }
+        }
     }
+}
+
+// Baseline and start-up profiles: generated on a device by :baselineprofile (`:app:generateBaselineProfile`,
+// see docs/play-release.md) into src/release/generated/baselineProfiles and committed; a normal build only
+// packs the committed files and never needs a device.
+baselineProfile {
+    automaticGenerationDuringBuild = false
 }
 
 dependencies {
     implementation(libs.androidx.core.ktx)
+    implementation(libs.androidx.core.splashscreen)
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.lifecycle.runtime.compose)
     implementation(libs.androidx.lifecycle.viewmodel.compose)
@@ -208,15 +246,23 @@ dependencies {
     // Asks for a Google Play rating with Google's own card (no screen of ours).
     implementation(libs.play.review)
     // Comida: the food recognizer runs on the phone (LiteRT, no Play services) and barcodes are read
-    // from a photo (ZXing core, no camera preview).
+    // from a photo or the live camera frames (ZXing core).
     implementation(libs.litert)
     implementation(libs.zxing.core)
+    // The live barcode scanner: CameraX preview (its Compose viewfinder) and frames read by ZXing on the phone.
+    implementation(libs.androidx.camera.camera2)
+    implementation(libs.androidx.camera.lifecycle)
+    implementation(libs.androidx.camera.compose)
+    compileOnly(libs.guava)
     // The words on a package photo are read on the phone (ML Kit text recognition through Google Play services).
     implementation(libs.mlkit.text.recognition)
     implementation(libs.mlkit.text.recognition.chinese)
     implementation(libs.mlkit.text.recognition.japanese)
     implementation(libs.mlkit.text.recognition.korean)
     implementation(libs.mlkit.text.recognition.devanagari)
+    // Installs the baseline profile on devices where Google Play does not (sideloads, some stores).
+    implementation(libs.androidx.profileinstaller)
+    baselineProfile(project(":baselineprofile"))
 
     testImplementation(libs.junit)
     testImplementation(libs.kotlinx.coroutines.test)

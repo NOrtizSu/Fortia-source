@@ -50,7 +50,6 @@ account_never_synced = Noch nicht synchronisiert.
 account_pending_upload = Gespeicherte Änderungen werden hochgeladen, sobald eine Verbindung besteht.
 account_error_retrying = %1$s (neuer Versuch läuft)
 conflict_different_title = Dein Cloud-Backup enthält andere Daten
-conflict_different_text = Dieses Smartphone und dein Cloud-Backup enthalten unterschiedliche Messungen (von einem anderen Smartphone oder einem anderen Profil). Damit keine Daten verschiedener Personen vermischt werden, werden sie nicht automatisch zusammengeführt: Wähle aus, welche Daten du behalten möchtest.
 conflict_restore_cloud = Cloud-Backup auf diesem Smartphone wiederherstellen
 conflict_replace_cloud = Cloud-Backup durch die Daten dieses Smartphones ersetzen
 conflict_mass_delete_title{one} = Du hast %1$d Messung auf diesem Smartphone gelöscht

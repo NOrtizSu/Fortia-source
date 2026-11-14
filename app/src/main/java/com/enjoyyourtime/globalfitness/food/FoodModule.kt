@@ -23,6 +23,7 @@ import com.enjoyyourtime.globalfitness.food.pack.ProductEmbeddings
 import com.enjoyyourtime.globalfitness.food.pack.ProductPacks
 import com.enjoyyourtime.globalfitness.food.pack.TextReader
 import com.enjoyyourtime.globalfitness.food.recognition.FoodRecognizer
+import com.enjoyyourtime.globalfitness.ui.Fmt
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -50,7 +51,8 @@ class FoodModule(context: Context, private val scope: CoroutineScope) {
     val database = FoodDatabase(context)
     val repository = FoodRepository(database, scope)
     val photos = MealPhotos(context)
-    val catalog = FoodCatalog(context)
+    /** Names and search words in the screens' language, even right after a change in the background (Fmt). */
+    val catalog = FoodCatalog(context, resources = { Fmt.resources ?: appContext.resources })
     val recognizer = FoodRecognizer(context, scope)
     val openFoodFacts = OpenFoodFacts(userAgent = "Fortia/${BuildConfig.VERSION_NAME} (enjoyyourtime.online@gmail.com)")
     val productPhotos = ProductPhotos { File(appContext.filesDir, ProductPhotos.DIR) }

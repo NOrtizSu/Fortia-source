@@ -66,7 +66,9 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableLongStateOf
@@ -90,6 +92,7 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextRange
+import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
@@ -100,6 +103,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.compose.currentStateAsState
@@ -122,6 +126,9 @@ import com.enjoyyourtime.globalfitness.ui.components.AppCard
 import com.enjoyyourtime.globalfitness.ui.components.ConfirmDialog
 import com.enjoyyourtime.globalfitness.ui.components.DatePickerModal
 import com.enjoyyourtime.globalfitness.ui.components.InfoRow
+import com.enjoyyourtime.globalfitness.ui.components.InputDialog
+import com.enjoyyourtime.globalfitness.ui.components.PageWidth
+import com.enjoyyourtime.globalfitness.ui.components.pageContentWidth
 import com.enjoyyourtime.globalfitness.ui.components.TimeInputDialog
 import com.enjoyyourtime.globalfitness.ui.components.WholeWordsAutoSize
 import com.enjoyyourtime.globalfitness.ui.theme.ChartTheme
@@ -132,7 +139,7 @@ import com.enjoyyourtime.globalfitness.ui.training.music.PlayerAccessDialog
 import com.enjoyyourtime.globalfitness.ui.training.music.PlayerStrip
 import com.enjoyyourtime.globalfitness.ui.training.music.SheetPlayer
 import com.enjoyyourtime.globalfitness.ui.training.music.musicSuggestions
-import com.enjoyyourtime.globalfitness.ui.training.music.playerState
+import com.enjoyyourtime.globalfitness.ui.training.music.rememberPlayerState
 import com.enjoyyourtime.globalfitness.ui.training.music.stripTrack
 import kotlinx.coroutines.launch
 import java.time.Instant
@@ -141,17 +148,19 @@ import java.time.LocalTime
 import java.time.ZoneId
 import kotlin.math.abs
 
-// The set number opens the set's menu: 40 × 48 dp, and Compose widens its touch area to 48 dp.
+// The set number opens the set's menu: 40 dp wide, at least 48 dp tall, and Compose widens its
+// touch area to 48 dp.
 private val NUMBER_CELL = 40.dp
-private val NUMBER_CELL_HEIGHT = 48.dp
 private val CHECK_CELL = 48.dp
 private val CELL_GAP = 6.dp
-private val CELL_HEIGHT = 40.dp
+
+// The value cells: at least a touch target tall, taller when large text needs it.
+private val CELL_MIN_HEIGHT = 48.dp
 private const val PREVIOUS_WEIGHT = 1.2f
 
 /**
  * A workout, in progress or past: name, start and duration, one card per exercise with its set
- * table, the rest timer and finishing. Values are saved as they are typed; a past workout asks
+ * table, the rest timer and finishing. Values are saved as they are typed (once typing pauses); a past workout asks
  * about filled-in sets that were not ticked when it is left.
  */
 @Composable
@@ -235,7 +244,7 @@ fun WorkoutScreen(workoutId: String, onBack: () -> Unit, onOpen: (route: String)
 
     if (ui == null) {
         TrainingSubPage(title = stringResource(R.string.training_workout_title), onBack = onBack) { padding ->
-            Box(Modifier.subPageContent(padding).padding(24.dp), contentAlignment = Alignment.Center) {
+            Box(Modifier.subPageContent(padding).pageContentWidth().padding(24.dp), contentAlignment = Alignment.Center) {
                 if (state == Loadable.Missing) {
                     Text(stringResource(R.string.training_workout_missing), style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Center)
                 } else {
@@ -255,9 +264,11 @@ fun WorkoutScreen(workoutId: String, onBack: () -> Unit, onOpen: (route: String)
             askNotifications.launch(Manifest.permission.POST_NOTIFICATIONS)
         }
     }
-    // The music that plays is only followed during a workout in progress.
-    val player = if (live) playerState() else PlayerState.Off
-    val hasMusic = live && (music != null || player != PlayerState.Off)
+    // The music that plays is only followed during a workout in progress. Its state is read where
+    // it shows (the strip, the sheet): a new song or position does not recompose the whole page.
+    val player = if (live) rememberPlayerState() else remember { mutableStateOf<PlayerState>(PlayerState.Off) }
+    val playerOn by remember(player) { derivedStateOf { player.value != PlayerState.Off } }
+    val hasMusic = live && (music != null || playerOn)
 
     // During the page's enter animation a back press would not leave (the back action waits for
     // RESUMED): closing or deleting then would leave the page showing a workout that is gone.
@@ -275,14 +286,22 @@ fun WorkoutScreen(workoutId: String, onBack: () -> Unit, onOpen: (route: String)
     }
 
     fun requestFinish() {
-        when {
-            ui.unfinishedFilled > 0 -> askUnfinished = true
-            w.doneSets == 0 && (live || w.entries.isNotEmpty()) -> confirmEmpty = true
-            else -> complete(null)
+        // Decided once the values typed a moment ago are stored: a value just typed fills its set.
+        scope.launch {
+            val check = vm.finishCheck(w.id) ?: return@launch
+            when {
+                check.unfinishedFilled > 0 -> askUnfinished = true
+                check.doneSets == 0 && (live || check.hasEntries) -> confirmEmpty = true
+                else -> complete(null)
+            }
         }
     }
 
     val back: () -> Unit = { if (live) onBack() else requestFinish() }
+    // Typed values wait a moment before they are stored: never longer than the page is in front
+    // (the app goes to the background, the phone is locked, the page closes).
+    LifecycleEventEffect(Lifecycle.Event.ON_STOP) { vm.commitTyping() }
+    DisposableEffect(vm) { onDispose { vm.commitTyping() } }
     BackHandler(enabled = !live && !closing && lifecycleState.isAtLeast(Lifecycle.State.RESUMED)) { back() }
 
     var menu by remember { mutableStateOf(false) }
@@ -387,77 +406,81 @@ fun WorkoutScreen(workoutId: String, onBack: () -> Unit, onOpen: (route: String)
                 restRemainingSec(timer, now) > 0
             }
             Column {
-                stripTrack(player)?.let { track ->
+                stripTrack(player.value)?.let { track ->
                     PlayerStrip(track, onOpen = { showMusic = true }, insetBottom = !restShown)
                 }
                 timer?.let { RestBar(vm, it) }
             }
         },
     ) { padding ->
-        LazyColumn(
-            // An achievement reached while typing in the set table waits until the user stops typing.
-            modifier = Modifier.subPageContent(padding).onFocusChanged { editing = it.hasFocus },
-            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 24.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            item(key = "header") {
-                WorkoutHeader(
-                    vm = vm,
-                    ui = ui,
-                    unit = unit,
-                    suggestedName = suggestedName,
-                    onEditStart = { pickDate = true },
-                    onEditDuration = { editDuration = true },
-                )
-            }
-            itemsIndexed(ui.entries, key = { _, e -> e.entry.id }) { index, entry ->
-                EntryCard(
-                    vm = vm,
-                    workoutId = w.id,
-                    ui = entry,
-                    index = index,
-                    count = ui.entries.size,
-                    unit = unit,
-                    onOpenExercise = { onOpen(TrainingRoutes.exercise(entry.exercise.id)) },
-                    onRemoved = onEntryRemoved,
-                    onSetDeleted = onSetDeleted,
-                )
-            }
-            item(key = "add") {
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    if (ui.entries.isEmpty()) {
-                        Text(
-                            stringResource(R.string.training_workout_empty),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier.padding(horizontal = 4.dp),
-                        )
-                    }
-                    FilledTonalButton(
-                        onClick = { onOpen(TrainingRoutes.picker(w.id)) },
-                        modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
-                    ) {
-                        Icon(Icons.Filled.Add, contentDescription = null)
-                        Spacer(Modifier.width(8.dp))
-                        Text(stringResource(R.string.training_add_exercise))
-                    }
-                    // A whole routine in one tap: the exercises the workout already has are skipped.
-                    OutlinedButton(onClick = { showRoutines = true }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
-                        Icon(Icons.AutoMirrored.Filled.List, contentDescription = null)
-                        Spacer(Modifier.width(8.dp))
-                        Text(stringResource(R.string.training_routine_add))
+        // At most PageMaxWidth wide and centred on a wide window (the set table too); the list still
+        // scrolls from the window's edges.
+        PageWidth(Modifier.subPageContent(padding)) { margin ->
+            LazyColumn(
+                // An achievement reached while typing in the set table waits until the user stops typing.
+                modifier = Modifier.fillMaxSize().onFocusChanged { editing = it.hasFocus },
+                contentPadding = PaddingValues(start = margin, end = margin, top = 4.dp, bottom = 24.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                item(key = "header") {
+                    WorkoutHeader(
+                        vm = vm,
+                        ui = ui,
+                        unit = unit,
+                        suggestedName = suggestedName,
+                        onEditStart = { pickDate = true },
+                        onEditDuration = { editDuration = true },
+                    )
+                }
+                itemsIndexed(ui.entries, key = { _, e -> e.entry.id }) { index, entry ->
+                    EntryCard(
+                        vm = vm,
+                        workoutId = w.id,
+                        ui = entry,
+                        index = index,
+                        count = ui.entries.size,
+                        unit = unit,
+                        onOpenExercise = { onOpen(TrainingRoutes.exercise(entry.exercise.id)) },
+                        onRemoved = onEntryRemoved,
+                        onSetDeleted = onSetDeleted,
+                    )
+                }
+                item(key = "add") {
+                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        if (ui.entries.isEmpty()) {
+                            Text(
+                                stringResource(R.string.training_workout_empty),
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.padding(horizontal = 4.dp),
+                            )
+                        }
+                        FilledTonalButton(
+                            onClick = { onOpen(TrainingRoutes.picker(w.id)) },
+                            modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
+                        ) {
+                            Icon(Icons.Filled.Add, contentDescription = null)
+                            Spacer(Modifier.width(8.dp))
+                            Text(stringResource(R.string.training_add_exercise))
+                        }
+                        // A whole routine in one tap: the exercises the workout already has are skipped.
+                        OutlinedButton(onClick = { showRoutines = true }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+                            Icon(Icons.AutoMirrored.Filled.List, contentDescription = null)
+                            Spacer(Modifier.width(8.dp))
+                            Text(stringResource(R.string.training_routine_add))
+                        }
                     }
                 }
-            }
-            item(key = "note") {
-                WorkoutNoteField(w.note, onChange = { vm.setWorkoutNote(w.id, it) })
-            }
-            if (live) {
-                item(key = "finish") {
-                    Button(onClick = ::requestFinish, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)) {
-                        Icon(Icons.Filled.Check, contentDescription = null)
-                        Spacer(Modifier.width(8.dp))
-                        Text(stringResource(R.string.training_finish_workout))
+                item(key = "note") {
+                    WorkoutNoteField(w.note, onChange = { vm.setWorkoutNote(w.id, it) }, onTypingDone = vm::commitTyping)
+                }
+                if (live) {
+                    item(key = "finish") {
+                        Button(onClick = ::requestFinish, modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)) {
+                            Icon(Icons.Filled.Check, contentDescription = null)
+                            Spacer(Modifier.width(8.dp))
+                            Text(stringResource(R.string.training_finish_workout))
+                        }
                     }
                 }
             }
@@ -577,10 +600,10 @@ fun WorkoutScreen(workoutId: String, onBack: () -> Unit, onOpen: (route: String)
                 showMusic = false
                 scope.launch { snackbar.showSnackbar(context.getString(R.string.music_open_failed), withDismissAction = true) }
             },
-            player = if (player == PlayerState.Off) {
+            player = if (!playerOn) {
                 null
             } else {
-                { SheetPlayer(player, suggestionsShown = music != null, onExplain = { explainPlayer = true }) }
+                { SheetPlayer(player.value, suggestionsShown = music != null, onExplain = { explainPlayer = true }) }
             },
         )
     }
@@ -621,7 +644,7 @@ private fun WorkoutHeader(
     val w = ui.workout
     AppCard {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            NameField(w.name, placeholder = suggestedName, onChange = { vm.rename(w.id, it) })
+            NameField(w.name, placeholder = suggestedName, onChange = { vm.rename(w.id, it) }, onTypingDone = vm::commitTyping)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 AssistChip(
                     onClick = onEditStart,
@@ -679,7 +702,7 @@ private fun WorkoutHeader(
 
 /** The workout name, edited in place (an empty name shows [placeholder], the suggested title). */
 @Composable
-private fun NameField(name: String?, placeholder: String, onChange: (String) -> Unit) {
+private fun NameField(name: String?, placeholder: String, onChange: (String) -> Unit, onTypingDone: () -> Unit) {
     var text by remember { mutableStateOf(name.orEmpty()) }
     val sent = remember { SentValues<String?> { a, b -> a == b } }
     LaunchedEffect(name) {
@@ -699,7 +722,7 @@ private fun NameField(name: String?, placeholder: String, onChange: (String) -> 
             textStyle = style,
             cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
             keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences, imeAction = ImeAction.Done),
-            modifier = Modifier.weight(1f).heightIn(min = 48.dp).semantics { contentDescription = label },
+            modifier = Modifier.weight(1f).heightIn(min = 48.dp).storeOnBlur(onTypingDone).semantics { contentDescription = label },
             decorationBox = { inner ->
                 Box(contentAlignment = Alignment.CenterStart) {
                     if (text.isEmpty()) Text(placeholder, style = style, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -711,11 +734,21 @@ private fun NameField(name: String?, placeholder: String, onChange: (String) -> 
     }
 }
 
+/** Leaving the field stores what was typed in it at once ([onBlur]). */
+@Composable
+private fun Modifier.storeOnBlur(onBlur: () -> Unit): Modifier {
+    var focused by remember { mutableStateOf(false) }
+    return onFocusChanged {
+        if (focused && !it.isFocused) onBlur()
+        focused = it.isFocused
+    }
+}
+
 private const val MAX_NAME_LENGTH = 60
 private const val MAX_NOTE_LENGTH = 500
 
 @Composable
-private fun WorkoutNoteField(note: String?, onChange: (String) -> Unit) {
+private fun WorkoutNoteField(note: String?, onChange: (String) -> Unit, onTypingDone: () -> Unit) {
     var text by remember { mutableStateOf(note.orEmpty()) }
     val sent = remember { SentValues<String?> { a, b -> a == b } }
     LaunchedEffect(note) {
@@ -730,7 +763,7 @@ private fun WorkoutNoteField(note: String?, onChange: (String) -> Unit) {
         },
         label = { Text(stringResource(R.string.training_workout_note)) },
         keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier.fillMaxWidth().storeOnBlur(onTypingDone),
         minLines = 2,
     )
 }
@@ -825,6 +858,8 @@ private fun EntryCard(
                         columns = columns,
                         unit = unit,
                         onChange = { transform -> vm.updateSet(workoutId, entry.id, set.id, transform) },
+                        onType = { transform -> vm.typeSet(workoutId, entry.id, set.id, transform) },
+                        onTypingDone = vm::commitTyping,
                         onDone = { vm.setDone(workoutId, entry.id, set.id, it) },
                         onWarmup = { vm.setWarmup(workoutId, entry.id, set.id, it) },
                         onDelete = { vm.removeSet(workoutId, entry.id, set.id, onSetDeleted) },
@@ -951,6 +986,8 @@ private fun SetRow(
     columns: SetColumns,
     unit: LoadUnit,
     onChange: ((WorkoutSet) -> WorkoutSet) -> Unit,
+    onType: ((WorkoutSet) -> WorkoutSet) -> Unit,
+    onTypingDone: () -> Unit,
     onDone: (Boolean) -> Unit,
     onWarmup: (Boolean) -> Unit,
     onDelete: () -> Unit,
@@ -972,7 +1009,7 @@ private fun SetRow(
             PreviousCell(text, onCopy = { if (previous != null) onChange { SetTable.copyValues(it, previous) } }, Modifier.weight(PREVIOUS_WEIGHT))
         }
         columns.fields.forEach { field ->
-            FieldCell(field, set, previous, unit, stringResource(R.string.training_spoken_pair, fieldDescription(field), setLabel), onChange, Modifier.weight(1f))
+            FieldCell(field, set, previous, unit, stringResource(R.string.training_spoken_pair, fieldDescription(field), setLabel), onType, onTypingDone, Modifier.weight(1f))
         }
         Box(Modifier.width(CHECK_CELL), contentAlignment = Alignment.Center) {
             FilledTonalIconToggleButton(
@@ -998,7 +1035,7 @@ private fun SetNumberCell(set: WorkoutSet, number: Int?, record: Boolean, setLab
     Box(
         Modifier
             .width(NUMBER_CELL)
-            .height(NUMBER_CELL_HEIGHT)
+            .heightIn(min = CELL_MIN_HEIGHT)
             .clip(MaterialTheme.shapes.extraSmall)
             .combinedClickable(onClickLabel = options, onLongClickLabel = options, onClick = { menu = true }, onLongClick = { menu = true })
             .semantics { contentDescription = if (record) recordLabel else setLabel },
@@ -1042,7 +1079,7 @@ private fun SetNumberCell(set: WorkoutSet, number: Int?, record: Boolean, setLab
 private fun PreviousCell(text: String?, onCopy: () -> Unit, modifier: Modifier) {
     Box(
         modifier
-            .height(CELL_HEIGHT)
+            .heightIn(min = CELL_MIN_HEIGHT)
             .clip(MaterialTheme.shapes.extraSmall)
             .clickable(enabled = text != null, onClickLabel = stringResource(R.string.training_copy_previous), onClick = onCopy),
         contentAlignment = Alignment.Center,
@@ -1064,7 +1101,8 @@ private fun FieldCell(
     previous: WorkoutSet?,
     unit: LoadUnit,
     description: String,
-    onChange: ((WorkoutSet) -> WorkoutSet) -> Unit,
+    onType: ((WorkoutSet) -> WorkoutSet) -> Unit,
+    onTypingDone: () -> Unit,
     modifier: Modifier,
 ) {
     val locale = Fmt.locale
@@ -1073,57 +1111,63 @@ private fun FieldCell(
             model = set.weightKg,
             format = { TrainingFormat.load(it, unit, locale) },
             parse = { TrainingFormat.parseLoad(it, unit) },
-            onValue = { kg -> onChange { it.copy(weightKg = kg) } },
+            onValue = { kg -> onType { it.copy(weightKg = kg) } },
             decimal = true,
             placeholder = previous?.weightKg?.takeIf { it > 0 }?.let { TrainingFormat.load(it, unit, locale) },
             description = description,
+            onBlur = onTypingDone,
             modifier = modifier,
         )
         SetField.REPS -> NumberCell(
             model = set.reps?.toDouble(),
             format = { TrainingFormat.count(it.toInt(), locale) },
             parse = { TrainingFormat.parseCount(it, TrainingFormat.MAX_REPS) },
-            onValue = { v -> onChange { it.copy(reps = v?.toInt()) } },
+            onValue = { v -> onType { it.copy(reps = v?.toInt()) } },
             decimal = false,
             placeholder = previous?.reps?.let { TrainingFormat.count(it, locale) },
             description = description,
+            onBlur = onTypingDone,
             modifier = modifier,
         )
         SetField.DISTANCE -> NumberCell(
             model = set.distanceM,
             format = { TrainingFormat.distanceKm(it, locale) },
             parse = TrainingFormat::parseDistanceKm,
-            onValue = { m -> onChange { it.copy(distanceM = m) } },
+            onValue = { m -> onType { it.copy(distanceM = m) } },
             decimal = true,
             placeholder = previous?.distanceM?.takeIf { it > 0 }?.let { TrainingFormat.distanceKm(it, locale) },
             description = description,
+            onBlur = onTypingDone,
             modifier = modifier,
         )
         SetField.LEVEL -> NumberCell(
             model = set.level?.toDouble(),
             format = { TrainingFormat.count(it.toInt(), locale) },
             parse = { TrainingFormat.parseCount(it, TrainingFormat.MAX_LEVEL) },
-            onValue = { v -> onChange { it.copy(level = v?.toInt()) } },
+            onValue = { v -> onType { it.copy(level = v?.toInt()) } },
             decimal = false,
             placeholder = previous?.level?.let { TrainingFormat.count(it, locale) },
             description = description,
+            onBlur = onTypingDone,
             modifier = modifier,
         )
         SetField.KCAL -> NumberCell(
             model = set.kcal?.toDouble(),
             format = { TrainingFormat.count(it.toInt(), locale) },
             parse = { TrainingFormat.parseCount(it, TrainingFormat.MAX_KCAL) },
-            onValue = { v -> onChange { it.copy(kcal = v?.toInt()) } },
+            onValue = { v -> onType { it.copy(kcal = v?.toInt()) } },
             decimal = false,
             placeholder = previous?.kcal?.let { TrainingFormat.count(it, locale) },
             description = description,
+            onBlur = onTypingDone,
             modifier = modifier,
         )
         SetField.TIME -> DurationCell(
             seconds = set.durationSec,
-            onValue = { s -> onChange { it.copy(durationSec = s) } },
+            onValue = { s -> onType { it.copy(durationSec = s) } },
             placeholder = previous?.durationSec?.takeIf { it > 0 }?.let { TrainingFormat.duration(it, locale) },
             description = description,
+            onBlur = onTypingDone,
             modifier = modifier,
         )
     }
@@ -1138,10 +1182,11 @@ private fun sameValue(input: NumberInput, model: Double?): Boolean = when (input
 }
 
 /**
- * A numeric set cell. Every valid change is saved at once (nothing is lost when the screen
- * closes). The typed text is kept while it still means the stored value ("80," is not reset to
- * "80") and when the stored value is only the late echo of an earlier keystroke ([SentValues]).
- * Invalid text is shown in the error color and not saved.
+ * A numeric set cell. Every valid change is handed on as typed; it is stored once typing pauses,
+ * when the cell loses the focus ([onBlur]) or sooner ([com.enjoyyourtime.globalfitness.training.data.SetEditBuffer]).
+ * The typed text is kept while it still means the stored value ("80," is not reset to "80") and
+ * when the stored value is only the late echo of an earlier keystroke ([SentValues]). Invalid text
+ * is shown in the error color and not saved.
  */
 @Composable
 private fun NumberCell(
@@ -1152,6 +1197,7 @@ private fun NumberCell(
     decimal: Boolean,
     placeholder: String?,
     description: String,
+    onBlur: () -> Unit,
     modifier: Modifier,
 ) {
     var field by remember { mutableStateOf(model?.let(format).orEmpty().let { TextFieldValue(it, TextRange(it.length)) }) }
@@ -1189,6 +1235,7 @@ private fun NumberCell(
         placeholder = placeholder,
         invalid = parse(field.text) == NumberInput.Invalid,
         description = description,
+        onBlur = onBlur,
         modifier = modifier,
     )
 }
@@ -1198,7 +1245,7 @@ private const val MAX_COUNT_CHARS = 4
 
 /** A time cell typed as digits from the right ("130" shows 1:30), with the number keyboard. */
 @Composable
-private fun DurationCell(seconds: Int?, onValue: (Int?) -> Unit, placeholder: String?, description: String, modifier: Modifier) {
+private fun DurationCell(seconds: Int?, onValue: (Int?) -> Unit, placeholder: String?, description: String, onBlur: () -> Unit, modifier: Modifier) {
     val locale = Fmt.locale
     fun masked(s: Int?) = TrainingFormat.maskDuration(TrainingFormat.secondsToDigits(s), locale)
     var field by remember { mutableStateOf(masked(seconds).let { TextFieldValue(it, TextRange(it.length)) }) }
@@ -1227,6 +1274,7 @@ private fun DurationCell(seconds: Int?, onValue: (Int?) -> Unit, placeholder: St
         placeholder = placeholder,
         invalid = false,
         description = description,
+        onBlur = onBlur,
         modifier = modifier,
     )
 }
@@ -1239,6 +1287,7 @@ private fun CellField(
     placeholder: String?,
     invalid: Boolean,
     description: String,
+    onBlur: () -> Unit,
     modifier: Modifier,
 ) {
     val colors = MaterialTheme.colorScheme
@@ -1251,21 +1300,25 @@ private fun CellField(
         keyboardOptions = KeyboardOptions(keyboardType = keyboardType, imeAction = ImeAction.Next),
         cursorBrush = SolidColor(colors.primary),
         modifier = modifier
-            .height(CELL_HEIGHT)
+            .heightIn(min = CELL_MIN_HEIGHT)
+            .storeOnBlur(onBlur)
             .semantics { contentDescription = description },
         decorationBox = { inner ->
             Box(
                 Modifier
-                    .fillMaxSize()
+                    .fillMaxWidth()
+                    .heightIn(min = CELL_MIN_HEIGHT)
                     .background(if (invalid) colors.errorContainer else colors.surfaceContainerHighest, MaterialTheme.shapes.extraSmall)
                     .padding(horizontal = 4.dp),
                 contentAlignment = Alignment.Center,
             ) {
                 if (value.text.isEmpty() && placeholder != null) {
+                    // Last time's value, readable (onSurfaceVariant at full strength) and told apart
+                    // from a typed one (onSurface, upright) by its italics.
                     Text(
                         placeholder,
-                        style = style,
-                        color = colors.onSurfaceVariant.copy(alpha = 0.6f),
+                        style = style.copy(fontStyle = FontStyle.Italic),
+                        color = colors.onSurfaceVariant,
                         maxLines = 1,
                         textAlign = TextAlign.Center,
                     )
@@ -1334,7 +1387,7 @@ private fun UnfinishedDialog(count: Int, onChoice: (UnfinishedSets) -> Unit, onD
 private fun DurationDialog(initialMinutes: Int, onSave: (Int) -> Unit, onDismiss: () -> Unit) {
     var text by rememberSaveable { mutableStateOf(Fmt.count(initialMinutes.toLong())) }
     val minutes = (TrainingFormat.parseCount(text, MAX_DURATION_MINUTES) as? NumberInput.Value)?.value?.toInt()?.takeIf { it > 0 }
-    AlertDialog(
+    InputDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.training_duration)) },
         text = {
@@ -1359,7 +1412,7 @@ private const val MAX_DURATION_MINUTES = 600
 @Composable
 internal fun TextDialog(title: String, initial: String, label: String, onSave: (String) -> Unit, onDismiss: () -> Unit) {
     var text by rememberSaveable { mutableStateOf(initial) }
-    AlertDialog(
+    InputDialog(
         onDismissRequest = onDismiss,
         title = { Text(title) },
         text = {

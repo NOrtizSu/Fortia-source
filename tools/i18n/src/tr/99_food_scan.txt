@@ -1,0 +1,24 @@
+# Live barcode scanner (Beslenme → + → Barkod) and the camera permission before any photo
+foodlog_add_barcode_scan_text = Kamerayı ambalajdaki barkoda doğrultun
+foodlog_scan_title = Barkod tara
+foodlog_scan_starting = Kamera açılıyor…
+foodlog_scan_point = Kamerayı barkoda doğrultun
+foodlog_scan_point_text = Çizgileri çerçevenin içinde tutun. Telefonunuzda okunur: kamera görüntüleri kaydedilmez veya gönderilmez.
+foodlog_scan_read = Barkod okundu: %1$s
+foodlog_scan_camera_view = Barkod için çerçeveli kamera görüntüsü
+foodlog_scan_torch = El feneri
+foodlog_scan_failed = Kamera başlatılamadı
+foodlog_scan_failed_text = Başka bir uygulama kullanıyor olabilir. Tekrar deneyin veya bunun yerine barkodun fotoğrafını çekin.
+foodlog_scan_permission = Taramak için kameraya izin verin
+foodlog_scan_permission_text = Fortia kamerayı yalnızca barkodu okumak için, telefonunuzda kullanır. Görüntüler kaydedilmez veya gönderilmez.
+foodlog_scan_allow = Kameraya izin ver
+foodlog_scan_blocked = Kamera erişimi kapalı
+foodlog_scan_blocked_text = Sistem ayarlarından Fortia için kamerayı açın veya galeriden bir barkod fotoğrafı seçin.
+foodlog_scan_denied_text = Kamera olmadan barkod taranamaz. İzin verin, galeriden bir barkod fotoğrafı seçin veya numarayı yazın.
+foodlog_scan_settings = Ayarları aç
+foodlog_scan_photo = Fotoğraf çek
+foodlog_scan_type = Numarayı yaz
+photo_camera_refused = Kamera erişimi olmadan fotoğraf çekilemez. Galeriden bir fotoğraf seçebilirsiniz.
+photo_camera_blocked = Fortia için kamera erişimi kapalı. Fotoğraf çekmek için sistem ayarlarından açın.
+photo_camera_gallery = Galeri
+photo_camera_settings = Ayarlar

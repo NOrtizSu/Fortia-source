@@ -44,6 +44,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
@@ -97,13 +98,18 @@ import com.enjoyyourtime.globalfitness.food.model.Nutrients
 import com.enjoyyourtime.globalfitness.food.model.PortionKey
 import com.enjoyyourtime.globalfitness.food.recognition.ConfidenceHint
 import com.enjoyyourtime.globalfitness.health.HealthPermissions
+import com.enjoyyourtime.globalfitness.ui.CameraAccess
+import com.enjoyyourtime.globalfitness.ui.CameraStep
 import com.enjoyyourtime.globalfitness.ui.Fmt
+import com.enjoyyourtime.globalfitness.ui.rememberCameraAppStarter
+import com.enjoyyourtime.globalfitness.ui.showCameraRefused
 import com.enjoyyourtime.globalfitness.ui.components.AppIcons
 import com.enjoyyourtime.globalfitness.ui.components.InfoRow
 import com.enjoyyourtime.globalfitness.ui.components.LocalAppSnackbar
 import com.enjoyyourtime.globalfitness.ui.components.TopBarTitle
 import com.enjoyyourtime.globalfitness.ui.navigation.ReserveAppSnackbarSpace
 import com.enjoyyourtime.globalfitness.ui.theme.TabularNumbers
+import kotlinx.coroutines.launch
 import java.io.File
 import kotlin.math.abs
 import kotlin.math.roundToLong
@@ -115,7 +121,10 @@ fun foodViewModel(): FoodViewModel {
     return viewModel(viewModelStoreOwner = owner, factory = FoodViewModel.Factory)
 }
 
-/** Scaffold of the food pages: title bar with a back arrow, optional actions and bottom bar. */
+/**
+ * Scaffold of the food pages: title bar with a back arrow, optional actions and bottom bar. The title bar
+ * spans the window; the page caps its own content (see [com.enjoyyourtime.globalfitness.ui.navigation.subPage]).
+ */
 @Composable
 fun FoodSubPage(
     title: String,
@@ -142,11 +151,17 @@ fun FoodSubPage(
             )
         },
         bottomBar = { ReserveAppSnackbarSpace(bottomBar) },
+        // Each page keeps its content at most PageMaxWidth wide and centred, inside its scroll (pageContentWidth,
+        // PageWidth) so that it scrolls from the window's edges, unless it opted out (subPage fullWidth).
         content = content,
     )
 }
 
-/** Starts the camera (into [cameraTarget], shared through the FileProvider: no permission) or the Photo Picker. */
+/**
+ * Starts the camera app (into [cameraTarget], shared through the FileProvider; the CAMERA permission is
+ * asked first when the app does not hold it, see [rememberCameraAppStarter]) or the Photo Picker (no
+ * permission). A refused camera is said in the app's snackbar, with the gallery or the settings.
+ */
 class ImageLauncher(val canTakePhoto: Boolean, val takePhoto: () -> Unit, val pickPhoto: () -> Unit)
 
 @Composable
@@ -154,6 +169,8 @@ fun rememberImageLauncher(cameraTarget: File, onImage: (uri: Uri, fromCamera: Bo
     val context = LocalContext.current
     val image by rememberUpdatedState(onImage)
     val unavailable by rememberUpdatedState(onUnavailable)
+    val snackbar = LocalAppSnackbar.current
+    val scope = rememberCoroutineScope()
     val cameraUri = remember(cameraTarget) {
         try {
             FileProvider.getUriForFile(context, context.packageName + ".fileprovider", cameraTarget)
@@ -167,29 +184,38 @@ fun rememberImageLauncher(cameraTarget: File, onImage: (uri: Uri, fromCamera: Bo
     val gallery = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
         if (uri != null) image(uri, false)
     }
-    return remember(camera, gallery, cameraUri) {
-        ImageLauncher(
-            canTakePhoto = cameraUri != null,
-            takePhoto = {
-                try {
-                    if (cameraUri != null) {
-                        cameraTarget.parentFile?.mkdirs()
-                        camera.launch(cameraUri)
-                    }
-                } catch (e: ActivityNotFoundException) {
-                    unavailable()
-                } catch (e: SecurityException) {
-                    unavailable()
+    val pickPhoto = remember(gallery) {
+        {
+            try {
+                gallery.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+            } catch (e: ActivityNotFoundException) {
+                unavailable()
+            }
+        }
+    }
+    val takePhoto = rememberCameraAppStarter(
+        openCamera = {
+            try {
+                if (cameraUri != null) {
+                    cameraTarget.parentFile?.mkdirs()
+                    camera.launch(cameraUri)
                 }
-            },
-            pickPhoto = {
-                try {
-                    gallery.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
-                } catch (e: ActivityNotFoundException) {
-                    unavailable()
-                }
-            },
-        )
+                cameraUri != null
+            } catch (e: ActivityNotFoundException) {
+                false
+            } catch (e: SecurityException) {
+                false
+            }
+        },
+        onRefused = { step ->
+            // No camera (app): the screen's own message, as before; refused: the gallery or the settings.
+            if (step == CameraStep.UNAVAILABLE) unavailable() else scope.launch { snackbar.showCameraRefused(context, step, onGallery = pickPhoto) }
+        },
+    )
+    // Without a camera "take a photo" is not offered at all (and the permission never asked).
+    val canTakePhoto = cameraUri != null && remember(context) { CameraAccess.hasCamera(context) }
+    return remember(takePhoto, pickPhoto, canTakePhoto) {
+        ImageLauncher(canTakePhoto = canTakePhoto, takePhoto = takePhoto, pickPhoto = pickPhoto)
     }
 }
 

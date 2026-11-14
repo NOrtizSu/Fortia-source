@@ -1,0 +1,27 @@
+# Reminders: optional notices to weigh in, log breakfast, lunch and dinner, and train. Profile → Reminders
+reminders_title = Pengingat
+reminders_off = Nonaktif
+reminders_intro = Notifikasi opsional pada waktu yang Anda pilih. Pengingat tidak muncul pada hari Anda sudah melakukannya.
+reminders_weight = Menimbang badan
+reminders_meals = Waktu makan
+reminders_workout = Latihan
+reminders_weight_switch = Ingatkan saya menimbang badan
+reminders_weight_text = Tidak muncul pada hari yang sudah memiliki berat badan, dari timbangan atau ditambahkan manual.
+reminders_meals_text = Setiap hari pada waktunya, kecuali jika waktu makan itu sudah ada makanan yang dicatat.
+reminders_workout_switch = Ingatkan saya berlatih
+reminders_workout_text = Tidak muncul pada hari Anda memulai atau menyelesaikan latihan.
+reminders_meal_other_window = Pada jam ini Fortia biasanya mencatat makanan di “%1$s”. Mengetuk pengingat ini tetap menambahkannya ke “%2$s”.
+reminders_days_none = Tidak ada hari yang dipilih: pengingat ini nonaktif sampai Anda memilih satu hari.
+reminders_delay_note = Android menentukan waktu tepatnya untuk menghemat baterai: pengingat bisa datang beberapa menit setelah waktunya, dan lebih lambat lagi saat penghemat baterai aktif atau jika Anda jarang membuka Fortia.
+reminders_blocked = Notifikasi Fortia nonaktif, jadi pengingat Anda tidak dapat muncul.
+reminders_channel_blocked = Notifikasi “Pengingat” Fortia dinonaktifkan di setelan Android, jadi pengingat Anda tidak dapat muncul.
+reminders_channel = Pengingat
+reminders_channel_text = Pengingat Anda untuk menimbang badan, mencatat makanan, dan berlatih.
+reminder_weight_title = Waktunya menimbang badan
+reminder_weight_text = Naik ke timbangan atau tambahkan berat badan Anda.
+reminder_breakfast_title = Catat sarapan Anda
+reminder_lunch_title = Catat makan siang Anda
+reminder_dinner_title = Catat makan malam Anda
+reminder_meal_text = Tambahkan apa yang Anda makan agar catatan hari Anda lengkap.
+reminder_workout_title = Waktunya berlatih
+reminder_workout_text = Latihan Anda menunggu di Fortia.

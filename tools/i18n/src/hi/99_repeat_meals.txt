@@ -1,0 +1,57 @@
+# Repeating meals: a meal or a day copied to another day, "Same as yesterday" on an empty meal, saved meals added in one tap
+# Shown under the name of an empty meal (the meal's name is its heading) when the day before had it
+repeat_same_as_yesterday = कल जैसा
+repeat_same_as_day_before = पिछले दिन जैसा
+# How many foods and their kcal ("3 foods · 450 kcal")
+repeat_preview{one} = %1$d फ़ूड आइटम · %2$s kcal
+repeat_preview{other} = %1$d फ़ूड आइटम · %2$s kcal
+# What TalkBack says a tap does on "Same as yesterday" and on a saved meal
+repeat_add = जोड़ें
+# The menu of a meal of the day (the meal's name, e.g. "Breakfast: options")
+repeat_meal_options = %1$s: विकल्प
+repeat_copy_to = दूसरे दिन में कॉपी करें…
+repeat_save_meal = सेव किए गए भोजन के रूप में सेव करें…
+repeat_day_options = दिन के विकल्प
+repeat_copy_day = इस दिन को कॉपी करें…
+# Title of the copy dialog: the meal's name ("Copy Breakfast")
+repeat_copy_meal_title = %1$s कॉपी करें
+repeat_copy_day_title = पूरा दिन कॉपी करें
+# The day copied (e.g. "Mon 9 Nov")
+repeat_copy_day_text = %1$s का हर भोजन, आपके चुने हुए दिन के उसी भोजन में जोड़ा जाता है।
+repeat_to_day = दिन
+# The day chosen, for TalkBack on its button
+repeat_change_day = दिन: %1$s। बदलें
+repeat_copy = कॉपी करें
+# After a copy, a "Same as yesterday" or a saved meal: the meal's name and how many foods
+repeat_added{one} = %2$s: %1$d फ़ूड आइटम जोड़ा गया
+repeat_added{other} = %2$s: %1$d फ़ूड आइटम जोड़े गए
+# After copying a whole day: how many foods and the day (e.g. "Fri 13 Nov")
+repeat_copied_day{one} = %1$d फ़ूड आइटम %2$s में कॉपी किया गया
+repeat_copied_day{other} = %1$d फ़ूड आइटम %2$s में कॉपी किए गए
+repeat_saved = “%1$s” सेव हो गया
+repeat_too_many = आप ज़्यादा से ज़्यादा %1$d सेव किए गए भोजन रख सकते हैं। नया सेव करने के लिए कोई एक मिटाएं।
+repeat_save_title = यह भोजन सेव करें
+repeat_save_text = इसके सभी फ़ूड आइटम किसी भी दिन एक टैप में फिर से जोड़ें, “खाना जोड़ें” से।
+repeat_name_label = नाम
+repeat_name_error = ज़्यादा से ज़्यादा %1$d अक्षरों का नाम लिखें
+repeat_too_many_foods = एक सेव किए गए भोजन में ज़्यादा से ज़्यादा %1$d फ़ूड आइटम हो सकते हैं।
+saved_meals_title = सेव किए गए भोजन
+saved_meals_manage = मैनेज करें
+saved_meals_manage_desc = सेव किए गए भोजन मैनेज करें
+# The meal the saved meals are added to (a meal's name), on the button that changes it
+saved_meals_add_to = इसमें जोड़ें: %1$s
+saved_meals_empty = दिन में किसी भोजन को उसके विकल्पों से सेव करें, या यहां नया बनाएं।
+saved_meals_new = नया सेव किया गया भोजन
+saved_meal_title = सेव किया गया भोजन
+saved_meal_foods = फ़ूड आइटम
+saved_meal_add_food = फ़ूड आइटम जोड़ें
+saved_meal_no_foods = कम से कम एक फ़ूड आइटम जोड़ें।
+saved_meal_remove_food = %1$s हटाएं
+saved_meal_change_amount = %1$s की मात्रा बदलें
+saved_meal_amount_title = %1$s की मात्रा
+saved_meal_amount_label = मात्रा
+saved_meal_amount_error = 0 से ज़्यादा और %1$s से कम डालें
+saved_meal_delete = सेव किया गया भोजन मिटाएं
+saved_meal_delete_title = “%1$s” मिटाएं?
+saved_meal_delete_text = इसके ज़रिए पहले दर्ज किए गए फ़ूड आइटम आपके दिनों में बने रहते हैं।
+saved_meal_pick_title = सेव किए गए भोजन में जोड़ें

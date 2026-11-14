@@ -6,15 +6,12 @@ import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.enjoyyourtime.globalfitness.GlobalFitnessApp
-import com.enjoyyourtime.globalfitness.data.Measurement
-import com.enjoyyourtime.globalfitness.data.Profile
 import com.enjoyyourtime.globalfitness.training.data.MuscleMapMode
 import com.enjoyyourtime.globalfitness.training.data.TrainingRepository
 import com.enjoyyourtime.globalfitness.training.data.TrainingSettings
 import com.enjoyyourtime.globalfitness.training.domain.BodyReadings
 import com.enjoyyourtime.globalfitness.training.domain.BodyShapeEstimate
 import com.enjoyyourtime.globalfitness.training.domain.BodyShapeModel
-import com.enjoyyourtime.globalfitness.training.domain.BodyweightTimeline
 import com.enjoyyourtime.globalfitness.training.domain.ExerciseHistory
 import com.enjoyyourtime.globalfitness.training.domain.LoadModel
 import com.enjoyyourtime.globalfitness.training.domain.MuscleStats
@@ -24,13 +21,17 @@ import com.enjoyyourtime.globalfitness.training.model.Muscle
 import com.enjoyyourtime.globalfitness.training.model.Workout
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
+import com.enjoyyourtime.globalfitness.ui.BodyHistory
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import java.time.Duration
 import java.time.Instant
@@ -53,16 +54,17 @@ data class MusclesUiState(
 
 /**
  * Body map statistics for Progreso → Músculos and Hoy's weekly card (activity scoped, shared by
- * both). Recomputed when the workouts or the weighings change and every minute while observed, since
- * weekly sets and recovery move with the clock. The weighings ([measurements]) give the body weight
- * that bodyweight exercises and assisted machines really move (see [LoadModel]) and, with the
- * [profile], the body composition that shapes the figure (see [BodyShapeModel]).
+ * both). What depends on the data alone ([History]) is computed when the workouts or the weighings
+ * change; weekly sets, strength, recovery and the figure every minute while observed, since they move
+ * with the clock. The weighings ([BodyHistory]) give the body weight that bodyweight exercises and
+ * assisted machines really move (see [LoadModel]) and the body composition that shapes the figure
+ * (see [BodyShapeModel]).
  */
 class MusclesViewModel(
     private val repository: TrainingRepository,
     private val settings: TrainingSettings,
-    measurements: StateFlow<List<Measurement>>,
-    profile: StateFlow<Profile?>,
+    /** The weighings read once for every screen (null until first read). */
+    bodyHistory: Flow<BodyHistory?>,
     private val clock: () -> Long = System::currentTimeMillis,
 ) : ViewModel() {
     /** Last mode chosen on the body map (persisted). */
@@ -80,9 +82,9 @@ class MusclesViewModel(
         }
     }
 
-    private val body = combine(measurements, profile) { list, p ->
-        Body(BodyShapeModel.readings(list, p), LoadModel(BodyweightTimeline.fromMeasurements(list)))
-    }
+    private val body = bodyHistory.filterNotNull()
+        .distinctUntilChanged { a, b -> a.sameData(b) }
+        .map { Body(it.readings, it.load) }
 
     private val inputs = combine(
         repository.loaded,
@@ -92,9 +94,11 @@ class MusclesViewModel(
         body,
     ) { loaded, error, workouts, exercises, b -> Inputs(loaded, error, workouts, exercises, b) }
 
-    val state: StateFlow<MusclesUiState> = combine(inputs, period, ticks) { input, p, now -> compute(input, p, now) }
-        .flowOn(Dispatchers.Default)
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), MusclesUiState())
+    /** What only the data gives is computed once per change of it; the clock's part every tick. */
+    val state: StateFlow<MusclesUiState> =
+        combine(inputs.map { input -> input to History.of(input) }, period, ticks) { (input, history), p, now -> compute(input, history, p, now) }
+            .flowOn(Dispatchers.Default)
+            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), MusclesUiState())
 
     fun setMode(mode: MuscleMapMode) = settings.setMapMode(mode)
 
@@ -106,9 +110,9 @@ class MusclesViewModel(
      * What the weighings give: their body composition (read with the profile once per change, not
      * every tick) and the loads of bodyweight exercises.
      */
-    private class Body(val readings: BodyReadings, val load: LoadModel)
+    internal class Body(val readings: BodyReadings, val load: LoadModel)
 
-    private data class Inputs(
+    internal data class Inputs(
         val loaded: Boolean,
         val error: String?,
         val workouts: List<Workout>,
@@ -116,6 +120,43 @@ class MusclesViewModel(
         val body: Body,
     ) {
         val load: LoadModel get() = body.load
+        val lookup: (String) -> Exercise = { id -> exercises[id] ?: TrainingRepository.unknownExercise(id) }
+    }
+
+    /**
+     * What the statistics take from the data alone, not from the clock: each muscle's recent exercises,
+     * when the data starts, and the past figure, kept while its moment stays (it moves once a day).
+     * Null while the data loads. Used by one flow at a time (not thread safe).
+     */
+    internal class History private constructor(
+        private val input: Inputs,
+        val exercises: Map<Muscle, List<MuscleExercise>>,
+        val firstDataAt: Long?,
+    ) {
+        private var pastShapeAt: Long? = null
+        private var pastShape: BodyShapeEstimate? = null
+
+        fun pastShape(at: Long): BodyShapeEstimate {
+            val cached = pastShape
+            if (cached != null && pastShapeAt == at) return cached
+            return BodyShapeModel.at(at, input.body.readings, input.workouts, input.lookup, input.load).also {
+                pastShape = it
+                pastShapeAt = at
+            }
+        }
+
+        companion object {
+            fun of(input: Inputs): History? {
+                if (!input.loaded) return null
+                val lookup = input.lookup
+                val sessions = ExerciseHistory.allSessions(input.workouts, exercises = lookup, load = input.load)
+                return History(
+                    input = input,
+                    exercises = Muscle.entries.associateWith { m -> MuscleMapLogic.recentExercises(m, sessions, lookup) },
+                    firstDataAt = BodyShapeModel.firstDataAt(input.body.readings, input.workouts),
+                )
+            }
+        }
     }
 
     companion object {
@@ -144,26 +185,25 @@ class MusclesViewModel(
         internal fun pastAt(firstDataAt: Long?, now: Long, zone: ZoneId = ZoneId.systemDefault()): Long? =
             firstDataAt?.let { first -> maxOf(compareFrom(now, zone), first) }?.takeIf { it <= now - MIN_COMPARE_MS }
 
-        private fun compute(input: Inputs, period: StrengthPeriod, now: Long): MusclesUiState {
-            if (!input.loaded) return MusclesUiState(loadError = input.error, period = period, now = now)
+        /** The page at [now]: [history] is [History.of] of [input] (only the clock's part is computed here). */
+        internal fun compute(input: Inputs, history: History?, period: StrengthPeriod, now: Long): MusclesUiState {
+            if (!input.loaded || history == null) return MusclesUiState(loadError = input.error, period = period, now = now)
             val workouts = input.workouts
-            val lookup: (String) -> Exercise = { id -> input.exercises[id] ?: TrainingRepository.unknownExercise(id) }
+            val lookup = input.lookup
             val weekly = MuscleStats.weekly(workouts, lookup, now)
             val strength = MuscleStats.strength(workouts, lookup, from = now - period.days * DAY_MS, to = now + 1, load = input.load)
             val recovery = MuscleStats.recovery(workouts, lookup, now)
-            val sessions = ExerciseHistory.allSessions(workouts, exercises = lookup, load = input.load)
             val snapshots = Muscle.entries.associateWith { m ->
                 MuscleSnapshot(
                     muscle = m,
                     volume = weekly.getValue(m),
                     strength = strength.getValue(m),
                     recovery = recovery.getValue(m),
-                    exercises = MuscleMapLogic.recentExercises(m, sessions, lookup),
+                    exercises = history.exercises.getValue(m),
                 )
             }
-            val readings = input.body.readings
-            val shape = BodyShapeModel.at(now, readings, workouts, lookup, input.load)
-            val pastAt = pastAt(BodyShapeModel.firstDataAt(readings, workouts), now)
+            val shape = BodyShapeModel.at(now, input.body.readings, workouts, lookup, input.load)
+            val pastAt = pastAt(history.firstDataAt, now)
             return MusclesUiState(
                 loaded = true,
                 hasWorkouts = workouts.isNotEmpty(),
@@ -171,7 +211,7 @@ class MusclesViewModel(
                 period = period,
                 snapshots = snapshots,
                 shape = shape,
-                pastShape = pastAt?.let { BodyShapeModel.at(it, readings, workouts, lookup, input.load) },
+                pastShape = pastAt?.let(history::pastShape),
                 pastAt = pastAt,
             )
         }
@@ -182,8 +222,7 @@ class MusclesViewModel(
                 MusclesViewModel(
                     app.container.training.repository,
                     app.container.training.settings,
-                    app.container.repository.measurements,
-                    app.container.repository.profile,
+                    app.container.bodyHistory,
                 )
             }
         }

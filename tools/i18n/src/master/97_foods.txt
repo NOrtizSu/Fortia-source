@@ -78,6 +78,10 @@ food_cantaloupe = Cantaloupe melon ||| Melón cantalupo
 food_baked_apple = Baked apple ||| Manzana asada
 food_flat_peach = Flat peach ||| Paraguayo
 food_prickly_pear = Prickly pear ||| Higo chumbo
+food_starfruit = Starfruit (carambola) ||| Carambola
+food_longan = Longan ||| Longan
+food_tamarind = Tamarind pulp ||| Pulpa de tamarindo
+food_dried_mango = Dried mango (sweetened) ||| Mango deshidratado (azucarado)
 
 # Vegetables
 food_tomato = Tomato ||| Tomate
@@ -153,6 +157,19 @@ food_parsley = Parsley ||| Perejil
 food_basil = Basil ||| Albahaca
 food_nori = Nori seaweed, dried ||| Alga nori seca
 food_kimchi = Kimchi ||| Kimchi
+food_chinese_cabbage = Chinese cabbage (napa), raw ||| Col china, cruda
+food_bok_choy = Pak choi (bok choy), cooked ||| Pak choi (bok choy) cocinado
+food_shallot = Shallot ||| Chalota
+food_snow_peas = Mangetout (snow peas) ||| Tirabeques
+food_okra = Okra, cooked ||| Okra (quimbombó) cocida
+food_daikon = Daikon (white radish) ||| Rábano daikon
+food_water_spinach = Water spinach (morning glory), cooked ||| Espinaca de agua (kangkong) cocida
+food_capers = Capers ||| Alcaparras
+food_jalapeno = Jalapeño pepper ||| Chile jalapeño
+food_sun_dried_tomatoes = Sun-dried tomatoes in oil ||| Tomates secos en aceite
+food_coriander = Coriander leaves (cilantro) ||| Cilantro
+food_mint = Fresh mint ||| Hierbabuena o menta fresca
+food_roast_potatoes = Roast potatoes ||| Patatas asadas al horno
 
 # Bread, cereals and pasta
 food_bread = White bread ||| Pan blanco
@@ -167,7 +184,7 @@ food_toasts = Crispbread toasts ||| Pan tostado (biscotes)
 food_breadsticks = Breadsticks ||| Picos de pan
 food_garlic_bread = Garlic bread ||| Pan de ajo
 food_bagel = Bagel ||| Bagel
-food_flatbread = Flatbread (pita, naan) ||| Pan de pita o naan
+food_flatbread = Flatbread (pita) ||| Pan de pita
 food_focaccia = Focaccia ||| Focaccia
 food_tortilla_wrap = Tortilla wrap ||| Tortilla de trigo o maíz
 food_corn_tortilla = Corn tortilla ||| Tortilla de maíz
@@ -210,6 +227,18 @@ food_millet = Millet, cooked ||| Mijo cocido
 food_buckwheat = Buckwheat, cooked ||| Trigo sarraceno cocido
 food_basmati_rice = Basmati rice, cooked ||| Arroz basmati cocido
 food_tortellini = Tortellini (cheese filling), cooked ||| Tortellini rellenos de queso
+food_sticky_rice = Sticky rice, cooked ||| Arroz glutinoso cocido
+food_instant_noodles = Instant noodles (pack with seasoning) ||| Fideos instantáneos (paquete con sobre)
+food_soba = Soba noodles, cooked ||| Fideos soba cocidos
+food_glass_noodles = Glass noodles, dry ||| Fideos de cristal (en crudo)
+food_pearl_barley = Pearl barley, cooked ||| Cebada perlada cocida
+food_naan = Naan bread ||| Pan naan
+food_chapati = Chapati or roti ||| Chapati o roti
+food_paratha = Paratha ||| Paratha
+food_english_muffin = English muffin ||| Muffin inglés (pan)
+food_phyllo = Filo pastry ||| Masa filo
+food_rice_paper = Rice paper ||| Papel de arroz
+food_spaetzle = Spätzle ||| Spätzle (pasta alemana de huevo)
 
 # Legumes
 food_edamame = Edamame ||| Edamame
@@ -234,6 +263,9 @@ food_seitan = Seitan ||| Seitán
 food_textured_soy = Textured soy protein, dry ||| Soja texturizada (seca)
 food_veggie_burger = Veggie burger (soy) ||| Hamburguesa vegetal (de soja)
 food_lupini = Lupini beans ||| Altramuces
+food_fried_tofu = Fried tofu ||| Tofu frito
+food_natto = Natto ||| Natto (soja fermentada)
+food_refried_beans = Refried beans ||| Frijoles refritos
 
 # Meat and cold cuts
 food_steak = Steak ||| Filete o entrecot de ternera
@@ -317,6 +349,22 @@ food_breaded_chicken = Breaded chicken breast ||| Pechuga de pollo empanada
 food_meatloaf = Meatloaf ||| Pastel de carne (rollo de carne)
 food_venison = Venison, roasted ||| Ciervo asado
 food_wild_boar = Wild boar, roasted ||| Jabalí asado
+food_chicken_breast_skin = Roast chicken breast with skin ||| Pechuga de pollo asada con piel
+food_chicken_thigh_skin = Chicken thigh with skin, roasted ||| Muslo de pollo asado con piel
+food_minced_beef_lean = Lean minced beef (5% fat), cooked ||| Carne picada de ternera magra (5 %)
+food_minced_lamb = Minced lamb, cooked ||| Carne picada de cordero
+food_minced_pork_raw = Minced pork, raw ||| Carne picada de cerdo (en crudo)
+food_bratwurst = Bratwurst ||| Salchicha bratwurst
+food_kielbasa = Kielbasa (Polish sausage) ||| Kielbasa (salchicha polaca)
+food_pancetta = Pancetta ||| Pancetta (panceta curada italiana)
+food_bresaola = Bresaola ||| Bresaola
+food_karaage = Karaage (Japanese fried chicken) ||| Karaage (pollo frito japonés)
+food_yakitori = Yakitori ||| Yakitori (brochetas japonesas)
+food_korean_fried_chicken = Korean fried chicken (yangnyeom) ||| Pollo frito coreano (yangnyeom)
+food_sate_ayam = Chicken satay with peanut sauce ||| Satay de pollo con salsa de cacahuete
+food_char_siu = Char siu (Chinese barbecue pork) ||| Char siu (cerdo asado chino)
+food_kofte = Köfte (grilled meatballs) ||| Köfte (albóndigas a la parrilla)
+food_pork_schnitzel = Pork schnitzel ||| Escalope de cerdo empanado
 
 # Fish and seafood
 food_salmon = Salmon ||| Salmón
@@ -387,6 +435,15 @@ food_nigiri_salmon = Salmon nigiri ||| Nigiri de salmón
 food_maki_roll = Salmon maki ||| Maki de salmón
 food_horse_mackerel = Horse mackerel ||| Jurel o chicharro
 food_smoked_herring = Smoked herring ||| Arenque ahumado
+food_tilapia = Tilapia, cooked ||| Tilapia cocinada
+food_haddock = Haddock, cooked ||| Eglefino cocinado
+food_pollock = Pollock, cooked ||| Carbonero cocinado
+food_pickled_herring = Pickled herring (rollmops) ||| Arenque marinado (rollmops)
+food_canned_salmon = Canned salmon ||| Salmón en lata
+food_caviar = Caviar or fish roe ||| Caviar o huevas de pescado
+food_smoked_mackerel = Smoked mackerel ||| Caballa ahumada
+food_bacalhau_a_bras = Bacalhau à Brás ||| Bacalao a la Brás
+food_moqueca = Moqueca (fish stew with coconut) ||| Moqueca (guiso de pescado con coco)
 
 # Eggs
 food_egg = Egg ||| Huevo
@@ -408,6 +465,8 @@ food_revuelto_gambas = Scrambled eggs with prawns ||| Revuelto de gambas
 food_egg_white_omelette = Egg white omelette ||| Tortilla de claras
 food_huevos_rancheros = Huevos rancheros ||| Huevos rancheros
 food_tortilla_calabacin = Courgette omelette ||| Tortilla de calabacín
+food_tomato_egg_stir_fry = Tomato and egg stir-fry ||| Huevos salteados con tomate (estilo chino)
+food_menemen = Menemen (Turkish eggs with tomato and pepper) ||| Menemen (huevos a la turca)
 
 # Dairy
 food_milk = Semi-skimmed milk ||| Leche semidesnatada
@@ -435,7 +494,7 @@ food_blue_cheese = Blue cheese ||| Queso azul
 food_brie = Brie or camembert ||| Queso brie o camembert
 food_goat_cheese = Goat cheese ||| Queso de cabra
 food_cream_cheese = Cream cheese ||| Queso crema
-food_cottage_cheese = Cottage cheese or ricotta ||| Requesón o cottage
+food_cottage_cheese = Cottage cheese ||| Requesón o cottage
 food_butter = Butter ||| Mantequilla
 food_whipped_cream = Whipped cream ||| Nata montada
 food_cooking_cream = Cooking cream ||| Nata para cocinar
@@ -453,6 +512,12 @@ food_quark = Quark, 0% fat ||| Queso fresco batido 0%
 food_soy_yogurt = Soy yogurt ||| Yogur de soja
 food_cuajada = Sheep's milk curd (cuajada) ||| Cuajada
 food_salted_butter = Salted butter ||| Mantequilla con sal
+food_ricotta = Ricotta ||| Ricotta
+food_pecorino = Pecorino ||| Queso pecorino
+food_gruyere = Gruyère or Comté ||| Queso gruyère o comté
+food_sour_cream = Sour cream (smetana) ||| Nata agria (smetana)
+food_creme_fraiche = Crème fraîche (30%) ||| Crème fraîche (30 %)
+food_evaporated_milk = Evaporated milk ||| Leche evaporada
 
 # Oils, fats and nuts
 food_olives = Olives ||| Aceitunas
@@ -486,6 +551,10 @@ food_pine_nuts = Pine nuts ||| Piñones
 food_sesame_seeds = Sesame seeds ||| Sésamo
 food_tahini = Tahini ||| Tahini (pasta de sésamo)
 food_almond_butter = Almond butter ||| Crema de almendras
+food_rapeseed_oil = Rapeseed (canola) oil ||| Aceite de colza (canola)
+food_peanut_oil = Peanut (groundnut) oil ||| Aceite de cacahuete
+food_ghee = Ghee (clarified butter) ||| Ghee (mantequilla clarificada)
+food_peanuts_unsalted = Peanuts, unsalted ||| Cacahuetes sin sal
 
 # Sweets and desserts
 food_sugar = Sugar ||| Azúcar
@@ -590,6 +659,15 @@ food_coulant = Chocolate lava cake ||| Coulant de chocolate
 food_pestinos = Pestiños (honey fritters) ||| Pestiños
 food_rosquillas = Rosquillas (Spanish doughnuts) ||| Rosquillas
 food_tarta_de_la_abuela = Biscuit, custard and chocolate cake ||| Tarta de la abuela (de galletas)
+food_biscotti = Biscotti (cantucci) ||| Cantucci (biscotti)
+food_black_forest_cake = Black Forest gateau ||| Tarta Selva Negra
+food_tarte_tatin = Tarte tatin ||| Tarta tatin
+food_frozen_yogurt = Frozen yogurt ||| Yogur helado
+food_agave_syrup = Agave syrup ||| Sirope de agave
+food_syrniki = Syrniki (quark pancakes) ||| Syrniki (tortitas de requesón)
+food_brigadeiro = Brigadeiro ||| Brigadeiro (trufa de leche condensada)
+food_tres_leches = Tres leches cake ||| Tarta tres leches
+food_alfajor = Alfajor ||| Alfajor de maicena
 
 # Drinks
 food_water = Water ||| Agua
@@ -688,6 +766,14 @@ food_rebujito = Rebujito ||| Rebujito
 food_green_tea = Green tea ||| Té verde
 food_tea_with_milk = Tea with milk ||| Té con leche
 food_agua_de_valencia = Agua de Valencia ||| Agua de Valencia
+food_sake = Sake ||| Sake
+food_wheat_beer = Wheat beer (weissbier) ||| Cerveza de trigo
+food_bubble_tea = Bubble tea ||| Bubble tea (té con perlas)
+food_masala_chai = Masala chai ||| Chai (té con leche especiado)
+food_lassi = Sweet lassi ||| Lassi dulce
+food_ca_phe_sua_da = Vietnamese iced coffee (with condensed milk) ||| Café vietnamita con hielo y leche condensada
+food_ayran = Ayran (salted yogurt drink) ||| Ayran (bebida de yogur salada)
+food_apfelschorle = Apple spritzer (Apfelschorle) ||| Zumo de manzana con gas (Apfelschorle)
 
 # Dishes
 food_baked_potato = Baked potato ||| Patata asada
@@ -838,6 +924,53 @@ food_carrot_cream = Carrot cream soup ||| Crema de zanahoria
 food_pasta_four_cheese = Pasta with four cheeses ||| Pasta a los cuatro quesos
 food_lemon_chicken = Lemon chicken ||| Pollo al limón
 food_lomo_saltado = Lomo saltado ||| Lomo saltado
+food_chana_masala = Chana masala (chickpea curry) ||| Chana masala (curry de garbanzos)
+food_palak_paneer = Palak paneer ||| Palak paneer (espinacas con queso)
+food_aloo_gobi = Aloo gobi (potato and cauliflower curry) ||| Aloo gobi (curry de patata y coliflor)
+food_dosa = Dosa ||| Dosa (crepe de arroz y lentejas)
+food_gyudon = Gyudon (beef rice bowl) ||| Gyudon (bol de arroz con ternera)
+food_oyakodon = Oyakodon (chicken and egg rice bowl) ||| Oyakodon (bol de arroz con pollo y huevo)
+food_okonomiyaki = Okonomiyaki ||| Okonomiyaki (tortita japonesa de col)
+food_tteokbokki = Tteokbokki (spicy rice cakes) ||| Tteokbokki (pasteles de arroz picantes)
+food_japchae = Japchae (glass noodles with beef and vegetables) ||| Japchae (fideos de cristal con ternera y verduras)
+food_kimchi_jjigae = Kimchi jjigae (kimchi stew) ||| Kimchi jjigae (guiso de kimchi)
+food_gimbap = Gimbap (Korean rice roll) ||| Gimbap (rollo de arroz coreano)
+food_bun_cha = Bun cha (grilled pork with rice noodles) ||| Bun cha (cerdo a la parrilla con fideos de arroz)
+food_banh_xeo = Banh xeo (Vietnamese crepe) ||| Banh xeo (crepe vietnamita)
+food_nasi_goreng = Nasi goreng ||| Nasi goreng (arroz frito indonesio)
+food_mie_goreng = Mie goreng ||| Mie goreng (fideos fritos indonesios)
+food_gado_gado = Gado-gado ||| Gado-gado (ensalada indonesia con salsa de cacahuete)
+food_rendang = Beef rendang ||| Rendang de ternera
+food_soto_ayam = Soto ayam (chicken soup) ||| Soto ayam (sopa indonesia de pollo)
+food_congee = Congee (rice porridge) ||| Congee (gachas de arroz)
+food_wonton_soup = Wonton soup ||| Sopa wonton
+food_hot_sour_soup = Hot and sour soup ||| Sopa agripicante
+food_mapo_tofu = Mapo tofu ||| Mapo tofu (tofu picante con carne picada)
+food_steamed_dumplings = Steamed dumplings (jiaozi) ||| Jiaozi (empanadillas chinas al vapor)
+food_mercimek_corbasi = Red lentil soup (mercimek) ||| Sopa de lentejas rojas (mercimek)
+food_ful_medames = Ful medames (fava beans) ||| Ful medames (habas guisadas)
+food_mujaddara = Mujaddara (lentils and rice) ||| Mujaddara (lentejas con arroz)
+food_fattoush = Fattoush ||| Fattoush (ensalada libanesa con pan)
+food_kabsa = Chicken kabsa ||| Kabsa de pollo
+food_koshari = Koshari ||| Koshari (arroz, lentejas y pasta)
+food_harira = Harira ||| Harira (sopa marroquí)
+food_bigos = Bigos (hunter's stew) ||| Bigos (guiso de chucrut y carne)
+food_golabki = Golabki (stuffed cabbage rolls) ||| Golabki (rollos de col rellenos)
+food_borscht = Borscht ||| Borsch (sopa de remolacha)
+food_pelmeni = Pelmeni ||| Pelmeni (raviolis rusos de carne)
+food_beef_stroganoff = Beef stroganoff ||| Stroganoff de ternera
+food_plov = Plov ||| Plov (arroz con carne y zanahoria)
+food_feijoada = Feijoada ||| Feijoada
+food_rice_and_beans = Rice and beans ||| Arroz con frijoles
+food_caldo_verde = Caldo verde ||| Caldo verde (sopa de col y patata)
+food_german_potato_salad = German potato salad ||| Ensalada de patata alemana
+food_kaesespaetzle = Käsespätzle ||| Käsespätzle (spätzle con queso)
+food_boeuf_bourguignon = Boeuf bourguignon ||| Ternera a la borgoñona
+food_tartiflette = Tartiflette ||| Tartiflette
+food_salade_nicoise = Salade niçoise ||| Ensalada nizarda
+food_amatriciana = Pasta amatriciana ||| Pasta a la amatriciana
+food_pasta_e_fagioli = Pasta e fagioli ||| Pasta e fagioli (sopa de pasta y alubias)
+food_tamales = Tamale ||| Tamal
 
 # Fast food
 food_chicken_nuggets = Chicken nuggets ||| Nuggets de pollo
@@ -889,6 +1022,14 @@ food_tuna_sandwich = Tuna sandwich ||| Sándwich de atún
 food_croissant_mixto = Ham and cheese croissant ||| Cruasán mixto (jamón y queso)
 food_durum = Durum (kebab wrap) ||| Dürüm (kebab enrollado)
 food_arepa = Arepa ||| Arepa
+food_oven_chips = Oven chips ||| Patatas fritas al horno (congeladas)
+food_chicken_tenders = Chicken tenders (breaded strips) ||| Tiras de pollo empanadas (tenders)
+food_banh_mi = Banh mi ||| Banh mi (bocadillo vietnamita)
+food_lahmacun = Lahmacun ||| Lahmacun (pizza turca)
+food_currywurst = Currywurst ||| Currywurst
+food_flammkuchen = Flammkuchen (tarte flambée) ||| Flammkuchen (tarta flambeada)
+food_pupusa = Pupusa (cheese) ||| Pupusa de queso
+food_choripan = Choripán ||| Choripán
 
 # Snacks
 food_potato_chips = Crisps ||| Patatas fritas de bolsa
@@ -920,6 +1061,16 @@ food_empanadillas = Tuna empanadillas ||| Empanadillas de atún
 food_berenjenas_con_miel = Fried aubergine with honey ||| Berenjenas con miel
 food_pan_con_tomate_y_jamon = Bread with tomato and ham ||| Pan con tomate y jamón
 food_champinones_al_ajillo = Garlic mushrooms ||| Champiñones al ajillo
+food_popcorn_plain = Popcorn, air-popped (no oil) ||| Palomitas sin aceite (de aire)
+food_beef_jerky = Beef jerky ||| Carne seca de ternera (jerky)
+food_trail_mix = Trail mix (nuts, seeds and raisins) ||| Mezcla de frutos secos y pasas
+food_rice_crackers = Rice crackers (senbei) ||| Galletas de arroz japonesas (senbei)
+food_prawn_crackers = Prawn crackers (krupuk) ||| Patatas de gamba (krupuk)
+food_goi_cuon = Fresh spring rolls (goi cuon) ||| Rollitos frescos vietnamitas (goi cuon)
+food_borek = Börek (cheese filo pie) ||| Börek (hojaldre de masa filo con queso)
+food_kibbeh = Kibbeh ||| Kibbeh (croquetas de bulgur y carne)
+food_coxinha = Coxinha ||| Coxinha (croqueta brasileña de pollo)
+food_empanada_argentina = Beef empanada (Argentine style) ||| Empanada de carne (argentina)
 
 # Sauces and dressings
 food_hummus = Hummus ||| Hummus
@@ -946,6 +1097,21 @@ food_cooked_wine = Wine for cooking (alcohol evaporated) ||| Vino para cocinar (
 food_baba_ganoush = Baba ganoush ||| Baba ganoush (crema de berenjena)
 food_mojo_picon = Red mojo (mojo picón) ||| Mojo picón (rojo)
 food_romesco = Romesco sauce ||| Salsa romesco
+food_light_mayonnaise = Light mayonnaise ||| Mayonesa light
+food_sriracha = Sriracha chilli sauce ||| Salsa sriracha (chile picante)
+food_teriyaki_sauce = Teriyaki sauce ||| Salsa teriyaki
+food_oyster_sauce = Oyster sauce ||| Salsa de ostras
+food_fish_sauce = Fish sauce ||| Salsa de pescado
+food_hoisin_sauce = Hoisin sauce ||| Salsa hoisin
+food_worcestershire_sauce = Worcestershire sauce ||| Salsa Worcestershire
+food_tartar_sauce = Tartare sauce ||| Salsa tártara
+food_caesar_dressing = Caesar dressing ||| Salsa César
+food_miso = Miso paste ||| Miso (pasta de soja)
+food_wasabi = Wasabi paste ||| Wasabi
+food_peanut_sauce = Peanut (satay) sauce ||| Salsa de cacahuete (satay)
+food_raita = Raita ||| Raita (yogur con pepino)
+food_sambal = Sambal (chilli sauce) ||| Sambal (salsa de guindilla)
+food_chimichurri = Chimichurri ||| Chimichurri
 
 # Supplements and sports nutrition
 food_whey_protein = Whey protein powder ||| Proteína whey en polvo

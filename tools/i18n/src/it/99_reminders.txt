@@ -1,0 +1,27 @@
+# Reminders: optional notices to weigh in, log breakfast, lunch and dinner, and train (Profile → Reminders)
+reminders_title = Promemoria
+reminders_off = Disattivati
+reminders_intro = Avvisi facoltativi all'ora che scegli. Un promemoria non compare nei giorni in cui l'hai già fatto.
+reminders_weight = Pesata
+reminders_meals = Pasti
+reminders_workout = Allenamento
+reminders_weight_switch = Ricordami di pesarmi
+reminders_weight_text = Non compare nei giorni che hanno già un peso, dalla bilancia o aggiunto a mano.
+reminders_meals_text = Ogni giorno alla sua ora, tranne se in quel pasto hai già registrato qualcosa.
+reminders_workout_switch = Ricordami di allenarmi
+reminders_workout_text = Non compare nei giorni in cui inizi o finisci un allenamento.
+reminders_meal_other_window = A quest'ora Fortia di solito registra il cibo in “%1$s”. Toccando questo promemoria viene comunque aggiunto a “%2$s”.
+reminders_days_none = Nessun giorno scelto: questo promemoria è disattivato finché non ne scegli uno.
+reminders_delay_note = Android decide il momento esatto per risparmiare batteria: un promemoria può arrivare qualche minuto dopo la sua ora, e più tardi ancora con il risparmio energetico attivo o se apri Fortia di rado.
+reminders_blocked = Le notifiche di Fortia sono disattivate, quindi i tuoi promemoria non possono comparire.
+reminders_channel_blocked = Le notifiche “Promemoria” di Fortia sono disattivate nelle impostazioni di Android, quindi i tuoi promemoria non possono comparire.
+reminders_channel = Promemoria
+reminders_channel_text = I tuoi promemoria per pesarti, registrare i pasti e allenarti.
+reminder_weight_title = È ora di pesarti
+reminder_weight_text = Sali sulla bilancia o aggiungi il tuo peso.
+reminder_breakfast_title = Registra la colazione
+reminder_lunch_title = Registra il pranzo
+reminder_dinner_title = Registra la cena
+reminder_meal_text = Aggiungi quello che hai mangiato perché la tua giornata torni.
+reminder_workout_title = È ora di allenarti
+reminder_workout_text = Il tuo allenamento ti aspetta in Fortia.

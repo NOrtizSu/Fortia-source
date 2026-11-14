@@ -3,7 +3,7 @@
 # brand names, verbs, the singular or plural). Comma-separated, lower case is fine; translate the idea, not word for word.
 
 # Walking, running and the other activities
-exa_outdoor_walk = caminhar, caminhada, andar, andar a pé, passear, passeio, marcha, caminhada rápida, walking
+exa_outdoor_walk = caminhar, andar, andar a pé, passear, passeio, marcha, caminhada rápida, walking
 exa_hiking = caminhada na montanha, trilhos, trilho, percurso pedestre, montanha, trekking, hiking
 exa_nordic_walking = nordic walking, bastões, caminhar com bastões, caminhada com bastões
 exa_stair_climbing = escadas, degraus, subir degraus, escadaria, lanços de escadas
@@ -28,7 +28,7 @@ exa_ski_erg = esqui, skierg, ski
 # Machines and cables
 exa_pec_deck = butterfly, peck deck, aberturas, crucifixo na máquina, peitoral na máquina
 exa_reverse_pec_deck = butterfly invertida, crucifixo invertido na máquina, deltoide posterior, ombro posterior
-exa_leg_press_machine = leg press, prensa 45, prensa inclinada, prensa de pernas
+exa_leg_press_machine = leg press, prensa 45, prensa inclinada
 exa_hip_abductor_machine = abdução, abdutora, glúteo médio, parte de fora da coxa
 exa_hip_adductor_machine = adução, adutora, parte interior da coxa
 exa_iso_lateral_chest_press = hammer, hammer strength, supino hammer, supino com discos
@@ -72,7 +72,7 @@ exa_kettlebell_high_pull = sumo high pull, puxada alta sumo, high pull
 exa_push_up = flexão, flexões de braços, push up, pushup
 exa_pull_up = elevação, elevações na barra, pull up, pullup, barra fixa
 exa_parallel_bar_dip = dips, paralelas, mergulho
-exa_burpee = burpees, burpi
+exa_burpee = burpi
 exa_mountain_climber = mountain climbers, climbers, escalador
 exa_plank = prancha frontal, prancha abdominal, plank
 exa_farmers_carry = farmer walk, farmers walk, passeio do agricultor, transporte do agricultor
@@ -85,7 +85,7 @@ exa_toes_to_bar = toes to bar, t2b, pés à barra
 exa_ghd_sit_up = ghd, glute ham developer, sit up ghd
 
 # Conditioning and HIIT
-exa_jump_rope = corda, saltar à corda, saltar a corda, double unders, duplos
+exa_jump_rope = corda, double unders, duplos
 exa_jumping_jack = jumping jacks, polichinelo, saltos em estrela
 exa_high_knees = skipping, corrida no sítio, joelhos acima, high knees
 exa_butt_kicks = skipping atrás, calcanhares, calcanhar ao glúteo, butt kicks
@@ -105,7 +105,7 @@ exa_sandbag_carry = saco de areia, sandbag, transporte do saco
 
 # Stretching, mobility and foam rolling
 exa_ankle_dorsiflexion_mobilization = mobilidade do tornozelo, dorsiflexão, tornozelo
-exa_hip_90_90 = 90 90, 90/90, mobilidade da anca
+exa_hip_90_90 = 90 90, mobilidade da anca
 exa_deep_squat_hold = agachamento profundo, cócoras, agachamento asiático, asian squat
 exa_hip_cars = círculos de anca, rotações da anca, cars
 exa_shoulder_cars = círculos de ombro, círculos de braços, rotações de ombro, cars
@@ -124,7 +124,7 @@ exa_foam_roll_it_band = rolo, rolo de espuma, foam roller, libertação miofasci
 exa_foam_roll_upper_back = rolo, rolo de espuma, foam roller, libertação miofascial, automassagem, torácica, costas
 exa_foam_roll_lats = rolo, rolo de espuma, foam roller, rolar, libertação miofascial, automassagem
 
-exa_kettlebell_snatch = snatch com kettlebell, arranque com kettlebell, kb snatch, snatch a uma mão
+exa_kettlebell_snatch = arranque com kettlebell, kb snatch, snatch a uma mão
 
 # Sports and activities added in 1.8
 exa_alpine_skiing = esqui, esquiar, pistas, neve, ski, estância de esqui
@@ -135,7 +135,7 @@ exa_rowing = remar, barco a remo, skiff, regata, remo olímpico
 exa_kayaking = canoa, canoagem, kayak, stand up paddle, sup, paddle
 exa_open_water_swimming = nadar no mar, mar, travessia, triatlo, nadar, águas abertas
 exa_rugby = rugby, sevens, râguebi de sete, rugby league
-exa_table_tennis = ping-pong, pingue-pongue, ping pong
+exa_table_tennis = ping-pong, pingue-pongue
 exa_squash = raquete
 exa_inline_skating = patins, patinar, patins em linha, rollers, roller, patinagem
 exa_ice_skating = patinar no gelo, patins de gelo, pista de gelo, ringue

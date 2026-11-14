@@ -81,9 +81,13 @@ data class WorkoutNotice(
          * away before the rest's end (left alone until the rest ends). A removal from a moment before
          * the end on is the countdown's own timeout; the removal of a version without a timeout (a
          * stale timeout alarm, see [mustCancelFirst], or the user's swipe on Android 14+) brings it
-         * back at once, as Android 13 and older never let it be swiped.
+         * back at once, as Android 13 and older never let it be swiped. [keepCountdown] (the "rest
+         * over" alert is on): a countdown swiped away mid-rest comes back at once too, so its timeout
+         * still announces the rest's end on time (the backups that remain may be minutes late on a
+         * locked phone).
          */
-        fun repostAfterRemoval(shown: WorkoutNotice?, now: Long): Boolean {
+        fun repostAfterRemoval(shown: WorkoutNotice?, now: Long, keepCountdown: Boolean = false): Boolean {
+            if (keepCountdown) return true
             val end = shown?.changesAt ?: return true
             return now >= end - TIMEOUT_SLACK_MS
         }

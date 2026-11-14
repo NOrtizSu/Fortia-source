@@ -77,6 +77,7 @@ import com.enjoyyourtime.globalfitness.training.model.Exercise
 import com.enjoyyourtime.globalfitness.training.model.RoutineExercise
 import com.enjoyyourtime.globalfitness.ui.Fmt
 import com.enjoyyourtime.globalfitness.ui.components.AppCard
+import com.enjoyyourtime.globalfitness.ui.components.pageContentWidth
 import com.enjoyyourtime.globalfitness.ui.theme.TabularNumbers
 import java.util.UUID
 
@@ -223,6 +224,7 @@ private fun RoutineEditorForm(
             Modifier
                 .subPageContent(padding)
                 .verticalScroll(rememberScrollState())
+                .pageContentWidth()
                 .padding(horizontal = 16.dp, vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {

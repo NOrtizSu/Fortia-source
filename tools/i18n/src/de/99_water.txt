@@ -1,0 +1,35 @@
+# Water (hydration): the card on Comida (follows the day shown), the compact card on Hoy, the goal and Health Connect
+water_title = Wasser
+water_today_title = Wasser heute
+water_amount_of = %1$s / %2$s ml
+water_progress_desc = %1$s von %2$s ml
+water_left = Noch %1$s ml
+water_reached = Ziel erreicht
+water_add_glass = Glas, %1$s ml
+water_add_bottle = Flasche, %1$s ml
+water_add_other = Andere Menge
+water_added = %1$s ml Wasser hinzugefügt
+water_deleted = %1$s ml Wasser gelöscht
+water_custom_title = Wasser hinzufügen
+water_amount_label = Milliliter
+water_amount_error = Gib zwischen %1$s und %2$s ml ein
+water_add = Hinzufügen
+water_goal_title = Tägliches Wasserziel
+water_goal_text = Wie viel Wasser du jeden Tag trinken möchtest. Getränke, die du als Essen einträgst, zählen hier nicht.
+water_goal_edit = Wasserziel ändern
+water_drinks_show{one} = %1$d Getränk anzeigen
+water_drinks_show{other} = %1$d Getränke anzeigen
+water_drinks_hide = Getränke ausblenden
+water_drink_delete = Um %2$s getrunkene %1$s ml löschen
+water_empty_day = An diesem Tag kein Wasser eingetragen.
+hc_type_hydration = Flüssigkeitszufuhr
+hc_water_export_title = Wasser in Health Connect speichern
+hc_water_export_text = Jedes Getränk, das du einträgst, wird als Flüssigkeitszufuhr gespeichert. Wenn du es löschst, wird auch Health Connect aktualisiert. Fortia liest nie die Flüssigkeitszufuhr aus anderen Apps.
+hc_water_export_missing_permission = Erlaube Fortia, Flüssigkeitszufuhr in Health Connect zu schreiben, um dein Wasser dort zu speichern.
+hc_water_export_denied = Falls sich kein Berechtigungsfenster öffnet, erlaube „Flüssigkeitszufuhr“ für Fortia in Health Connect.
+hc_water_export_off = Neue Getränke werden nicht gespeichert. Die, die schon in Health Connect sind, bleiben dort.
+hc_water_export_count_none = Noch keine Getränke in Health Connect.
+hc_water_export_count{one} = %1$d Getränk in Health Connect.
+hc_water_export_count{other} = %1$d Getränke in Health Connect.
+# The account deletion dialog: everything the cloud copy holds now, the food log and the water included
+account_delete_text_all = Dein Cloud-Backup (Profil, Einstellungen, Messungen, Waagen, Trainings, Routinen, Maschinen und ihre Fotos, die eingetragenen Lebensmittel, deine eigenen Lebensmittel und gespeicherten Mahlzeiten sowie dein Wasser) und dein Fortia-Konto werden endgültig gelöscht. Die Daten auf diesem Smartphone werden nicht gelöscht.\n\nAus Sicherheitsgründen bittet dich Google, das Konto auszuwählen und zu bestätigen.

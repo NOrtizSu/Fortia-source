@@ -50,7 +50,6 @@ account_never_synced = Chưa đồng bộ hóa.
 account_pending_upload = Có những thay đổi đã lưu sẽ được tải lên khi có kết nối.
 account_error_retrying = %1$s (đang thử lại)
 conflict_different_title = Bản sao lưu trên đám mây có dữ liệu khác
-conflict_different_text = Điện thoại này và bản sao lưu trên đám mây có các kết quả đo khác nhau (từ điện thoại khác hoặc hồ sơ khác). Để tránh trộn lẫn dữ liệu của những người khác nhau, dữ liệu không được tự động hợp nhất: hãy chọn dữ liệu muốn giữ lại.
 conflict_restore_cloud = Khôi phục bản sao lưu đám mây về điện thoại này
 conflict_replace_cloud = Thay thế bản sao lưu đám mây bằng dữ liệu của điện thoại này
 conflict_mass_delete_title{other} = Bạn đã xóa %1$d kết quả đo trên điện thoại này

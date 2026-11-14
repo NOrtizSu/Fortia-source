@@ -1,4 +1,4 @@
-# Food catalog audit (Fortia 1.6.0, 2026-11-02; additions of 1.8.0 at the end)
+# Food catalog audit (Fortia 1.6.0, 2026-11-02; additions of 1.8.0 and of the November 2026 round at the end)
 
 Scope: every row of `app/src/main/assets/food/foods.tsv` as published in 1.5.0 (510 foods), its source, its recipe
 and its portions, before adding the 14 new nutrient columns, the variants and the ingredient lists.
@@ -262,3 +262,135 @@ oat bran and maize flour (folate).
 - **Strong beer** is CIQUAL's > 8% vol; a 5-6% craft beer is between it and `beer`.
 - **Desalted cod** dishes use fresh cooked cod plus some salt (CIQUAL's boiled salt cod keeps 5.8 g of salt, far
   more than a properly desalted piece).
+
+# Catalog round of November 2026 (after 1.9.1)
+
+917 → 1083 foods (+166; 68 of them variants; 71 computed from recipes of ours, all listed in recipes.tsv). Every
+existing id, name, source and value is unchanged; no `visual` flag changed (the 166 new rows are `visual = 0`, the
+photo model's 368 classes are the same). Sources as before: USDA FoodData Central (Foundation, SR Legacy, FNDDS)
+and CIQUAL 2025 from the same downloads and checksums (`D:\FoodML\fooddb`, re-extracted: identical
+`nutrients.tsv`), plus recipes whose ingredients are catalog foods; no BEDCA, no Open Food Facts data, no brand or
+recipe-site numbers, no USDA row named after a brand.
+
+## How the list was chosen
+
+1. **Everyday gaps.** A list of 491 things people commonly log (breakfast, fruit, vegetables, cooked staples, breads,
+   cuts of meat and fish, cheeses and dairy, fats, nuts, snacks, sweets, drinks with alcohol, sauces and condiments,
+   sports nutrition), each as an English and a Spanish query, was run against the names with the app's matching
+   (`test_fooddb.normalize`/`tier`, the mirror of FoodSearch.kt). Before the round 165 queries found nothing in
+   either language and 35 found something in one language only; after it, 83 find nothing. Of those 83, about half
+   are existing foods under other words (pork ribs, fish fingers, shrimp, lager, prosecco, flat white, burger bun,
+   boiled potatoes, gummy bears, pretzels: the synonyms agent's work) and the rest are left out below or judged too
+   rare to add (gooseberries, mulberries, rambutan and mangosteen: only canned USDA rows; lotus root, taro, jicama…).
+   Missing foods were added where a source exists, preferring the form people log (cooked fish and grains, the dry
+   pack of instant noodles, drained canned salmon).
+2. **Cuisines of the app's languages.** The catalog's foods were first counted per cuisine by hand from their names
+   (table below). Spain, Italy, France and the US-style fast food were well covered; Korea, Vietnam, Indonesia,
+   Poland, Russia, Brazil/Portugal and Turkey had one to four foods each, India and the Arab world a handful of
+   dishes, China and Japan a dozen. The worst gaps were filled with each cuisine's everyday staples, as recipes of
+   catalog ingredients where a standard recipe is defensible (the same rule as 1.8.0: typical home or restaurant
+   proportions, `basis` says the yield), and with a USDA/CIQUAL row where the table has the dish as such.
+3. **Variants that change the energy** of foods already there: roast potatoes and oven chips (vs boiled potato and
+   fried chips), chicken breast and thigh with skin, lean (5%) minced beef, light mayonnaise, air-popped popcorn,
+   unsalted peanuts, fried tofu.
+
+| Cuisine | Before (examples) | Added |
+|---|---|---|
+| India | 7 (tandoori, tikka masala, dal, biryani, pakora, samosa, curry) | 12: naan, chapati, paratha, chana masala, palak paneer, aloo gobi, dosa, raita, masala chai, lassi, ghee, okra |
+| Japan | 12 (sushi, sashimi, nigiri, maki, onigiri, ramen, tempura, miso soup, teriyaki, yakisoba, edamame, nori) | 12: karaage, yakitori, gyudon, oyakodon, okonomiyaki, soba, natto, miso, wasabi, teriyaki sauce, sake, rice crackers |
+| Korea | 3 (bibimbap, bulgogi, kimchi) | 7: tteokbokki, japchae, kimchi jjigae, gimbap, Korean fried chicken, glass noodles, Chinese cabbage |
+| Vietnam | 2 (pho, spring rolls) | 10: banh mi, goi cuon, bun cha, banh xeo, iced coffee with condensed milk, fish sauce, rice paper, water spinach, longan, starfruit |
+| Indonesia | 1 (tempeh) | 11: nasi goreng, mie goreng, sate ayam, gado-gado, rendang, soto ayam, sambal, peanut sauce, prawn crackers, fried tofu, tamarind |
+| China | 10 (fried rice, sweet and sour, kung pao, beef with broccoli, lemon chicken, lo mein, dumplings, buns, hot pot, stir-fry) | 10: congee, wonton soup, hot and sour soup, mapo tofu, char siu, tomato and egg, steamed dumplings, pak choi, oyster sauce, hoisin sauce |
+| Turkey | 4 (kebab, dürüm, baklava, dolma) | 7: lahmacun, menemen, köfte, mercimek, börek, ayran, filo pastry |
+| Arab world | 9 (hummus, falafel and its pita, shawarma, tabbouleh, baba ganoush, tagine, couscous, shakshuka) | 7: ful medames, mujaddara, fattoush, kibbeh, kabsa, koshari, harira |
+| Poland | 2-3 (pierogi, potato pancakes, sauerkraut) | 4: bigos, gołąbki, pork schnitzel (schabowy), kielbasa |
+| Russia | 3 (buckwheat, kefir, Russian salad) | 8: borscht, pelmeni, syrniki, beef stroganoff, plov, sour cream (smetana), caviar, pickled herring |
+| Brazil and Portugal | 2 (açaí bowl, pastel de nata) | 7: feijoada, rice and beans, coxinha, brigadeiro, caldo verde, bacalhau à Brás, moqueca |
+| Germany | 6 (pretzel, frankfurters, sauerkraut, strudel, rye bread, gingerbread) | 9: bratwurst, currywurst, German potato salad, spätzle, käsespätzle, flammkuchen, Black Forest gateau, apfelschorle, wheat beer |
+| France | ~16 | 6: boeuf bourguignon, tartiflette, salade niçoise, tarte tatin, Gruyère/Comté, crème fraîche |
+| Italy | ~30 | 7: amatriciana, pasta e fagioli, ricotta, pecorino, pancetta, bresaola, biscotti |
+| Latin America | ~16 (tacos, burrito, quesadilla, enchiladas, fajitas, nachos, ceviche, arepa, lomo saltado…) | 10: tamale, pupusa, Argentine empanada, choripán, chimichurri, tres leches, alfajor, refried beans, jalapeño, evaporated milk |
+
+The other 39 rows are 31 everyday gaps without a cuisine of their own (tilapia, haddock, pollock, smoked mackerel,
+canned salmon, minced lamb and pork, pastry and noodle basics, rapeseed and peanut oil, beef jerky, trail mix,
+frozen yogurt, agave syrup, bubble tea, sriracha, tartare and Caesar sauces, Worcestershire, chicken tenders…) and
+8 of the 9 variants of point 3 (fried tofu is counted under Indonesia). Per group (1.9.1 → now; new rows CIQUAL /
+USDA / recipe): dishes 148 → 195 (1 / 8 / 38), meat 81 → 97 (4 / 6 / 6), sauces 24 → 39 (2 / 10 / 3),
+vegetables 73 → 86 (5 / 7 / 1), grains 55 → 67 (2 / 8 / 2), snacks 29 → 39 (1 / 5 / 4), sweets 102 → 111 (2 / 3 / 4), fish 68 → 77 (2 / 5 / 2), drinks 96 → 104 (1 / 2 / 5),
+fast_food 49 → 57 (2 / 2 / 4), dairy 43 → 49 (3 / 3 / 0), fruit 58 → 62 (1 / 3 / 0), fats_nuts 31 → 35 (3 / 1 / 0),
+legumes 22 → 25 (0 / 3 / 0), eggs 19 → 21 (0 / 0 / 2), supplements 19.
+
+## Sources and choices
+
+- **USDA more than before** (66 of 166 rows): CIQUAL has few Asian, Latin American or US condiments; SR Legacy has
+  the generic ready-to-serve sauces (fish, oyster, hoisin, teriyaki, sriracha, Worcestershire, Caesar,
+  peanut), FNDDS the dishes it describes as such (palak paneer, dosa, tteokbokki, steamed dumplings,
+  stroganoff, wonton and hot and sour soups, beef empanada, chicken tenders; SR's restaurant tamale and pupusa).
+  CIQUAL where it has the food (cheeses, oils, smoked mackerel, rollmops, filo, oven chips, black
+  forest gateau, tarte tatin, flammkuchen, tartiflette, yakitori, light mayonnaise, tartare sauce, prawn crackers).
+- **US enrichment.** Eight USDA rows are made with US enriched flour, rice or masa (folic acid flagged by extract.py):
+  their folate is already food folate only, and their iron, which includes the enrichment, is left unknown
+  (`unknown=iron`: instant noodles, chicken tenders, dosa, wonton soup, beef stroganoff, tamale, beef empanada,
+  biscotti). Evaporated milk's vitamin D (added in the US) is unknown too. Chapati is a recipe (wholemeal flour,
+  water, salt) instead of SR's commercial enriched chapati; congee is a recipe (rice and water 1 : 10) instead of
+  FNDDS's, made with enriched rice; English muffin is SR's unenriched one.
+- **Recipes** (71): every new dish without a fitting source row, written like the 1.8.0 dishes: catalog ingredients
+  raw or cooked as their own row, yields for water lost (frying, roasting, reducing: rendang 0.6, char siu 0.7) or
+  taken up (spätzle 1.45; dry glass noodles, rice and lentils with their cooking water), spice mixes as the
+  catalog's paprika in small amounts, lemon juice as lime juice, kecap manis as soy sauce + sugar, mirin as sugar,
+  sake and wine that are simmered as `cooked_wine`. Substitutions a reader should know: gyudon's sliced beef is
+  CIQUAL's lean rib steak (real short plate is fattier), moqueca uses olive oil (capixaba style; Bahian dendê is
+  not in the tables), feijoada's linguiça and choripán's chorizo criollo are the catalog's fresh pork sausage,
+  bacalhau à Brás's straw potatoes are crisps, gołąbki and pelmeni use the new raw minced pork, rendang's kerisik
+  is desiccated coconut. Every listed recipe reproduces its dish exactly (build.py) and within rounding
+  (validate.py, `RecipesTsvContractTest`).
+- **`zero=`** only where the food cannot have the nutrient: sugars of raw minced pork and pollock (as roast lamb);
+  cholesterol, vitamin D and B12 of sriracha (a plant sauce). Sake and wheat beer joined validate.py's ALCOHOLIC list.
+- **Names**: English (British) and es-ES as people search, each unique; the native name is in the name where people
+  type it (gyudon, japchae, banh mi, nasi goreng, köfte, bigos, feijoada…), with a short explanation for Spanish
+  users. Gołąbki is written "Golabki" because "ł" has no accent-free form and nobody types it. Search words beyond
+  the names are in `tools/i18n/src/master/97_food_aliases.txt` (164 `fda_` lines, nothing reads them yet), and
+  `test_round_2026_11.py` checks ~195 common searches against the new names, that every row of the round is
+  `visual = 0`, and that no alias is the displayed name of a food in its language (also without the qualifier
+  after a comma or parenthesis: "col china" is `chinese_cabbage`'s "Col china, cruda").
+
+Coverage of the 166 new rows (known values): kcal, protein, carbs, fat, salt, cholesterol, potassium, calcium,
+zinc 166; vit_a, folate 165; sat_fat, fibre, mono_fat, poly_fat, magnesium, vit_c, vit_b12 164; sugars 160; iron
+157; vit_d 155; vit_e 150. Unknown because the source lacks them: sugars of longan, water spinach, sun-dried
+tomatoes, soba, English muffin, trail mix; saturated fat of longan and sriracha; fibre of soba and trail mix.
+Checks: validate.py (energy within the bands; only sake and wheat beer above them, alcohol), the recipe checks,
+and a per-portion review of every new row against the 1.9.1 neighbours (e.g. nasi goreng 776 kcal a plate,
+gyudon 611 a bowl, pelmeni 209 per 100 g, borscht 53, tteokbokki 131, chana masala 131, brigadeiro 64 a piece).
+
+## Not added (no acceptable open source), and why
+
+- **Skyr, halloumi, labneh**: no USDA/CIQUAL row (quark and Greek yogurt are the nearest foods).
+- **Paneer**: FNDDS's paneer lists 23 g of sugars per 100 g, impossible for a pressed curd; no other row. Palak
+  paneer (FNDDS) was added.
+- **Udon, jasmine and sushi rice** as rows of their own: no udon row; jasmine and sushi rice are white rice in the
+  tables (`rice`, aliases).
+- **Soju, cachaça (caipirinha), Aperol spritz, kvass, kompot, mate, matcha latte**: no row for the drink or its
+  spirit; a recipe would need a guessed spirit.
+- **Pão de queijo, farofa**: no tapioca starch or cassava flour row (only fermented gari).
+- **Żurek, simit**: no row for the sour rye starter or the grape molasses that define them.
+- **Halva, Turkish delight, mochi, gulab jamun, cannoli**: no row, and the recipes would need ingredients the
+  tables lack (tahini halva's composition varies; milk powder, rose water, sweet rice flour dough).
+- **Casein, protein pudding, sweetener sachets, chewing gum**: as in 1.8.0, only brand rows or no rows.
+- Considered and dropped as too rare for the effort: gooseberries, blackcurrants, mulberries, rhubarb, celeriac,
+  kohlrabi, swede, lotus root, taro, chayote, jicama, croutons, semolina, potato wedges, pastrami, corned beef, eel,
+  hemp seeds, honey mustard and ranch dressings, gravy.
+
+## Existing names changed (review of the round)
+
+- `cottage_cheese`: "Cottage cheese or ricotta" → "Cottage cheese" (Spanish "Requesón o cottage" kept): its values
+  are USDA 2% cottage cheese (81 kcal); whole-milk ricotta (150 kcal) is now `ricotta`.
+- `flatbread`: "Flatbread (pita, naan)" / "Pan de pita o naan" → "Flatbread (pita)" / "Pan de pita": its values
+  are CIQUAL pita (249 kcal); naan (~311 kcal), chapati and paratha are now its variants.
+- Ids, values and portions unchanged; their 15 translations need redoing. `toasted_sandwich` (CIQUAL
+  croque-monsieur) already is the croque-monsieur; no new row was needed.
+
+Review fixes of new rows: Vietnamese iced coffee with 45 g of condensed milk (30 g was below the usual 40-60 g;
+154 kcal a 200 ml glass); Spanish names of `pollock` ("Carbonero cocinado": the source is Atlantic pollock; colín
+and abadejo are aliases), `pancetta` and `steamed_dumplings` told apart from panceta and gyozas; aliases that name a
+different food or a brand removed.

@@ -43,7 +43,9 @@ import com.enjoyyourtime.globalfitness.food.domain.NutritionTargets
 import com.enjoyyourtime.globalfitness.ui.Fmt
 import com.enjoyyourtime.globalfitness.ui.components.AppCard
 import com.enjoyyourtime.globalfitness.ui.components.InfoRow
+import com.enjoyyourtime.globalfitness.ui.components.pageContentWidth
 import com.enjoyyourtime.globalfitness.ui.health.FoodExportRow
+import com.enjoyyourtime.globalfitness.ui.health.WaterExportRow
 
 /**
  * The daily goal: automatic (BMR of the scale or Mifflin–St Jeor, plus the day's activity from
@@ -57,7 +59,9 @@ fun FoodGoalScreen(onBack: () -> Unit) {
     val saved = goal.settings
     var modeCode by rememberSaveable { mutableStateOf(saved.mode.code) }
     var aimCode by rememberSaveable { mutableStateOf(saved.aim.code) }
-    var weightText by rememberSaveable { mutableStateOf(saved.weightKg?.let { Fmt.num(it, 1) }.orEmpty()) }
+    // In the units chosen in Perfil; left as it started, the saved weight is kept exactly.
+    val savedWeightText = Fmt.bodyWeightInput(saved.weightKg)
+    var weightText by rememberSaveable { mutableStateOf(savedWeightText) }
     // Without grouping: "2,300" would read back as 2.3.
     var kcalText by rememberSaveable { mutableStateOf(saved.manual?.kcal?.let { Fmt.num(it, 0) }.orEmpty()) }
     var proteinText by rememberSaveable { mutableStateOf(saved.manual?.protein?.let(FoodFormat::count).orEmpty()) }
@@ -65,7 +69,7 @@ fun FoodGoalScreen(onBack: () -> Unit) {
     var fatText by rememberSaveable { mutableStateOf(saved.manual?.fat?.let(FoodFormat::count).orEmpty()) }
     val mode = GoalMode.fromCode(modeCode)
     val aim = GoalAim.fromCode(aimCode)
-    val typedWeight = Fmt.parseDecimal(weightText)?.takeIf { it in 20.0..400.0 }
+    val typedWeight = goalWeight(weightText, savedWeightText, saved.weightKg)
     val kcal = Fmt.parseDecimal(kcalText)?.takeIf { it in 500.0..10_000.0 }
     fun grams(text: String): Double? = Fmt.parseDecimal(text)?.takeIf { it in 0.0..MAX_MACRO_G }
     val manual = kcal?.let { ManualGoal(it, grams(proteinText), grams(carbsText), grams(fatText)) }
@@ -95,7 +99,7 @@ fun FoodGoalScreen(onBack: () -> Unit) {
         },
     ) { padding ->
         Column(
-            Modifier.padding(padding).imePadding().verticalScroll(rememberScrollState()).padding(16.dp),
+            Modifier.padding(padding).imePadding().verticalScroll(rememberScrollState()).pageContentWidth().padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             // Every segment as tall as the tallest label (a label may take two lines, see SegmentLabel).
@@ -130,10 +134,10 @@ fun FoodGoalScreen(onBack: () -> Unit) {
                     FoodSupporting(stringResource(R.string.foodlog_goal_weight_text))
                     OutlinedTextField(
                         value = weightText,
-                        onValueChange = { weightText = it.take(6) },
+                        onValueChange = { weightText = Fmt.bodyWeightField(it.take(6)) },
                         singleLine = true,
                         label = { Text(stringResource(R.string.foodlog_goal_weight)) },
-                        suffix = { Text(stringResource(R.string.unit_kg)) },
+                        suffix = { Text(Fmt.bodyWeightUnit()) },
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                         modifier = Modifier.fillMaxWidth(),
                     )
@@ -149,6 +153,7 @@ fun FoodGoalScreen(onBack: () -> Unit) {
             }
             HorizontalDivider(Modifier.padding(vertical = 8.dp), color = MaterialTheme.colorScheme.surfaceContainerHighest)
             FoodExportRow()
+            WaterExportRow()
             FoodSupporting(stringResource(R.string.foodlog_goal_disclaimer))
         }
     }
@@ -226,6 +231,13 @@ private fun NumberField(value: String, onChange: (String) -> Unit, label: String
 
 /** Highest daily grams of one macronutrient accepted in the manual goal. */
 private const val MAX_MACRO_G = 1_000.0
+
+/**
+ * The weight in kg the goal uses: [savedKg] exactly while the field still shows [savedText] (its text in
+ * the chosen units), otherwise what [text] says in those units; null outside 20 to 400 kg.
+ */
+internal fun goalWeight(text: String, savedText: String, savedKg: Double?, parse: (String) -> Double? = Fmt::parseBodyWeight): Double? =
+    (if (text == savedText) savedKg else parse(text))?.takeIf { it in 20.0..400.0 }
 
 private fun aimRes(a: GoalAim): Int = when (a) {
     GoalAim.LOSE -> R.string.foodlog_goal_lose

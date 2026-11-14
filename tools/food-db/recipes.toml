@@ -3856,3 +3856,1037 @@ ingredients = [
   ["salt", 5, "salt"],
 ]
 basis = "Tarragona recipe, ~550 g"
+
+# --- November 2026 round (AUDIT.md, last section): recipes of ours, typical home or restaurant proportions of each
+# cuisine; spice mixes (garam masala, cumin, turmeric, gochugaru, baharat, curry powder) are written as paprika, the
+# catalog's spice, in the same small amounts ---
+
+[roast_potatoes]
+name = "Roast potatoes: potatoes roasted in the oven with olive oil and salt"
+yield = 0.75
+ingredients = [
+  ["potato_raw", 1000, "potatoes, peeled"],
+  ["olive_oil", 40, "olive oil"],
+  ["salt", 6, "salt"],
+]
+basis = "home tray for 4; ~25% of the weight lost as water in the oven"
+
+[chapati]
+name = "Chapati: wholemeal flour dough, water and salt, griddled with a little oil"
+yield = 0.78
+ingredients = [
+  ["wholemeal_flour", 250, "wholemeal (atta) flour"],
+  ["water", 150, "water, 150 ml"],
+  ["salt", 3, "salt"],
+  ["sunflower_oil", 5, "oil for the griddle"],
+]
+basis = "eight chapatis of ~40 g; water lost on the griddle"
+
+[chana_masala]
+name = "Chana masala: chickpeas in an onion and tomato sauce with oil, garlic, ginger and spices"
+yield = 0.85
+ingredients = [
+  ["chickpeas", 600, "cooked chickpeas"],
+  ["onion", 200, "onion"],
+  ["canned_tomato", 300, "tomatoes"],
+  ["sunflower_oil", 40, "oil"],
+  ["garlic", 15, "garlic"],
+  ["ginger", 15, "ginger"],
+  ["chili_pepper", 5, "green chilli", 0],
+  ["paprika", 8, "garam masala, cumin, coriander and chilli"],
+  ["salt", 8, "salt"],
+  ["water", 200, "water, 200 ml"],
+]
+basis = "home recipe for 4, without rice"
+
+[aloo_gobi]
+name = "Aloo gobi: potato and cauliflower fried with onion, tomato, oil and spices"
+yield = 0.85
+ingredients = [
+  ["potato_raw", 400, "potatoes"],
+  ["cauliflower", 400, "cauliflower florets"],
+  ["onion", 150, "onion"],
+  ["canned_tomato", 150, "tomatoes"],
+  ["sunflower_oil", 45, "oil"],
+  ["garlic", 10, "garlic"],
+  ["ginger", 10, "ginger"],
+  ["paprika", 6, "turmeric, cumin and garam masala"],
+  ["salt", 7, "salt"],
+]
+basis = "home recipe for 4, without rice"
+
+[raita]
+name = "Raita: yogurt with grated cucumber, mint and salt"
+ingredients = [
+  ["yogurt", 200, "plain yogurt"],
+  ["cucumber", 100, "cucumber, grated"],
+  ["mint", 3, "mint", 0],
+  ["salt", 2, "salt"],
+]
+basis = "a bowl for 4 (~300 g)"
+
+[masala_chai]
+name = "Masala chai: black tea simmered with whole milk, sugar and ginger"
+ingredients = [
+  ["tea", 150, "black tea, 150 ml"],
+  ["whole_milk", 100, "whole milk, 100 ml"],
+  ["sugar", 10, "sugar"],
+  ["ginger", 3, "ginger and spices"],
+]
+basis = "one 250 ml cup, Indian street style (sweet)"
+
+[lassi]
+name = "Sweet lassi: yogurt blended with milk and sugar"
+ingredients = [
+  ["yogurt", 200, "plain yogurt"],
+  ["milk", 100, "semi-skimmed milk, 100 ml"],
+  ["sugar", 20, "sugar"],
+]
+basis = "one 300 ml glass"
+
+[karaage]
+name = "Karaage: chicken thigh pieces marinated in soy sauce, ginger and garlic, in starch, deep-fried"
+yield = 0.8
+ingredients = [
+  ["chicken_leg_raw", 500, "boneless chicken thigh with skin"],
+  ["soy_sauce", 30, "soy sauce"],
+  ["ginger", 5, "ginger"],
+  ["garlic", 5, "garlic"],
+  ["corn_starch", 50, "potato or corn starch"],
+  ["sunflower_oil", 50, "oil absorbed when fried"],
+]
+basis = "home recipe for 3 (~16 pieces)"
+
+[gyudon]
+name = "Gyudon: rice topped with beef and onion simmered in soy sauce, sugar and stock"
+yield = 0.9
+ingredients = [
+  ["rice", 250, "cooked rice"],
+  ["entrecote", 80, "beef, thinly sliced, cooked weight"],
+  ["onion", 60, "onion"],
+  ["soy_sauce", 15, "soy sauce"],
+  ["sugar", 8, "sugar and mirin"],
+  ["cooked_wine", 15, "sake, 15 ml (alcohol evaporated)"],
+  ["water", 50, "dashi stock, 50 ml"],
+]
+basis = "one bowl as in Japanese gyudon chains (~430 g)"
+
+[oyakodon]
+name = "Oyakodon: rice topped with chicken and egg simmered with onion, soy sauce and stock"
+yield = 0.9
+ingredients = [
+  ["rice", 250, "cooked rice"],
+  ["chicken_leg_raw", 100, "chicken thigh"],
+  ["egg", 100, "two eggs"],
+  ["onion", 60, "onion"],
+  ["soy_sauce", 15, "soy sauce"],
+  ["sugar", 8, "sugar and mirin"],
+  ["water", 60, "dashi stock, 60 ml"],
+]
+basis = "one bowl (~480 g)"
+
+[okonomiyaki]
+name = "Okonomiyaki: cabbage pancake with flour, egg and pork, with sauce and mayonnaise"
+yield = 0.85
+ingredients = [
+  ["wheat_flour", 100, "flour"],
+  ["water", 120, "dashi stock, 120 ml"],
+  ["egg", 100, "two eggs"],
+  ["cabbage_raw", 300, "cabbage, shredded"],
+  ["bacon", 40, "thin pork belly slices"],
+  ["sunflower_oil", 15, "oil for the griddle"],
+  ["worcestershire_sauce", 15, "okonomiyaki sauce"],
+  ["ketchup", 15, "okonomiyaki sauce"],
+  ["mayonnaise", 20, "mayonnaise"],
+]
+basis = "two okonomiyaki (~340 g each)"
+
+[japchae]
+name = "Japchae: glass noodles stir-fried with beef, spinach, carrot, onion, mushrooms, soy sauce and sesame oil"
+yield = 0.95
+ingredients = [
+  ["glass_noodles", 200, "sweet potato or mung bean glass noodles, dry"],
+  ["water", 500, "water absorbed by the noodles, 500 ml"],
+  ["beef_raw", 150, "beef strips"],
+  ["spinach", 150, "spinach, blanched"],
+  ["carrot", 80, "carrot"],
+  ["onion", 100, "onion"],
+  ["shiitake", 60, "shiitake"],
+  ["red_pepper", 60, "red pepper"],
+  ["soy_sauce", 50, "soy sauce"],
+  ["sugar", 25, "sugar"],
+  ["sesame_oil", 25, "sesame oil"],
+  ["sunflower_oil", 20, "oil"],
+  ["garlic", 10, "garlic"],
+  ["sesame_seeds", 5, "sesame seeds"],
+]
+basis = "home recipe for 4"
+
+[kimchi_jjigae]
+name = "Kimchi jjigae: kimchi stewed with pork, tofu and onion in stock with chilli"
+yield = 0.9
+ingredients = [
+  ["kimchi", 300, "kimchi"],
+  ["pork_shoulder_raw", 200, "pork"],
+  ["tofu", 300, "tofu"],
+  ["onion", 100, "onion"],
+  ["spring_onion", 20, "spring onion"],
+  ["sesame_oil", 10, "sesame oil"],
+  ["paprika", 5, "chilli flakes (gochugaru)"],
+  ["sugar", 5, "sugar"],
+  ["water", 600, "water or anchovy stock, 600 ml"],
+]
+basis = "home recipe for 3"
+
+[gimbap]
+name = "Gimbap: rice, egg, carrot, spinach, ham, cucumber and pickled radish rolled in nori with sesame oil"
+ingredients = [
+  ["rice", 400, "cooked rice"],
+  ["nori", 12, "four nori sheets"],
+  ["egg", 100, "egg omelette strips"],
+  ["sunflower_oil", 5, "oil for the omelette"],
+  ["carrot", 80, "carrot"],
+  ["spinach", 80, "spinach, blanched"],
+  ["ham", 60, "ham"],
+  ["cucumber", 50, "cucumber"],
+  ["pickles", 50, "pickled radish (danmuji)"],
+  ["sesame_oil", 15, "sesame oil"],
+]
+basis = "four rolls (~210 g each)"
+
+[korean_fried_chicken]
+name = "Korean fried chicken: chicken in starch and flour, fried twice, glazed with a sweet chilli sauce"
+yield = 0.75
+ingredients = [
+  ["chicken_raw", 1000, "chicken pieces with skin"],
+  ["corn_starch", 80, "potato or corn starch"],
+  ["wheat_flour", 40, "flour"],
+  ["sunflower_oil", 120, "oil absorbed when fried"],
+  ["ketchup", 60, "ketchup"],
+  ["honey", 40, "honey or corn syrup"],
+  ["soy_sauce", 30, "soy sauce"],
+  ["garlic", 15, "garlic"],
+  ["paprika", 5, "gochujang and chilli"],
+]
+basis = "home recipe for 4, meat without bones"
+
+[banh_mi]
+name = "Banh mi: baguette with roast pork, pâté, mayonnaise, pickled carrot and daikon, cucumber and coriander"
+ingredients = [
+  ["baguette", 120, "Vietnamese baguette"],
+  ["pork_loin", 60, "roast pork"],
+  ["pork_pate", 20, "pâté"],
+  ["mayonnaise", 10, "mayonnaise"],
+  ["carrot", 25, "pickled carrot"],
+  ["daikon", 25, "pickled daikon"],
+  ["vinegar", 5, "vinegar of the pickles"],
+  ["sugar", 3, "sugar of the pickles"],
+  ["cucumber", 20, "cucumber"],
+  ["coriander", 3, "coriander", 0],
+  ["chili_pepper", 2, "chilli"],
+  ["soy_sauce", 5, "soy sauce"],
+]
+basis = "one sandwich (~290 g)"
+
+[goi_cuon]
+name = "Goi cuon: rice paper rolls with prawns, rice noodles, lettuce and herbs"
+ingredients = [
+  ["rice_paper", 40, "four rice paper sheets"],
+  ["water", 30, "water taken up by the sheets, 30 ml"],
+  ["prawns", 80, "cooked prawns"],
+  ["rice_noodles", 120, "cooked rice vermicelli"],
+  ["lettuce", 40, "lettuce"],
+  ["mint", 5, "mint", 0],
+  ["coriander", 5, "coriander", 0],
+]
+basis = "four rolls (~80 g each), without the dipping sauce"
+
+[bun_cha]
+name = "Bun cha: grilled pork patties with rice noodles, herbs and a fish sauce dipping broth"
+ingredients = [
+  ["rice_noodles", 200, "cooked rice vermicelli"],
+  ["minced_pork", 120, "grilled pork patties"],
+  ["fish_sauce", 20, "fish sauce"],
+  ["sugar", 15, "sugar"],
+  ["lime_juice", 15, "lime juice"],
+  ["water", 100, "water of the dipping broth, 100 ml"],
+  ["carrot", 20, "pickled carrot"],
+  ["lettuce", 30, "lettuce"],
+  ["mint", 5, "mint", 0],
+  ["coriander", 5, "coriander", 0],
+]
+basis = "one serving as in Hanoi (~530 g with its broth)"
+
+[banh_xeo]
+name = "Banh xeo: rice flour and coconut milk crepe filled with prawns, pork and bean sprouts, fried"
+yield = 0.8
+ingredients = [
+  ["rice_flour", 150, "rice flour"],
+  ["water", 300, "water, 300 ml"],
+  ["coconut_milk", 100, "coconut milk"],
+  ["prawns_raw", 150, "prawns"],
+  ["pork_shoulder_raw", 150, "pork"],
+  ["bean_sprouts", 150, "bean sprouts"],
+  ["spring_onion", 20, "spring onion"],
+  ["sunflower_oil", 60, "oil for frying"],
+]
+basis = "four crepes (~215 g each)"
+
+[ca_phe_sua_da]
+name = "Vietnamese iced coffee: strong coffee with sweetened condensed milk over ice"
+ingredients = [
+  ["espresso", 60, "strong coffee, 60 ml"],
+  ["condensed_milk", 45, "sweetened condensed milk"],
+  ["water", 100, "melted ice, 100 ml"],
+]
+basis = "one glass"
+
+[nasi_goreng]
+name = "Nasi goreng: rice fried with chicken, shallot, garlic, chilli and sweet soy sauce, with a fried egg"
+yield = 0.9
+ingredients = [
+  ["rice", 500, "cooked rice"],
+  ["chicken_breast_raw", 150, "chicken"],
+  ["fried_egg", 104, "two fried eggs"],
+  ["shallot", 50, "shallots"],
+  ["garlic", 10, "garlic"],
+  ["chili_pepper", 10, "chilli"],
+  ["soy_sauce", 30, "kecap manis (soy sauce)"],
+  ["sugar", 20, "kecap manis (palm sugar)"],
+  ["sunflower_oil", 30, "oil"],
+]
+basis = "home recipe for 2"
+
+[mie_goreng]
+name = "Mie goreng: egg noodles fried with chicken, egg, cabbage, carrot and sweet soy sauce"
+yield = 0.9
+ingredients = [
+  ["egg_noodles", 400, "cooked egg noodles"],
+  ["chicken_breast_raw", 100, "chicken"],
+  ["egg", 100, "two eggs"],
+  ["cabbage_raw", 100, "cabbage"],
+  ["carrot", 50, "carrot"],
+  ["shallot", 30, "shallots"],
+  ["garlic", 10, "garlic"],
+  ["soy_sauce", 30, "kecap manis (soy sauce)"],
+  ["sugar", 20, "kecap manis (palm sugar)"],
+  ["sunflower_oil", 30, "oil"],
+]
+basis = "home recipe for 2"
+
+[sate_ayam]
+name = "Sate ayam: chicken skewers marinated in sweet soy sauce, grilled, with peanut sauce"
+yield = 0.83
+ingredients = [
+  ["chicken_leg_raw", 500, "chicken thigh"],
+  ["soy_sauce", 30, "kecap manis (soy sauce)"],
+  ["sugar", 20, "kecap manis (palm sugar)"],
+  ["shallot", 30, "shallots"],
+  ["garlic", 10, "garlic"],
+  ["sunflower_oil", 15, "oil"],
+  ["peanut_sauce", 150, "peanut sauce"],
+]
+basis = "about 15 skewers; water lost by the meat on the grill"
+
+[gado_gado]
+name = "Gado-gado: boiled potato, green beans, cabbage and bean sprouts with fried tofu, tempeh and egg in peanut sauce"
+ingredients = [
+  ["potato", 200, "boiled potato"],
+  ["green_beans", 150, "cooked green beans"],
+  ["cabbage", 100, "cooked cabbage"],
+  ["bean_sprouts", 100, "bean sprouts"],
+  ["tofu", 150, "tofu"],
+  ["tempeh", 100, "tempeh"],
+  ["sunflower_oil", 20, "oil for frying the tofu and tempeh"],
+  ["boiled_egg", 100, "two boiled eggs"],
+  ["cucumber", 80, "cucumber"],
+  ["peanut_sauce", 200, "peanut sauce"],
+  ["prawn_crackers", 20, "prawn crackers"],
+]
+basis = "home recipe for 3"
+
+[rendang]
+name = "Beef rendang: beef slowly cooked in coconut milk with shallot, garlic, ginger, chilli and toasted coconut"
+yield = 0.6
+ingredients = [
+  ["beef_stewing_raw", 1000, "beef"],
+  ["coconut_milk", 800, "coconut milk"],
+  ["shallot", 150, "shallots"],
+  ["garlic", 30, "garlic"],
+  ["ginger", 30, "ginger, galangal and lemongrass"],
+  ["chili_pepper", 60, "chillies"],
+  ["desiccated_coconut", 50, "toasted coconut (kerisik)"],
+  ["sugar", 15, "palm sugar"],
+  ["sunflower_oil", 30, "oil"],
+  ["salt", 10, "salt"],
+]
+basis = "home recipe for 8; dry rendang reduced for hours (40% of the weight lost)"
+
+[soto_ayam]
+name = "Soto ayam: chicken soup with glass noodles, egg, bean sprouts, shallot, garlic and ginger"
+yield = 0.9
+ingredients = [
+  ["chicken_breast_raw", 300, "chicken"],
+  ["water", 1500, "water, 1.5 l"],
+  ["glass_noodles", 50, "glass noodles, dry"],
+  ["bean_sprouts", 100, "bean sprouts"],
+  ["boiled_egg", 100, "two boiled eggs"],
+  ["shallot", 50, "shallots"],
+  ["garlic", 15, "garlic"],
+  ["ginger", 10, "ginger and turmeric"],
+  ["sunflower_oil", 20, "oil"],
+  ["spring_onion", 20, "spring onion"],
+  ["lime_juice", 15, "lime juice"],
+  ["salt", 12, "salt"],
+]
+basis = "home recipe for 4"
+
+[sambal]
+name = "Sambal: chillies, shallot and garlic fried in oil with sugar, salt and lime"
+yield = 0.8
+ingredients = [
+  ["chili_pepper", 200, "red chillies"],
+  ["shallot", 50, "shallots"],
+  ["garlic", 15, "garlic"],
+  ["sunflower_oil", 40, "oil"],
+  ["sugar", 10, "sugar"],
+  ["salt", 8, "salt"],
+  ["lime_juice", 10, "lime juice"],
+]
+basis = "a jar of ~260 g"
+
+[congee]
+name = "Congee: white rice simmered in plenty of water with a little salt"
+yield = 0.9
+ingredients = [
+  ["rice_dry", 100, "white rice, raw"],
+  ["water", 1000, "water, 1 l"],
+  ["salt", 3, "salt"],
+]
+basis = "1 : 10 rice to water, about 1 kg for 3 bowls"
+
+[mapo_tofu]
+name = "Mapo tofu: tofu in a spicy sauce with minced pork, chilli bean paste, garlic, ginger and stock"
+yield = 0.9
+ingredients = [
+  ["tofu", 600, "tofu"],
+  ["minced_pork", 150, "minced pork, cooked"],
+  ["sunflower_oil", 40, "oil"],
+  ["garlic", 10, "garlic"],
+  ["ginger", 10, "ginger"],
+  ["spring_onion", 20, "spring onion"],
+  ["soy_sauce", 30, "soy sauce and bean paste"],
+  ["chili_pepper", 10, "chilli", 0],
+  ["paprika", 5, "chilli and Sichuan pepper"],
+  ["sugar", 5, "sugar"],
+  ["corn_starch", 10, "corn starch"],
+  ["broth", 200, "stock"],
+]
+basis = "home recipe for 3, without rice"
+
+[char_siu]
+name = "Char siu: pork marinated in honey, hoisin, soy sauce and sugar, roasted"
+yield = 0.7
+ingredients = [
+  ["pork_shoulder_raw", 1000, "pork shoulder"],
+  ["honey", 60, "honey"],
+  ["hoisin_sauce", 60, "hoisin sauce"],
+  ["soy_sauce", 40, "soy sauce"],
+  ["sugar", 30, "sugar"],
+  ["cooked_wine", 20, "Shaoxing wine, 20 ml (alcohol evaporated)"],
+  ["garlic", 10, "garlic"],
+]
+basis = "home recipe; ~30% of the weight lost when roasting"
+
+[tomato_egg_stir_fry]
+name = "Tomato and egg stir-fry: eggs scrambled in oil with tomato, a little sugar, salt and spring onion"
+yield = 0.9
+ingredients = [
+  ["egg", 300, "six eggs"],
+  ["tomato", 450, "tomatoes"],
+  ["sunflower_oil", 30, "oil"],
+  ["sugar", 10, "sugar"],
+  ["salt", 4, "salt"],
+  ["spring_onion", 15, "spring onion"],
+]
+basis = "Chinese home recipe for 3"
+
+[lahmacun]
+name = "Lahmacun: thin dough topped with minced meat, onion, tomato, pepper and parsley, baked"
+yield = 0.85
+ingredients = [
+  ["wheat_flour", 250, "flour"],
+  ["water", 150, "water, 150 ml"],
+  ["olive_oil", 10, "olive oil"],
+  ["salt", 4, "salt"],
+  ["minced_beef_raw", 200, "minced beef or lamb"],
+  ["onion", 100, "onion"],
+  ["tomato", 100, "tomato"],
+  ["red_pepper", 60, "red pepper"],
+  ["tomato_paste", 30, "pepper and tomato paste"],
+  ["parsley", 15, "parsley"],
+  ["paprika", 5, "chilli flakes and cumin"],
+]
+basis = "four lahmacun (~195 g each)"
+
+[menemen]
+name = "Menemen: eggs cooked in olive oil with tomato and green pepper"
+yield = 0.85
+ingredients = [
+  ["egg", 200, "four eggs"],
+  ["tomato", 300, "tomatoes"],
+  ["green_pepper", 150, "green peppers"],
+  ["olive_oil", 30, "olive oil"],
+  ["salt", 3, "salt"],
+]
+basis = "one pan for 2"
+
+[kofte]
+name = "Köfte: minced meat with onion, breadcrumbs, egg, parsley and spices, grilled"
+yield = 0.75
+ingredients = [
+  ["minced_beef_raw", 500, "minced beef or lamb"],
+  ["onion", 100, "onion, grated"],
+  ["breadcrumbs", 40, "breadcrumbs"],
+  ["egg", 50, "egg"],
+  ["parsley", 15, "parsley"],
+  ["paprika", 5, "cumin and chilli"],
+  ["salt", 8, "salt"],
+]
+basis = "about 13 köfte of ~40 g; water and fat lost on the grill"
+
+[mercimek_corbasi]
+name = "Mercimek: red lentil soup with onion, carrot, potato, butter and tomato paste"
+yield = 0.9
+ingredients = [
+  ["red_lentils", 400, "cooked red lentils"],
+  ["onion", 100, "onion"],
+  ["carrot", 80, "carrot"],
+  ["potato_raw", 80, "potato"],
+  ["butter", 25, "butter"],
+  ["tomato_paste", 20, "tomato paste"],
+  ["broth", 800, "stock"],
+  ["paprika", 3, "paprika and cumin"],
+  ["salt", 6, "salt"],
+  ["lime_juice", 20, "lemon juice"],
+]
+basis = "home recipe for 5"
+
+[borek]
+name = "Börek: filo sheets layered with feta, egg, milk and oil, baked"
+yield = 0.85
+ingredients = [
+  ["phyllo", 250, "filo sheets"],
+  ["feta", 200, "white cheese"],
+  ["egg", 100, "two eggs"],
+  ["milk", 100, "semi-skimmed milk, 100 ml"],
+  ["sunflower_oil", 50, "oil"],
+  ["parsley", 10, "parsley"],
+]
+basis = "one tray of six pieces (~100 g)"
+
+[ayran]
+name = "Ayran: yogurt whisked with water and salt"
+ingredients = [
+  ["yogurt", 200, "plain yogurt"],
+  ["water", 150, "cold water, 150 ml"],
+  ["salt", 2, "salt"],
+]
+basis = "one large glass (~340 ml)"
+
+[ful_medames]
+name = "Ful medames: stewed fava beans with olive oil, lemon, garlic, tomato and cumin"
+ingredients = [
+  ["broad_beans", 400, "cooked fava beans"],
+  ["olive_oil", 30, "olive oil"],
+  ["lime_juice", 30, "lemon juice"],
+  ["garlic", 10, "garlic"],
+  ["tomato", 60, "tomato"],
+  ["parsley", 10, "parsley"],
+  ["paprika", 2, "cumin"],
+  ["salt", 4, "salt"],
+]
+basis = "home recipe for 2"
+
+[mujaddara]
+name = "Mujaddara: lentils and rice cooked together, topped with onions fried in olive oil"
+yield = 0.65
+ingredients = [
+  ["lentils_dry", 200, "lentils, dry"],
+  ["rice_dry", 150, "rice, raw"],
+  ["onion", 400, "onions, fried"],
+  ["olive_oil", 80, "olive oil"],
+  ["water", 900, "water, 900 ml"],
+  ["paprika", 3, "cumin"],
+  ["salt", 8, "salt"],
+]
+basis = "home recipe for 4; the lentils and rice take up water, the fried onions lose it"
+
+[fattoush]
+name = "Fattoush: lettuce, tomato, cucumber, radish, onion, herbs and toasted pita in olive oil and lemon"
+ingredients = [
+  ["lettuce", 150, "lettuce"],
+  ["tomato", 150, "tomato"],
+  ["cucumber", 120, "cucumber"],
+  ["radish", 50, "radishes"],
+  ["onion", 40, "onion"],
+  ["parsley", 15, "parsley"],
+  ["mint", 5, "mint", 0],
+  ["flatbread", 60, "toasted pita"],
+  ["olive_oil", 40, "olive oil"],
+  ["lime_juice", 30, "lemon juice and sumac"],
+  ["salt", 3, "salt"],
+]
+basis = "a bowl for 3 (~660 g)"
+
+[kibbeh]
+name = "Kibbeh: bulgur and minced meat shells filled with meat, onion and pine nuts, fried"
+yield = 0.8
+ingredients = [
+  ["bulgur", 300, "soaked bulgur"],
+  ["minced_beef_raw", 400, "minced beef or lamb"],
+  ["onion", 100, "onion"],
+  ["pine_nuts", 30, "pine nuts"],
+  ["sunflower_oil", 80, "oil absorbed when fried"],
+  ["paprika", 5, "allspice and cinnamon"],
+  ["salt", 8, "salt"],
+]
+basis = "about 15 kibbeh of ~50 g"
+
+[kabsa]
+name = "Kabsa: rice cooked with chicken, tomato, onion, carrot, raisins, oil and spices"
+yield = 0.75
+ingredients = [
+  ["rice_dry", 400, "basmati rice, raw"],
+  ["chicken_raw", 800, "chicken pieces"],
+  ["onion", 150, "onion"],
+  ["canned_tomato", 200, "tomatoes"],
+  ["tomato_paste", 20, "tomato paste"],
+  ["carrot", 100, "carrot"],
+  ["raisins", 40, "raisins"],
+  ["sunflower_oil", 50, "oil"],
+  ["water", 900, "water, 900 ml"],
+  ["paprika", 5, "baharat spices"],
+  ["salt", 12, "salt"],
+]
+basis = "home recipe for 5, meat without bones"
+
+[koshari]
+name = "Koshari: rice, lentils, pasta and chickpeas with tomato sauce, garlic vinegar and fried onions"
+yield = 0.73
+ingredients = [
+  ["rice_dry", 150, "rice, raw"],
+  ["lentils_dry", 150, "brown lentils, dry"],
+  ["pasta_dry", 150, "macaroni, dry"],
+  ["chickpeas", 150, "cooked chickpeas"],
+  ["tomato_sauce", 300, "tomato sauce"],
+  ["onion", 300, "onions, fried crisp"],
+  ["sunflower_oil", 60, "oil"],
+  ["garlic", 10, "garlic"],
+  ["vinegar", 15, "vinegar"],
+  ["water", 1000, "water, 1 l"],
+  ["salt", 8, "salt"],
+]
+basis = "home recipe for 4"
+
+[harira]
+name = "Harira: soup of lentils, chickpeas, beef, tomato, onion, celery and herbs, thickened with flour"
+yield = 0.9
+ingredients = [
+  ["lentils_dry", 100, "lentils, dry"],
+  ["chickpeas", 200, "cooked chickpeas"],
+  ["beef_stewing_raw", 200, "beef or lamb"],
+  ["onion", 150, "onion"],
+  ["celery", 80, "celery"],
+  ["canned_tomato", 400, "tomatoes"],
+  ["tomato_paste", 30, "tomato paste"],
+  ["wheat_flour", 30, "flour"],
+  ["parsley", 20, "parsley and coriander"],
+  ["olive_oil", 20, "olive oil"],
+  ["water", 1500, "water, 1.5 l"],
+  ["salt", 12, "salt"],
+  ["lime_juice", 20, "lemon juice"],
+]
+basis = "home recipe for 7"
+
+[bigos]
+name = "Bigos: sauerkraut and cabbage stewed with pork, kielbasa, onion, mushrooms, prunes and wine"
+yield = 0.8
+ingredients = [
+  ["sauerkraut", 800, "sauerkraut"],
+  ["cabbage_raw", 400, "fresh cabbage"],
+  ["pork_shoulder_raw", 400, "pork"],
+  ["kielbasa", 300, "kielbasa"],
+  ["onion", 150, "onion"],
+  ["mushrooms", 100, "mushrooms"],
+  ["prunes", 50, "prunes"],
+  ["tomato_paste", 40, "tomato paste"],
+  ["cooked_wine", 100, "red wine, 100 ml (alcohol evaporated)"],
+  ["sunflower_oil", 30, "oil"],
+  ["water", 300, "water, 300 ml"],
+]
+basis = "home recipe for 6"
+
+[golabki]
+name = "Gołąbki: cabbage leaves rolled around minced pork, rice and onion, baked in tomato sauce"
+yield = 0.8
+ingredients = [
+  ["cabbage_raw", 600, "cabbage leaves"],
+  ["minced_pork_raw", 400, "minced pork"],
+  ["rice_dry", 100, "rice, raw"],
+  ["onion", 100, "onion"],
+  ["egg", 50, "egg"],
+  ["canned_tomato", 400, "tomatoes"],
+  ["tomato_paste", 30, "tomato paste"],
+  ["sunflower_oil", 20, "oil"],
+  ["water", 300, "water, 300 ml"],
+  ["salt", 8, "salt"],
+]
+basis = "home recipe, about 10 rolls"
+
+[pork_schnitzel]
+name = "Pork schnitzel: pork loin escalopes in flour, egg and breadcrumbs, fried"
+yield = 0.82
+ingredients = [
+  ["pork_loin_raw", 500, "pork loin escalopes"],
+  ["wheat_flour", 40, "flour"],
+  ["egg", 100, "two eggs"],
+  ["breadcrumbs", 120, "breadcrumbs"],
+  ["sunflower_oil", 80, "oil or lard absorbed when fried"],
+  ["salt", 4, "salt"],
+]
+basis = "home recipe for 4, like the breaded chicken breast"
+
+[borscht]
+name = "Borscht: beetroot, cabbage, potato, carrot and onion soup with beef, served with sour cream"
+yield = 0.85
+ingredients = [
+  ["beetroot", 400, "beetroot"],
+  ["cabbage_raw", 200, "cabbage"],
+  ["potato_raw", 200, "potato"],
+  ["carrot", 100, "carrot"],
+  ["onion", 100, "onion"],
+  ["beef_stewing_raw", 300, "beef"],
+  ["tomato_paste", 30, "tomato paste"],
+  ["sunflower_oil", 20, "oil"],
+  ["vinegar", 15, "vinegar"],
+  ["water", 1500, "water, 1.5 l"],
+  ["salt", 12, "salt"],
+  ["sour_cream", 100, "sour cream"],
+]
+basis = "home recipe for 6"
+
+[pelmeni]
+name = "Pelmeni: egg dough dumplings filled with minced beef, pork and onion, boiled"
+ingredients = [
+  ["wheat_flour", 300, "flour"],
+  ["egg", 50, "egg"],
+  ["water", 120, "water, 120 ml"],
+  ["minced_beef_raw", 200, "minced beef"],
+  ["minced_pork_raw", 200, "minced pork"],
+  ["onion", 80, "onion"],
+  ["salt", 9, "salt"],
+]
+basis = "about 80 pelmeni; the dough takes up about the water the filling loses"
+
+[syrniki]
+name = "Syrniki: quark pancakes with egg, flour and sugar, fried in oil"
+yield = 0.9
+ingredients = [
+  ["quark", 400, "quark (tvorog)"],
+  ["egg", 50, "egg"],
+  ["wheat_flour", 60, "flour"],
+  ["sugar", 40, "sugar"],
+  ["sunflower_oil", 40, "oil for frying"],
+]
+basis = "about 12 syrniki of ~45 g"
+
+[plov]
+name = "Plov: rice cooked with beef, carrot, onion, garlic, oil and cumin"
+yield = 0.8
+ingredients = [
+  ["rice_dry", 500, "rice, raw"],
+  ["beef_stewing_raw", 500, "beef or lamb"],
+  ["carrot", 500, "carrots"],
+  ["onion", 300, "onions"],
+  ["sunflower_oil", 150, "oil"],
+  ["garlic", 30, "garlic"],
+  ["water", 900, "water, 900 ml"],
+  ["paprika", 5, "cumin and barberries"],
+  ["salt", 15, "salt"],
+]
+basis = "home recipe for 6"
+
+[feijoada]
+name = "Feijoada: black beans stewed with pork, salted pork belly, sausage, bacon, onion and garlic"
+yield = 0.8
+ingredients = [
+  ["black_beans", 800, "cooked black beans"],
+  ["pork_shoulder_raw", 300, "pork"],
+  ["salted_pork_belly", 150, "salted pork belly"],
+  ["sausages", 150, "sausage (linguiça)"],
+  ["bacon", 60, "bacon"],
+  ["onion", 150, "onion"],
+  ["garlic", 15, "garlic"],
+  ["sunflower_oil", 20, "oil"],
+  ["water", 600, "water, 600 ml"],
+]
+basis = "home recipe for 6, without rice"
+
+[rice_and_beans]
+name = "Rice and beans: white rice with black beans cooked with onion, garlic and oil"
+ingredients = [
+  ["rice", 400, "cooked rice"],
+  ["black_beans", 300, "cooked black beans"],
+  ["onion", 50, "onion"],
+  ["garlic", 10, "garlic"],
+  ["sunflower_oil", 20, "oil"],
+  ["salt", 4, "salt"],
+]
+basis = "two plates (~390 g in all, plate 350 g)"
+
+[coxinha]
+name = "Coxinha: wheat dough cooked in stock with butter, filled with chicken and cream cheese, breaded and fried"
+yield = 0.8
+ingredients = [
+  ["wheat_flour", 250, "flour"],
+  ["broth", 400, "chicken stock"],
+  ["butter", 30, "butter"],
+  ["grilled_chicken", 250, "shredded chicken"],
+  ["onion", 50, "onion"],
+  ["cream_cheese", 60, "cream cheese (catupiry)"],
+  ["egg", 50, "egg"],
+  ["breadcrumbs", 80, "breadcrumbs"],
+  ["sunflower_oil", 120, "oil absorbed when fried"],
+  ["salt", 5, "salt"],
+]
+basis = "about 15 coxinhas of ~70 g"
+
+[brigadeiro]
+name = "Brigadeiro: condensed milk cooked with cocoa and butter, rolled in chocolate sprinkles"
+yield = 0.85
+ingredients = [
+  ["condensed_milk", 395, "one tin of condensed milk"],
+  ["cocoa_powder_pure", 20, "cocoa powder"],
+  ["butter", 15, "butter"],
+  ["dark_chocolate", 30, "chocolate sprinkles"],
+]
+basis = "about 25 brigadeiros of ~15 g"
+
+[caldo_verde]
+name = "Caldo verde: potato and kale soup with onion, olive oil and chouriço"
+yield = 0.9
+ingredients = [
+  ["potato_raw", 600, "potatoes"],
+  ["kale", 200, "kale, shredded"],
+  ["onion", 100, "onion"],
+  ["olive_oil", 40, "olive oil"],
+  ["chorizo", 80, "chouriço"],
+  ["garlic", 10, "garlic"],
+  ["water", 1500, "water, 1.5 l"],
+  ["salt", 10, "salt"],
+]
+basis = "home recipe for 7"
+
+[bacalhau_a_bras]
+name = "Bacalhau à Brás: cod with straw potatoes, onion and egg in olive oil, with olives and parsley"
+yield = 0.9
+ingredients = [
+  ["cod", 400, "desalted cod, cooked"],
+  ["potato_chips", 150, "straw potatoes"],
+  ["egg", 300, "six eggs"],
+  ["onion", 200, "onion"],
+  ["olive_oil", 50, "olive oil"],
+  ["black_olives", 30, "black olives"],
+  ["parsley", 10, "parsley"],
+  ["salt", 5, "salt"],
+]
+basis = "home recipe for 4"
+
+[moqueca]
+name = "Moqueca: white fish stewed with coconut milk, tomato, onion, peppers, olive oil, coriander and lime"
+yield = 0.85
+ingredients = [
+  ["cod_raw", 600, "white fish"],
+  ["coconut_milk", 200, "coconut milk"],
+  ["tomato", 200, "tomatoes"],
+  ["onion", 150, "onion"],
+  ["red_pepper", 100, "red pepper"],
+  ["green_pepper", 100, "green pepper"],
+  ["olive_oil", 40, "olive oil (or palm oil)"],
+  ["coriander", 15, "coriander", 0],
+  ["lime_juice", 20, "lime juice"],
+  ["garlic", 10, "garlic"],
+  ["salt", 8, "salt"],
+]
+basis = "home recipe for 4 (capixaba style, with olive oil), without rice"
+
+[currywurst]
+name = "Currywurst: sliced bratwurst with curry ketchup"
+ingredients = [
+  ["bratwurst", 120, "bratwurst"],
+  ["ketchup", 50, "ketchup"],
+  ["paprika", 2, "curry powder"],
+]
+basis = "one serving at a German stand, without chips"
+
+[german_potato_salad]
+name = "German potato salad: boiled potatoes in a dressing of broth, vinegar, oil, onion and mustard"
+ingredients = [
+  ["potato", 800, "boiled potatoes"],
+  ["onion", 80, "onion"],
+  ["broth", 150, "warm stock"],
+  ["vinegar", 40, "vinegar"],
+  ["sunflower_oil", 40, "oil"],
+  ["mustard", 10, "mustard"],
+  ["sugar", 5, "sugar"],
+  ["salt", 5, "salt"],
+]
+basis = "Swabian style for 5, no mayonnaise"
+
+[spaetzle]
+name = "Spätzle: egg dough of flour, eggs and water, boiled"
+yield = 1.45
+ingredients = [
+  ["wheat_flour", 400, "flour"],
+  ["egg", 200, "four eggs"],
+  ["water", 150, "water, 150 ml"],
+  ["salt", 6, "salt"],
+]
+basis = "home recipe for 4; the dough takes up water when boiled (~1.1 kg cooked)"
+
+[kaesespaetzle]
+name = "Käsespätzle: spätzle layered with grated cheese and topped with onion fried in butter"
+yield = 0.9
+ingredients = [
+  ["spaetzle", 800, "boiled spätzle"],
+  ["emmental", 200, "emmental or mountain cheese"],
+  ["onion", 200, "onion"],
+  ["butter", 40, "butter"],
+  ["salt", 3, "salt"],
+]
+basis = "home recipe for 3"
+
+[apfelschorle]
+name = "Apfelschorle: apple juice and sparkling water (1 : 1)"
+ingredients = [
+  ["apple_juice", 250, "apple juice, 250 ml"],
+  ["sparkling_water", 250, "sparkling water, 250 ml"],
+]
+basis = "the usual 1 : 1 mix"
+
+[boeuf_bourguignon]
+name = "Boeuf bourguignon: beef stewed in red wine with bacon, onion, carrot and mushrooms"
+yield = 0.7
+ingredients = [
+  ["beef_stewing_raw", 1000, "beef"],
+  ["cooked_wine", 500, "red wine, 500 ml (alcohol evaporated)"],
+  ["bacon", 100, "bacon"],
+  ["onion", 200, "small onions"],
+  ["carrot", 200, "carrots"],
+  ["mushrooms_raw", 250, "mushrooms"],
+  ["butter", 30, "butter"],
+  ["wheat_flour", 30, "flour"],
+  ["olive_oil", 20, "oil"],
+  ["broth", 200, "stock"],
+  ["garlic", 10, "garlic"],
+  ["salt", 10, "salt"],
+]
+basis = "home recipe for 6, without potatoes"
+
+[salade_nicoise]
+name = "Salade niçoise: lettuce, tomato, egg, tuna, green beans, potato, olives and anchovies in olive oil"
+ingredients = [
+  ["lettuce", 100, "lettuce"],
+  ["tomato", 150, "tomatoes"],
+  ["boiled_egg", 100, "two boiled eggs"],
+  ["canned_tuna", 80, "tuna in oil, drained"],
+  ["green_beans", 80, "green beans"],
+  ["potato", 100, "boiled potato"],
+  ["black_olives", 30, "black olives"],
+  ["canned_anchovies", 15, "anchovies"],
+  ["onion", 20, "onion"],
+  ["olive_oil", 25, "olive oil"],
+  ["vinegar", 10, "vinegar"],
+]
+basis = "two plates (~710 g)"
+
+[amatriciana]
+name = "Pasta amatriciana: pasta with tomato, pancetta, pecorino and chilli"
+yield = 0.92
+ingredients = [
+  ["pasta", 700, "cooked pasta"],
+  ["pancetta", 120, "guanciale or pancetta"],
+  ["canned_tomato", 400, "tomatoes"],
+  ["pecorino", 60, "grated pecorino"],
+  ["olive_oil", 10, "olive oil"],
+  ["cooked_wine", 30, "white wine, 30 ml (alcohol evaporated)"],
+  ["chili_pepper", 2, "chilli", 0],
+  ["salt", 4, "salt"],
+]
+basis = "home recipe for 4"
+
+[pasta_e_fagioli]
+name = "Pasta e fagioli: soup of pasta and white beans with tomato, vegetables, olive oil and parmesan"
+yield = 0.9
+ingredients = [
+  ["pasta", 300, "cooked short pasta"],
+  ["beans", 400, "cooked white beans"],
+  ["canned_tomato", 200, "tomatoes"],
+  ["onion", 80, "onion"],
+  ["carrot", 60, "carrot"],
+  ["celery", 60, "celery"],
+  ["olive_oil", 40, "olive oil"],
+  ["garlic", 10, "garlic"],
+  ["broth", 800, "stock"],
+  ["parmesan", 30, "parmesan"],
+  ["salt", 6, "salt"],
+]
+basis = "home recipe for 5"
+
+[choripan]
+name = "Choripán: grilled fresh pork sausage in bread with chimichurri"
+ingredients = [
+  ["baguette", 80, "bread roll (pan francés)"],
+  ["sausages", 100, "chorizo criollo (fresh pork sausage), grilled"],
+  ["chimichurri", 20, "chimichurri"],
+]
+basis = "one choripán"
+
+[chimichurri]
+name = "Chimichurri: olive oil, parsley, garlic, vinegar, oregano and chilli"
+ingredients = [
+  ["olive_oil", 120, "olive oil"],
+  ["parsley", 40, "parsley"],
+  ["garlic", 15, "garlic"],
+  ["vinegar", 40, "vinegar"],
+  ["paprika", 3, "oregano and chilli flakes"],
+  ["water", 30, "water, 30 ml"],
+  ["salt", 6, "salt"],
+]
+basis = "Argentine recipe, ~250 g"
+
+[tres_leches]
+name = "Tres leches: sponge cake soaked in condensed, evaporated and whole milk, topped with whipped cream"
+ingredients = [
+  ["sponge_cake", 400, "sponge cake"],
+  ["condensed_milk", 200, "condensed milk"],
+  ["evaporated_milk", 200, "evaporated milk"],
+  ["whole_milk", 100, "whole milk, 100 ml"],
+  ["whipped_cream", 80, "whipped cream"],
+]
+basis = "one cake for 8 (~980 g)"
+
+[alfajor]
+name = "Alfajor de maicena: cornflour and butter biscuits filled with dulce de leche, rolled in coconut"
+yield = 0.935
+ingredients = [
+  ["corn_starch", 150, "cornflour"],
+  ["wheat_flour", 100, "flour"],
+  ["butter", 100, "butter"],
+  ["sugar", 80, "sugar"],
+  ["egg_yolk", 54, "three egg yolks"],
+  ["dulce_de_leche", 250, "dulce de leche"],
+  ["desiccated_coconut", 20, "desiccated coconut"],
+]
+basis = "about 18 alfajores of ~40 g; water lost when baking the biscuits"

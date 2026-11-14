@@ -117,6 +117,11 @@ data class LocalSnapshot(
     val datasetId: String = "",
     /** Filled by the engine: when the owner profile was deleted on this phone, if it was. */
     val profileDeletedAt: Long? = null,
+    /**
+     * Filled by the engine: the phone holds workouts, own exercises, meals or own foods the user created
+     * (or that data could not be read): another account is then asked before they join it (see [DatasetGate.decide]).
+     */
+    val hasLoggedData: Boolean = false,
 )
 
 /** State of the `meta/profile` document. */

@@ -1,0 +1,27 @@
+# Lembretes: avisos opcionais para se pesar, registrar café da manhã, almoço e jantar, e treinar. Perfil → Lembretes
+reminders_title = Lembretes
+reminders_off = Desativados
+reminders_intro = Avisos opcionais no horário que você escolher. Um lembrete não aparece no dia em que você já fez aquilo.
+reminders_weight = Pesagem
+reminders_meals = Refeições
+reminders_workout = Treino
+reminders_weight_switch = Lembrar de me pesar
+reminders_weight_text = Não aparece nos dias que já têm um peso, da balança ou adicionado manualmente.
+reminders_meals_text = Todos os dias no horário de cada uma, a menos que essa refeição já tenha algo registrado.
+reminders_workout_switch = Lembrar de treinar
+reminders_workout_text = Não aparece nos dias em que você começa ou termina um treino.
+reminders_meal_other_window = Neste horário o Fortia costuma registrar a comida em “%1$s”. Se você tocar neste lembrete, ela é adicionada mesmo assim a “%2$s”.
+reminders_days_none = Nenhum dia escolhido: este lembrete fica desativado até você escolher um.
+reminders_delay_note = O Android decide o momento exato para economizar bateria: um lembrete pode chegar alguns minutos depois do horário, e mais tarde com a economia de bateria ativada ou se você abre o Fortia poucas vezes.
+reminders_blocked = As notificações do Fortia estão desativadas, então seus lembretes não podem aparecer.
+reminders_channel_blocked = As notificações “Lembretes” do Fortia estão desativadas nas configurações do Android, então seus lembretes não podem aparecer.
+reminders_channel = Lembretes
+reminders_channel_text = Seus lembretes para se pesar, registrar refeições e treinar.
+reminder_weight_title = Hora de se pesar
+reminder_weight_text = Suba na balança ou adicione seu peso.
+reminder_breakfast_title = Registre seu café da manhã
+reminder_lunch_title = Registre seu almoço
+reminder_dinner_title = Registre seu jantar
+reminder_meal_text = Adicione o que você comeu para que seu dia fique completo.
+reminder_workout_title = Hora de treinar
+reminder_workout_text = Seu treino está esperando no Fortia.

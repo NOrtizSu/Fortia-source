@@ -16,6 +16,9 @@ import com.enjoyyourtime.globalfitness.food.model.Meal
 import com.enjoyyourtime.globalfitness.food.model.Nutrient
 import com.enjoyyourtime.globalfitness.food.model.Nutrients
 import com.enjoyyourtime.globalfitness.food.model.PortionKey
+import com.enjoyyourtime.globalfitness.food.model.SavedMeal
+import com.enjoyyourtime.globalfitness.food.model.SavedMealItem
+import com.enjoyyourtime.globalfitness.food.model.WaterEntry
 
 /**
  * Converts the food log to and from Firestore field maps (pure Kotlin; the Firestore layer adds the
@@ -24,6 +27,10 @@ import com.enjoyyourtime.globalfitness.food.model.PortionKey
  *   changed ingredients (`adjustments`: a list of `{ingredient, baseGrams, grams, factor}`) and the
  *   photo's grams estimate, never its photo (meal photos stay on the phone);
  * - `customFoods/{foodId}`: the user's foods and the products found by barcode;
+ * - `waterEntries/{entryId}`: one drink of water (`drunkAt`, `zoneOffset`, `ml`), always at
+ *   [BASE_SCHEMA_VERSION] (a collection older versions never read);
+ * - `savedMeals/{mealId}`: one saved meal (`name`, `items`: a list of foods, each with the fields of an
+ *   entry that logging it again needs), also at [BASE_SCHEMA_VERSION] in a collection of its own;
  * - tombstones: `{schemaVersion, deleted: true, deletedAt}`.
  * Every field is written, nulls included (live documents are written merged, so a value removed in
  * an edit must be overwritten). Forward compatibility as in [TrainingCodec]: a later version that
@@ -199,6 +206,97 @@ object FoodCodec {
                 createdAt = long(data["createdAt"]) ?: updatedAt,
                 updatedAt = updatedAt,
             ),
+        )
+    }
+
+    // ---- Water ---------------------------------------------------------------------------------
+
+    fun waterToMap(w: WaterEntry): Map<String, Any?> = linkedMapOf(
+        F_SCHEMA to BASE_SCHEMA_VERSION,
+        F_DELETED to false,
+        "drunkAt" to w.drunkAt,
+        "zoneOffset" to w.zoneOffsetSeconds.toLong(),
+        "ml" to w.ml.toLong(),
+        "createdAt" to w.createdAt,
+        F_EDITED_AT to w.updatedAt,
+    )
+
+    /** A drink without a time or with a volume outside 1 ml to [MAX_WATER_ML] (Health Connect's 100 L) is ignored. */
+    fun waterFromMap(id: String, data: Map<String, Any?>, updatedAtMillis: Long?): Decoded<WaterEntry>? {
+        tombstoneOf(id, data, updatedAtMillis)?.let { return it }
+        if (id.isEmpty()) return null
+        val drunkAt = long(data["drunkAt"]) ?: return null
+        val ml = long(data["ml"])?.takeIf { it in 1..MAX_WATER_ML } ?: return null
+        val updatedAt = long(data[F_EDITED_AT]) ?: updatedAtMillis ?: drunkAt
+        return Decoded.Live(
+            WaterEntry(
+                id = id,
+                drunkAt = drunkAt,
+                zoneOffsetSeconds = (long(data["zoneOffset"]) ?: 0L).coerceIn(-64_800L, 64_800L).toInt(),
+                ml = ml.toInt(),
+                createdAt = long(data["createdAt"]) ?: updatedAt,
+                updatedAt = updatedAt,
+            ),
+        )
+    }
+
+    /** The largest drink a document may hold. */
+    const val MAX_WATER_ML = 100_000L
+
+    // ---- Saved meals ---------------------------------------------------------------------------
+
+    fun savedMealToMap(m: SavedMeal): Map<String, Any?> = linkedMapOf(
+        F_SCHEMA to BASE_SCHEMA_VERSION,
+        F_DELETED to false,
+        "name" to m.name,
+        "items" to m.items.map(::savedItemToMap),
+        "createdAt" to m.createdAt,
+        F_EDITED_AT to m.updatedAt,
+    )
+
+    private fun savedItemToMap(i: SavedMealItem): Map<String, Any?> = linkedMapOf<String, Any?>(
+        "foodId" to i.foodId,
+        "customFoodId" to i.customFoodId,
+        "name" to i.name,
+        "amount" to i.amount,
+        "unit" to i.unit.code,
+        "portionKey" to i.portionKey?.code,
+        "portionCount" to i.portionCount,
+    ).apply {
+        putAll(nutrientsToMap(i.nutrients))
+        put("adjustments", i.adjustments.map(::adjustmentToMap))
+        put("valuesEdited", i.valuesEdited)
+    }
+
+    /**
+     * A saved meal without a name or without one food that has a name and a positive amount is ignored;
+     * the name and the foods are cut to [SavedMeal.MAX_NAME] and [SavedMeal.MAX_ITEMS].
+     */
+    fun savedMealFromMap(id: String, data: Map<String, Any?>, updatedAtMillis: Long?): Decoded<SavedMeal>? {
+        tombstoneOf(id, data, updatedAtMillis)?.let { return it }
+        if (id.isEmpty()) return null
+        val name = (data["name"] as? String)?.trim()?.takeIf { it.isNotEmpty() }?.let { SavedMeal.cut(it, SavedMeal.MAX_NAME) } ?: return null
+        val items = (data["items"] as? List<*>).orEmpty().mapNotNull { savedItemFromMap(it as? Map<*, *>) }.take(SavedMeal.MAX_ITEMS)
+        if (items.isEmpty()) return null
+        val updatedAt = long(data[F_EDITED_AT]) ?: updatedAtMillis ?: 0L
+        return Decoded.Live(SavedMeal(id = id, name = name, items = items, createdAt = long(data["createdAt"]) ?: updatedAt, updatedAt = updatedAt))
+    }
+
+    private fun savedItemFromMap(m: Map<*, *>?): SavedMealItem? {
+        if (m == null) return null
+        val name = (m["name"] as? String)?.takeIf { it.isNotBlank() } ?: return null
+        val amount = double(m["amount"])?.takeIf { it > 0 && it < MAX_FIELD } ?: return null
+        return SavedMealItem(
+            foodId = (m["foodId"] as? String)?.takeIf { it.isNotEmpty() },
+            customFoodId = (m["customFoodId"] as? String)?.takeIf { it.isNotEmpty() },
+            name = name,
+            amount = amount,
+            unit = FoodUnit.fromCode(m["unit"] as? String),
+            portionKey = PortionKey.fromCode(m["portionKey"] as? String),
+            portionCount = double(m["portionCount"])?.takeIf { it > 0 },
+            nutrients = Nutrients.of { n -> double(m[n.field])?.takeIf { it >= 0 } },
+            adjustments = (m["adjustments"] as? List<*>).orEmpty().mapNotNull { adjustmentFromMap(it as? Map<*, *>) }.distinctBy { it.ingredient },
+            valuesEdited = m["valuesEdited"] == true,
         )
     }
 

@@ -14,6 +14,7 @@ import android.content.Context
 import android.content.pm.PackageManager
 import android.os.Build
 import androidx.core.content.ContextCompat
+import com.enjoyyourtime.globalfitness.ble.BluetoothSupport
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
@@ -148,7 +149,8 @@ class GattSession(
 
     override suspend fun connect() {
         if (!hasConnectPermission()) throw GattException(ScaleNotice(ScaleNotice.Kind.MISSING_NEARBY_PERMISSION))
-        val adapter = manager?.adapter ?: throw GattException(ScaleNotice(ScaleNotice.Kind.BLUETOOTH_UNAVAILABLE))
+        val adapter = manager?.adapter?.takeIf { BluetoothSupport.hasLe(context) }
+            ?: throw GattException(ScaleNotice(ScaleNotice.Kind.BLUETOOTH_UNAVAILABLE))
         if (!adapter.isEnabled) throw GattException(ScaleNotice(ScaleNotice.Kind.BLUETOOTH_OFF))
         val device: BluetoothDevice = try {
             adapter.getRemoteDevice(address)

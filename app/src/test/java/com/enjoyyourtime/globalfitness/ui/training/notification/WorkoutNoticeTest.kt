@@ -94,6 +94,14 @@ class WorkoutNoticeTest {
     }
 
     @Test
+    fun withTheRestOverAlertOnASwipedCountdownComesBackToKeepItsTimeout() {
+        val resting = notice(rest = RestTimer(1, "w", endsAt = t0 + 31 * min, totalSec = 90), now = t0 + 30 * min)
+        assertTrue(WorkoutNotice.repostAfterRemoval(resting, now = t0 + 30 * min + 20_000, keepCountdown = true))
+        assertTrue(WorkoutNotice.repostAfterRemoval(resting, now = t0 + 31 * min, keepCountdown = true))
+        assertTrue(WorkoutNotice.repostAfterRemoval(notice(), now = t0 + 30 * min, keepCountdown = true))
+    }
+
+    @Test
     fun aCountdownIsCancelledBeforeAVersionWithoutItsTimeout() {
         val rest = RestTimer(1, "w", endsAt = t0 + 31 * min, totalSec = 90)
         val resting = notice(rest = rest, now = t0 + 30 * min)

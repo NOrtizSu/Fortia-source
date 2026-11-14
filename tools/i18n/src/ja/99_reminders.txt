@@ -1,0 +1,37 @@
+# Reminders ("Recordatorios"): optional notices to weigh in, log breakfast, lunch and dinner, and train, at the time the user chooses. Profile → Reminders. Meal names reuse foodlog_meal_* (99_food.txt); "Workout"/"Entreno" as in 96_training.txt
+# Page title and Profile's row; the row's subtitle when every reminder is off
+reminders_title = リマインダー
+reminders_off = オフ
+# Under the page title
+reminders_intro = 選んだ時刻に届く任意の通知です。その日すでに済ませていることのリマインダーは表示されません。
+# Section titles (also the names listed in Profile's subtitle, with the meal names)
+reminders_weight = 体重測定
+reminders_meals = 食事
+reminders_workout = ワークアウト
+# Switches and their explanations
+reminders_weight_switch = 体重測定をリマインド
+reminders_weight_text = 体重計または手動で、すでに体重が記録されている日は表示されません。
+reminders_meals_text = 毎日その時刻に表示されます。ただし、その食事にすでに食品が記録されている場合は表示されません。
+reminders_workout_switch = トレーニングをリマインド
+reminders_workout_text = ワークアウトを開始または完了した日は表示されません。
+# Under a meal's time when the clock files food under another meal at that time. %1$s: that meal ("Snack"), %2$s: the reminder's meal ("Dinner")
+reminders_meal_other_window = この時刻、Fortia は通常、食品を「%1$s」に記録します。このリマインダーをタップした場合は「%2$s」に追加されます。
+# Under the day chips when none is selected: the reminder is then off (also in Profile's subtitle)
+reminders_days_none = 曜日が選択されていません：選択するまで、このリマインダーはオフです。
+# At the bottom of the page: Android, not the app, decides the exact moment of a reminder
+reminders_delay_note = バッテリーを節約するため、正確なタイミングは Android が決めます。リマインダーは設定した時刻の数分後に届くことがあり、バッテリーセーバーがオンのときや Fortia をあまり開かない場合は、さらに遅れることがあります。
+# A card at the top of the page while a reminder is on but cannot show: all of Fortia's notifications are off, or only the "Reminders" category is (Android's settings)
+reminders_blocked = Fortia の通知がオフになっているため、リマインダーを表示できません。
+reminders_channel_blocked = Android の設定で Fortia の「リマインダー」通知がオフになっているため、リマインダーを表示できません。
+# Android's name and description of the notification channel (Settings → Apps → Fortia → Notifications)
+reminders_channel = リマインダー
+reminders_channel_text = 体重測定、食事の記録、トレーニングのリマインダー。
+# The notifications: title and text. Tapping opens where the user acts
+reminder_weight_title = 体重測定の時間です
+reminder_weight_text = 体重計に乗るか、体重を追加してください。
+reminder_breakfast_title = 朝食を記録しましょう
+reminder_lunch_title = 昼食を記録しましょう
+reminder_dinner_title = 夕食を記録しましょう
+reminder_meal_text = 食べたものを追加して、1 日の記録を完成させましょう。
+reminder_workout_title = トレーニングの時間です
+reminder_workout_text = Fortia でワークアウトが待っています。

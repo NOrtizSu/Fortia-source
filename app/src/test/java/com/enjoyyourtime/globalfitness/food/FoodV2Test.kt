@@ -284,7 +284,7 @@ class FoodV2Test {
             FoodItem(FoodRef.Catalog(id), name, null, FoodUnit.G, Nutrients(kcal = 100.0), 100.0, emptyList(), null, variantOf = variantOf)
         val items = listOf(item("coffee", "Café"), item("cortado", "Cortado", "coffee"), item("latte", "Café con leche", "coffee"), item("cake", "Pastel de café"))
         val found = FoodSearch.search(items, emptyMap(), "café")
-        assertEquals(listOf("coffee", "cortado", "latte", "cake"), found.map { it.foodId })
+        assertEquals("a variant the query does not find comes after every food it finds", listOf("coffee", "latte", "cake", "cortado"), found.map { it.foodId })
         assertEquals("a variant found on its own stays where it ranks", listOf("cortado"), FoodSearch.search(items, emptyMap(), "cortado").map { it.foodId })
     }
 

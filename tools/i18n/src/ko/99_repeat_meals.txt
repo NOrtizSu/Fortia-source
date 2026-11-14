@@ -1,0 +1,54 @@
+# Repeating meals: a meal or a day copied to another day, "Same as yesterday" on an empty meal, saved meals added in one tap
+# Shown under the name of an empty meal (the meal's name is its heading) when the day before had it
+repeat_same_as_yesterday = 어제와 동일
+repeat_same_as_day_before = 전날과 동일
+# How many foods and their kcal ("3 foods · 450 kcal")
+repeat_preview{other} = 음식 %1$d개 · %2$s kcal
+# What TalkBack says a tap does on "Same as yesterday" and on a saved meal
+repeat_add = 추가
+# The menu of a meal of the day (the meal's name, e.g. "Breakfast: options")
+repeat_meal_options = %1$s: 옵션
+repeat_copy_to = 다른 날로 복사…
+repeat_save_meal = 저장한 식사로 저장…
+repeat_day_options = 이날의 옵션
+repeat_copy_day = 이날을 다른 날로 복사…
+# Title of the copy dialog: the meal's name ("Copy Breakfast")
+repeat_copy_meal_title = %1$s 복사
+repeat_copy_day_title = 하루 전체 복사
+# The day copied (e.g. "Mon 9 Nov")
+repeat_copy_day_text = %1$s의 모든 식사가 선택한 날의 같은 식사에 추가됩니다.
+repeat_to_day = 날짜
+# The day chosen, for TalkBack on its button
+repeat_change_day = 날짜: %1$s. 변경
+repeat_copy = 복사
+# After a copy, a "Same as yesterday" or a saved meal: the meal's name and how many foods
+repeat_added{other} = %2$s: 음식 %1$d개 추가됨
+# After copying a whole day: how many foods and the day (e.g. "Fri 13 Nov")
+repeat_copied_day{other} = 음식 %1$d개를 %2$s에 복사했습니다
+repeat_saved = ‘%1$s’ 저장됨
+repeat_too_many = 저장한 식사는 최대 %1$d개까지 보관할 수 있습니다. 다른 식사를 저장하려면 하나를 삭제하세요.
+repeat_save_title = 이 식사 저장
+repeat_save_text = ‘음식 추가’에서 언제든 한 번의 탭으로 모든 음식을 다시 추가할 수 있습니다.
+repeat_name_label = 이름
+repeat_name_error = 최대 %1$d자의 이름을 입력하세요
+repeat_too_many_foods = 저장한 식사에는 음식을 최대 %1$d개까지 담을 수 있습니다.
+saved_meals_title = 저장한 식사
+saved_meals_manage = 관리
+saved_meals_manage_desc = 저장한 식사 관리
+# The meal the saved meals are added to (a meal's name), on the button that changes it
+saved_meals_add_to = 추가할 식사: %1$s
+saved_meals_empty = 하루 화면의 식사 옵션에서 저장하거나 여기에서 만드세요.
+saved_meals_new = 새 저장한 식사
+saved_meal_title = 저장한 식사
+saved_meal_foods = 음식
+saved_meal_add_food = 음식 추가
+saved_meal_no_foods = 음식을 하나 이상 추가하세요.
+saved_meal_remove_food = %1$s 제거
+saved_meal_change_amount = %1$s의 양 변경
+saved_meal_amount_title = %1$s의 양
+saved_meal_amount_label = 양
+saved_meal_amount_error = 0보다 크고 %1$s보다 작은 값을 입력하세요
+saved_meal_delete = 저장한 식사 삭제
+saved_meal_delete_title = ‘%1$s’을(를) 삭제할까요?
+saved_meal_delete_text = 이 식사로 이미 기록한 음식은 해당 날짜에 그대로 남아 있습니다.
+saved_meal_pick_title = 저장한 식사에 추가

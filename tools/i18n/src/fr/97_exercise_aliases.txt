@@ -3,7 +3,7 @@
 # brand names, verbs, the singular or plural). Comma-separated, lower case is fine; translate the idea, not word for word.
 
 # Walking, running and the other activities
-exa_outdoor_walk = marcher, marche, balade, se balader, promenade, se promener, marche rapide, marche active
+exa_outdoor_walk = marcher, balade, se balader, promenade, se promener, marche rapide, marche active
 exa_hiking = rando, randonner, trek, trekking, marche en montagne, balade en montagne
 exa_nordic_walking = nordic walking, bâtons, marche avec bâtons, marcher avec des bâtons
 exa_stair_climbing = escaliers, escalier, marches, monter les escaliers, monter les marches
@@ -20,7 +20,7 @@ exa_stationary_bike = vélo, vélo fixe, vélo statique, home trainer, pédaler,
 exa_spin_bike = spinning, biking, rpm, cycle indoor, vélo, cours de vélo
 exa_recumbent_bike = vélo, vélo couché, vélo allongé, vélo assis
 exa_air_bike = assault bike, vélo à air, echo bike, fan bike
-exa_elliptical = vélo elliptique, crosstrainer, cross trainer, elliptique
+exa_elliptical = vélo elliptique, crosstrainer, cross trainer
 exa_rowing_machine = ramer, aviron, aviron indoor, concept2, erg
 exa_stair_climber = escaliers, stairmaster, stepper, stepmill, marches
 exa_ski_erg = skierg, ski, ski de fond
@@ -69,7 +69,7 @@ exa_dumbbell_snatch = db snatch, arraché haltère, arraché à un bras, snatch 
 exa_kettlebell_high_pull = sumo high pull, sdhp, tirage haut sumo, kb
 
 # Bodyweight and calisthenics
-exa_push_up = pompe, push-up, pushup, push up
+exa_push_up = pompe, push-up, pushup
 exa_pull_up = traction, pull-up, pullup, barre fixe
 exa_parallel_bar_dip = dips, dip, barres parallèles, triceps
 exa_burpee = burpee, squat thrust
@@ -81,7 +81,7 @@ exa_ring_dip = anneaux, dips anneaux, ring dips
 exa_neutral_grip_pull_up = tractions neutres, prise marteau, prise parallèle, poignées parallèles
 exa_suspension_row = trx, sangles, rowing anneaux, tirage trx, ring row
 exa_sissy_squat = sissy
-exa_toes_to_bar = t2b, ttb, pieds à la barre, toes to bar
+exa_toes_to_bar = t2b, ttb, pieds à la barre
 exa_ghd_sit_up = ghd, sit-up ghd, glute ham developer, abdos ghd
 
 # Conditioning and HIIT
@@ -94,7 +94,7 @@ exa_tuck_jump = saut groupé, sauts groupés, genoux poitrine, tuck jump
 exa_skater_jump = patineur, skater, bonds latéraux, sauts latéraux
 exa_bear_crawl = bear crawl, ours, quadrupédie, marche à quatre pattes
 exa_shadow_boxing = shadow, boxe dans le vide, coups de poing, frappes, poings, jab, direct, cross, une-deux
-exa_step_aerobics = step, aérobic, cours de step, step aérobic
+exa_step_aerobics = aérobic, cours de step, step aérobic
 exa_battle_ropes = cordes, corde ondulatoire, cordes ondulatoires, battle rope, ondulations
 exa_sled_push = prowler, sled, traîneau, pousser le traîneau
 exa_sled_drag = traîneau, sled, sled pull, tirer le traîneau, traîneau en reculant
@@ -105,7 +105,7 @@ exa_sandbag_carry = sandbag, sac de sable, bear hug, port de sac
 
 # Stretching, mobility and foam rolling
 exa_ankle_dorsiflexion_mobilization = mobilité cheville, dorsiflexion, cheville, genou au mur
-exa_hip_90_90 = 90 90, 90/90, mobilité hanche, rotation hanches
+exa_hip_90_90 = 90 90, mobilité hanche, rotation hanches
 exa_deep_squat_hold = squat asiatique, accroupi, position accroupie, squat profond
 exa_hip_cars = cars, cercles de hanche, rotations de hanche, mobilité hanche
 exa_shoulder_cars = cars, cercles d'épaule, cercles de bras, moulinets, mobilité épaule
@@ -131,14 +131,14 @@ exa_kettlebell_snatch = kb snatch, one arm snatch, arraché, arraché kettlebell
 exa_alpine_skiing = ski, faire du ski, skier, pistes, descente, neige, sports d'hiver
 exa_cross_country_skiing = ski nordique, fond, skating, ski classique, ski, neige
 exa_snowboarding = snow, surf des neiges, board, neige
-exa_surfing = surfer, surf, bodyboard, longboard, vagues
+exa_surfing = surfer, bodyboard, longboard, vagues
 exa_rowing = ramer, rame, bateau, skiff, embarcation
-exa_kayaking = canoë, canoe, kayak, pagaie, pagayer, paddle, sup, stand up paddle
+exa_kayaking = canoë, kayak, pagaie, pagayer, paddle, sup, stand up paddle
 exa_open_water_swimming = nage en mer, mer, lac, eau libre, triathlon, nager
 exa_rugby = rugby à xv, rugby à xiii, rugby à 7, sevens, ovalie
-exa_table_tennis = ping-pong, ping pong, pongiste
+exa_table_tennis = ping-pong, pongiste
 exa_squash = raquette, balle de squash
-exa_inline_skating = roller, rollers, roller en ligne, rollerblade, patins à roulettes, patins
+exa_inline_skating = rollers, roller en ligne, rollerblade, patins à roulettes, patins
 exa_ice_skating = patins à glace, patinoire, patiner, patinage, glace
 
 # Advanced calisthenics (1.8)
@@ -154,7 +154,7 @@ exa_back_lever = levier, levier arrière, street workout, calisthenics
 exa_tuck_planche = planche groupée, tuck, street workout, calisthenics
 exa_straddle_planche = planche écartée, straddle, street workout, calisthenics
 exa_human_flag = drapeau, flag, human flag, street workout, calisthenics
-exa_tuck_l_sit = l sit, l-sit, équerre, équerre groupée, tuck sit
+exa_tuck_l_sit = l sit, équerre, équerre groupée, tuck sit
 exa_archer_pull_up = archer, traction archer, street workout, calisthenics
 exa_typewriter_pull_up = typewriter, machine à écrire, street workout, calisthenics
 exa_one_arm_push_up = pompe à une main, pompe un bras, one arm push-up
@@ -227,9 +227,9 @@ exa_pilates_side_kick = pilates au sol, side kick, élévation latérale de jamb
 exa_pilates_shoulder_bridge = pilates au sol, shoulder bridge, pont, pont fessier
 
 # Combat drills (1.8)
-exa_heavy_bag = sac de frappe, sac lourd, sac de boxe, boxe, frappes
-exa_speed_bag = poire de vitesse, poire, speed bag, boxe
-exa_double_end_bag = ballon double attache, double élastique, punching-ball, boxe
+exa_heavy_bag = sac lourd, sac de boxe, boxe, frappes
+exa_speed_bag = poire, speed bag, boxe
+exa_double_end_bag = double élastique, punching-ball, boxe
 exa_pad_work = pattes d'ours, pads, paos, mitts, boxe
 exa_shadow_hooks = boxe, coups de poing, crochet, hook
 exa_shadow_uppercuts = boxe, coups de poing, uppercut

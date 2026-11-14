@@ -3,7 +3,7 @@
 # brand names, verbs, the singular or plural). Comma-separated, lower case is fine; translate the idea, not word for word.
 
 # Walking, running and the other activities
-exa_outdoor_walk = camminare, camminata, passeggiata, passeggiare, camminata veloce, fitwalking, andare a piedi
+exa_outdoor_walk = camminare, passeggiata, passeggiare, camminata veloce, fitwalking, andare a piedi
 exa_hiking = trekking, escursione, montagna, camminata in montagna, hiking
 exa_nordic_walking = camminata nordica, bastoncini, camminata con i bastoncini, nordic
 exa_stair_climbing = scale, gradini, fare le scale, salire i gradini
@@ -20,7 +20,7 @@ exa_stationary_bike = bici da camera, bike, bici, pedalare
 exa_spin_bike = spinning, ciclismo indoor, indoor cycling, bici
 exa_recumbent_bike = bici, bici reclinata, cyclette orizzontale
 exa_air_bike = assault bike, fan bike, echo bike, bici ad aria
-exa_elliptical = ellittica, cross trainer, crosstrainer
+exa_elliptical = cross trainer, crosstrainer
 exa_rowing_machine = remo, remoergometro, vogare, rower, canottaggio
 exa_stair_climber = scale, stairmaster, simulatore di scale, gradini
 exa_ski_erg = skierg, sci, sci di fondo
@@ -41,7 +41,7 @@ exa_cable_crossover = croci, crossover, croci ai cavi
 exa_face_pull = tirate al viso, facepull
 exa_reverse_grip_lat_pulldown = lat presa inversa, lat inversa, lat supina, pulldown supino
 exa_cable_chest_press = chest press ai cavi, spinte ai cavi
-exa_cable_reverse_fly = croci inverse ai cavi, deltoidi posteriori, reverse crossover
+exa_cable_reverse_fly = deltoidi posteriori, reverse crossover
 exa_cable_y_raise = y raise, alzate a y
 exa_cable_upright_row = tirate al mento, upright row
 
@@ -81,7 +81,7 @@ exa_ring_dip = anelli, dip anelli
 exa_neutral_grip_pull_up = presa neutra, trazioni neutre, presa parallela, presa a martello
 exa_suspension_row = trx, rematore agli anelli, ring row, rematore in sospensione
 exa_sissy_squat = sissy, squat sissy, squat da sissy
-exa_toes_to_bar = t2b, toes to bar, piedi alla sbarra
+exa_toes_to_bar = t2b, piedi alla sbarra
 exa_ghd_sit_up = ghd, glute ham developer
 
 # Conditioning and HIIT
@@ -130,13 +130,13 @@ exa_kettlebell_snatch = kb snatch, one arm snatch, strappo, strappo con kettlebe
 # Sports and activities added in 1.8
 exa_alpine_skiing = sci, sciare, discesa, piste, neve, settimana bianca
 exa_cross_country_skiing = fondo, sci nordico, skating, tecnica classica, sci, neve
-exa_snowboarding = snowboard, tavola, board, neve
+exa_snowboarding = tavola, board, neve
 exa_surfing = surfare, tavola da surf, bodyboard, onde
 exa_rowing = remare, voga, barca, singolo, otto, regata
 exa_kayaking = canoa, canoismo, kayak, pagaia, pagaiare, sup, stand up paddle
 exa_open_water_swimming = nuoto in mare, mare, lago, acque libere, triathlon, nuotare
 exa_rugby = rugby a 15, rugby a 13, rugby a 7, sevens, palla ovale
-exa_table_tennis = tennistavolo, tennis da tavolo, pingpong, ping-pong
+exa_table_tennis = tennistavolo, tennis da tavolo, pingpong
 exa_squash = racchetta, pallina da squash
 exa_inline_skating = pattini in linea, rollerblade, roller, pattinare, pattini a rotelle
 exa_ice_skating = pattini da ghiaccio, pattinare, pista di pattinaggio, ghiaccio, pattinaggio artistico
@@ -144,8 +144,8 @@ exa_ice_skating = pattini da ghiaccio, pattinare, pista di pattinaggio, ghiaccio
 # Advanced calisthenics (1.8)
 exa_bar_muscle_up = muscle up, muscleup, sbarra, calisthenics, street workout
 exa_ring_muscle_up = muscle up, muscleup, anelli, calisthenics, street workout
-exa_wall_handstand = verticale, handstand, verticale al muro, wall walk, equilibrio
-exa_handstand = verticale, handstand, verticale libera, equilibrio sulle mani
+exa_wall_handstand = verticale, handstand, wall walk, equilibrio
+exa_handstand = verticale, handstand, equilibrio sulle mani
 exa_wall_handstand_push_up = hspu, handstand push-up, piegamenti in verticale, flessioni in verticale
 exa_tuck_front_lever = front lever, leva, leva frontale, tuck, calisthenics
 exa_front_lever = leva, leva frontale, calisthenics, street workout
@@ -154,8 +154,8 @@ exa_back_lever = leva, leva dorsale, calisthenics, street workout
 exa_tuck_planche = planche, planche raccolta, tuck, calisthenics
 exa_straddle_planche = planche, planche divaricata, straddle, calisthenics
 exa_human_flag = bandiera, bandiera umana, flag, human flag, calisthenics
-exa_tuck_l_sit = l sit, l-sit, squadra, squadra raccolta, tuck sit
-exa_archer_pull_up = archer, trazioni arciere, calisthenics
+exa_tuck_l_sit = l sit, squadra, squadra raccolta, tuck sit
+exa_archer_pull_up = archer, calisthenics
 exa_typewriter_pull_up = typewriter, macchina da scrivere, calisthenics
 exa_one_arm_push_up = flessioni a una mano, piegamenti a un braccio, one arm push-up
 exa_shrimp_squat = shrimp, squat gambero, squat su una gamba, single leg squat
@@ -188,11 +188,11 @@ exa_renegade_row = plank row, rematore in plank
 exa_devil_press = crossfit, burpee, devil's press, burpee con manubri
 exa_man_maker = crossfit, burpee, manmaker, man makers
 exa_dumbbell_thruster = thrusters, crossfit, squat e spinta, manubri
-exa_double_unders = du, double under, doppi, doppio salto, salto con la corda, crossfit
+exa_double_unders = du, doppi, doppio salto, salto con la corda, crossfit
 exa_burpee_box_jump_over = bbjo, burpee box, burpee oltre il box, box, crossfit
 exa_yoke_carry = yoke, giogo, strongman
 exa_log_press = log, tronco, strongman
-exa_atlas_stone = pietra, pietre, atlas stone, stone to shoulder, strongman
+exa_atlas_stone = pietra, pietre, stone to shoulder, strongman
 exa_tyre_flip = tire flip, tyre flip, pneumatico, gomma, ribaltare la gomma, strongman
 exa_sandbag_to_shoulder = sandbag over shoulder, sandbag, sacco di sabbia, strongman
 
@@ -227,9 +227,9 @@ exa_pilates_side_kick = pilates a terra, matwork, slanci laterali, alzate latera
 exa_pilates_shoulder_bridge = pilates a terra, matwork, ponte, ponte glutei
 
 # Combat drills (1.8)
-exa_heavy_bag = sacco, sacco pesante, sacco da boxe, boxe, colpi
-exa_speed_bag = pera, pera veloce, speed bag, boxe
-exa_double_end_bag = palla a doppio elastico, doppio elastico, pera elastica, boxe
+exa_heavy_bag = sacco, sacco pesante, boxe, colpi
+exa_speed_bag = pera, speed bag, boxe
+exa_double_end_bag = doppio elastico, pera elastica, boxe
 exa_pad_work = colpitori, pao, focus pad, passate, boxe
 exa_shadow_hooks = boxe, pugni, gancio, hook
 exa_shadow_uppercuts = boxe, pugni, montante, uppercut

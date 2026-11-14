@@ -1,0 +1,16 @@
+# Fixes after the November 2026 audit (workout screens)
+rest_over_channel = Окончание отдыха
+rest_over_channel_text = Вибрирует и звучит, когда заканчивается отдых между подходами, а Fortia не на экране.
+rest_over_title = Отдых окончен
+rest_over_text = Пора делать следующий подход.
+rest_over_setting = Оповещать об окончании отдыха
+rest_over_setting_text = Если телефон заблокирован или Fortia работает в фоне, по окончании отдыха уведомление вибрирует и звучит. Его звук можно изменить в настройках уведомлений Android.
+training_month_workouts{one} = %1$s · %2$s тренировка
+training_month_workouts{few} = %1$s · %2$s тренировки
+training_month_workouts{many} = %1$s · %2$s тренировок
+training_month_workouts{other} = %1$s · %2$s тренировки
+workout_rest_paused_value = Отдых на паузе · %1$s
+workout_running_sets{one} = Тренировка идёт · %1$s подход
+workout_running_sets{few} = Тренировка идёт · %1$s подхода
+workout_running_sets{many} = Тренировка идёт · %1$s подходов
+workout_running_sets{other} = Тренировка идёт · %1$s подхода

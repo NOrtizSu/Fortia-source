@@ -42,7 +42,8 @@ class WorkoutNotificationReceiver : BroadcastReceiver() {
                     try {
                         withTimeoutOrNull(WORK_TIMEOUT_MS) {
                             container.training.repository.awaitLoaded()
-                            notifications.onRestEnd(removed = intent.action == ACTION_REST_REMOVED)
+                            val restEndsAt = intent.getLongExtra(EXTRA_REST_ENDS_AT, 0L).takeIf { it > 0 }
+                            notifications.onRestEnd(removed = intent.action == ACTION_REST_REMOVED, restEndsAt = restEndsAt)
                         }
                     } finally {
                         pending.finish()
@@ -58,6 +59,9 @@ class WorkoutNotificationReceiver : BroadcastReceiver() {
         const val ACTION_REST_END = "com.enjoyyourtime.globalfitness.action.REST_END"
         const val ACTION_REST_REMOVED = "com.enjoyyourtime.globalfitness.action.REST_REMOVED"
         const val EXTRA_WORKOUT_ID = "workoutId"
+
+        /** The end (epoch ms) of the rest a countdown showed, on its delete intent and the backup alarm. */
+        const val EXTRA_REST_ENDS_AT = "restEndsAt"
 
         /** Under the ten seconds Android lets a broadcast run. */
         private const val WORK_TIMEOUT_MS = 8_000L

@@ -405,9 +405,9 @@ fun TrainingTodayCard(onOpenTraining: () -> Unit, onOpen: (route: String) -> Uni
                 Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     CardLabel(stringResource(R.string.training_in_progress), onContainer)
                     Text(workoutTitle(active, exercises), style = MaterialTheme.typography.titleMedium, color = onContainer, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                    Row(verticalAlignment = Alignment.CenterVertically) {
+                    // The set count beside the clock while it fits there whole, else on the next line.
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(12.dp), itemVerticalAlignment = Alignment.CenterVertically) {
                         ElapsedText(vm, active.startedAt, active.pauses, style = MaterialTheme.typography.headlineSmall, color = onContainer)
-                        Spacer(Modifier.width(12.dp))
                         Text(
                             Fmt.plural(R.plurals.training_sets_count, active.workingSets, Fmt.count(active.workingSets.toLong())),
                             style = MaterialTheme.typography.bodyMedium,

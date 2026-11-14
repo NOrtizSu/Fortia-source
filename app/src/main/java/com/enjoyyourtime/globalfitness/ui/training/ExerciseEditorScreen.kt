@@ -70,6 +70,7 @@ import com.enjoyyourtime.globalfitness.training.model.CustomExercise
 import com.enjoyyourtime.globalfitness.training.model.Equipment
 import com.enjoyyourtime.globalfitness.training.model.ExerciseKind
 import com.enjoyyourtime.globalfitness.training.model.Muscle
+import com.enjoyyourtime.globalfitness.ui.components.pageContentWidth
 import kotlinx.coroutines.launch
 import java.util.UUID
 
@@ -202,6 +203,7 @@ private fun EditorForm(
             vm.importDraftPhoto(uri, fromCamera) { file -> if (file != null) form = form.copy(photo = file) }
         },
         onUnavailable = { scope.launch { snackbar.showSnackbar(context.getString(R.string.training_photo_unavailable)) } },
+        snackbar = snackbar,
     )
 
     fun save() {
@@ -233,6 +235,7 @@ private fun EditorForm(
             Modifier
                 .subPageContent(padding)
                 .verticalScroll(rememberScrollState())
+                .pageContentWidth()
                 .padding(horizontal = 16.dp, vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {

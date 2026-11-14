@@ -26,6 +26,7 @@ import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.Button
@@ -48,6 +49,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.enjoyyourtime.globalfitness.BuildConfig
@@ -64,12 +67,13 @@ import com.enjoyyourtime.globalfitness.ui.components.SectionTitle
 import com.enjoyyourtime.globalfitness.ui.components.TabPage
 import com.enjoyyourtime.globalfitness.ui.health.HealthExportCard
 import com.enjoyyourtime.globalfitness.ui.health.HealthViewModel
+import com.enjoyyourtime.globalfitness.ui.reminders.remindersSummary
 import com.enjoyyourtime.globalfitness.ui.labelRes
 import com.enjoyyourtime.globalfitness.ui.training.TrainingIcons
 import java.time.LocalDate
 
 /**
- * Profile: the single profile, devices, training settings and achievements, the optional cloud account, ads /
+ * Profile: the single profile, devices, training settings, food goal, reminders and achievements, the optional cloud account, ads /
  * premium, data export and import, the Health Connect export switch, the app language and "About".
  */
 @Composable
@@ -80,6 +84,7 @@ fun ProfileScreen(
     onOpenDevices: () -> Unit,
     onOpenTrainingSettings: () -> Unit,
     onOpenFoodGoal: () -> Unit,
+    onOpenReminders: () -> Unit,
     onOpenAchievements: () -> Unit,
     onOpenAccount: () -> Unit,
     onOpenRemoveAds: () -> Unit,
@@ -133,14 +138,27 @@ fun ProfileScreen(
                         }
                     }
                     val age = profile.ageAt(System.currentTimeMillis())
+                    val sexText = stringResource(profile.sex.labelRes)
+                    val ageText = pluralStringResource(R.plurals.value_years, age, Fmt.count(age.toLong()))
+                    val noTarget = stringResource(R.string.profile_no_target)
                     val details = listOf(
-                        stringResource(profile.sex.labelRes),
-                        pluralStringResource(R.plurals.value_years, age, Fmt.count(age.toLong())),
-                        stringResource(R.string.value_cm, Fmt.num(profile.heightCm, if (profile.heightCm % 1.0 == 0.0) 0 else 1)),
-                        profile.targetWeightKg?.let { stringResource(R.string.profile_target_value, Fmt.kg(it, 1)) }
-                            ?: stringResource(R.string.profile_no_target),
+                        sexText,
+                        ageText,
+                        Fmt.height(profile.heightCm),
+                        profile.targetWeightKg?.let { stringResource(R.string.profile_target_value, Fmt.bodyWeight(it, 1)) } ?: noTarget,
                     )
-                    Text(details.joinToString(" · "), style = MaterialTheme.typography.bodyMedium)
+                    // TalkBack: "5 feet 10 inches", "goal 159.8 pounds" rather than the symbols.
+                    val spokenDetails = listOf(
+                        sexText,
+                        ageText,
+                        Fmt.heightSpoken(profile.heightCm),
+                        profile.targetWeightKg?.let { stringResource(R.string.profile_target_value, Fmt.bodyWeightSpoken(it, 1)) } ?: noTarget,
+                    ).joinToString(", ")
+                    Text(
+                        details.joinToString(" · "),
+                        style = MaterialTheme.typography.bodyMedium,
+                        modifier = Modifier.semantics { contentDescription = spokenDetails },
+                    )
                     Button(onClick = { editing = true }, modifier = Modifier.heightIn(min = 48.dp)) {
                         Icon(Icons.Filled.Edit, contentDescription = null)
                         Spacer(Modifier.width(8.dp))
@@ -172,6 +190,13 @@ fun ProfileScreen(
                     title = stringResource(R.string.foodlog_goal_title),
                     subtitle = stringResource(R.string.foodlog_goal_profile_text),
                     onClick = onOpenFoodGoal,
+                )
+                HorizontalDivider(color = MaterialTheme.colorScheme.surfaceContainerHighest)
+                SettingRow(
+                    icon = Icons.Filled.Notifications,
+                    title = stringResource(R.string.reminders_title),
+                    subtitle = remindersSummary(),
+                    onClick = onOpenReminders,
                 )
                 HorizontalDivider(color = MaterialTheme.colorScheme.surfaceContainerHighest)
                 SettingRow(
@@ -335,8 +360,8 @@ fun ProfileScreen(
     if (editing) {
         ProfileDialog(
             initial = profile,
-            onSubmit = {
-                vm.updateProfile(it)
+            onSubmit = { draft, units ->
+                vm.saveProfileAndUnits(draft, units)
                 editing = false
             },
             onDismiss = { editing = false },
@@ -349,7 +374,9 @@ fun ProfileScreen(
 private fun devicesSummary(): String {
     val container = (LocalContext.current.applicationContext as GlobalFitnessApp).container
     val scales by container.settings.configuredScales.collectAsStateWithLifecycle()
-    val wearables by container.wearables.summaries.collectAsStateWithLifecycle()
+    // Never builds the wearables inside a frame: none listed until they are built (right after the start).
+    val built by container.builtWearables.collectAsStateWithLifecycle()
+    val wearables = built?.summaries?.collectAsStateWithLifecycle()?.value.orEmpty()
     val parts = listOfNotNull(
         scales.size.takeIf { it > 0 }?.let { pluralStringResource(R.plurals.profile_devices_scales, it, it) },
         wearables.size.takeIf { it > 0 }?.let { pluralStringResource(R.plurals.profile_devices_wearables, it, it) },

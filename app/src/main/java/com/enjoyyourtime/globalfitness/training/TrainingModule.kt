@@ -1,13 +1,16 @@
 package com.enjoyyourtime.globalfitness.training
 
 import android.content.Context
+import androidx.core.content.edit
 import com.enjoyyourtime.globalfitness.BuildConfig
 import com.enjoyyourtime.globalfitness.training.data.CelebrationStore
 import com.enjoyyourtime.globalfitness.training.data.ExercisePhotos
+import com.enjoyyourtime.globalfitness.training.data.SetEditBuffer
 import com.enjoyyourtime.globalfitness.training.data.SpotifyCovers
 import com.enjoyyourtime.globalfitness.training.data.TrainingDatabase
 import com.enjoyyourtime.globalfitness.training.data.TrainingRepository
 import com.enjoyyourtime.globalfitness.training.data.TrainingSettings
+import com.enjoyyourtime.globalfitness.training.live.RestTimerCodec
 import com.enjoyyourtime.globalfitness.training.live.RestTimers
 import com.enjoyyourtime.globalfitness.training.live.WorkoutPausing
 import com.enjoyyourtime.globalfitness.training.music.HttpPlaylistFetcher
@@ -18,6 +21,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
 import java.io.File
 import kotlin.math.roundToInt
 
@@ -31,8 +35,26 @@ class TrainingModule(context: Context, scope: CoroutineScope) {
     val repository = TrainingRepository(database, scope)
     val photos = ExercisePhotos(context)
 
-    /** The rest timer of the workout in progress (its screens, cards and notification show it). */
-    val rest = RestTimers()
+    /** Values typed into a workout's sets, stored once typing pauses (or sooner, see [SetEditBuffer]). */
+    val setEdits = SetEditBuffer(scope) { id, transform -> repository.updateWorkout(id, transform) }
+
+    /**
+     * The rest timer of the workout in progress (its screens, cards and notification show it). Saved
+     * on every change, so a process that dies mid-rest (Android reclaiming memory while the phone is
+     * locked) gets it back; once the workouts are loaded, a rest of a workout that is no longer in
+     * progress is dropped.
+     */
+    val rest = RestTimers().also { timers ->
+        val prefs = context.getSharedPreferences(REST_PREFS, Context.MODE_PRIVATE)
+        RestTimerCodec.decode(prefs.getString(KEY_REST, null))?.let(timers::restore)
+        scope.launch {
+            timers.state.collect { r -> prefs.edit { if (r == null) remove(KEY_REST) else putString(KEY_REST, RestTimerCodec.encode(r)) } }
+        }
+        scope.launch {
+            repository.awaitLoaded()
+            timers.keepOnlyFor(repository.workouts.value.filter { it.inProgress }.mapTo(HashSet()) { it.id })
+        }
+    }
 
     /** Pause and resume of the workout in progress, with its rest timer. */
     val pausing = WorkoutPausing(repository, rest)
@@ -64,4 +86,10 @@ class TrainingModule(context: Context, scope: CoroutineScope) {
     )
 
     private fun coversAllowed(music: Boolean, covers: SpotifyCovers): Boolean = music && covers == SpotifyCovers.ALLOWED
+
+    private companion object {
+        /** Only the running rest: it has ended long before a backup could be restored. */
+        const val REST_PREFS = "rest_timer"
+        const val KEY_REST = "rest"
+    }
 }

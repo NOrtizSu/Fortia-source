@@ -1,0 +1,15 @@
+# Poprawki bezpieczeństwa danych (listopad 2026)
+msg_csv_too_large = Ten plik jest za duży, aby go zaimportować (ponad %1$d MB). Wybierz mniejszy plik CSV.
+conflict_new_account_title = To konto nie ma danych z tego telefonu
+conflict_new_account_text = Kopia danych z tego telefonu była zapisywana na innym koncie. Nic nie zostanie skopiowane na to konto, dopóki nie dokonasz wyboru.
+conflict_upload_here = Skopiuj dane z tego telefonu na to konto
+conflict_upload_here_confirm = Dane z tego telefonu zostaną skopiowane na to konto. To, co masz już zapisane na tym koncie (treningi, posiłki i reszta), zostanie zachowane i pojawi się również na tym telefonie; tylko pozostałe na nim pomiary i wagi zostaną zastąpione tymi z tego telefonu. Nic nie zostanie usunięte ani na tym telefonie, ani na koncie, na którym wcześniej zapisywana była kopia danych.
+conflict_sign_out_keep = Wyloguj się i zachowaj dane na tym telefonie
+conflict_different_text_logs = Ten telefon i Twoja kopia w chmurze zawierają różne dane (pomiary, treningi lub posiłki z innego telefonu albo innego profilu). Aby nie mieszać danych różnych osób, nie są one łączone automatycznie: wybierz, które dane zachować.
+conflict_restore_cloud_confirm_all = Dane na tym telefonie zostaną zastąpione danymi z chmury. Wszystko, co jest tylko na tym telefonie, zostanie usunięte: pomiary, wagi, treningi, plany, maszyny wraz z notatkami i zdjęciami, posiłki, Twoje własne produkty i wszystko inne, co zostało zapisane.
+conflict_replace_cloud_confirm_all = Twoja kopia w chmurze zostanie zastąpiona danymi z tego telefonu. Wszystko, co jest tylko w chmurze, zostanie usunięte: pomiary, wagi, treningi, plany, maszyny wraz z notatkami i zdjęciami, posiłki, Twoje własne produkty i wszystko inne, co zostało zapisane.
+conflict_account_data_title = To konto ma już dane
+conflict_account_data_text = Kopia treningów i posiłków z tego telefonu była zapisywana na innym koncie. Nie zostaną one dodane do tego konta, dopóki nie dokonasz wyboru.
+conflict_adopt_add = Użyj danych tego konta i dodaj zapisy z tego telefonu
+conflict_adopt_add_confirm = Profil, ustawienia i wagi z tego konta zastąpią te z tego telefonu. Wszystko, co zostało zapisane na tym telefonie (treningi, posiłki i reszta), zostanie zachowane i dodane do tego konta; jeśli w obu jest ten sam element, np. notatka przy maszynie z katalogu, zostanie zachowana wersja z konta.
+foodlog_food_options_for = Edytuj lub usuń: %1$s

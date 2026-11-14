@@ -1,0 +1,37 @@
+# Reminders ("Recordatorios"): optional notices to weigh in, log breakfast, lunch and dinner, and train, at the time the user chooses. Profile → Reminders. Meal names reuse foodlog_meal_* (99_food.txt); "Workout"/"Entreno" as in 96_training.txt
+# Page title and Profile's row; the row's subtitle when every reminder is off
+reminders_title = التذكيرات
+reminders_off = متوقفة
+# Under the page title
+reminders_intro = تنبيهات اختيارية في الوقت الذي تختاره. لا يظهر التذكير في يوم قمت فيه بذلك بالفعل.
+# Section titles (also the names listed in Profile's subtitle, with the meal names)
+reminders_weight = قياس الوزن
+reminders_meals = الوجبات
+reminders_workout = الحصة التدريبية
+# Switches and their explanations
+reminders_weight_switch = ذكّرني بقياس وزني
+reminders_weight_text = لا يظهر في الأيام التي سُجّل فيها وزن بالفعل، من الميزان أو يدويًا.
+reminders_meals_text = كل يوم في موعد الوجبة، إلا إذا كان قد سُجّل فيها طعام بالفعل.
+reminders_workout_switch = ذكّرني بالتدريب
+reminders_workout_text = لا يظهر في الأيام التي تبدأ فيها حصة تدريبية أو تنهيها.
+# Under a meal's time when the clock files food under another meal at that time. %1$s: that meal ("Snack"), %2$s: the reminder's meal ("Dinner")
+reminders_meal_other_window = في هذا الوقت يسجّل Fortia الطعام عادةً ضمن «%1$s». النقر على هذا التذكير يضيفه مع ذلك إلى «%2$s».
+# Under the day chips when none is selected: the reminder is then off (also in Profile's subtitle)
+reminders_days_none = لم تختر أي يوم: هذا التذكير متوقف حتى تختار يومًا.
+# At the bottom of the page: Android, not the app, decides the exact moment of a reminder
+reminders_delay_note = يحدد Android اللحظة الدقيقة لتوفير البطارية: قد يصل التذكير بعد موعده ببضع دقائق، ومتأخرًا أكثر عند تفعيل توفير البطارية أو إذا كنت نادرًا ما تفتح Fortia.
+# A card at the top of the page while a reminder is on but cannot show: all of Fortia's notifications are off, or only the "Reminders" category is (Android's settings)
+reminders_blocked = الإشعارات متوقفة لتطبيق Fortia، لذا لا يمكن أن تظهر تذكيراتك.
+reminders_channel_blocked = إشعارات «التذكيرات» في Fortia متوقفة في إعدادات Android، لذا لا يمكن أن تظهر تذكيراتك.
+# Android's name and description of the notification channel (Settings → Apps → Fortia → Notifications)
+reminders_channel = التذكيرات
+reminders_channel_text = تذكيراتك بقياس الوزن وتسجيل الوجبات والتدريب.
+# The notifications: title and text. Tapping opens where the user acts
+reminder_weight_title = حان وقت قياس وزنك
+reminder_weight_text = قف على الميزان أو أضف وزنك.
+reminder_breakfast_title = سجّل فطورك
+reminder_lunch_title = سجّل غداءك
+reminder_dinner_title = سجّل عشاءك
+reminder_meal_text = أضف ما أكلته ليكتمل حساب يومك.
+reminder_workout_title = حان وقت التدريب
+reminder_workout_text = حصتك التدريبية بانتظارك في Fortia.

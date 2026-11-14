@@ -1,0 +1,12 @@
+# Fixes after the November 2026 audit (workout screens)
+rest_over_channel = Ende der Pause
+rest_over_channel_text = Vibriert und klingelt, wenn die Pause zwischen den Sätzen endet, während Fortia nicht auf dem Bildschirm ist.
+rest_over_title = Pause vorbei
+rest_over_text = Zeit für deinen nächsten Satz.
+rest_over_setting = Am Ende der Pause benachrichtigen
+rest_over_setting_text = Wenn das Smartphone gesperrt ist oder Fortia im Hintergrund läuft, vibriert und klingelt eine Benachrichtigung, sobald die Pause endet. Ihren Ton kannst du in den Benachrichtigungseinstellungen von Android ändern.
+training_month_workouts{one} = %1$s · %2$s Training
+training_month_workouts{other} = %1$s · %2$s Trainings
+workout_rest_paused_value = Pause angehalten · %1$s
+workout_running_sets{one} = Training läuft · %1$s Satz
+workout_running_sets{other} = Training läuft · %1$s Sätze

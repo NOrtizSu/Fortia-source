@@ -44,10 +44,14 @@ class HealthModule(
     /** The meals of the food log as nutrition records (write only). */
     val foodExporter = FoodExporter(gateway, food.repository, food.settings, scope, installId = { food.installId })
 
+    /** The drinks of water as hydration records (write only). */
+    val waterExporter = WaterExporter(gateway, food.repository, food.settings, scope, installId = { food.installId })
+
     init {
         exporter.start()
         workoutExporter.start()
         foodExporter.start()
+        waterExporter.start()
     }
 
     /** Refreshes availability / permissions, then syncs if the last attempt is old enough. */
@@ -57,6 +61,7 @@ class HealthModule(
             sync.syncIfStale()
             workoutExporter.onForeground()
             foodExporter.onForeground()
+            waterExporter.onForeground()
         }
     }
 

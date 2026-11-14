@@ -58,7 +58,9 @@ ALCOHOLIC = {'beer', 'red_wine', 'white_wine', 'rose_wine', 'sparkling_wine', 's
              # 1.8.0
              'strong_beer', 'dark_beer', 'light_beer', 'sweet_wine', 'sherry', 'liqueur', 'cream_liqueur', 'orujo',
              'tequila', 'pina_colada', 'margarita', 'daiquiri', 'whisky_cola', 'vodka_orange', 'vodka_lemon',
-             'rebujito', 'agua_de_valencia'}
+             'rebujito', 'agua_de_valencia',
+             # November 2026 round
+             'sake', 'wheat_beer'}
 # A typical recipe's ingredients (dishes with their own USDA/CIQUAL values) must explain the dish's energy within
 # this share (the app applies ingredient changes as deltas, so the amounts must be realistic).
 TYPICAL_KCAL = 0.25

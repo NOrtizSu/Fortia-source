@@ -46,6 +46,9 @@ class TrainingSettings(private val prefs: SharedPreferences) {
     /** Unit of the weights on the bar and the machines (stored values are always kg). */
     val loadUnit: StateFlow<LoadUnit> = _loadUnit.asStateFlow()
 
+    /** Whether the load unit was ever set (by the user or a restored backup); otherwise [defaultUnit] applies. */
+    val loadUnitChosen: Boolean get() = prefs.contains(KEY_UNIT)
+
     private val _restSeconds = MutableStateFlow(prefs.getInt(KEY_REST, DEFAULT_REST_SECONDS))
 
     /** Rest timer started after each completed set; 0 = off. */
@@ -95,6 +98,11 @@ class TrainingSettings(private val prefs: SharedPreferences) {
     /** Whether a workout in progress shows its ongoing notification (on until turned off). */
     val workoutNotification: StateFlow<Boolean> = _workoutNotification.asStateFlow()
 
+    private val _restOverAlert = MutableStateFlow(prefs.getBoolean(KEY_REST_OVER_ALERT, true))
+
+    /** Whether the end of a rest is announced by a notification that vibrates and sounds while the app is not on screen (on until turned off). */
+    val restOverAlert: StateFlow<Boolean> = _restOverAlert.asStateFlow()
+
     fun setLoadUnit(unit: LoadUnit) {
         _loadUnit.value = unit
         prefs.edit { putString(KEY_UNIT, unit.code) }
@@ -143,6 +151,11 @@ class TrainingSettings(private val prefs: SharedPreferences) {
         prefs.edit { putBoolean(KEY_WORKOUT_NOTIFICATION, enabled) }
     }
 
+    fun setRestOverAlert(enabled: Boolean) {
+        _restOverAlert.value = enabled
+        prefs.edit { putBoolean(KEY_REST_OVER_ALERT, enabled) }
+    }
+
     companion object {
         const val DEFAULT_REST_SECONDS = 90
         const val MAX_REST_SECONDS = 600
@@ -155,6 +168,7 @@ class TrainingSettings(private val prefs: SharedPreferences) {
         private const val KEY_SPOTIFY_COVERS = "spotify_covers"
         private const val KEY_MUSIC_CONTROLS = "music_controls"
         private const val KEY_WORKOUT_NOTIFICATION = "workout_notification"
+        private const val KEY_REST_OVER_ALERT = "rest_over_alert"
 
         /** Countries whose gyms load plates in pounds. */
         private val POUND_COUNTRIES = setOf("US", "LR", "MM")

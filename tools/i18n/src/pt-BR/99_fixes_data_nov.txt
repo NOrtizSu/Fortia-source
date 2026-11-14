@@ -1,0 +1,15 @@
+# Correções de segurança dos dados (novembro de 2026)
+msg_csv_too_large = Este arquivo é grande demais para importar (mais de %1$d MB). Escolha um CSV menor.
+conflict_new_account_title = Esta conta não tem dados deste celular
+conflict_new_account_text = Os dados deste celular eram copiados para outra conta. Nada é copiado para esta conta até você escolher.
+conflict_upload_here = Copiar os dados deste celular para esta conta
+conflict_upload_here_confirm = Os dados deste celular serão copiados para esta conta. O que você já registrou nesta conta (treinos, refeições e o resto) é mantido e também vai aparecer neste celular; só as medições e balanças que restarem nela são substituídas pelas deste celular. Nada é excluído neste celular nem na conta para a qual os dados eram copiados antes.
+conflict_sign_out_keep = Sair e manter os dados neste celular
+conflict_different_text_logs = Este celular e seu backup na nuvem têm dados diferentes (medições, treinos ou refeições de outro celular ou de outro perfil). Para não misturar dados de pessoas diferentes, eles não são juntados automaticamente: escolha quais dados manter.
+conflict_restore_cloud_confirm_all = Os dados deste celular serão substituídos pelos da nuvem. Tudo o que estiver só neste celular será excluído: medições, balanças, treinos, rotinas, máquinas com suas anotações e fotos, refeições, seus próprios alimentos e tudo o mais que você registrou.
+conflict_replace_cloud_confirm_all = Seu backup na nuvem será substituído pelos dados deste celular. Tudo o que estiver só na nuvem será excluído: medições, balanças, treinos, rotinas, máquinas com suas anotações e fotos, refeições, seus próprios alimentos e tudo o mais que você registrou.
+conflict_account_data_title = Esta conta já tem dados
+conflict_account_data_text = Os treinos e as refeições deste celular eram copiados para outra conta. Eles não são adicionados a esta conta até você escolher.
+conflict_adopt_add = Usar os dados desta conta e adicionar os registros deste celular
+conflict_adopt_add_confirm = O perfil, as configurações e as balanças desta conta substituem os deste celular. Tudo o que você registrou neste celular (treinos, refeições e o resto) é mantido e adicionado a esta conta; quando os dois têm o mesmo item, como uma anotação em uma máquina do catálogo, fica a versão da conta.
+foodlog_food_options_for = Editar ou excluir %1$s

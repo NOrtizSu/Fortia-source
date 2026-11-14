@@ -1,0 +1,54 @@
+# Repeating meals: a meal or a day copied to another day, "Same as yesterday" on an empty meal, saved meals added in one tap
+# Shown under the name of an empty meal (the meal's name is its heading) when the day before had it
+repeat_same_as_yesterday = 与昨天相同
+repeat_same_as_day_before = 与前一天相同
+# How many foods and their kcal ("3 foods · 450 kcal")
+repeat_preview{other} = %1$d 种食物 · %2$s 千卡
+# What TalkBack says a tap does on "Same as yesterday" and on a saved meal
+repeat_add = 添加
+# The menu of a meal of the day (the meal's name, e.g. "Breakfast: options")
+repeat_meal_options = %1$s：选项
+repeat_copy_to = 复制到…
+repeat_save_meal = 保存为常用餐…
+repeat_day_options = 当天选项
+repeat_copy_day = 将这一天复制到…
+# Title of the copy dialog: the meal's name ("Copy Breakfast")
+repeat_copy_meal_title = 复制 %1$s
+repeat_copy_day_title = 复制整天
+# The day copied (e.g. "Mon 9 Nov")
+repeat_copy_day_text = %1$s 的每一餐都会添加到你所选日期的相同餐次中。
+repeat_to_day = 日期
+# The day chosen, for TalkBack on its button
+repeat_change_day = 日期：%1$s。更改
+repeat_copy = 复制
+# After a copy, a "Same as yesterday" or a saved meal: the meal's name and how many foods
+repeat_added{other} = %2$s：已添加 %1$d 种食物
+# After copying a whole day: how many foods and the day (e.g. "Fri 13 Nov")
+repeat_copied_day{other} = 已将 %1$d 种食物复制到 %2$s
+repeat_saved = 已保存“%1$s”
+repeat_too_many = 最多可保存 %1$d 个常用餐。删除一个后才能保存新的。
+repeat_save_title = 保存这一餐
+repeat_save_text = 以后任何一天都可以在“添加食物”中一键重新添加其中的所有食物。
+repeat_name_label = 名称
+repeat_name_error = 请输入不超过 %1$d 个字符的名称
+repeat_too_many_foods = 一个常用餐最多包含 %1$d 种食物。
+saved_meals_title = 常用餐
+saved_meals_manage = 管理
+saved_meals_manage_desc = 管理常用餐
+# The meal the saved meals are added to (a meal's name), on the button that changes it
+saved_meals_add_to = 添加到：%1$s
+saved_meals_empty = 可以在当天某一餐的选项中保存，也可以在这里新建。
+saved_meals_new = 新建常用餐
+saved_meal_title = 常用餐
+saved_meal_foods = 食物
+saved_meal_add_food = 添加食物
+saved_meal_no_foods = 请至少添加一种食物。
+saved_meal_remove_food = 移除 %1$s
+saved_meal_change_amount = 更改 %1$s 的份量
+saved_meal_amount_title = %1$s 的份量
+saved_meal_amount_label = 份量
+saved_meal_amount_error = 请输入大于 0 且小于 %1$s 的值
+saved_meal_delete = 删除常用餐
+saved_meal_delete_title = 要删除“%1$s”吗？
+saved_meal_delete_text = 你已用它记录的食物会保留在相应日期中。
+saved_meal_pick_title = 添加到常用餐

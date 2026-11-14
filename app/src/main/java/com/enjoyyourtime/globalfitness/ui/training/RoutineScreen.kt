@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
@@ -26,7 +27,6 @@ import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
@@ -72,7 +72,10 @@ import com.enjoyyourtime.globalfitness.training.model.RoutineExercise
 import com.enjoyyourtime.globalfitness.ui.Fmt
 import com.enjoyyourtime.globalfitness.ui.components.AppCard
 import com.enjoyyourtime.globalfitness.ui.components.ConfirmDialog
+import com.enjoyyourtime.globalfitness.ui.components.InputDialog
+import com.enjoyyourtime.globalfitness.ui.components.PageWidth
 import com.enjoyyourtime.globalfitness.ui.components.SectionTitle
+import com.enjoyyourtime.globalfitness.ui.components.pageContentWidth
 import com.enjoyyourtime.globalfitness.ui.theme.TabularNumbers
 import kotlinx.coroutines.launch
 
@@ -149,7 +152,7 @@ fun RoutineScreen(
 
     if (detail == null) {
         TrainingSubPage(title = stringResource(R.string.training_routine_title), onBack = onBack) { padding ->
-            Box(Modifier.subPageContent(padding).padding(24.dp), contentAlignment = Alignment.Center) {
+            Box(Modifier.subPageContent(padding).pageContentWidth().padding(24.dp), contentAlignment = Alignment.Center) {
                 if (state == Loadable.Missing) {
                     Text(stringResource(R.string.training_routine_missing), style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Center)
                 } else {
@@ -198,34 +201,37 @@ fun RoutineScreen(
             }
         },
     ) { padding ->
-        LazyColumn(
-            modifier = Modifier.subPageContent(padding),
-            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 24.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            item(key = "header") {
-                RoutineHeader(
-                    detail = detail,
-                    name = name,
-                    onStart = start,
-                    onAddToActive = addToActive,
-                    onEdit = if (t.builtIn) onDuplicate else onEdit,
-                )
-            }
-            item(key = "exercises-title") { SectionTitle(stringResource(R.string.training_routine_exercises)) }
-            item(key = "exercises") { RoutineItems(vm, detail.items, onOpenExercise) }
-            item(key = "loads") {
-                Text(
-                    stringResource(R.string.training_routine_loads_hint),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(horizontal = 4.dp),
-                )
-            }
-            if (detail.muscles.isNotEmpty()) {
-                item(key = "muscles-title") { SectionTitle(stringResource(R.string.training_routine_muscles)) }
-                item(key = "muscles") {
-                    AppCard { MusclesWorked(detail.muscles, female, Modifier.padding(16.dp), figureHeight = 150.dp, listed = 4) }
+        // At most PageMaxWidth wide and centred on a wide window; the list still scrolls from the edges.
+        PageWidth(Modifier.subPageContent(padding)) { margin ->
+            LazyColumn(
+                modifier = Modifier.fillMaxSize(),
+                contentPadding = PaddingValues(start = margin, end = margin, top = 4.dp, bottom = 24.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                item(key = "header") {
+                    RoutineHeader(
+                        detail = detail,
+                        name = name,
+                        onStart = start,
+                        onAddToActive = addToActive,
+                        onEdit = if (t.builtIn) onDuplicate else onEdit,
+                    )
+                }
+                item(key = "exercises-title") { SectionTitle(stringResource(R.string.training_routine_exercises)) }
+                item(key = "exercises") { RoutineItems(vm, detail.items, onOpenExercise) }
+                item(key = "loads") {
+                    Text(
+                        stringResource(R.string.training_routine_loads_hint),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(horizontal = 4.dp),
+                    )
+                }
+                if (detail.muscles.isNotEmpty()) {
+                    item(key = "muscles-title") { SectionTitle(stringResource(R.string.training_routine_muscles)) }
+                    item(key = "muscles") {
+                        AppCard { MusclesWorked(detail.muscles, female, Modifier.padding(16.dp), figureHeight = 150.dp, listed = 4) }
+                    }
                 }
             }
         }
@@ -425,7 +431,7 @@ private fun SheetRow(r: RoutineSummary, alreadyIn: Boolean, onClick: () -> Unit)
 @Composable
 internal fun SaveRoutineDialog(initialName: String, onSave: (String) -> Unit, onDismiss: () -> Unit) {
     var name by rememberSaveable { mutableStateOf(initialName.take(MAX_ROUTINE_NAME)) }
-    AlertDialog(
+    InputDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.training_routine_save_from_workout)) },
         text = {

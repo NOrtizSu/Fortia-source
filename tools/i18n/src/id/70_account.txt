@@ -50,7 +50,6 @@ account_never_synced = Belum disinkronkan.
 account_pending_upload = Ada perubahan tersimpan yang akan diunggah saat ada koneksi.
 account_error_retrying = %1$s (mencoba lagi)
 conflict_different_title = Cadangan cloud Anda berisi data lain
-conflict_different_text = Ponsel ini dan cadangan cloud Anda memiliki pengukuran yang berbeda (dari ponsel lain atau profil lain). Agar data orang yang berbeda tidak tercampur, data tidak digabungkan secara otomatis: pilih data mana yang akan disimpan.
 conflict_restore_cloud = Pulihkan cadangan cloud ke ponsel ini
 conflict_replace_cloud = Ganti cadangan cloud dengan data ponsel ini
 conflict_mass_delete_title{other} = Anda menghapus %1$d pengukuran di ponsel ini

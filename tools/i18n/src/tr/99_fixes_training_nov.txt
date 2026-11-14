@@ -1,0 +1,12 @@
+# Fixes after the November 2026 audit (workout screens)
+rest_over_channel = Dinlenme bitti
+rest_over_channel_text = Fortia ekranda değilken setler arasındaki dinlenme bittiğinde titrer ve ses çıkarır.
+rest_over_title = Dinlenme bitti
+rest_over_text = Sıradaki setinizin zamanı geldi.
+rest_over_setting = Dinlenme bitince uyar
+rest_over_setting_text = Telefon kilitliyken veya Fortia arka plandayken dinlenme bittiğinde bir bildirim titrer ve ses çıkarır. Sesini Android'in bildirim ayarlarından değiştirebilirsiniz.
+training_month_workouts{one} = %1$s · %2$s antrenman
+training_month_workouts{other} = %1$s · %2$s antrenman
+workout_rest_paused_value = Dinlenme duraklatıldı · %1$s
+workout_running_sets{one} = Devam eden antrenman · %1$s set
+workout_running_sets{other} = Devam eden antrenman · %1$s set

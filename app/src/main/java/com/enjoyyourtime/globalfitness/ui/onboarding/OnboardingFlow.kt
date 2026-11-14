@@ -63,6 +63,7 @@ import com.enjoyyourtime.globalfitness.UiText
 import com.enjoyyourtime.globalfitness.ble.ScaleScanner
 import com.enjoyyourtime.globalfitness.ble.ScanStatus
 import com.enjoyyourtime.globalfitness.data.ProfileDraft
+import com.enjoyyourtime.globalfitness.domain.BodyUnits
 import com.enjoyyourtime.globalfitness.health.HcAvailability
 import com.enjoyyourtime.globalfitness.ui.BleAccess
 import com.enjoyyourtime.globalfitness.ui.MainViewModel
@@ -183,7 +184,14 @@ fun OnboardingFlow(
                             onRetry = accountVm::syncNow,
                             onSkip = { step = OnboardingStep.PROFILE },
                         )
-                        OnboardingStep.PROFILE -> ProfileStep(nothingToRestore = nothingToRestore, onCreate = vm::createProfile)
+                        OnboardingStep.PROFILE -> ProfileStep(
+                            nothingToRestore = nothingToRestore,
+                            initialUnits = vm.bodyUnitsForNewProfile(),
+                            onCreate = { draft, units ->
+                                vm.chooseBodyUnits(units)
+                                vm.createProfile(draft)
+                            },
+                        )
                         OnboardingStep.PERMISSIONS -> Permissions(
                             bluetoothGranted = bluetoothGranted,
                             bluetoothAvailable = scanStatus != ScanStatus.NoBluetoothLe,
@@ -284,14 +292,15 @@ private fun Restore(
 }
 
 @Composable
-private fun ProfileStep(nothingToRestore: Boolean, onCreate: (ProfileDraft) -> Unit) {
+private fun ProfileStep(nothingToRestore: Boolean, initialUnits: BodyUnits, onCreate: (ProfileDraft, BodyUnits) -> Unit) {
     Text(stringResource(R.string.onboarding_profile_title), style = MaterialTheme.typography.headlineMedium, modifier = Modifier.semantics { heading() })
     Text(
         stringResource(if (nothingToRestore) R.string.onboarding_profile_text_no_backup else R.string.onboarding_profile_text),
         style = MaterialTheme.typography.bodyLarge,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
     )
-    ProfileForm(initial = null, submitLabel = stringResource(R.string.action_continue), onSubmit = onCreate, onCancel = null)
+    // The device's suggestion read now (the form keeps it in its saved state), whatever the data load's timing.
+    ProfileForm(initial = null, submitLabel = stringResource(R.string.action_continue), onSubmit = onCreate, onCancel = null, initialUnits = initialUnits)
 }
 
 @Composable

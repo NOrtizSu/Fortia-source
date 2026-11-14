@@ -1,0 +1,57 @@
+# Repeating meals: a meal or a day copied to another day, "Same as yesterday" on an empty meal, saved meals added in one tap
+# Shown under the name of an empty meal (the meal's name is its heading) when the day before had it
+repeat_same_as_yesterday = Same as yesterday ||| Igual que ayer
+repeat_same_as_day_before = Same as the day before ||| Igual que el día anterior
+# How many foods and their kcal ("3 foods · 450 kcal")
+repeat_preview{one} = %1$d food · %2$s kcal ||| %1$d alimento · %2$s kcal
+repeat_preview{other} = %1$d foods · %2$s kcal ||| %1$d alimentos · %2$s kcal
+# What TalkBack says a tap does on "Same as yesterday" and on a saved meal
+repeat_add = Add ||| Añadir
+# The menu of a meal of the day (the meal's name, e.g. "Breakfast: options")
+repeat_meal_options = %1$s: options ||| %1$s: opciones
+repeat_copy_to = Copy to… ||| Copiar a…
+repeat_save_meal = Save as a saved meal… ||| Guardar como comida guardada…
+repeat_day_options = Day options ||| Opciones del día
+repeat_copy_day = Copy this day to… ||| Copiar este día a…
+# Title of the copy dialog: the meal's name ("Copy Breakfast")
+repeat_copy_meal_title = Copy %1$s ||| Copiar %1$s
+repeat_copy_day_title = Copy the whole day ||| Copiar el día entero
+# The day copied (e.g. "Mon 9 Nov")
+repeat_copy_day_text = Every meal of %1$s is added to the same meals of the day you choose. ||| Todas las comidas de %1$s se añaden a las mismas comidas del día que elijas.
+repeat_to_day = Day ||| Día
+# The day chosen, for TalkBack on its button
+repeat_change_day = Day: %1$s. Change ||| Día: %1$s. Cambiar
+repeat_copy = Copy ||| Copiar
+# After a copy, a "Same as yesterday" or a saved meal: the meal's name and how many foods
+repeat_added{one} = %2$s: %1$d food added ||| %2$s: %1$d alimento añadido
+repeat_added{other} = %2$s: %1$d foods added ||| %2$s: %1$d alimentos añadidos
+# After copying a whole day: how many foods and the day (e.g. "Fri 13 Nov")
+repeat_copied_day{one} = %1$d food copied to %2$s ||| %1$d alimento copiado al %2$s
+repeat_copied_day{other} = %1$d foods copied to %2$s ||| %1$d alimentos copiados al %2$s
+repeat_saved = "%1$s" saved ||| «%1$s» guardada
+repeat_too_many = You can keep up to %1$d saved meals. Delete one to save another. ||| Puedes tener hasta %1$d comidas guardadas. Elimina una para guardar otra.
+repeat_save_title = Save this meal ||| Guardar esta comida
+repeat_save_text = Add all its foods again any day in one tap, from Add food. ||| Vuelve a añadir todos sus alimentos cualquier día con un toque, desde Añadir comida.
+repeat_name_label = Name ||| Nombre
+repeat_name_error = Write a name of up to %1$d characters ||| Escribe un nombre de hasta %1$d caracteres
+repeat_too_many_foods = A saved meal holds up to %1$d foods. ||| Una comida guardada tiene como mucho %1$d alimentos.
+saved_meals_title = Saved meals ||| Comidas guardadas
+saved_meals_manage = Manage ||| Gestionar
+saved_meals_manage_desc = Manage saved meals ||| Gestionar comidas guardadas
+# The meal the saved meals are added to (a meal's name), on the button that changes it
+saved_meals_add_to = Add to: %1$s ||| Añadir en: %1$s
+saved_meals_empty = Save a meal from its options on the day, or make one here. ||| Guarda una comida desde sus opciones en el día, o crea una aquí.
+saved_meals_new = New saved meal ||| Nueva comida guardada
+saved_meal_title = Saved meal ||| Comida guardada
+saved_meal_foods = Foods ||| Alimentos
+saved_meal_add_food = Add food ||| Añadir alimento
+saved_meal_no_foods = Add at least one food. ||| Añade al menos un alimento.
+saved_meal_remove_food = Remove %1$s ||| Quitar %1$s
+saved_meal_change_amount = Change the amount of %1$s ||| Cambiar la cantidad de %1$s
+saved_meal_amount_title = Amount of %1$s ||| Cantidad de %1$s
+saved_meal_amount_label = Amount ||| Cantidad
+saved_meal_amount_error = Enter more than 0 and less than %1$s ||| Escribe más de 0 y menos de %1$s
+saved_meal_delete = Delete saved meal ||| Eliminar comida guardada
+saved_meal_delete_title = Delete "%1$s"? ||| ¿Eliminar «%1$s»?
+saved_meal_delete_text = The foods you already logged with it stay in your days. ||| Los alimentos que ya anotaste con ella siguen en tus días.
+saved_meal_pick_title = Add to the saved meal ||| Añadir a la comida guardada

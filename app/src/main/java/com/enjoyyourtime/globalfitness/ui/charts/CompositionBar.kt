@@ -37,7 +37,7 @@ fun CompositionBar(fatKg: Double, muscleKg: Double, boneKg: Double, weightKg: Do
         Segment(stringResource(R.string.metric_bone), boneKg, colors.series3),
     )
     val total = segments.sumOf { it.kg }.takeIf { it > 0 } ?: 1.0
-    val items = segments.map { stringResource(R.string.chart_composition_item, it.label, Fmt.kg(it.kg, 1)) }
+    val items = segments.map { stringResource(R.string.chart_composition_item, it.label, Fmt.bodyWeight(it.kg, 1)) }
     val description = stringResource(R.string.chart_composition_desc, Fmt.list(items))
 
     Column(modifier, verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -75,7 +75,7 @@ fun CompositionBar(fatKg: Double, muscleKg: Double, boneKg: Double, weightKg: Do
                 Dot(s.color)
                 Text(s.label, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
                 Text(
-                    "${Fmt.kg(s.kg, 1)} · ${Fmt.percent(s.kg / weightKg * 100, 1)}",
+                    "${Fmt.bodyWeight(s.kg, 1)} · ${Fmt.percent(s.kg / weightKg * 100, 1)}",
                     style = MaterialTheme.typography.bodyMedium.merge(TabularNumbers),
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )

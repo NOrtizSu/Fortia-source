@@ -36,6 +36,7 @@ import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -57,6 +58,7 @@ import com.enjoyyourtime.globalfitness.ui.asString
 import com.enjoyyourtime.globalfitness.ui.components.AppCard
 import com.enjoyyourtime.globalfitness.ui.components.AppIcons
 import com.enjoyyourtime.globalfitness.ui.components.ExperimentalBadge
+import com.enjoyyourtime.globalfitness.ui.components.InputDialog
 
 /** Open dialogs of the scales section. */
 @Stable
@@ -282,9 +284,9 @@ private fun SessionLine(status: SessionStatus, detail: com.enjoyyourtime.globalf
     val text = when (status) {
         SessionStatus.CONNECTING -> stringResource(R.string.scales_session_connecting)
         SessionStatus.CONNECTED -> stringResource(R.string.scales_session_connected)
-        SessionStatus.MEASURING -> weightKg?.let { stringResource(R.string.scales_session_measuring_weight, Fmt.kg(it)) }
+        SessionStatus.MEASURING -> weightKg?.let { stringResource(R.string.scales_session_measuring_weight, Fmt.bodyWeight(it)) }
             ?: stringResource(R.string.scales_session_measuring)
-        SessionStatus.SAVED -> weightKg?.let { stringResource(R.string.scales_session_saved_weight, Fmt.kg(it)) }
+        SessionStatus.SAVED -> weightKg?.let { stringResource(R.string.scales_session_saved_weight, Fmt.bodyWeight(it)) }
             ?: stringResource(R.string.scales_session_saved)
         SessionStatus.DONE -> detailText?.let { stringResource(R.string.scales_session_done_detail, it) }
             ?: stringResource(R.string.scales_session_done)
@@ -401,21 +403,23 @@ private fun CatalogDialog(
     onPick: (ScaleDriver) -> Unit,
     onDismiss: () -> Unit,
 ) {
-    AlertDialog(
+    InputDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.scales_catalog_title)) },
+        header = {
+            OutlinedTextField(
+                value = query,
+                onValueChange = onQuery,
+                leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null) },
+                placeholder = { Text(stringResource(R.string.scales_catalog_search)) },
+                singleLine = true,
+                modifier = Modifier.fillMaxWidth(),
+            )
+        },
         text = {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                OutlinedTextField(
-                    value = query,
-                    onValueChange = onQuery,
-                    leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null) },
-                    placeholder = { Text(stringResource(R.string.scales_catalog_search)) },
-                    singleLine = true,
-                    modifier = Modifier.fillMaxWidth(),
-                )
+            Column(Modifier.padding(top = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(pluralStringResource(R.plurals.scales_catalog_count, drivers.size, drivers.size), style = MaterialTheme.typography.labelMedium)
-                LazyColumn(Modifier.heightIn(max = 420.dp)) {
+                LazyColumn(Modifier.weight(1f, fill = false).heightIn(max = 420.dp)) {
                     items(drivers, key = { it.id }) { d ->
                         Column(
                             Modifier
@@ -441,6 +445,7 @@ private fun CatalogDialog(
             }
         },
         confirmButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_close)) } },
+        scrollable = false,
     )
 }
 
@@ -483,8 +488,8 @@ private fun BindDialog(
 
 @Composable
 private fun RenameDialog(initial: String, onSave: (String) -> Unit, onDismiss: () -> Unit) {
-    var name by remember { mutableStateOf(initial) }
-    AlertDialog(
+    var name by rememberSaveable { mutableStateOf(initial) }
+    InputDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.scales_rename_title)) },
         text = {

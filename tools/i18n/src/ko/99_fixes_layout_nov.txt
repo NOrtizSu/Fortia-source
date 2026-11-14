@@ -1,0 +1,13 @@
+# Layout and accessibility fixes (November 2026 audit).
+# Progreso → Cuerpo, what TalkBack reads for the trend chart (replaces chart_trend_desc there). %1$s = the metric ("Weight"), %2$d = how many measurements the chart shows, %3$s and %4$s = the dates of the first and the last one ("3 Oct 2026"), %5$s and %6$s = the first and the last value with its unit ("72.50 kg"), %7$s = the change from the first to the last, signed with its unit ("−1.20 kg"), %8$s and %9$s = the lowest and the highest value
+chart_trend_summary{other} = %1$s 차트: 측정 기록 %2$d개, %3$s부터 %4$s까지. %5$s에서 %6$s까지 %7$s 변화. 최저 %8$s, 최고 %9$s.
+# Progreso → Cuerpo, history: the heading of one month's group of weighings. %1$s = the month ("November 2026"), %2$s = how many measurements that month has ("5")
+body_history_month{other} = %1$s · 측정 기록 %2$s개
+# Progreso → Cuerpo, what TalkBack reads for a trend chart with a single measurement. %1$s = the metric ("Weight"), %2$s = the value with its unit ("72.50 kg"), %3$s = its date ("3 Oct 2026")
+chart_trend_single = %1$s 차트: 측정 기록 1개, %3$s에 %2$s.
+# "Add weight manually" dialog: asked before saving a weight more than 15 % away from the last one (often a typo). Title; the button that saves is "Save" (action_save)
+manual_weight_confirm_title = 이 체중을 저장할까요?
+# The text of that question. %1$s = the weight typed ("7.0 kg"), %2$s = the last weight ("72.50 kg")
+manual_weight_confirm_text = %1$s은(는) 마지막 체중(%2$s)과 크게 다릅니다.
+# Message after saving a weight by hand, next to an "Undo" button. %1$s = the weight saved ("72.50 kg")
+msg_weight_added_value = 체중을 추가했습니다: %1$s

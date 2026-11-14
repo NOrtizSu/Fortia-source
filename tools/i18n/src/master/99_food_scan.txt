@@ -1,0 +1,29 @@
+# Live barcode scanner (Comida → + → Barcode): the camera preview reads the code without taking a photo
+foodlog_add_barcode_scan_text = Point the camera at the package's barcode ||| Apunta la cámara al código del envase
+foodlog_scan_title = Scan barcode ||| Escanear código
+foodlog_scan_starting = Starting the camera… ||| Abriendo la cámara…
+foodlog_scan_point = Point the camera at the barcode ||| Apunta la cámara al código de barras
+foodlog_scan_point_text = Hold the bars inside the frame. They are read on your phone: the camera's pictures are not saved or sent. ||| Mantén las barras dentro del marco. Se leen en tu teléfono: las imágenes de la cámara no se guardan ni se envían.
+foodlog_scan_read = Barcode read: %1$s ||| Código leído: %1$s
+# The live camera view, for TalkBack (the framing guide is drawn on it)
+foodlog_scan_camera_view = Camera view with a frame for the barcode ||| Vista de la cámara con un marco para el código
+foodlog_scan_torch = Flashlight ||| Linterna
+foodlog_scan_failed = The camera could not start ||| No se ha podido abrir la cámara
+foodlog_scan_failed_text = Another app may be using it. Try again, or take a photo of the barcode instead. ||| Puede que otra app la esté usando. Vuelve a intentarlo o haz una foto del código.
+foodlog_scan_permission = Allow the camera to scan ||| Permite la cámara para escanear
+foodlog_scan_permission_text = Fortia uses the camera only to read the barcode, on your phone. The pictures are not saved or sent. ||| Fortia usa la cámara solo para leer el código, en tu teléfono. Las imágenes no se guardan ni se envían.
+foodlog_scan_allow = Allow camera ||| Permitir cámara
+foodlog_scan_blocked = Camera access is off ||| El acceso a la cámara está desactivado
+foodlog_scan_blocked_text = Turn on the camera for Fortia in the system settings, or choose a photo of the barcode from the gallery. ||| Activa la cámara para Fortia en los ajustes del sistema o elige una foto del código de la galería.
+# Refused once: the scanner can ask again
+foodlog_scan_denied_text = Without the camera the barcode can't be scanned. Allow it, choose a photo of the barcode from the gallery, or type the number. ||| Sin la cámara no se puede escanear el código. Permítela, elige una foto del código de la galería o escribe el número.
+foodlog_scan_settings = Open settings ||| Abrir ajustes
+foodlog_scan_photo = Take a photo instead ||| Hacer una foto
+foodlog_scan_type = Type the number ||| Escribir el número
+# "Take a photo" anywhere in the app (meals, barcodes, exercises): the app declares the camera permission for the
+# scanner, so Android asks for it before the camera app can open. Refused once (or the camera app can't start):
+photo_camera_refused = The photo can't be taken without camera access. You can choose one from the gallery. ||| No se puede hacer la foto sin acceso a la cámara. Puedes elegir una de la galería.
+# Refused with "don't ask again": only the system settings can turn it on
+photo_camera_blocked = Camera access is off for Fortia. Turn it on in the system settings to take photos. ||| El acceso a la cámara está desactivado para Fortia. Actívalo en los ajustes del sistema para hacer fotos.
+photo_camera_gallery = Gallery ||| Galería
+photo_camera_settings = Settings ||| Ajustes

@@ -72,6 +72,8 @@ fun TrendChart(
     xEnd: Long,
     /** A value with its unit, e.g. "72,50 kg". */
     formatValue: (Double) -> String,
+    /** A signed change with its unit, e.g. "−1,20 kg". */
+    formatChange: (Double) -> String,
     metricLabel: String,
     band: ChartBand?,
     target: ChartTarget?,
@@ -125,14 +127,17 @@ fun TrendChart(
         return listOf(lo - 1, lo).filter { it in points.indices }.minByOrNull { abs(points[it].t - t) }
     }
 
-    val description = pluralStringResource(
-        R.plurals.chart_trend_desc,
-        points.size,
-        metricLabel,
-        points.size,
-        formatValue(points.minOfOrNull { it.v } ?: 0.0),
-        formatValue(points.maxOfOrNull { it.v } ?: 0.0),
-    )
+    val summary = remember(points, metricLabel, formatValue, formatChange) {
+        trendSummaryArgs(metricLabel, points, formatValue, formatChange, Fmt::dayMonthYear)
+    }
+    val single = remember(points, metricLabel, formatValue) { trendSingleArgs(metricLabel, points, formatValue, Fmt::dayMonthYear) }
+    val description = if (summary != null) {
+        pluralStringResource(R.plurals.chart_trend_summary, points.size, *summary)
+    } else if (single != null) {
+        stringResource(R.string.chart_trend_single, *single)
+    } else {
+        pluralStringResource(R.plurals.chart_trend_desc, 0, metricLabel, 0, formatValue(0.0), formatValue(0.0))
+    }
     val averageLabel = stringResource(R.string.chart_avg_7d_value)
 
     Column(modifier) {
@@ -275,6 +280,45 @@ fun TrendChart(
             }
         }
     }
+}
+
+/**
+ * The arguments of `R.plurals.chart_trend_summary` for [points] (oldest first), in order: the metric,
+ * the count, the first and the last date, the first and the last value, the change between them, the
+ * lowest and the highest value. Null with fewer than two points (no change to tell: [trendSingleArgs]).
+ */
+internal fun trendSummaryArgs(
+    metricLabel: String,
+    points: List<TimePoint>,
+    formatValue: (Double) -> String,
+    formatChange: (Double) -> String,
+    formatDate: (Long) -> String,
+): Array<Any>? {
+    if (points.size < 2) return null
+    val first = points.first()
+    val last = points.last()
+    return arrayOf(
+        metricLabel,
+        points.size,
+        formatDate(first.t),
+        formatDate(last.t),
+        formatValue(first.v),
+        formatValue(last.v),
+        formatChange(last.v - first.v),
+        formatValue(points.minOf { it.v }),
+        formatValue(points.maxOf { it.v }),
+    )
+}
+
+/** The arguments of `R.string.chart_trend_single` (the metric, the value, its date) for exactly one point, else null. */
+internal fun trendSingleArgs(
+    metricLabel: String,
+    points: List<TimePoint>,
+    formatValue: (Double) -> String,
+    formatDate: (Long) -> String,
+): Array<Any>? {
+    val point = points.singleOrNull() ?: return null
+    return arrayOf(metricLabel, formatValue(point.v), formatDate(point.t))
 }
 
 @Composable

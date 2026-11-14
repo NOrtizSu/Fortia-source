@@ -9,6 +9,8 @@ import com.enjoyyourtime.globalfitness.food.model.Meal
 import com.enjoyyourtime.globalfitness.food.model.Nutrient
 import com.enjoyyourtime.globalfitness.food.model.Nutrients
 import com.enjoyyourtime.globalfitness.food.model.PortionKey
+import com.enjoyyourtime.globalfitness.food.model.SavedMeal
+import com.enjoyyourtime.globalfitness.food.model.WaterEntry
 
 /**
  * The rows of food.db's food_entries and custom_foods as column -> value maps (String, Long, Int,
@@ -97,6 +99,51 @@ object FoodRows {
         imageUrl = row.text("image_url"),
         image = row.text("image"),
     )
+
+    fun waterRow(w: WaterEntry): Map<String, Any?> = linkedMapOf<String, Any?>(
+        "id" to w.id,
+        "drunk_at" to w.drunkAt,
+        "zone_offset" to w.zoneOffsetSeconds,
+        "ml" to w.ml,
+        "created_at" to w.createdAt,
+        "updated_at" to w.updatedAt,
+    )
+
+    fun waterOf(row: (String) -> Any?): WaterEntry = WaterEntry(
+        id = row.text("id")!!,
+        drunkAt = row.long("drunk_at")!!,
+        zoneOffsetSeconds = row.long("zone_offset")!!.toInt(),
+        ml = row.long("ml")!!.toInt(),
+        createdAt = row.long("created_at")!!,
+        updatedAt = row.long("updated_at")!!,
+    )
+
+    /** A saved meal's row; one without foods is never written. */
+    fun savedMealRow(m: SavedMeal): Map<String, Any?> {
+        require(m.items.isNotEmpty()) { "A saved meal without foods is never written" }
+        return linkedMapOf(
+            "id" to m.id,
+            "name" to m.name,
+            "items" to SavedMealColumn.encode(m.items),
+            "created_at" to m.createdAt,
+            "updated_at" to m.updatedAt,
+        )
+    }
+
+    /** The saved meal of a row, or null when its foods cannot be read whole ([SavedMealColumn.decode]): the row is left as it is. */
+    fun savedMealOf(row: (String) -> Any?): SavedMeal? {
+        val items = SavedMealColumn.decode(row.text("items")) ?: return null
+        return SavedMeal(
+            id = row.text("id")!!,
+            name = row.text("name")!!,
+            items = items,
+            createdAt = row.long("created_at")!!,
+            updatedAt = row.long("updated_at")!!,
+        )
+    }
+
+    /** The id of a saved meal's row (to know the rows [savedMealOf] cannot read). */
+    fun savedMealId(row: (String) -> Any?): String = row.text("id")!!
 
     /** Every nutrient column (the column is the nutrient's code). */
     private fun nutrients(n: Nutrients): Map<String, Any?> = Nutrient.entries.associate { it.code to n[it] }

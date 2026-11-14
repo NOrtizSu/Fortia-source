@@ -11,68 +11,90 @@ import com.enjoyyourtime.globalfitness.scale.DeviceComposition
 import com.enjoyyourtime.globalfitness.scale.FormulaLib
 import java.time.LocalDate
 
-/** Plain SQLite storage (no Room / annotation processing). All methods are blocking. */
-class AppDatabase(context: Context) : SQLiteOpenHelper(context, DB_NAME, null, DB_VERSION) {
+/**
+ * The tables of globalfitness.db (plain SQL, so the unit tests run it on a real SQLite). Every step is
+ * safe to run again (a column is added only when missing, a table only if it does not exist): a file
+ * of a newer version opens as it is ([AppDatabase.onDowngrade]; Android then marks it with this
+ * version), so a later upgrade may run the steps again on a file that already has them.
+ */
+object AppSchema {
+    /** What [upgrade] needs of a database: run a statement, list a table's columns. */
+    interface Sql {
+        fun exec(sql: String)
 
-    override fun onCreate(db: SQLiteDatabase) {
-        db.execSQL(
-            """
-            CREATE TABLE profiles (
-                id INTEGER PRIMARY KEY AUTOINCREMENT,
-                name TEXT NOT NULL,
-                sex TEXT NOT NULL CHECK (sex IN ('M','F')),
-                birth_date INTEGER NOT NULL,
-                height_cm REAL NOT NULL,
-                target_weight_kg REAL,
-                color_index INTEGER NOT NULL,
-                created_at INTEGER NOT NULL
-            )
-            """.trimIndent(),
+        fun columns(table: String): Set<String>
+    }
+
+    /** The version 1 tables; a new file is created with them and then upgraded. */
+    val CREATE_V1 = listOf(
+        """
+        CREATE TABLE profiles (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            name TEXT NOT NULL,
+            sex TEXT NOT NULL CHECK (sex IN ('M','F')),
+            birth_date INTEGER NOT NULL,
+            height_cm REAL NOT NULL,
+            target_weight_kg REAL,
+            color_index INTEGER NOT NULL,
+            created_at INTEGER NOT NULL
         )
-        db.execSQL(
-            """
-            CREATE TABLE measurements (
-                id INTEGER PRIMARY KEY AUTOINCREMENT,
-                profile_id INTEGER,
-                timestamp INTEGER NOT NULL,
-                weight_kg REAL NOT NULL,
-                impedance INTEGER,
-                scale_key TEXT UNIQUE,
-                source TEXT NOT NULL DEFAULT 'scale' CHECK (source IN ('scale','manual'))
-            )
-            """.trimIndent(),
+        """.trimIndent(),
+        """
+        CREATE TABLE measurements (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            profile_id INTEGER,
+            timestamp INTEGER NOT NULL,
+            weight_kg REAL NOT NULL,
+            impedance INTEGER,
+            scale_key TEXT UNIQUE,
+            source TEXT NOT NULL DEFAULT 'scale' CHECK (source IN ('scale','manual'))
         )
-        db.execSQL("CREATE INDEX idx_measurements_profile_time ON measurements(profile_id, timestamp)")
-        migrateTo2(db)
-        migrateTo3(db)
-    }
+        """.trimIndent(),
+        "CREATE INDEX idx_measurements_profile_time ON measurements(profile_id, timestamp)",
+    )
 
-    override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
-        if (oldVersion < 2) migrateTo2(db)
-        if (oldVersion < 3) migrateTo3(db)
-    }
+    /** Driver id of the rows stored before v2 (all from the Mi Body Composition Scale 2). */
+    const val LEGACY_DRIVER = "xiaomi_mi_scale_2"
 
-    /**
-     * v3 (additive): skeletal muscle and low-frequency impedance columns, and the keys of deleted
-     * scale measurements so a re-broadcast or history download never brings them back.
-     */
-    private fun migrateTo3(db: SQLiteDatabase) {
-        for ((column, type) in V3_COLUMNS) db.execSQL("ALTER TABLE measurements ADD COLUMN $column $type")
-        db.execSQL("CREATE TABLE IF NOT EXISTS deleted_scale_keys (scale_key TEXT PRIMARY KEY, deleted_at INTEGER NOT NULL)")
-    }
+    /** Columns added in v2, in cursor order after the v1 ones. */
+    val V2_COLUMNS = listOf(
+        "dev_fat_pct" to "REAL",
+        "dev_water_pct" to "REAL",
+        "dev_muscle_pct" to "REAL",
+        "dev_muscle_kg" to "REAL",
+        "dev_bone_kg" to "REAL",
+        "dev_visceral" to "REAL",
+        "dev_bmr_kcal" to "REAL",
+        "dev_lbm_kg" to "REAL",
+        "dev_protein_pct" to "REAL",
+        "dev_metabolic_age" to "REAL",
+        "composition_source" to "TEXT",
+        "formula_lib" to "TEXT",
+        "device_driver" to "TEXT",
+        "device_address" to "TEXT",
+    )
 
-    fun loadDeletedScaleKeys(): Set<String> =
-        readableDatabase.rawQuery("SELECT scale_key FROM deleted_scale_keys", null).use { c ->
-            buildSet { while (c.moveToNext()) add(c.getString(0)) }
-        }
+    /** Columns added in v3, in cursor order after the v2 ones. */
+    val V3_COLUMNS = listOf(
+        "dev_skeletal_pct" to "REAL",
+        "impedance_low" to "INTEGER",
+    )
+
+    /** Brings a file of [oldVersion] to [AppDatabase.DB_VERSION]; safe to run again. */
+    fun upgrade(sql: Sql, oldVersion: Int) {
+        if (oldVersion < 2) migrateTo2(sql)
+        if (oldVersion < 3) migrateTo3(sql)
+    }
 
     /**
      * v2: multi-scale support. Only adds nullable columns (existing rows are preserved) and tags
-     * the pre-existing scale rows, which all came from the Mi Body Composition Scale 2.
+     * the pre-existing scale rows, which all came from the Mi Body Composition Scale 2. The rows are
+     * tagged only when the columns were missing: a second run never relabels newer scales' rows.
      */
-    private fun migrateTo2(db: SQLiteDatabase) {
-        for ((column, type) in V2_COLUMNS) db.execSQL("ALTER TABLE measurements ADD COLUMN $column $type")
-        db.execSQL(
+    private fun migrateTo2(sql: Sql) {
+        val added = addMissing(sql, "measurements", V2_COLUMNS)
+        if ("device_driver" !in added) return
+        sql.exec(
             """
             UPDATE measurements SET
                 device_driver = '$LEGACY_DRIVER',
@@ -82,6 +104,61 @@ class AppDatabase(context: Context) : SQLiteOpenHelper(context, DB_NAME, null, D
             """.trimIndent(),
         )
     }
+
+    /**
+     * v3 (additive): skeletal muscle and low-frequency impedance columns, and the keys of deleted
+     * scale measurements so a re-broadcast or history download never brings them back.
+     */
+    private fun migrateTo3(sql: Sql) {
+        addMissing(sql, "measurements", V3_COLUMNS)
+        sql.exec("CREATE TABLE IF NOT EXISTS deleted_scale_keys (scale_key TEXT PRIMARY KEY, deleted_at INTEGER NOT NULL)")
+    }
+
+    /** Adds the [columns] [table] lacks, in order; returns the names added. */
+    private fun addMissing(sql: Sql, table: String, columns: List<Pair<String, String>>): Set<String> {
+        val existing = sql.columns(table)
+        val added = LinkedHashSet<String>()
+        for ((name, type) in columns) {
+            if (name in existing) continue
+            sql.exec("ALTER TABLE $table ADD COLUMN $name $type")
+            added += name
+        }
+        return added
+    }
+}
+
+/** Plain SQLite storage (no Room / annotation processing). All methods are blocking. */
+class AppDatabase(context: Context) : SQLiteOpenHelper(context, DB_NAME, null, DB_VERSION) {
+
+    override fun onCreate(db: SQLiteDatabase) {
+        AppSchema.CREATE_V1.forEach(db::execSQL)
+        AppSchema.upgrade(sql(db), 1)
+    }
+
+    override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
+        AppSchema.upgrade(sql(db), oldVersion)
+    }
+
+    /**
+     * A file of a newer app version (the app was downgraded) opens as it is, like food.db and
+     * training.db: the newer columns are left alone; see [AppSchema].
+     */
+    override fun onDowngrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) = Unit
+
+    private fun sql(db: SQLiteDatabase) = object : AppSchema.Sql {
+        override fun exec(sql: String) = db.execSQL(sql)
+
+        override fun columns(table: String): Set<String> =
+            db.rawQuery("PRAGMA table_info($table)", null).use { c ->
+                val name = c.getColumnIndexOrThrow("name")
+                buildSet { while (c.moveToNext()) add(c.getString(name)) }
+            }
+    }
+
+    fun loadDeletedScaleKeys(): Set<String> =
+        readableDatabase.rawQuery("SELECT scale_key FROM deleted_scale_keys", null).use { c ->
+            buildSet { while (c.moveToNext()) add(c.getString(0)) }
+        }
 
     fun loadProfiles(): List<Profile> =
         readableDatabase.rawQuery(
@@ -286,35 +363,8 @@ class AppDatabase(context: Context) : SQLiteOpenHelper(context, DB_NAME, null, D
         const val DB_NAME = "globalfitness.db"
         const val DB_VERSION = 3
 
-        /** Driver id of the rows stored before v2 (all from the Mi Body Composition Scale 2). */
-        const val LEGACY_DRIVER = "xiaomi_mi_scale_2"
-
-        /** Columns added in v2, in cursor order after the v1 ones. */
-        val V2_COLUMNS = listOf(
-            "dev_fat_pct" to "REAL",
-            "dev_water_pct" to "REAL",
-            "dev_muscle_pct" to "REAL",
-            "dev_muscle_kg" to "REAL",
-            "dev_bone_kg" to "REAL",
-            "dev_visceral" to "REAL",
-            "dev_bmr_kcal" to "REAL",
-            "dev_lbm_kg" to "REAL",
-            "dev_protein_pct" to "REAL",
-            "dev_metabolic_age" to "REAL",
-            "composition_source" to "TEXT",
-            "formula_lib" to "TEXT",
-            "device_driver" to "TEXT",
-            "device_address" to "TEXT",
-        )
-
-        /** Columns added in v3, in cursor order after the v2 ones. */
-        val V3_COLUMNS = listOf(
-            "dev_skeletal_pct" to "REAL",
-            "impedance_low" to "INTEGER",
-        )
-
         private val MEASUREMENT_COLUMNS =
-            (listOf("id", "profile_id", "timestamp", "weight_kg", "impedance", "scale_key", "source") + (V2_COLUMNS + V3_COLUMNS).map { it.first })
+            (listOf("id", "profile_id", "timestamp", "weight_kg", "impedance", "scale_key", "source") + (AppSchema.V2_COLUMNS + AppSchema.V3_COLUMNS).map { it.first })
                 .joinToString(", ")
     }
 }

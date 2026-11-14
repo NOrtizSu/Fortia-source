@@ -22,6 +22,7 @@ import com.enjoyyourtime.globalfitness.band.xiaomi.BandException
 import com.enjoyyourtime.globalfitness.band.xiaomi.BandLink
 import com.enjoyyourtime.globalfitness.band.xiaomi.BandNotification
 import com.enjoyyourtime.globalfitness.band.xiaomi.CompanionInfo
+import com.enjoyyourtime.globalfitness.ble.BluetoothSupport
 import com.enjoyyourtime.globalfitness.scale.AdvertisementInfo
 import com.enjoyyourtime.globalfitness.scale.GattLink
 import com.enjoyyourtime.globalfitness.scale.GattSession
@@ -349,6 +350,7 @@ class WearableManager(
     private inner class AndroidPlatform : WearablePlatform {
         override fun preconditionFailure(transport: WearableTransport): WearableFailure? {
             val adapter = bluetooth?.adapter ?: return WearableFailure.BLUETOOTH_UNAVAILABLE
+            if (!BluetoothSupport.supports(transport, hasAdapter = true, BluetoothSupport.hasLe(context))) return WearableFailure.BLUETOOTH_UNAVAILABLE
             if (!BandPermissions.hasConnect(context)) return WearableFailure.MISSING_PERMISSION
             if (!adapter.isEnabled) return WearableFailure.BLUETOOTH_OFF
             return null

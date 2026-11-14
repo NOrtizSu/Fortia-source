@@ -1,0 +1,40 @@
+# Water (hydration): the card on Comida, the compact card on Hoy, the goal and Health Connect
+water_title = Вода
+water_today_title = Вода сегодня
+water_amount_of = %1$s / %2$s мл
+water_progress_desc = %1$s из %2$s мл
+water_left = Осталось %1$s мл
+water_reached = Цель достигнута
+water_add_glass = Стакан, %1$s мл
+water_add_bottle = Бутылка, %1$s мл
+water_add_other = Другое количество
+water_added = Добавлено %1$s мл воды
+water_deleted = Удалено %1$s мл воды
+water_custom_title = Добавить воду
+water_amount_label = Миллилитры
+water_amount_error = Введите от %1$s до %2$s мл
+water_add = Добавить
+water_goal_title = Дневная цель по воде
+water_goal_text = Сколько воды вы хотите выпивать каждый день. Напитки, записанные как еда, здесь не учитываются.
+water_goal_edit = Изменить цель по воде
+water_drinks_show{one} = Показать %1$d напиток
+water_drinks_show{few} = Показать %1$d напитка
+water_drinks_show{many} = Показать %1$d напитков
+water_drinks_show{other} = Показать %1$d напитка
+water_drinks_hide = Скрыть напитки
+water_drink_delete = Удалить %1$s мл, выпитые в %2$s
+water_empty_day = В этот день вода не записана.
+hc_type_hydration = Гидратация
+hc_water_export_title = Сохранять воду в Health Connect
+hc_water_export_text = Каждый записанный напиток сохраняется как данные о гидратации. Если вы удалите его, данные в Health Connect тоже обновятся. Fortia никогда не читает данные о гидратации из других приложений.
+hc_water_export_missing_permission = Разрешите Fortia записывать данные о гидратации в Health Connect, чтобы сохранять там вашу воду.
+hc_water_export_denied = Если окно разрешений не открылось, разрешите Fortia доступ к разделу «Гидратация» в Health Connect.
+hc_water_export_off = Новые напитки не сохраняются. Те, что уже есть в Health Connect, остаются там.
+hc_water_export_count_none = В Health Connect пока нет напитков.
+hc_water_export_count{one} = В Health Connect %1$d напиток.
+hc_water_export_count{few} = В Health Connect %1$d напитка.
+hc_water_export_count{many} = В Health Connect %1$d напитков.
+hc_water_export_count{other} = В Health Connect %1$d напитка.
+
+# The account deletion dialog: everything the cloud copy holds now, the food log and the water included
+account_delete_text_all = Ваша копия в облаке (профиль, настройки, измерения, весы, тренировки, программы, тренажёры и их фото, записанные продукты, ваши собственные продукты и сохранённые приёмы пищи, а также ваша вода) и ваш аккаунт Fortia будут удалены навсегда. Данные на этом телефоне не удаляются.\n\nВ целях безопасности Google попросит вас выбрать и подтвердить аккаунт.

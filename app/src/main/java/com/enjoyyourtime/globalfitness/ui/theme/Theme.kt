@@ -22,7 +22,10 @@ import androidx.compose.ui.graphics.takeOrElse
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.LineBreak
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.isSpecified
 import androidx.compose.ui.unit.sp
 import com.enjoyyourtime.globalfitness.domain.Status
 
@@ -128,19 +131,42 @@ private val AppShapes = Shapes(
     extraLarge = RoundedCornerShape(32.dp),
 )
 
-/** Emphasized display / headline / title weights over the default type scale. */
+/**
+ * Line breaking for every style: Compose's own default strategy (Simple, what an unspecified line
+ * break resolves to) with Japanese and Chinese breaking rules at their strictest, so no line starts
+ * with ー, a small kana (ゃ, ッ, ァ…) or closing punctuation. Strictness only concerns those
+ * characters (UAX #14's CJ class and its neighbours), so the other languages break exactly as before.
+ * Applied from Android 13 (API 33, LineBreakConfig); older versions keep their default rules.
+ */
+val AppLineBreak = LineBreak(
+    strategy = LineBreak.Strategy.Simple,
+    strictness = LineBreak.Strictness.Strict,
+    wordBreak = LineBreak.WordBreak.Default,
+)
+
+/** Emphasized display / headline / title weights over the default type scale, all with [AppLineBreak]. */
 private val AppTypography = Typography().let { base ->
+    fun TextStyle.app(weight: FontWeight? = null, spacing: TextUnit = TextUnit.Unspecified) = copy(
+        fontWeight = weight ?: fontWeight,
+        letterSpacing = if (spacing.isSpecified) spacing else letterSpacing,
+        lineBreak = AppLineBreak,
+    )
     base.copy(
-        displayLarge = base.displayLarge.copy(fontWeight = FontWeight.SemiBold, letterSpacing = (-0.5).sp),
-        displayMedium = base.displayMedium.copy(fontWeight = FontWeight.SemiBold, letterSpacing = (-0.25).sp),
-        displaySmall = base.displaySmall.copy(fontWeight = FontWeight.SemiBold),
-        headlineLarge = base.headlineLarge.copy(fontWeight = FontWeight.SemiBold),
-        headlineMedium = base.headlineMedium.copy(fontWeight = FontWeight.SemiBold),
-        headlineSmall = base.headlineSmall.copy(fontWeight = FontWeight.SemiBold),
-        titleLarge = base.titleLarge.copy(fontWeight = FontWeight.SemiBold),
-        titleMedium = base.titleMedium.copy(fontWeight = FontWeight.SemiBold),
-        titleSmall = base.titleSmall.copy(fontWeight = FontWeight.SemiBold),
-        labelLarge = base.labelLarge.copy(fontWeight = FontWeight.SemiBold),
+        displayLarge = base.displayLarge.app(FontWeight.SemiBold, (-0.5).sp),
+        displayMedium = base.displayMedium.app(FontWeight.SemiBold, (-0.25).sp),
+        displaySmall = base.displaySmall.app(FontWeight.SemiBold),
+        headlineLarge = base.headlineLarge.app(FontWeight.SemiBold),
+        headlineMedium = base.headlineMedium.app(FontWeight.SemiBold),
+        headlineSmall = base.headlineSmall.app(FontWeight.SemiBold),
+        titleLarge = base.titleLarge.app(FontWeight.SemiBold),
+        titleMedium = base.titleMedium.app(FontWeight.SemiBold),
+        titleSmall = base.titleSmall.app(FontWeight.SemiBold),
+        bodyLarge = base.bodyLarge.app(),
+        bodyMedium = base.bodyMedium.app(),
+        bodySmall = base.bodySmall.app(),
+        labelLarge = base.labelLarge.app(FontWeight.SemiBold),
+        labelMedium = base.labelMedium.app(),
+        labelSmall = base.labelSmall.app(),
     )
 }
 

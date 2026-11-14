@@ -12,13 +12,13 @@ class InterstitialPolicyTest {
     private class Session(var now: Long = 0L) {
         var sessionStartedAt = 0L
         var lastShownAt: Long? = null
-        var lastMeasurementSavedAt: Long? = null
+        var lastAccomplishmentAt: Long? = null
         var suppressed = false
         var premium = false
         var consent = true
         var loaded = true
 
-        fun state() = InterstitialState(now, sessionStartedAt, lastShownAt, lastMeasurementSavedAt, suppressed, premium, consent, loaded)
+        fun state() = InterstitialState(now, sessionStartedAt, lastShownAt, lastAccomplishmentAt, suppressed, premium, consent, loaded)
     }
 
     private fun Session.tabChange(): InterstitialVerdict =
@@ -45,8 +45,8 @@ class InterstitialPolicyTest {
     @Test
     fun notWithin30SecondsOfSavingAMeasurement() {
         val s = Session(now = 5 * minute)
-        s.lastMeasurementSavedAt = s.now - 29 * second
-        assertEquals(InterstitialVerdict.AFTER_MEASUREMENT, s.tabChange())
+        s.lastAccomplishmentAt = s.now - 29 * second
+        assertEquals(InterstitialVerdict.AFTER_ACCOMPLISHMENT, s.tabChange())
         s.now += 1 * second
         assertEquals(InterstitialVerdict.SHOW, s.tabChange())
     }

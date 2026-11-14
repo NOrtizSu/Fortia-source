@@ -53,6 +53,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -82,11 +83,16 @@ import com.enjoyyourtime.globalfitness.training.model.Exercise
 import com.enjoyyourtime.globalfitness.training.model.LoadUnit
 import com.enjoyyourtime.globalfitness.training.model.Muscle
 import com.enjoyyourtime.globalfitness.training.model.WorkoutPause
+import com.enjoyyourtime.globalfitness.ui.CameraAccess
+import com.enjoyyourtime.globalfitness.ui.CameraStep
 import com.enjoyyourtime.globalfitness.ui.Fmt
+import com.enjoyyourtime.globalfitness.ui.rememberCameraAppStarter
+import com.enjoyyourtime.globalfitness.ui.showCameraRefused
 import com.enjoyyourtime.globalfitness.ui.components.TopBarTitle
 import com.enjoyyourtime.globalfitness.ui.navigation.ReserveAppSnackbarSpace
 import com.enjoyyourtime.globalfitness.ui.theme.TabularNumbers
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import java.time.LocalDate
 import java.time.ZoneId
 import java.time.temporal.ChronoUnit
@@ -211,18 +217,21 @@ private const val PHOTO_RETRY_MS = 5_000L
 class PhotoLauncher(val canTakePhoto: Boolean, val takePhoto: () -> Unit, val pickPhoto: () -> Unit)
 
 /**
- * Camera (into the FileProvider-shared [TrainingViewModel.cameraTarget], no permission needed) and
- * the Photo Picker (no storage permission). [onPhoto] gets the image and whether it came from the
- * camera; [onUnavailable] runs when no app can take the photo.
+ * Camera app (into the FileProvider-shared [TrainingViewModel.cameraTarget]; the CAMERA permission is
+ * asked first when the app does not hold it, see [rememberCameraAppStarter]) and the Photo Picker (no
+ * permission). [onPhoto] gets the image and whether it came from the camera; a refused camera is said
+ * in [snackbar] (with the gallery or the settings); [onUnavailable] runs when no app can take or pick the photo.
  */
 @Composable
 fun rememberPhotoLauncher(
     vm: TrainingViewModel,
     onPhoto: (uri: Uri, fromCamera: Boolean) -> Unit,
     onUnavailable: () -> Unit,
+    snackbar: SnackbarHostState,
 ): PhotoLauncher {
     val context = LocalContext.current
     val unavailable by rememberUpdatedState(onUnavailable)
+    val scope = rememberCoroutineScope()
     val cameraUri = remember {
         try {
             FileProvider.getUriForFile(context, context.packageName + FILE_PROVIDER_SUFFIX, vm.cameraTarget)
@@ -236,31 +245,40 @@ fun rememberPhotoLauncher(
     val gallery = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
         if (uri != null) onPhoto(uri, false)
     }
-    return remember(camera, gallery, cameraUri) {
-        PhotoLauncher(
-            canTakePhoto = cameraUri != null,
-            takePhoto = {
-                try {
-                    if (cameraUri != null) {
-                        // The system may have cleared the cache folder the camera writes into.
-                        vm.cameraTarget.parentFile?.mkdirs()
-                        camera.launch(cameraUri)
-                    }
-                } catch (e: ActivityNotFoundException) {
-                    unavailable()
-                } catch (e: SecurityException) {
-                    // Thrown when the app declares the CAMERA permission (e.g. merged from a library) without holding it.
-                    unavailable()
+    val pickPhoto = remember(gallery) {
+        {
+            try {
+                gallery.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+            } catch (e: ActivityNotFoundException) {
+                unavailable()
+            }
+        }
+    }
+    val takePhoto = rememberCameraAppStarter(
+        openCamera = {
+            try {
+                if (cameraUri != null) {
+                    // The system may have cleared the cache folder the camera writes into.
+                    vm.cameraTarget.parentFile?.mkdirs()
+                    camera.launch(cameraUri)
                 }
-            },
-            pickPhoto = {
-                try {
-                    gallery.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
-                } catch (e: ActivityNotFoundException) {
-                    unavailable()
-                }
-            },
-        )
+                cameraUri != null
+            } catch (e: ActivityNotFoundException) {
+                false
+            } catch (e: SecurityException) {
+                // Still refused by the system although the permission was checked: "no app can take photos".
+                false
+            }
+        },
+        onRefused = { step ->
+            // No camera (app): the screen's own message, as before; refused: the gallery or the settings.
+            if (step == CameraStep.UNAVAILABLE) unavailable() else scope.launch { snackbar.showCameraRefused(context, step, onGallery = pickPhoto) }
+        },
+    )
+    // Without a camera "take a photo" is not offered at all (and the permission never asked).
+    val canTakePhoto = cameraUri != null && remember(context) { CameraAccess.hasCamera(context) }
+    return remember(takePhoto, pickPhoto, canTakePhoto) {
+        PhotoLauncher(canTakePhoto = canTakePhoto, takePhoto = takePhoto, pickPhoto = pickPhoto)
     }
 }
 
@@ -421,7 +439,7 @@ fun RestLine(vm: TrainingViewModel, rest: RestTimer, color: Color) {
         Icon(if (rest.paused) TrainingIcons.Pause else TrainingIcons.Timer, contentDescription = null, tint = color, modifier = Modifier.size(18.dp))
         Spacer(Modifier.width(6.dp))
         Text(
-            if (rest.paused) stringResource(R.string.workout_rest_paused) + " · " + time else stringResource(R.string.training_rest_value, time),
+            stringResource(if (rest.paused) R.string.workout_rest_paused_value else R.string.training_rest_value, time),
             style = MaterialTheme.typography.bodyMedium.merge(TabularNumbers),
             color = color,
         )

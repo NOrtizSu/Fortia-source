@@ -1,0 +1,27 @@
+# Reminders: optional notices to weigh in, log breakfast, lunch and dinner, and train (Profile → Reminders)
+reminders_title = Erinnerungen
+reminders_off = Aus
+reminders_intro = Optionale Hinweise zur Uhrzeit deiner Wahl. Eine Erinnerung erscheint nicht an einem Tag, an dem du es schon erledigt hast.
+reminders_weight = Wiegen
+reminders_meals = Mahlzeiten
+reminders_workout = Training
+reminders_weight_switch = Ans Wiegen erinnern
+reminders_weight_text = Nicht an Tagen, an denen es schon ein Gewicht gibt, von der Waage oder manuell hinzugefügt.
+reminders_meals_text = Jeden Tag zur jeweiligen Uhrzeit, außer wenn für diese Mahlzeit schon etwas eingetragen ist.
+reminders_workout_switch = Ans Training erinnern
+reminders_workout_text = Nicht an Tagen, an denen du ein Training startest oder beendest.
+reminders_meal_other_window = Um diese Uhrzeit trägt Fortia Essen normalerweise unter „%1$s“ ein. Wenn du auf diese Erinnerung tippst, wird es trotzdem zu „%2$s“ hinzugefügt.
+reminders_days_none = Kein Tag ausgewählt: Diese Erinnerung ist aus, bis du einen auswählst.
+reminders_delay_note = Android bestimmt den genauen Zeitpunkt, um Akku zu sparen: Eine Erinnerung kann ein paar Minuten nach ihrer Uhrzeit kommen, und noch später, wenn der Energiesparmodus aktiv ist oder du Fortia selten öffnest.
+reminders_blocked = Die Benachrichtigungen von Fortia sind deaktiviert, daher können deine Erinnerungen nicht erscheinen.
+reminders_channel_blocked = Die Benachrichtigungen „Erinnerungen“ von Fortia sind in den Android-Einstellungen deaktiviert, daher können deine Erinnerungen nicht erscheinen.
+reminders_channel = Erinnerungen
+reminders_channel_text = Deine Erinnerungen ans Wiegen, ans Eintragen von Mahlzeiten und ans Training.
+reminder_weight_title = Zeit zum Wiegen
+reminder_weight_text = Stell dich auf die Waage oder füge dein Gewicht hinzu.
+reminder_breakfast_title = Trag dein Frühstück ein
+reminder_lunch_title = Trag dein Mittagessen ein
+reminder_dinner_title = Trag dein Abendessen ein
+reminder_meal_text = Füge hinzu, was du gegessen hast, damit dein Tag vollständig ist.
+reminder_workout_title = Zeit zum Trainieren
+reminder_workout_text = Dein Training wartet in Fortia auf dich.

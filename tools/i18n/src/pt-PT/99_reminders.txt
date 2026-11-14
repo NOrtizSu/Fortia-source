@@ -1,0 +1,27 @@
+# Lembretes: avisos opcionais para se pesar, registar o pequeno-almoço, o almoço e o jantar, e treinar. Perfil → Lembretes
+reminders_title = Lembretes
+reminders_off = Desativados
+reminders_intro = Avisos opcionais à hora que escolher. Um lembrete não aparece num dia em que já o tenha feito.
+reminders_weight = Pesagem
+reminders_meals = Refeições
+reminders_workout = Treino
+reminders_weight_switch = Lembrar-me de me pesar
+reminders_weight_text = Não aparece nos dias que já têm um peso, da balança ou adicionado manualmente.
+reminders_meals_text = Todos os dias à hora de cada uma, exceto se essa refeição já tiver algo registado.
+reminders_workout_switch = Lembrar-me de treinar
+reminders_workout_text = Não aparece nos dias em que começa ou termina um treino.
+reminders_meal_other_window = A esta hora o Fortia costuma registar a comida em «%1$s». Se tocar neste lembrete, é adicionada na mesma a «%2$s».
+reminders_days_none = Nenhum dia escolhido: este lembrete fica desativado até escolher um.
+reminders_delay_note = O Android decide o momento exato para poupar bateria: um lembrete pode chegar alguns minutos depois da hora, e mais tarde com a poupança de bateria ativada ou se abrir o Fortia poucas vezes.
+reminders_blocked = As notificações do Fortia estão desativadas, por isso os seus lembretes não podem aparecer.
+reminders_channel_blocked = As notificações «Lembretes» do Fortia estão desativadas nas definições do Android, por isso os seus lembretes não podem aparecer.
+reminders_channel = Lembretes
+reminders_channel_text = Os seus lembretes para se pesar, registar refeições e treinar.
+reminder_weight_title = Hora de se pesar
+reminder_weight_text = Suba para a balança ou adicione o seu peso.
+reminder_breakfast_title = Registe o seu pequeno-almoço
+reminder_lunch_title = Registe o seu almoço
+reminder_dinner_title = Registe o seu jantar
+reminder_meal_text = Adicione o que comeu para que o seu dia fique completo.
+reminder_workout_title = Hora de treinar
+reminder_workout_text = O seu treino está à sua espera no Fortia.

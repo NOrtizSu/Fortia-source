@@ -1,0 +1,11 @@
+# Layout and accessibility fixes (November 2026 audit)
+chart_trend_summary{one} = Graphique de %1$s avec %2$d mesure, du %3$s au %4$s. De %5$s à %6$s, soit une variation de %7$s. Minimum %8$s, maximum %9$s.
+chart_trend_summary{many} = Graphique de %1$s avec %2$d mesures, du %3$s au %4$s. De %5$s à %6$s, soit une variation de %7$s. Minimum %8$s, maximum %9$s.
+chart_trend_summary{other} = Graphique de %1$s avec %2$d mesures, du %3$s au %4$s. De %5$s à %6$s, soit une variation de %7$s. Minimum %8$s, maximum %9$s.
+body_history_month{one} = %1$s · %2$s mesure
+body_history_month{many} = %1$s · %2$s mesures
+body_history_month{other} = %1$s · %2$s mesures
+chart_trend_single = Graphique de %1$s avec une seule mesure : %2$s le %3$s.
+manual_weight_confirm_title = Enregistrer ce poids ?
+manual_weight_confirm_text = %1$s est très différent de votre dernier poids, %2$s.
+msg_weight_added_value = Poids ajouté : %1$s

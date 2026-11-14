@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -79,8 +80,10 @@ import com.enjoyyourtime.globalfitness.ui.Fmt
 import com.enjoyyourtime.globalfitness.ui.components.AppCard
 import com.enjoyyourtime.globalfitness.ui.components.ConfirmDialog
 import com.enjoyyourtime.globalfitness.ui.components.InfoRow
+import com.enjoyyourtime.globalfitness.ui.components.PageWidth
 import com.enjoyyourtime.globalfitness.ui.components.SectionTitle
 import com.enjoyyourtime.globalfitness.ui.components.fullBleed
+import com.enjoyyourtime.globalfitness.ui.components.pageContentWidth
 import com.enjoyyourtime.globalfitness.ui.theme.TabularNumbers
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
@@ -116,7 +119,7 @@ fun ExerciseDetailScreen(exerciseId: String, onBack: () -> Unit, onOpenWorkout: 
     val detail = (state as? Loadable.Ready)?.value
     if (detail == null) {
         TrainingSubPage(title = stringResource(R.string.training_exercise_title), onBack = onBack) { padding ->
-            Box(Modifier.subPageContent(padding).padding(24.dp), contentAlignment = Alignment.Center) {
+            Box(Modifier.subPageContent(padding).pageContentWidth().padding(24.dp), contentAlignment = Alignment.Center) {
                 if (state == Loadable.Missing) {
                     Text(stringResource(R.string.training_exercise_missing), style = MaterialTheme.typography.bodyLarge, textAlign = TextAlign.Center)
                 } else {
@@ -135,6 +138,7 @@ fun ExerciseDetailScreen(exerciseId: String, onBack: () -> Unit, onOpenWorkout: 
         vm,
         onPhoto = { uri, fromCamera -> vm.setPhoto(exercise.id, uri, fromCamera) },
         onUnavailable = { scope.launch { snackbar.showSnackbar(context.getString(R.string.training_photo_unavailable)) } },
+        snackbar = snackbar,
     )
 
     TrainingSubPage(
@@ -193,38 +197,41 @@ fun ExerciseDetailScreen(exerciseId: String, onBack: () -> Unit, onOpenWorkout: 
             }
         },
     ) { padding ->
-        LazyColumn(
-            modifier = Modifier.subPageContent(padding),
-            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 32.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            item(key = "photo") { PhotoHeader(vm, exercise, launcher, onRemove = { vm.removePhoto(exercise.id) }) }
-            item(key = "title") { TitleBlock(exercise) }
-            if (exercise.muscles.isNotEmpty()) {
-                item(key = "muscles") { MusclesCard(exercise, female) }
-            }
-            if (exercise.kind == ExerciseKind.ASSISTED_REPS) {
-                item(key = "assist") { InfoLine(stringResource(R.string.training_assist_hint)) }
-            }
-            if (exercise.mobility) {
-                item(key = "mobility") { InfoLine(stringResource(R.string.training_mobility_note)) }
-            }
-            item(key = "settings-title") { SectionTitle(stringResource(notesTitleRes(exercise.equipment))) }
-            item(key = "settings") {
-                SettingsNotesField(notesText, onText = { notesText = it }, stored = exercise.notes, onSave = { vm.setExerciseNotes(exercise.id, it) }, hint = notesHintRes(exercise.equipment))
-            }
-            item(key = "progress-title") { SectionTitle(stringResource(R.string.training_progress)) }
-            item(key = "progress") { ProgressSection(detail, unit) }
-            // A stretch has no records (see TrainingMath.hasRecords): the note above says so.
-            if (!exercise.mobility) {
-                item(key = "records-title") { SectionTitle(stringResource(R.string.training_personal_records)) }
-                item(key = "records") { RecordsCard(exercise, detail.records, unit) }
-            }
-            if (detail.sessions.isNotEmpty()) {
-                item(key = "history-title") { SectionTitle(stringResource(R.string.training_history_title)) }
-                val sessions = detail.sessions.asReversed()
-                itemsIndexed(sessions, key = { _, s -> s.entryId }) { index, s ->
-                    SessionRow(s, exercise.kind, unit, index, sessions.size, onClick = { onOpenWorkout(s.workoutId) })
+        // At most PageMaxWidth wide and centred on a wide window; the list still scrolls from the edges.
+        PageWidth(Modifier.subPageContent(padding)) { margin ->
+            LazyColumn(
+                modifier = Modifier.fillMaxSize(),
+                contentPadding = PaddingValues(start = margin, end = margin, top = 4.dp, bottom = 32.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                item(key = "photo") { PhotoHeader(vm, exercise, launcher, onRemove = { vm.removePhoto(exercise.id) }) }
+                item(key = "title") { TitleBlock(exercise) }
+                if (exercise.muscles.isNotEmpty()) {
+                    item(key = "muscles") { MusclesCard(exercise, female) }
+                }
+                if (exercise.kind == ExerciseKind.ASSISTED_REPS) {
+                    item(key = "assist") { InfoLine(stringResource(R.string.training_assist_hint)) }
+                }
+                if (exercise.mobility) {
+                    item(key = "mobility") { InfoLine(stringResource(R.string.training_mobility_note)) }
+                }
+                item(key = "settings-title") { SectionTitle(stringResource(notesTitleRes(exercise.equipment))) }
+                item(key = "settings") {
+                    SettingsNotesField(notesText, onText = { notesText = it }, stored = exercise.notes, onSave = { vm.setExerciseNotes(exercise.id, it) }, hint = notesHintRes(exercise.equipment))
+                }
+                item(key = "progress-title") { SectionTitle(stringResource(R.string.training_progress)) }
+                item(key = "progress") { ProgressSection(detail, unit) }
+                // A stretch has no records (see TrainingMath.hasRecords): the note above says so.
+                if (!exercise.mobility) {
+                    item(key = "records-title") { SectionTitle(stringResource(R.string.training_personal_records)) }
+                    item(key = "records") { RecordsCard(exercise, detail.records, unit) }
+                }
+                if (detail.sessions.isNotEmpty()) {
+                    item(key = "history-title") { SectionTitle(stringResource(R.string.training_history_title)) }
+                    val sessions = detail.sessions.asReversed()
+                    itemsIndexed(sessions, key = { _, s -> s.entryId }) { index, s ->
+                        SessionRow(s, exercise.kind, unit, index, sessions.size, onClick = { onOpenWorkout(s.workoutId) })
+                    }
                 }
             }
         }

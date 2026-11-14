@@ -1,0 +1,15 @@
+# Data-safety fixes (November 2026)
+msg_csv_too_large = Diese Datei ist zu groß zum Importieren (mehr als %1$d MB). Wähle eine kleinere CSV-Datei.
+conflict_new_account_title = Dieses Konto hat keine Daten von diesem Smartphone
+conflict_new_account_text = Die Daten dieses Smartphones wurden in einem anderen Konto gesichert. In dieses Konto wird nichts kopiert, bis du eine Wahl triffst.
+conflict_upload_here = Daten dieses Smartphones in dieses Konto kopieren
+conflict_upload_here_confirm = Die Daten dieses Smartphones werden in dieses Konto kopiert. Was du bereits in diesem Konto eingetragen hast (Trainings, Mahlzeiten und alles andere), bleibt erhalten und erscheint auch auf diesem Smartphone; nur die Messungen und Waagen, die noch darin sind, werden durch die dieses Smartphones ersetzt. Weder auf diesem Smartphone noch in dem Konto, in dem bisher gesichert wurde, wird etwas gelöscht.
+conflict_sign_out_keep = Abmelden und die Daten auf diesem Smartphone behalten
+conflict_different_text_logs = Dieses Smartphone und dein Cloud-Backup enthalten unterschiedliche Daten (Messungen, Trainings oder Mahlzeiten von einem anderen Smartphone oder einem anderen Profil). Damit die Daten verschiedener Personen nicht vermischt werden, werden sie nicht automatisch zusammengeführt: Wähle aus, welche Daten du behalten möchtest.
+conflict_restore_cloud_confirm_all = Die Daten auf diesem Smartphone werden durch die Daten aus der Cloud ersetzt. Alles, was nur auf diesem Smartphone ist, wird gelöscht: Messungen, Waagen, Trainings, Routinen, Maschinen mit ihren Notizen und Fotos, Mahlzeiten, deine eigenen Lebensmittel und alles andere, was du eingetragen hast.
+conflict_replace_cloud_confirm_all = Dein Cloud-Backup wird durch die Daten auf diesem Smartphone ersetzt. Alles, was nur in der Cloud ist, wird gelöscht: Messungen, Waagen, Trainings, Routinen, Maschinen mit ihren Notizen und Fotos, Mahlzeiten, deine eigenen Lebensmittel und alles andere, was du eingetragen hast.
+conflict_account_data_title = Dieses Konto hat bereits Daten
+conflict_account_data_text = Die Trainings und Mahlzeiten dieses Smartphones wurden in einem anderen Konto gesichert. Sie werden diesem Konto erst hinzugefügt, wenn du eine Wahl triffst.
+conflict_adopt_add = Daten dieses Kontos verwenden und die Einträge dieses Smartphones hinzufügen
+conflict_adopt_add_confirm = Profil, Einstellungen und Waagen dieses Kontos ersetzen die dieses Smartphones. Alles, was du auf diesem Smartphone eingetragen hast (Trainings, Mahlzeiten und alles andere), bleibt erhalten und wird diesem Konto hinzugefügt; wenn beide dasselbe enthalten, etwa eine Notiz zu einer Maschine aus dem Katalog, wird die Version des Kontos behalten.
+foodlog_food_options_for = %1$s bearbeiten oder löschen

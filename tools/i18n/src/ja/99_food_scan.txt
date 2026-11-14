@@ -1,0 +1,29 @@
+# Live barcode scanner (Comida → + → Barcode): the camera preview reads the code without taking a photo
+foodlog_add_barcode_scan_text = カメラをパッケージのバーコードに向けてください
+foodlog_scan_title = バーコードをスキャン
+foodlog_scan_starting = カメラを起動しています…
+foodlog_scan_point = カメラをバーコードに向けてください
+foodlog_scan_point_text = バーコードを枠内に収めてください。読み取りはスマートフォン内で行われ、カメラの映像は保存も送信もされません。
+foodlog_scan_read = バーコードを読み取りました：%1$s
+# The live camera view, for TalkBack (the framing guide is drawn on it)
+foodlog_scan_camera_view = バーコード用の枠が表示されたカメラの映像
+foodlog_scan_torch = ライト
+foodlog_scan_failed = カメラを起動できませんでした
+foodlog_scan_failed_text = 別のアプリがカメラを使用している可能性があります。もう一度試すか、代わりにバーコードの写真を撮ってください。
+foodlog_scan_permission = スキャンするにはカメラを許可してください
+foodlog_scan_permission_text = Fortia はバーコードを読み取るためだけに、スマートフォン内でカメラを使用します。映像は保存も送信もされません。
+foodlog_scan_allow = カメラを許可
+foodlog_scan_blocked = カメラへのアクセスがオフになっています
+foodlog_scan_blocked_text = システム設定で Fortia のカメラをオンにするか、ギャラリーからバーコードの写真を選んでください。
+# Refused once: the scanner can ask again
+foodlog_scan_denied_text = カメラがないとバーコードをスキャンできません。カメラを許可するか、ギャラリーからバーコードの写真を選ぶか、番号を入力してください。
+foodlog_scan_settings = 設定を開く
+foodlog_scan_photo = 代わりに写真を撮る
+foodlog_scan_type = 番号を入力
+# "Take a photo" anywhere in the app (meals, barcodes, exercises): the app declares the camera permission for the
+# scanner, so Android asks for it before the camera app can open. Refused once (or the camera app can't start):
+photo_camera_refused = カメラへのアクセスがないと写真を撮れません。ギャラリーから選ぶことはできます。
+# Refused with "don't ask again": only the system settings can turn it on
+photo_camera_blocked = Fortia のカメラへのアクセスがオフになっています。写真を撮るには、システム設定でオンにしてください。
+photo_camera_gallery = ギャラリー
+photo_camera_settings = 設定

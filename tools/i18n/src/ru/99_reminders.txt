@@ -1,0 +1,27 @@
+# Reminders: optional notices to weigh in, log breakfast, lunch and dinner, and train. Profile → Reminders
+reminders_title = Напоминания
+reminders_off = Выключены
+reminders_intro = Необязательные уведомления в выбранное вами время. Напоминание не появляется, если в этот день вы уже это сделали.
+reminders_weight = Взвешивание
+reminders_meals = Приёмы пищи
+reminders_workout = Тренировка
+reminders_weight_switch = Напоминать о взвешивании
+reminders_weight_text = Не появляется в дни, когда вес уже есть — с весов или добавленный вручную.
+reminders_meals_text = Каждый день в своё время, если в этот приём пищи ещё ничего не записано.
+reminders_workout_switch = Напоминать о тренировке
+reminders_workout_text = Не появляется в дни, когда вы начинаете или завершаете тренировку.
+reminders_meal_other_window = В это время Fortia обычно записывает еду в «%1$s». Если нажать на это напоминание, еда всё равно добавится в «%2$s».
+reminders_days_none = Дни не выбраны: это напоминание выключено, пока вы не выберете хотя бы один день.
+reminders_delay_note = Точный момент определяет Android, чтобы экономить заряд: напоминание может прийти через несколько минут после назначенного времени, а при включённой экономии заряда или если вы редко открываете Fortia — и позже.
+reminders_blocked = Уведомления Fortia отключены, поэтому ваши напоминания не могут появиться.
+reminders_channel_blocked = Уведомления Fortia «Напоминания» отключены в настройках Android, поэтому ваши напоминания не могут появиться.
+reminders_channel = Напоминания
+reminders_channel_text = Ваши напоминания взвеситься, записать приёмы пищи и потренироваться.
+reminder_weight_title = Пора взвеситься
+reminder_weight_text = Встаньте на весы или добавьте свой вес.
+reminder_breakfast_title = Запишите завтрак
+reminder_lunch_title = Запишите обед
+reminder_dinner_title = Запишите ужин
+reminder_meal_text = Добавьте, что вы съели, чтобы итоги дня были точными.
+reminder_workout_title = Пора тренироваться
+reminder_workout_text = Ваша тренировка ждёт вас в Fortia.
