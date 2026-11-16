@@ -131,4 +131,36 @@ class InputDialogLayoutTest {
         assertEquals(listOf(listOf(1), listOf(0)), buttonLines(listOf(100, 93), gap = 8, maxWidth = 200))
         assertEquals(listOf(listOf(0)), buttonLines(listOf(100), gap = 8, maxWidth = 50))
     }
+
+    @Test
+    fun aFieldThatShowsWholeKeepsTheScroll() {
+        assertEquals(0, scrollToShow(top = 90, bottom = 150, scroll = 0, viewport = 200))
+        assertEquals(40, scrollToShow(top = 90, bottom = 150, scroll = 40, viewport = 200))
+    }
+
+    @Test
+    fun theKeyboardOpeningScrollsTheFieldIntoView() {
+        // Manual weight in landscape: the field at 150..230 of the content, the viewport now 94 tall,
+        // scrolled to 0 (title and text showing): the least move shows its bottom.
+        assertEquals(230 - 94, scrollToShow(top = 150, bottom = 230, scroll = 0, viewport = 94))
+        // Scrolled past it: back to its top.
+        assertEquals(150, scrollToShow(top = 150, bottom = 230, scroll = 200, viewport = 94))
+    }
+
+    @Test
+    fun aFieldTallerThanTheViewportShowsItsMiddle() {
+        // The saved-meal name field, 168 px in 141: the typed line in the middle, label and border cut evenly.
+        assertEquals(100 + (168 - 141) / 2, scrollToShow(top = 100, bottom = 268, scroll = 0, viewport = 141))
+    }
+
+    @Test
+    fun theTightPaddingGivesWayToTheField() {
+        assertEquals(12, tightPadding(height = 300, focused = 80, tightPad = 12))
+        // 141 px for a 168 px field: no padding at all.
+        assertEquals(0, tightPadding(height = 141, focused = 168, tightPad = 12))
+        // Just short: what is left, split.
+        assertEquals(5, tightPadding(height = 90, focused = 80, tightPad = 12))
+        // No field focused: the usual padding.
+        assertEquals(12, tightPadding(height = 141, focused = 0, tightPad = 12))
+    }
 }

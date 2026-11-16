@@ -1,0 +1,9 @@
+# The end of a rest between sets: vibration, Fortia's tone at media volume and a 3-2-1 countdown with Fortia on screen; the notification (with Android's notification sound and volume) with Fortia off screen. Use the workout words of 96_training.txt and 99_workout_pause.txt ("Descanso", "Serie") and Android's names for the media volume, vibrate and silent modes
+# Profile → Training settings, under the rest timer choices: the explanation of the switch "Alert when the rest is over" (rest_over_setting). On screen the phone vibrates (not in silent mode); off screen a notification sounds with the notification sound and volume, only vibrates in vibrate mode and only shows in silent mode
+rest_over_vibration_text = Fortia が画面に表示されているときは、休憩が終わるとスマートフォンが振動します（ミュート時を除く）。スマートフォンがロックされているときや Fortia がバックグラウンドにあるときは、通知音と通知の音量で通知が届きます。バイブレーション時は振動のみ、ミュート時は表示のみです。
+# A switch under it (on by default), for Fortia on screen only: a short tone at the end of the rest, played at media volume, so it is heard with the phone on vibrate or silent too, over music and through headphones; the music is lowered while it sounds; nothing with the media volume at 0
+rest_tone_setting = メディアの音量で合図音
+rest_tone_setting_text = Fortia が画面に表示されているときのみ：休憩が終わるとメディアの音量で短い合図音が鳴ります。バイブレーションやミュートのとき、音楽の再生中（一瞬音量が下がります）、ヘッドホン使用時も鳴ります。メディアの音量が 0 のときは鳴りません。
+# A switch under it (off by default), for Fortia on screen only: three short beeps in the last 3 seconds of the rest, before the tone (Android does not let an app keep time in the background)
+rest_countdown_setting = 3-2-1 カウントダウン
+rest_countdown_setting_text = Fortia が画面に表示されているときのみ：合図音の前、最後の 3 秒間に短いビープ音が 3 回鳴ります。Android の仕様上、バックグラウンドでは正確にカウントできません。

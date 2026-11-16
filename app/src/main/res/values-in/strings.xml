@@ -4744,7 +4744,6 @@
     <string name="rest_over_title">Istirahat selesai</string>
     <string name="rest_over_text">Saatnya set berikutnya.</string>
     <string name="rest_over_setting">Beri tahu saat istirahat selesai</string>
-    <string name="rest_over_setting_text">Saat ponsel terkunci atau Fortia berjalan di latar belakang, notifikasi bergetar dan berbunyi ketika istirahat selesai. Suaranya dapat diubah di setelan notifikasi Android.</string>
     <plurals name="training_month_workouts">
         <item quantity="other">%1$s · %2$s latihan</item>
     </plurals>
@@ -5193,6 +5192,11 @@
     <string name="saved_meal_delete_title">Hapus “%1$s”?</string>
     <string name="saved_meal_delete_text">Makanan yang sudah Anda catat dengan menu ini tetap ada di hari-hari Anda.</string>
     <string name="saved_meal_pick_title">Tambahkan ke menu tersimpan</string>
+    <string name="rest_over_vibration_text">Saat Fortia ada di layar, ponsel bergetar ketika istirahat selesai (kecuali dalam mode senyap). Saat ponsel terkunci atau Fortia berjalan di latar belakang, notifikasi berbunyi dengan suara dan volume notifikasi; dalam mode getar hanya bergetar, dalam mode senyap hanya muncul.</string>
+    <string name="rest_tone_setting">Nada dengan volume media</string>
+    <string name="rest_tone_setting_text">Hanya saat Fortia ada di layar: nada singkat dengan volume media ketika istirahat selesai, juga dalam mode getar atau senyap, saat musik diputar (volumenya turun sesaat), dan lewat headphone. Tidak berbunyi jika volume media 0.</string>
+    <string name="rest_countdown_setting">Hitung mundur 3-2-1</string>
+    <string name="rest_countdown_setting_text">Hanya saat Fortia ada di layar: tiga bunyi bip singkat di 3 detik terakhir, sebelum nada. Di latar belakang, Android tidak mengizinkan Fortia menghitung waktu dengan tepat.</string>
     <string name="about_rate_app">Beri rating Fortia</string>
     <string name="about_rate_app_text">Beri tahu pendapat Anda di Google Play</string>
     <string name="notice_play_review">Meminta rating di Google Play pada saat yang tepat, dengan kartu milik Google sendiri.</string>

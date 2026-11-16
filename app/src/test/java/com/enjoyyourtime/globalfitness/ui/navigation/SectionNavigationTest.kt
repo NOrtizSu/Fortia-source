@@ -65,6 +65,24 @@ class SectionNavigationTest {
     }
 
     @Test
+    fun theBarsLabelsShareTheSizeTheMostDemandingOneNeeds() {
+        // Font 2.0: labelMedium is 12 sp, the floor (12 dp at 1.0) about 6 sp. Russian: "Тренировки"
+        // fits its 72 dp only at 7 sp, the others at 10 sp or more: all five at 7 sp.
+        val fits = listOf<(Float) -> Boolean>({ it <= 10.5f }, { it <= 7f }, { it <= 12f }, { it <= 10f }, { it <= 11f })
+        assertEquals(7f, sharedLabelSize(max = 12f, floor = 6f, step = 0.5f, fits = fits), 0f)
+        // A label that does not fit even at the floor: the others stop at the floor, it shrinks on its own.
+        assertEquals(6f, sharedLabelSize(max = 12f, floor = 6f, step = 0.5f, fits = listOf({ it <= 12f }, { false })), 0f)
+        // All fit at full size: full size.
+        assertEquals(12f, sharedLabelSize(max = 12f, floor = 6f, step = 0.5f, fits = List(5) { { _: Float -> true } }), 0f)
+    }
+
+    @Test
+    fun atNormalFontTheBarsLabelsKeepTheirFullSize() {
+        // Font 1.0: the floor is the full size; a label too long for its item still shrinks on its own, as before.
+        assertEquals(12f, sharedLabelSize(max = 12f, floor = 12f, step = 0.5f, fits = listOf({ it <= 9f }, { true })), 0f)
+    }
+
+    @Test
     fun pageContentIsAtMost600DpAndCentred() {
         assertEquals(16.dp, pageMargin(360.dp))
         assertEquals(16.dp, pageMargin(600.dp))

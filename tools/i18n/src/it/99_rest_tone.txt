@@ -1,0 +1,6 @@
+# The end of a rest between sets: vibration, the tone at media volume and the 3-2-1 countdown with Fortia on screen; the notification with Fortia off screen
+rest_over_vibration_text = Con Fortia sullo schermo, il telefono vibra alla fine del riposo (non in modalità silenziosa). Con il telefono bloccato o Fortia in background, una notifica avvisa con il suono e il volume delle notifiche; in modalità vibrazione vibra soltanto, in modalità silenziosa compare soltanto.
+rest_tone_setting = Tono al volume multimediale
+rest_tone_setting_text = Solo con Fortia sullo schermo: un breve tono al volume multimediale alla fine del riposo, anche in modalità vibrazione o silenziosa, sopra la musica (abbassata per un momento) e in cuffia. Con il volume multimediale a 0 non si sente.
+rest_countdown_setting = Conto alla rovescia 3-2-1
+rest_countdown_setting_text = Solo con Fortia sullo schermo: tre brevi bip negli ultimi 3 secondi, prima del tono. In background Android non permette a Fortia di contare i secondi con precisione.

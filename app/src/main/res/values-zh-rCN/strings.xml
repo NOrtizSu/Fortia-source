@@ -4744,7 +4744,6 @@
     <string name="rest_over_title">休息结束</string>
     <string name="rest_over_text">该做下一组了。</string>
     <string name="rest_over_setting">休息结束时提醒</string>
-    <string name="rest_over_setting_text">手机锁屏或 Fortia 在后台运行时，休息结束后会有通知振动并发出提示音。提示音可以在 Android 的通知设置中更改。</string>
     <plurals name="training_month_workouts">
         <item quantity="other">%1$s · %2$s 次训练</item>
     </plurals>
@@ -5193,6 +5192,11 @@
     <string name="saved_meal_delete_title">要删除“%1$s”吗？</string>
     <string name="saved_meal_delete_text">你已用它记录的食物会保留在相应日期中。</string>
     <string name="saved_meal_pick_title">添加到常用餐</string>
+    <string name="rest_over_vibration_text">Fortia 在屏幕上时，休息结束后手机会振动（静音模式下除外）。手机锁屏或 Fortia 在后台运行时，会以通知铃声和通知音量发出通知；振动模式下仅振动，静音模式下仅显示。</string>
+    <string name="rest_tone_setting">以媒体音量播放提示音</string>
+    <string name="rest_tone_setting_text">仅当 Fortia 在屏幕上时：休息结束时以媒体音量播放一声短提示音，在振动或静音模式下、播放音乐时（音乐音量会短暂降低）以及使用耳机时都能听到。媒体音量为 0 时不发声。</string>
+    <string name="rest_countdown_setting">3-2-1 倒计时</string>
+    <string name="rest_countdown_setting_text">仅当 Fortia 在屏幕上时：在提示音之前的最后 3 秒内发出三声短促的哔声。在后台时，Android 不允许其准确计时。</string>
     <string name="about_rate_app">为 Fortia 评分</string>
     <string name="about_rate_app_text">在 Google Play 上告诉我们你的想法</string>
     <string name="notice_play_review">在合适的时机，通过 Google 自己的卡片请你在 Google Play 上评分。</string>

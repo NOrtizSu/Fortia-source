@@ -29,7 +29,9 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
+import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -44,18 +46,37 @@ import com.enjoyyourtime.globalfitness.scale.MatchConfidence
 import com.enjoyyourtime.globalfitness.ui.Fmt
 import com.enjoyyourtime.globalfitness.ui.components.AppCard
 import com.enjoyyourtime.globalfitness.ui.components.AppIcons
+import com.enjoyyourtime.globalfitness.ui.components.DialogIds
 import com.enjoyyourtime.globalfitness.ui.components.ExperimentalBadge
 import com.enjoyyourtime.globalfitness.ui.components.InputDialog
 import com.enjoyyourtime.globalfitness.wearable.WearableDetection
 import com.enjoyyourtime.globalfitness.wearable.WearableDriver
 import com.enjoyyourtime.globalfitness.wearable.WearableSummary
 
-/** Open dialogs of the wearables section. */
+/**
+ * Open dialogs of the wearables section. Kept across a recreated activity (rotation, font size) by
+ * [Saver]: the open dialog by the ids of what it shows, found again by [WearableDialogsHost].
+ */
 @Stable
 class WearableDialogs {
     var catalogOpen by mutableStateOf(false)
     var binding by mutableStateOf<WearableDriver?>(null)
     var removing by mutableStateOf<WearableSummary?>(null)
+
+    /** Ids saved before the activity was recreated, until the host finds their driver or device again. */
+    internal var restoredIds = DialogIds()
+
+    companion object {
+        val Saver = listSaver<WearableDialogs, String>(
+            save = { DialogIds(it.catalogOpen, binding = it.binding?.id, removing = it.removing?.device?.id).toList() },
+            restore = { saved ->
+                WearableDialogs().apply {
+                    restoredIds = DialogIds.fromList(saved)
+                    catalogOpen = restoredIds.catalogOpen
+                }
+            },
+        )
+    }
 }
 
 /** Devices → Bands & watches: the suggestion, configured devices, the catalog and detected devices. */
@@ -117,6 +138,13 @@ fun LazyListScope.wearablesSection(
 /** Catalog, binding and remove dialogs of [wearablesSection]. */
 @Composable
 fun WearableDialogsHost(state: WearablesUiState, dialogs: WearableDialogs, vm: WearablesViewModel) {
+    // After a recreated activity: the dialog that was open, once its driver or device is known again.
+    LaunchedEffect(state.catalog, state.configured) {
+        val ids = dialogs.restoredIds
+        ids.binding?.let { id -> state.catalog.firstOrNull { it.id == id } }?.let { dialogs.binding = it }
+        ids.removing?.let { id -> state.configured.firstOrNull { it.device.id == id } }?.let { dialogs.removing = it }
+        dialogs.restoredIds = ids.without(binding = dialogs.binding != null, renaming = false, removing = dialogs.removing != null)
+    }
     if (dialogs.catalogOpen) {
         WearableCatalogDialog(
             query = state.catalogQuery,

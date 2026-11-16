@@ -50,7 +50,7 @@ class RestOverAlertTest {
 
     @Test
     fun notWhenTheAppIsOnScreenTheSettingIsOffOrNoWorkoutIsInProgress() {
-        // On screen, the workout's page signals it with a vibration.
+        // On screen, Fortia signals it itself (RestCues).
         assertFalse(announce(appVisible = true))
         assertFalse(announce(enabled = false))
         assertFalse(announce(workoutInProgress = false))

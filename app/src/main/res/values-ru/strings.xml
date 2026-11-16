@@ -4921,7 +4921,6 @@
     <string name="rest_over_title">Отдых окончен</string>
     <string name="rest_over_text">Пора делать следующий подход.</string>
     <string name="rest_over_setting">Оповещать об окончании отдыха</string>
-    <string name="rest_over_setting_text">Если телефон заблокирован или Fortia работает в фоне, по окончании отдыха уведомление вибрирует и звучит. Его звук можно изменить в настройках уведомлений Android.</string>
     <plurals name="training_month_workouts">
         <item quantity="one">%1$s · %2$s тренировка</item>
         <item quantity="few">%1$s · %2$s тренировки</item>
@@ -5397,6 +5396,11 @@
     <string name="saved_meal_delete_title">Удалить «%1$s»?</string>
     <string name="saved_meal_delete_text">Продукты, которые вы уже записали с его помощью, останутся в ваших днях.</string>
     <string name="saved_meal_pick_title">Добавить в сохранённый приём пищи</string>
+    <string name="rest_over_vibration_text">Когда Fortia на экране, телефон вибрирует по окончании отдыха (кроме беззвучного режима). Если телефон заблокирован или Fortia работает в фоне, приходит уведомление со звуком и громкостью уведомлений; в режиме вибрации оно только вибрирует, в беззвучном режиме только появляется.</string>
+    <string name="rest_tone_setting">Сигнал с громкостью мультимедиа</string>
+    <string name="rest_tone_setting_text">Только когда Fortia на экране: короткий сигнал с громкостью мультимедиа по окончании отдыха, даже в режиме вибрации или в беззвучном режиме, поверх музыки (она ненадолго стихает) и в наушниках. При нулевой громкости мультимедиа сигнала нет.</string>
+    <string name="rest_countdown_setting">Обратный отсчёт 3-2-1</string>
+    <string name="rest_countdown_setting_text">Только когда Fortia на экране: три коротких писка в последние 3 секунды, перед сигналом. В фоне Android не даёт приложению точно отсчитывать время.</string>
     <string name="about_rate_app">Оценить Fortia</string>
     <string name="about_rate_app_text">Поделитесь мнением в Google Play</string>
     <string name="notice_play_review">Просит оценить приложение в Google Play в подходящий момент, с помощью карточки самого Google.</string>

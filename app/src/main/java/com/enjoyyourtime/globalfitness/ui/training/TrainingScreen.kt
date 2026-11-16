@@ -98,7 +98,6 @@ fun TrainingScreen(onOpen: (route: String) -> Unit, modifier: Modifier = Modifie
     val player = playerState()
     var pickDate by rememberSaveable { mutableStateOf(false) }
     val openWorkout = rememberWorkoutOpener(onOpen)
-    RestTimerEffect(vm)
 
     TabPage(
         title = stringResource(R.string.training_title),
@@ -390,7 +389,6 @@ fun TrainingTodayCard(onOpenTraining: () -> Unit, onOpen: (route: String) -> Uni
     val unit by vm.loadUnit.collectAsStateWithLifecycle()
     val lastRoutine by vm.lastRoutine.collectAsStateWithLifecycle()
     val openWorkout = rememberWorkoutOpener(onOpen)
-    RestTimerEffect(vm)
     // Nothing until the data is known: the card would otherwise flash "no workouts yet".
     if (!overview.loaded) return
     val active = overview.active

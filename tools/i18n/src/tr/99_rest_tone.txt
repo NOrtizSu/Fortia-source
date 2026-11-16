@@ -1,0 +1,6 @@
+# The end of a rest between sets: vibration, the tone at media volume and the 3-2-1 countdown with Fortia on screen; the notification with Fortia off screen
+rest_over_vibration_text = Fortia ekrandayken dinlenme bittiğinde telefon titrer (sessiz mod hariç). Telefon kilitliyken veya Fortia arka plandayken bildirim sesi ve bildirim ses düzeyiyle bir bildirim gelir; titreşim modunda yalnızca titrer, sessiz modda yalnızca görünür.
+rest_tone_setting = Medya ses düzeyinde ton
+rest_tone_setting_text = Yalnızca Fortia ekrandayken: dinlenme bittiğinde medya ses düzeyinde kısa bir ton çalar; titreşim veya sessiz modda, müzik çalarken (müzik bir anlığına kısılır) ve kulaklıkta da duyulur. Medya ses düzeyi 0'dayken ses çıkmaz.
+rest_countdown_setting = 3-2-1 geri sayım
+rest_countdown_setting_text = Yalnızca Fortia ekrandayken: son 3 saniyede, tondan önce üç kısa bip sesi. Arka planda Android, Fortia'nın zamanı tam tutmasına izin vermez.

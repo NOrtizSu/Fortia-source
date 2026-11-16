@@ -5039,7 +5039,6 @@
     <string name="rest_over_title">انتهت الراحة</string>
     <string name="rest_over_text">حان وقت مجموعتك التالية.</string>
     <string name="rest_over_setting">التنبيه عند انتهاء الراحة</string>
-    <string name="rest_over_setting_text">عندما يكون الهاتف مقفلًا أو يعمل Fortia في الخلفية، يهتز إشعار ويُصدر صوتًا عند انتهاء الراحة. يمكن تغيير صوته من إعدادات الإشعارات في Android.</string>
     <plurals name="training_month_workouts">
         <item quantity="zero">%1$s · %2$s حصة تدريبية</item>
         <item quantity="one">%1$s · حصة تدريبية واحدة</item>
@@ -5533,6 +5532,11 @@
     <string name="saved_meal_delete_title">حذف «%1$s»؟</string>
     <string name="saved_meal_delete_text">تبقى في أيامك الأطعمة التي سجّلتها بها من قبل.</string>
     <string name="saved_meal_pick_title">إضافة إلى الوجبة المحفوظة</string>
+    <string name="rest_over_vibration_text">عندما يكون Fortia على الشاشة، يهتز الهاتف عند انتهاء الراحة (إلا في الوضع الصامت). وعندما يكون الهاتف مقفلًا أو يعمل Fortia في الخلفية، يُنبّهك إشعار بصوت الإشعارات ومستوى صوتها؛ في وضع الاهتزاز يهتز فقط، وفي الوضع الصامت يظهر فقط.</string>
+    <string name="rest_tone_setting">نغمة بمستوى صوت الوسائط</string>
+    <string name="rest_tone_setting_text">فقط عندما يكون Fortia على الشاشة: نغمة قصيرة بمستوى صوت الوسائط عند انتهاء الراحة، حتى في وضع الاهتزاز أو الوضع الصامت، وفوق الموسيقى (التي تنخفض للحظة) وعبر سماعات الرأس. لا تُسمع إذا كان مستوى صوت الوسائط 0.</string>
+    <string name="rest_countdown_setting">عد تنازلي 3-2-1</string>
+    <string name="rest_countdown_setting_text">فقط عندما يكون Fortia على الشاشة: ثلاث صفارات قصيرة في آخر 3 ثوانٍ، قبل النغمة. في الخلفية لا يسمح Android للتطبيق بحساب الوقت بدقة.</string>
     <string name="about_rate_app">قيّم Fortia</string>
     <string name="about_rate_app_text">أخبرنا برأيك على Google Play</string>
     <string name="notice_play_review">يطلب تقييمًا على Google Play في الوقت المناسب، ببطاقة Google نفسها.</string>

@@ -245,6 +245,10 @@ class TrainingViewModel(container: AppContainer) : ViewModel() {
 
     /** The "Alert when the rest is over" setting (see WorkoutNotifications). */
     val restOverAlert: StateFlow<Boolean> = settings.restOverAlert
+
+    /** The "Tone at media volume" and "3-2-1 countdown" settings under it (see RestCues). */
+    val restTone: StateFlow<Boolean> = settings.restTone
+    val restCountdown: StateFlow<Boolean> = settings.restCountdown
     val exercises: StateFlow<Map<String, Exercise>> = repo.exercises
 
     /** The body map draws the profile's figure. */
@@ -798,9 +802,6 @@ class TrainingViewModel(container: AppContainer) : ViewModel() {
 
     fun skipRest() = restTimers.skip()
 
-    /** Clears the ended timer [id]; true only for the first caller, which signals the end. */
-    fun consumeRestEnd(id: Long): Boolean = restTimers.consumeEnd(id)
-
     // ---- routines --------------------------------------------------------------------------
 
     /** A built-in or user routine as stored right now. */
@@ -1045,6 +1046,10 @@ class TrainingViewModel(container: AppContainer) : ViewModel() {
     fun setWorkoutNotification(enabled: Boolean) = settings.setWorkoutNotification(enabled)
 
     fun setRestOverAlert(enabled: Boolean) = settings.setRestOverAlert(enabled)
+
+    fun setRestTone(enabled: Boolean) = settings.setRestTone(enabled)
+
+    fun setRestCountdown(enabled: Boolean) = settings.setRestCountdown(enabled)
 
     // ---- helpers ---------------------------------------------------------------------------
 

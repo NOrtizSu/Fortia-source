@@ -1,0 +1,6 @@
+# The end of a rest between sets: vibration, the tone at media volume and the 3-2-1 countdown with Fortia on screen; the notification with Fortia off screen
+rest_over_vibration_text = Mit Fortia auf dem Bildschirm vibriert das Smartphone am Ende der Pause (nicht im Lautlos-Modus). Ist das Smartphone gesperrt oder Fortia im Hintergrund, ertönt eine Benachrichtigung mit Benachrichtigungston und -lautstärke; im Vibrationsmodus vibriert sie nur, im Lautlos-Modus wird sie nur angezeigt.
+rest_tone_setting = Ton in Medienlautstärke
+rest_tone_setting_text = Nur mit Fortia auf dem Bildschirm: ein kurzer Ton in Medienlautstärke am Ende der Pause, auch im Vibrations- oder Lautlos-Modus, bei laufender Musik (sie wird kurz leiser) und über Kopfhörer. Bei Medienlautstärke 0 ist nichts zu hören.
+rest_countdown_setting = 3-2-1-Countdown
+rest_countdown_setting_text = Nur mit Fortia auf dem Bildschirm: drei kurze Pieptöne in den letzten 3 Sekunden, vor dem Ton. Im Hintergrund lässt Android Fortia nicht pünktlich mitzählen.

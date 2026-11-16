@@ -7,7 +7,6 @@ rest_over_title = 休息结束
 rest_over_text = 该做下一组了。
 # Profile → Training settings, under the rest timer choices: a switch (on by default) and its explanation
 rest_over_setting = 休息结束时提醒
-rest_over_setting_text = 手机锁屏或 Fortia 在后台运行时，休息结束后会有通知振动并发出提示音。提示音可以在 Android 的通知设置中更改。
 # Training history: heading of each month with its number of workouts. %1$s = the month and year ("November 2026"), %2$s = the number ("5")
 training_month_workouts{other} = %1$s · %2$s 次训练
 # Hoy / Entreno cards while the workout is paused: the rest countdown that stands still, with the time it has left ("1:12")

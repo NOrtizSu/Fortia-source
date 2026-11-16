@@ -19,6 +19,8 @@ import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.takeOrElse
+import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -144,29 +146,45 @@ val AppLineBreak = LineBreak(
     wordBreak = LineBreak.WordBreak.Default,
 )
 
-/** Emphasized display / headline / title weights over the default type scale, all with [AppLineBreak]. */
-private val AppTypography = Typography().let { base ->
-    fun TextStyle.app(weight: FontWeight? = null, spacing: TextUnit = TextUnit.Unspecified) = copy(
+/**
+ * The word-break rule of a style ([shortText]: display, headline, title and label styles) for the
+ * app's [language]. Phrase (Android 13+, Japanese and Korean only: elsewhere the platform ignores it)
+ * keeps Japanese phrases ("QA さん", "プレイリスト") and Korean words whole; it is meant for short
+ * text, so Japanese body paragraphs keep breaking between characters. Korean puts spaces between its
+ * words, and Android 15's automatic word style uses Phrase for Korean text of any length: its body
+ * styles get it too.
+ */
+internal fun appWordBreak(shortText: Boolean, language: String): LineBreak.WordBreak =
+    if (shortText || language == KOREAN) LineBreak.WordBreak.Phrase else LineBreak.WordBreak.Default
+
+private const val KOREAN = "ko"
+
+/**
+ * Emphasized display / headline / title weights over the default type scale, all breaking lines as
+ * [AppLineBreak] does, with [appWordBreak]'s word rule for the app's [language].
+ */
+private fun appTypography(language: String): Typography = Typography().let { base ->
+    fun TextStyle.app(shortText: Boolean, weight: FontWeight? = null, spacing: TextUnit = TextUnit.Unspecified) = copy(
         fontWeight = weight ?: fontWeight,
         letterSpacing = if (spacing.isSpecified) spacing else letterSpacing,
-        lineBreak = AppLineBreak,
+        lineBreak = AppLineBreak.copy(wordBreak = appWordBreak(shortText, language)),
     )
     base.copy(
-        displayLarge = base.displayLarge.app(FontWeight.SemiBold, (-0.5).sp),
-        displayMedium = base.displayMedium.app(FontWeight.SemiBold, (-0.25).sp),
-        displaySmall = base.displaySmall.app(FontWeight.SemiBold),
-        headlineLarge = base.headlineLarge.app(FontWeight.SemiBold),
-        headlineMedium = base.headlineMedium.app(FontWeight.SemiBold),
-        headlineSmall = base.headlineSmall.app(FontWeight.SemiBold),
-        titleLarge = base.titleLarge.app(FontWeight.SemiBold),
-        titleMedium = base.titleMedium.app(FontWeight.SemiBold),
-        titleSmall = base.titleSmall.app(FontWeight.SemiBold),
-        bodyLarge = base.bodyLarge.app(),
-        bodyMedium = base.bodyMedium.app(),
-        bodySmall = base.bodySmall.app(),
-        labelLarge = base.labelLarge.app(FontWeight.SemiBold),
-        labelMedium = base.labelMedium.app(),
-        labelSmall = base.labelSmall.app(),
+        displayLarge = base.displayLarge.app(true, FontWeight.SemiBold, (-0.5).sp),
+        displayMedium = base.displayMedium.app(true, FontWeight.SemiBold, (-0.25).sp),
+        displaySmall = base.displaySmall.app(true, FontWeight.SemiBold),
+        headlineLarge = base.headlineLarge.app(true, FontWeight.SemiBold),
+        headlineMedium = base.headlineMedium.app(true, FontWeight.SemiBold),
+        headlineSmall = base.headlineSmall.app(true, FontWeight.SemiBold),
+        titleLarge = base.titleLarge.app(true, FontWeight.SemiBold),
+        titleMedium = base.titleMedium.app(true, FontWeight.SemiBold),
+        titleSmall = base.titleSmall.app(true, FontWeight.SemiBold),
+        bodyLarge = base.bodyLarge.app(false),
+        bodyMedium = base.bodyMedium.app(false),
+        bodySmall = base.bodySmall.app(false),
+        labelLarge = base.labelLarge.app(true, FontWeight.SemiBold),
+        labelMedium = base.labelMedium.app(true),
+        labelSmall = base.labelSmall.app(true),
     )
 }
 
@@ -260,8 +278,11 @@ fun GlobalFitnessTheme(
         else -> LightColors
     }
     val chartColors = if (darkTheme) DarkChartColors else LightChartColors
+    // The app's language (a change of language recreates the activity, and with it this typography).
+    val language = LocalConfiguration.current.locales[0]?.language.orEmpty()
+    val typography = remember(language) { appTypography(language) }
     CompositionLocalProvider(LocalChartColors provides chartColors) {
-        MaterialTheme(colorScheme = colors, shapes = AppShapes, typography = AppTypography, content = content)
+        MaterialTheme(colorScheme = colors, shapes = AppShapes, typography = typography, content = content)
     }
 }
 

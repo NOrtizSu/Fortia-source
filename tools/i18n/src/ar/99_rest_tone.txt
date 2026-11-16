@@ -1,0 +1,9 @@
+# The end of a rest between sets: vibration, Fortia's tone at media volume and a 3-2-1 countdown with Fortia on screen; the notification (with Android's notification sound and volume) with Fortia off screen. Use the workout words of 96_training.txt and 99_workout_pause.txt ("Descanso", "Serie") and Android's names for the media volume, vibrate and silent modes
+# Profile → Training settings, under the rest timer choices: the explanation of the switch "Alert when the rest is over" (rest_over_setting). On screen the phone vibrates (not in silent mode); off screen a notification sounds with the notification sound and volume, only vibrates in vibrate mode and only shows in silent mode
+rest_over_vibration_text = عندما يكون Fortia على الشاشة، يهتز الهاتف عند انتهاء الراحة (إلا في الوضع الصامت). وعندما يكون الهاتف مقفلًا أو يعمل Fortia في الخلفية، يُنبّهك إشعار بصوت الإشعارات ومستوى صوتها؛ في وضع الاهتزاز يهتز فقط، وفي الوضع الصامت يظهر فقط.
+# A switch under it (on by default), for Fortia on screen only: a short tone at the end of the rest, played at media volume, so it is heard with the phone on vibrate or silent too, over music and through headphones; the music is lowered while it sounds; nothing with the media volume at 0
+rest_tone_setting = نغمة بمستوى صوت الوسائط
+rest_tone_setting_text = فقط عندما يكون Fortia على الشاشة: نغمة قصيرة بمستوى صوت الوسائط عند انتهاء الراحة، حتى في وضع الاهتزاز أو الوضع الصامت، وفوق الموسيقى (التي تنخفض للحظة) وعبر سماعات الرأس. لا تُسمع إذا كان مستوى صوت الوسائط 0.
+# A switch under it (off by default), for Fortia on screen only: three short beeps in the last 3 seconds of the rest, before the tone (Android does not let an app keep time in the background)
+rest_countdown_setting = عد تنازلي 3-2-1
+rest_countdown_setting_text = فقط عندما يكون Fortia على الشاشة: ثلاث صفارات قصيرة في آخر 3 ثوانٍ، قبل النغمة. في الخلفية لا يسمح Android للتطبيق بحساب الوقت بدقة.

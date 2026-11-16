@@ -14,11 +14,11 @@ import kotlinx.coroutines.launch
 object RestOverAlert {
     /**
      * Whether the rest that ends at [endsAt] is announced at [now]: the setting is on ([enabled]), the
-     * app is not on screen ([appVisible]: the workout's page signals it with a vibration itself), a
-     * workout is in progress, the rest is over (from a moment before its end, as Android's timeout
-     * may fire just before it) and not long ago (a late signal would only confuse), and it was not
-     * announced already ([announced]: the end of the rest last announced; the in-process timer and
-     * Android's timeout both report the same end).
+     * app is not on screen ([appVisible]: on screen [RestCues] signals it), a workout is in
+     * progress, the rest is over (from a moment before its end, as Android's timeout may fire just
+     * before it) and not long ago (a late signal would only confuse), and it was not signalled
+     * already ([announced]: the end of the rest last signalled, here or on screen; the in-process
+     * timer and Android's timeout both report the same end).
      */
     fun shouldAnnounce(endsAt: Long, now: Long, enabled: Boolean, appVisible: Boolean, workoutInProgress: Boolean, announced: Long?): Boolean =
         enabled &&

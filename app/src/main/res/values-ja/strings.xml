@@ -4744,7 +4744,6 @@
     <string name="rest_over_title">休憩終了</string>
     <string name="rest_over_text">次のセットの時間です。</string>
     <string name="rest_over_setting">休憩の終了を通知</string>
-    <string name="rest_over_setting_text">スマートフォンがロックされているときや Fortia がバックグラウンドにあるとき、休憩が終わると通知が振動し、音が鳴ります。通知音は Android の通知設定で変更できます。</string>
     <plurals name="training_month_workouts">
         <item quantity="other">%1$s · ワークアウト %2$s 回</item>
     </plurals>
@@ -5193,6 +5192,11 @@
     <string name="saved_meal_delete_title">「%1$s」を削除しますか？</string>
     <string name="saved_meal_delete_text">これを使ってすでに記録した食品は、各日にそのまま残ります。</string>
     <string name="saved_meal_pick_title">保存した食事に追加</string>
+    <string name="rest_over_vibration_text">Fortia が画面に表示されているときは、休憩が終わるとスマートフォンが振動します（ミュート時を除く）。スマートフォンがロックされているときや Fortia がバックグラウンドにあるときは、通知音と通知の音量で通知が届きます。バイブレーション時は振動のみ、ミュート時は表示のみです。</string>
+    <string name="rest_tone_setting">メディアの音量で合図音</string>
+    <string name="rest_tone_setting_text">Fortia が画面に表示されているときのみ：休憩が終わるとメディアの音量で短い合図音が鳴ります。バイブレーションやミュートのとき、音楽の再生中（一瞬音量が下がります）、ヘッドホン使用時も鳴ります。メディアの音量が 0 のときは鳴りません。</string>
+    <string name="rest_countdown_setting">3-2-1 カウントダウン</string>
+    <string name="rest_countdown_setting_text">Fortia が画面に表示されているときのみ：合図音の前、最後の 3 秒間に短いビープ音が 3 回鳴ります。Android の仕様上、バックグラウンドでは正確にカウントできません。</string>
     <string name="about_rate_app">Fortia を評価</string>
     <string name="about_rate_app_text">Google Play でご意見をお聞かせください</string>
     <string name="notice_play_review">適切なタイミングで、Google 純正のカードを使って Google Play での評価をお願いします。</string>

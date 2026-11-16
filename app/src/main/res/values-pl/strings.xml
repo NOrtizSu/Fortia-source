@@ -4921,7 +4921,6 @@
     <string name="rest_over_title">Przerwa zakończona</string>
     <string name="rest_over_text">Czas na kolejną serię.</string>
     <string name="rest_over_setting">Powiadamiaj o końcu przerwy</string>
-    <string name="rest_over_setting_text">Gdy telefon jest zablokowany lub Fortia działa w tle, po zakończeniu przerwy powiadomienie wibruje i odtwarza dźwięk. Dźwięk możesz zmienić w ustawieniach powiadomień Androida.</string>
     <plurals name="training_month_workouts">
         <item quantity="one">%1$s · %2$s trening</item>
         <item quantity="few">%1$s · %2$s treningi</item>
@@ -5397,6 +5396,11 @@
     <string name="saved_meal_delete_title">Usunąć „%1$s”?</string>
     <string name="saved_meal_delete_text">Produkty już zapisane za jego pomocą pozostaną w Twoich dniach.</string>
     <string name="saved_meal_pick_title">Dodaj do zapisanego posiłku</string>
+    <string name="rest_over_vibration_text">Gdy Fortia jest na ekranie, telefon wibruje po zakończeniu przerwy (poza trybem wyciszenia). Gdy telefon jest zablokowany lub Fortia działa w tle, o końcu przerwy informuje powiadomienie z dźwiękiem i głośnością powiadomień; w trybie wibracji tylko wibruje, a w trybie wyciszenia tylko się wyświetla.</string>
+    <string name="rest_tone_setting">Sygnał z głośnością multimediów</string>
+    <string name="rest_tone_setting_text">Tylko gdy Fortia jest na ekranie: krótki sygnał z głośnością multimediów po zakończeniu przerwy, także w trybie wibracji lub wyciszenia, przy muzyce (na chwilę ściszonej) i w słuchawkach. Przy głośności multimediów 0 nic nie słychać.</string>
+    <string name="rest_countdown_setting">Odliczanie 3-2-1</string>
+    <string name="rest_countdown_setting_text">Tylko gdy Fortia jest na ekranie: trzy krótkie piknięcia w ostatnich 3 sekundach, przed sygnałem. W tle Android nie pozwala aplikacji dokładnie odmierzać czasu.</string>
     <string name="about_rate_app">Oceń aplikację Fortia</string>
     <string name="about_rate_app_text">Podziel się opinią w Google Play</string>
     <string name="notice_play_review">Prosi o ocenę w Google Play w dobrym momencie, za pomocą karty Google.</string>

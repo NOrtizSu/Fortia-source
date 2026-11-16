@@ -71,6 +71,8 @@
     </queries>
     <!-- The ongoing notification of the workout in progress (Android 13+ asks for it when a workout starts) -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- The end of a rest vibrates with Fortia on screen too (a normal permission, granted at install) -->
+    <uses-permission android:name="android.permission.VIBRATE" />
     <!-- Reminders: their alarm is set again after a reboot (the receiver is on only while a reminder is) -->
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 

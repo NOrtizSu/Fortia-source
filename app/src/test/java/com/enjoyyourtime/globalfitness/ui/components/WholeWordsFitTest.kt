@@ -2,6 +2,7 @@ package com.enjoyyourtime.globalfitness.ui.components
 
 import androidx.compose.ui.text.style.LineBreak
 import com.enjoyyourtime.globalfitness.ui.theme.AppLineBreak
+import com.enjoyyourtime.globalfitness.ui.theme.appWordBreak
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -101,6 +102,17 @@ class WholeWordsFitTest {
         assertEquals(LineBreak.Strategy.Simple, AppLineBreak.strategy)
         assertEquals(LineBreak.Strictness.Strict, AppLineBreak.strictness)
         assertEquals(LineBreak.WordBreak.Default, AppLineBreak.wordBreak)
+    }
+
+    @Test
+    fun shortTextBreaksByPhraseAndKoreanBodyTextToo() {
+        // Titles, headlines and labels: Phrase in every language (the platform applies it to Japanese and Korean only).
+        listOf("ja", "ko", "zh", "de", "ru", "ar", "es").forEach { assertEquals(it, LineBreak.WordBreak.Phrase, appWordBreak(shortText = true, language = it)) }
+        // Body text keeps the default word break, except in Korean, which keeps its spaced words whole.
+        assertEquals(LineBreak.WordBreak.Default, appWordBreak(shortText = false, language = "ja"))
+        assertEquals(LineBreak.WordBreak.Default, appWordBreak(shortText = false, language = "de"))
+        assertEquals(LineBreak.WordBreak.Default, appWordBreak(shortText = false, language = "zh"))
+        assertEquals(LineBreak.WordBreak.Phrase, appWordBreak(shortText = false, language = "ko"))
     }
 
     @Test

@@ -4803,7 +4803,6 @@
     <string name="rest_over_title">आराम खत्म</string>
     <string name="rest_over_text">अगले सेट का समय हो गया।</string>
     <string name="rest_over_setting">आराम खत्म होने पर अलर्ट करें</string>
-    <string name="rest_over_setting_text">फ़ोन लॉक होने पर या Fortia के बैकग्राउंड में होने पर, आराम खत्म होते ही एक सूचना वाइब्रेट करती है और आवाज़ करती है। इसकी आवाज़ Android की सूचना सेटिंग में बदली जा सकती है।</string>
     <plurals name="training_month_workouts">
         <item quantity="one">%1$s · %2$s वर्कआउट</item>
         <item quantity="other">%1$s · %2$s वर्कआउट</item>
@@ -5261,6 +5260,11 @@
     <string name="saved_meal_delete_title">“%1$s” मिटाएं?</string>
     <string name="saved_meal_delete_text">इसके ज़रिए पहले दर्ज किए गए फ़ूड आइटम आपके दिनों में बने रहते हैं।</string>
     <string name="saved_meal_pick_title">सेव किए गए भोजन में जोड़ें</string>
+    <string name="rest_over_vibration_text">Fortia स्क्रीन पर हो तो आराम खत्म होने पर फ़ोन वाइब्रेट करता है (साइलेंट मोड में नहीं)। फ़ोन लॉक होने पर या Fortia के बैकग्राउंड में होने पर एक सूचना, सूचना की आवाज़ और वॉल्यूम के साथ बजती है; वाइब्रेट मोड में यह सिर्फ़ वाइब्रेट करती है और साइलेंट मोड में सिर्फ़ दिखती है।</string>
+    <string name="rest_tone_setting">मीडिया की आवाज़ पर टोन</string>
+    <string name="rest_tone_setting_text">सिर्फ़ Fortia स्क्रीन पर होने पर: आराम खत्म होने पर मीडिया की आवाज़ पर एक छोटी टोन बजती है, फ़ोन वाइब्रेट या साइलेंट मोड में हो तब भी, म्यूज़िक के ऊपर (जो एक पल के लिए धीमा हो जाता है) और हेडफ़ोन में भी। मीडिया की आवाज़ 0 होने पर कुछ सुनाई नहीं देता।</string>
+    <string name="rest_countdown_setting">3-2-1 काउंटडाउन</string>
+    <string name="rest_countdown_setting_text">सिर्फ़ Fortia स्क्रीन पर होने पर: टोन से पहले, आखिरी 3 सेकंड में तीन छोटी बीप। बैकग्राउंड में Android, Fortia को सही समय पर गिनती नहीं करने देता।</string>
     <string name="about_rate_app">Fortia को रेटिंग दें</string>
     <string name="about_rate_app_text">Google Play पर अपनी राय बताएं</string>
     <string name="notice_play_review">सही समय पर Google के अपने कार्ड से Google Play पर रेटिंग मांगता है।</string>

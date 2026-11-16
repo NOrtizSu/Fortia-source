@@ -100,8 +100,25 @@ class TrainingSettings(private val prefs: SharedPreferences) {
 
     private val _restOverAlert = MutableStateFlow(prefs.getBoolean(KEY_REST_OVER_ALERT, true))
 
-    /** Whether the end of a rest is announced by a notification that vibrates and sounds while the app is not on screen (on until turned off). */
+    /**
+     * Whether the end of a rest is alerted (on until turned off): a vibration with the app on
+     * screen, a notification that vibrates and sounds while it is not. Off: the two light haptic
+     * pulses on screen only, as before this setting.
+     */
     val restOverAlert: StateFlow<Boolean> = _restOverAlert.asStateFlow()
+
+    private val _restTone = MutableStateFlow(prefs.getBoolean(KEY_REST_TONE, true))
+
+    /**
+     * With [restOverAlert], with the app on screen: the end of a rest also plays Fortia's tone at
+     * media volume, heard over music (on until turned off). The notification keeps its own sound.
+     */
+    val restTone: StateFlow<Boolean> = _restTone.asStateFlow()
+
+    private val _restCountdown = MutableStateFlow(prefs.getBoolean(KEY_REST_COUNTDOWN, false))
+
+    /** With [restTone]: three beeps in the last 3 seconds of a rest, with the app on screen (off until turned on). */
+    val restCountdown: StateFlow<Boolean> = _restCountdown.asStateFlow()
 
     fun setLoadUnit(unit: LoadUnit) {
         _loadUnit.value = unit
@@ -156,6 +173,16 @@ class TrainingSettings(private val prefs: SharedPreferences) {
         prefs.edit { putBoolean(KEY_REST_OVER_ALERT, enabled) }
     }
 
+    fun setRestTone(enabled: Boolean) {
+        _restTone.value = enabled
+        prefs.edit { putBoolean(KEY_REST_TONE, enabled) }
+    }
+
+    fun setRestCountdown(enabled: Boolean) {
+        _restCountdown.value = enabled
+        prefs.edit { putBoolean(KEY_REST_COUNTDOWN, enabled) }
+    }
+
     companion object {
         const val DEFAULT_REST_SECONDS = 90
         const val MAX_REST_SECONDS = 600
@@ -169,6 +196,8 @@ class TrainingSettings(private val prefs: SharedPreferences) {
         private const val KEY_MUSIC_CONTROLS = "music_controls"
         private const val KEY_WORKOUT_NOTIFICATION = "workout_notification"
         private const val KEY_REST_OVER_ALERT = "rest_over_alert"
+        private const val KEY_REST_TONE = "rest_tone"
+        private const val KEY_REST_COUNTDOWN = "rest_countdown"
 
         /** Countries whose gyms load plates in pounds. */
         private val POUND_COUNTRIES = setOf("US", "LR", "MM")

@@ -37,6 +37,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
@@ -70,7 +71,8 @@ fun FoodSearchScreen(onOpen: (String) -> Unit, onBack: () -> Unit) {
     val query by vm.query.collectAsStateWithLifecycle()
     val results by vm.results.collectAsStateWithLifecycle()
     val focus = remember { FocusRequester() }
-    var deleting by remember { mutableStateOf<FoodItem?>(null) }
+    // The food whose deletion is being confirmed, saved by its reference across a rotation.
+    var deletingRef by rememberSaveable { mutableStateOf<String?>(null) }
     // Choosing the food of one item of a plate: a food of the list, nothing typed by hand.
     val forItem = remember { vm.searchingForItem }
     LaunchedEffect(Unit) {
@@ -131,7 +133,7 @@ fun FoodSearchScreen(onOpen: (String) -> Unit, onBack: () -> Unit) {
                                 vm.editCustomFood(item)
                                 onOpen(FoodRoutes.MANUAL)
                             },
-                            onDelete = { deleting = item },
+                            onDelete = { deletingRef = item.ref.toString() },
                         )
                         HorizontalDivider(color = MaterialTheme.colorScheme.surfaceContainerHighest)
                     }
@@ -160,16 +162,23 @@ fun FoodSearchScreen(onOpen: (String) -> Unit, onBack: () -> Unit) {
             }
         }
     }
-    deleting?.let { item ->
+    // A food no longer among the results (deleted meanwhile, or another list after the app was
+    // restarted) drops the confirmation, so it does not pop up later. An empty list is not yet searched
+    // (its first value) and keeps it.
+    LaunchedEffect(results) {
+        val ref = deletingRef
+        if (ref != null && results.isNotEmpty() && results.none { it.ref.toString() == ref }) deletingRef = null
+    }
+    deletingRef?.let { ref -> results.firstOrNull { it.ref.toString() == ref } }?.let { item ->
         ConfirmDialog(
             title = stringResource(R.string.foodlog_food_delete_title, item.name),
             text = stringResource(R.string.foodlog_food_delete_text),
             confirmLabel = stringResource(R.string.action_delete),
             onConfirm = {
                 vm.deleteCustomFood(item)
-                deleting = null
+                deletingRef = null
             },
-            onDismiss = { deleting = null },
+            onDismiss = { deletingRef = null },
         )
     }
 }

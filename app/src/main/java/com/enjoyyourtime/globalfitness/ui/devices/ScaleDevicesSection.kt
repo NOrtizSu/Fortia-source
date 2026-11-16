@@ -32,7 +32,9 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
+import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -57,16 +59,37 @@ import com.enjoyyourtime.globalfitness.ui.Fmt
 import com.enjoyyourtime.globalfitness.ui.asString
 import com.enjoyyourtime.globalfitness.ui.components.AppCard
 import com.enjoyyourtime.globalfitness.ui.components.AppIcons
+import com.enjoyyourtime.globalfitness.ui.components.DialogIds
 import com.enjoyyourtime.globalfitness.ui.components.ExperimentalBadge
 import com.enjoyyourtime.globalfitness.ui.components.InputDialog
 
-/** Open dialogs of the scales section. */
+/**
+ * Open dialogs of the scales section. Kept across a recreated activity (rotation, font size) by
+ * [Saver]: the open dialog by the ids of what it shows, found again by [ScaleDialogsHost].
+ */
 @Stable
 class ScaleDialogs {
     var catalogOpen by mutableStateOf(false)
     var binding by mutableStateOf<ScaleDriver?>(null)
     var renaming by mutableStateOf<ConfiguredScaleItem?>(null)
     var removing by mutableStateOf<ConfiguredScaleItem?>(null)
+
+    /** Ids saved before the activity was recreated, until the host finds their driver or scale again. */
+    internal var restoredIds = DialogIds()
+
+    companion object {
+        val Saver = listSaver<ScaleDialogs, String>(
+            save = {
+                DialogIds(it.catalogOpen, it.binding?.id, it.renaming?.scale?.id, it.removing?.scale?.id).toList()
+            },
+            restore = { saved ->
+                ScaleDialogs().apply {
+                    restoredIds = DialogIds.fromList(saved)
+                    catalogOpen = restoredIds.catalogOpen
+                }
+            },
+        )
+    }
 }
 
 /** Scales: configured scales, the manual catalog and nearby detected scales. */
@@ -135,6 +158,18 @@ fun LazyListScope.scaleDevicesSection(
 /** Catalog, binding, rename and remove dialogs of [scaleDevicesSection]. */
 @Composable
 fun ScaleDialogsHost(state: ScaleDevicesUiState, dialogs: ScaleDialogs, vm: ScaleDevicesViewModel) {
+    // After a recreated activity: the dialog that was open, once its driver or scale is known again.
+    LaunchedEffect(state.catalog, state.configured) {
+        val ids = dialogs.restoredIds
+        ids.binding?.let { id -> state.catalog.firstOrNull { it.id == id } }?.let { dialogs.binding = it }
+        ids.renaming?.let { id -> state.configured.firstOrNull { it.scale.id == id } }?.let { dialogs.renaming = it }
+        ids.removing?.let { id -> state.configured.firstOrNull { it.scale.id == id } }?.let { dialogs.removing = it }
+        dialogs.restoredIds = ids.without(
+            binding = dialogs.binding != null,
+            renaming = dialogs.renaming != null,
+            removing = dialogs.removing != null,
+        )
+    }
     if (dialogs.catalogOpen) {
         CatalogDialog(
             query = state.catalogQuery,
@@ -308,7 +343,7 @@ private fun SessionLine(status: SessionStatus, detail: com.enjoyyourtime.globalf
 
 @Composable
 private fun ConfigFieldEditor(field: ConfigField, current: String, onSave: (String) -> UiText?) {
-    var value by remember(current) { mutableStateOf(current) }
+    var value by rememberSaveable(current) { mutableStateOf(current) }
     var error by remember(current) { mutableStateOf<UiText?>(null) }
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
         OutlinedTextField(

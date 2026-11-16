@@ -4862,7 +4862,6 @@
     <string name="rest_over_title">Riposo terminato</string>
     <string name="rest_over_text">È ora della tua prossima serie.</string>
     <string name="rest_over_setting">Avvisa alla fine del riposo</string>
-    <string name="rest_over_setting_text">Con il telefono bloccato o Fortia in background, una notifica vibra e suona quando finisce il riposo. Puoi cambiarne il suono nelle impostazioni delle notifiche di Android.</string>
     <plurals name="training_month_workouts">
         <item quantity="one">%1$s · %2$s allenamento</item>
         <item quantity="many">%1$s · %2$s allenamenti</item>
@@ -5329,6 +5328,11 @@
     <string name="saved_meal_delete_title">Eliminare “%1$s”?</string>
     <string name="saved_meal_delete_text">Gli alimenti che hai già registrato con questo pasto restano nelle tue giornate.</string>
     <string name="saved_meal_pick_title">Aggiungi al pasto salvato</string>
+    <string name="rest_over_vibration_text">Con Fortia sullo schermo, il telefono vibra alla fine del riposo (non in modalità silenziosa). Con il telefono bloccato o Fortia in background, una notifica avvisa con il suono e il volume delle notifiche; in modalità vibrazione vibra soltanto, in modalità silenziosa compare soltanto.</string>
+    <string name="rest_tone_setting">Tono al volume multimediale</string>
+    <string name="rest_tone_setting_text">Solo con Fortia sullo schermo: un breve tono al volume multimediale alla fine del riposo, anche in modalità vibrazione o silenziosa, sopra la musica (abbassata per un momento) e in cuffia. Con il volume multimediale a 0 non si sente.</string>
+    <string name="rest_countdown_setting">Conto alla rovescia 3-2-1</string>
+    <string name="rest_countdown_setting_text">Solo con Fortia sullo schermo: tre brevi bip negli ultimi 3 secondi, prima del tono. In background Android non permette a Fortia di contare i secondi con precisione.</string>
     <string name="about_rate_app">Valuta Fortia</string>
     <string name="about_rate_app_text">Dicci cosa ne pensi su Google Play</string>
     <string name="notice_play_review">Chiede una valutazione su Google Play al momento giusto, con la scheda di Google.</string>

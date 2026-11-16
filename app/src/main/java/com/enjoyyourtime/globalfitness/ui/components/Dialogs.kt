@@ -2,6 +2,16 @@
 
 package com.enjoyyourtime.globalfitness.ui.components
 
+import androidx.compose.foundation.ScrollState
+import androidx.compose.foundation.gestures.Orientation
+import androidx.compose.foundation.gestures.scrollable
+import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.node.LayoutModifierNode
+import androidx.compose.ui.node.ModifierNodeElement
+import androidx.compose.ui.node.invalidateMeasurement
+import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.launch
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -12,11 +22,14 @@ import androidx.compose.ui.layout.Measurable
 import androidx.compose.ui.layout.MeasurePolicy
 import androidx.compose.ui.layout.MeasureResult
 import androidx.compose.ui.layout.MeasureScope
-import androidx.compose.runtime.State
-import androidx.compose.ui.layout.LayoutModifier
+import androidx.compose.foundation.onFocusedBoundsChanged
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.layout.LayoutCoordinates
+import androidx.compose.ui.layout.onPlaced
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.layout.Layout
 import androidx.compose.material3.BasicAlertDialog
@@ -242,71 +255,259 @@ internal fun buttonLines(widths: List<Int>, gap: Int, maxWidth: Int): List<List<
 private enum class DialogSlot { BUTTONS, CONTENT, TITLE, HEADER, BODY }
 
 /**
+ * What [ScrollingDialogLayout] hands from one phase to the next within a layout pass: plain fields,
+ * not snapshot state, so nothing is written to state while measuring and no phase waits a frame.
+ */
+private class ScrollingDialogPass {
+    /** Room kept at the end of the scrolled content for the buttons when they scroll (0 when fixed). */
+    var reserve = 0
+
+    /** The modifier that keeps that room, told to measure again when it changes. */
+    var reserveNode: ReserveBelowNode? = null
+
+    /** Whether the buttons scroll with the body (their window then follows the scroll). */
+    var buttonsScroll = false
+
+    /** The scrolled content's own coordinates and the focused element in it (the text field typed into). */
+    var content: LayoutCoordinates? = null
+    var focused: LayoutCoordinates? = null
+
+    /** The viewport and mode of the last pass, to tell when the dialog shrank or switched. */
+    var lastViewport = -1
+    var lastFixed: Boolean? = null
+
+    /** The field to scroll into view at the next placement (once), after the dialog shrank or switched. */
+    var showFocused: Rect? = null
+}
+
+/**
  * [InputDialog] with a scrolling body: the buttons fixed under it while the body gets what it needs
  * (or [BODY_KEEPS] of it), else scrolling after it with tighter paddings ([buttonsStayFixed]).
+ *
+ * The buttons are composed and drawn once. When they scroll, the scrolled content keeps room for them
+ * at its end ([ReserveBelow]) and they are placed in that room, following the scroll and clipped to
+ * the viewport; the mode, the room and the placement all come from the same layout pass, so a switch
+ * never shows a frame with the buttons missing or twice. When the dialog shrinks (the keyboard
+ * opens), the focused field is scrolled into view in that same pass ([scrollToShow]).
  */
 @Composable
 private fun ScrollingDialogLayout(heading: @Composable () -> Unit, text: @Composable () -> Unit, buttons: @Composable () -> Unit) {
     val scroll = rememberScrollState()
-    // Whether the buttons scroll with the body: decided while measuring, before the content is
-    // measured, and read by the layout of the buttons' copy at the content's end (always composed),
-    // so the switch shows in the same frame: never a frame without buttons or with them twice. The
-    // content is one stable composition: the title and the body keep their place and the focus.
-    val tight = remember { mutableStateOf(false) }
+    val pass = remember { ScrollingDialogPass() }
     val currentHeading by rememberUpdatedState(heading)
     val currentText by rememberUpdatedState(text)
-    val currentButtons by rememberUpdatedState(buttons)
+    // One stable composition: the title and the body keep their place and the focus in both modes.
     val content = remember {
         @Composable {
-            Column(Modifier.verticalScroll(scroll)) {
+            Column(
+                Modifier
+                    .verticalScroll(scroll)
+                    .then(ReserveBelowElement(pass))
+                    .onPlaced { pass.content = it }
+                    .onFocusedBoundsChanged { pass.focused = it },
+            ) {
                 currentHeading()
                 currentText()
-                Box(
-                    Modifier
-                        .align(Alignment.End)
-                        // Hidden (no size, not placed: not shown, not focusable, not in the
-                        // accessibility tree) while the fixed buttons show.
-                        .then(TightButtonsCopy(tight))
-                        .padding(top = TIGHT_PADDING),
-                ) { currentButtons() }
             }
+        }
+    }
+    val currentButtons by rememberUpdatedState(buttons)
+    val scope = rememberCoroutineScope()
+    val windowPolicy = remember { ButtonsWindowPolicy(scroll, pass) }
+    // Whether the buttons scroll with the body, as decided by the last measure. Read in composition so
+    // that fixed buttons are not inside a scroller (no drag, no delayed press).
+    var buttonsScroll by remember { mutableStateOf(false) }
+    // The buttons in a window: their own size when fixed; when they scroll, the viewport's height with
+    // the buttons inside it where the scrolled content keeps their room. The window clips them (what
+    // is drawn and what can be touched), a drag on it scrolls the body, and a button focused from the
+    // keyboard (Tab, D-pad) brings them into view.
+    val buttonsWindow = remember {
+        @Composable {
+            Layout(
+                // The drag is taken on the buttons only: elsewhere in the window, the body below gets it.
+                content = {
+                    Box(if (buttonsScroll) Modifier.scrollable(scroll, Orientation.Vertical, reverseDirection = true) else Modifier) {
+                        currentButtons()
+                    }
+                },
+                modifier = Modifier
+                    .clipToBounds()
+                    .onFocusChanged { focus ->
+                        if (focus.hasFocus && pass.buttonsScroll) scope.launch { scroll.animateScrollTo(scroll.maxValue) }
+                    },
+                measurePolicy = windowPolicy,
+            )
         }
     }
     SubcomposeLayout { constraints ->
         val pad = DIALOG_PADDING.roundToPx()
         val tightPad = TIGHT_PADDING.roundToPx()
         val innerMax = (constraints.maxWidth - 2 * pad).coerceAtLeast(0)
-        val buttonsP = subcompose(DialogSlot.BUTTONS, buttons).map { it.measure(Constraints(maxWidth = innerMax)) }
-        val buttonsHeight = buttonsP.maxOfOrNull { it.height } ?: 0
+        // The buttons' height before the mode is known: their intrinsic height, which follows the same
+        // lines as their layout (DialogButtonsPolicy), so it equals their measured height.
+        val buttonsM = subcompose(DialogSlot.BUTTONS, buttonsWindow)
+        val buttonsHeight = buttonsM.maxOfOrNull { it.maxIntrinsicHeight(innerMax) } ?: 0
         val gap = BODY_GAP.roundToPx()
         val contentM = subcompose(DialogSlot.CONTENT, content)
         val bodyKeeps = BODY_KEEPS.roundToPx()
         val fixedViewport = constraints.maxHeight - 2 * pad - gap - buttonsHeight
-        // What the title and the body need (the buttons' copy at the end not counted); only asked when
-        // the fixed layout leaves less than BODY_KEEPS, and taken as "more" if it cannot be measured.
+        // What the title and the body need; only asked when the fixed layout leaves less than
+        // BODY_KEEPS, and taken as "more" if it cannot be measured. The room kept for the buttons is
+        // not counted (ReserveBelow reports none), so the need is the same in both modes.
         val needed = if (fixedViewport >= bodyKeeps) {
             0
         } else {
-            // The buttons' copy reports no intrinsic size: the need is the same in both modes.
             runCatching { contentM.sumOf { it.maxIntrinsicHeight(innerMax) } }.getOrDefault(Int.MAX_VALUE)
         }
         val fixed = buttonsStayFixed(constraints.maxHeight, buttonsHeight, pad, gap, bodyKeeps, needed)
-        if (tight.value == fixed) tight.value = !fixed
-        val vertical = if (fixed) pad else tightPad
-        val viewport = if (fixed) fixedViewport else constraints.maxHeight - 2 * vertical
-        val contentP = contentM.map { it.measure(Constraints(maxWidth = innerMax, maxHeight = viewport.coerceAtLeast(0))) }
+        // The field typed into, in the scrolled content (as of the last pass: a shrinking viewport does
+        // not move it within the content).
+        // Widened by FOCUS_ABOVE and FOCUS_BELOW: the focused node is the text box inside an outlined
+        // field, whose padding, border and floating label lie around it.
+        val focusAbove = FOCUS_ABOVE.toPx()
+        val focusBelow = FOCUS_BELOW.toPx()
+        val focusedRect = pass.focused?.let { focused ->
+            pass.content?.takeIf { it.isAttached && focused.isAttached }?.let { content ->
+                val box = content.localBoundingBoxOf(focused, clipBounds = false)
+                Rect(
+                    left = box.left,
+                    top = (box.top - focusAbove).coerceAtLeast(0f),
+                    right = box.right,
+                    bottom = (box.bottom + focusBelow).coerceAtMost(content.size.height.toFloat()),
+                )
+            }
+        }
+        val vertical = if (fixed) pad else tightPadding(constraints.maxHeight, focusedRect?.height?.toInt() ?: 0, tightPad)
+        val viewport = (if (fixed) fixedViewport else constraints.maxHeight - 2 * vertical).coerceAtLeast(0)
+        val reserve = if (fixed) 0 else tightPad + buttonsHeight
+        if (reserve != pass.reserve) {
+            // The room is read when the content is measured: a new room (another mode, or buttons that
+            // got taller or shorter) has it measured again, in this pass.
+            pass.reserve = reserve
+            pass.reserveNode?.invalidateMeasurement()
+        }
+        // The mode is part of the content's constraints too, so the content (and its reserved room) is
+        // measured again whenever the mode changes, even if the viewport happened to stay the same.
+        val contentP = contentM.map {
+            it.measure(Constraints(minWidth = if (fixed) 0 else 1, maxWidth = innerMax.coerceAtLeast(1), maxHeight = viewport))
+        }
         val contentWidth = contentP.maxOfOrNull { it.width } ?: 0
         val contentHeight = contentP.maxOfOrNull { it.height } ?: 0
+        // Fixed: the buttons at their own size. Scrolling: a window as tall as the viewport.
+        pass.buttonsScroll = !fixed
+        if (buttonsScroll != !fixed) buttonsScroll = !fixed
+        val buttonsP = buttonsM.map {
+            it.measure(if (fixed) Constraints(maxWidth = innerMax) else Constraints(maxWidth = innerMax, minHeight = contentHeight, maxHeight = contentHeight))
+        }
         val buttonsWidth = buttonsP.maxOfOrNull { it.width } ?: 0
-        val inner = if (fixed) maxOf(contentWidth, buttonsWidth) else contentWidth
-        val width = (inner + 2 * pad).coerceIn(constraints.minWidth, constraints.maxWidth)
-        val height = if (fixed) pad + contentHeight + gap + buttonsHeight + pad else vertical + contentHeight + vertical
+        val width = (maxOf(contentWidth, buttonsWidth) + 2 * pad).coerceIn(constraints.minWidth, constraints.maxWidth)
+        // Fixed: the dialog ends below the buttons as measured (the window is their own size).
+        val placedButtons = if (fixed) buttonsP.maxOfOrNull { it.height } ?: 0 else buttonsHeight
+        val height = if (fixed) pad + contentHeight + gap + placedButtons + pad else vertical + contentHeight + vertical
+        // Kept until a placement uses it: two measures before one placement do not lose it.
+        if (focusedRect != null && (viewport < pass.lastViewport || pass.lastFixed != fixed)) pass.showFocused = focusedRect
         layout(width, height.coerceIn(constraints.minHeight, constraints.maxHeight)) {
+            // Before the content is placed (it reads the scroll there), now that its measure has set
+            // the new scroll range: the field typed into stays in view as the dialog shrinks. Once per
+            // shrink or switch, not on every later placement (a scroll by the user re-places).
+            pass.showFocused?.let { rect ->
+                pass.showFocused = null
+                val target = scrollToShow(rect.top.toInt(), rect.bottom.toInt(), scroll.value, viewport)
+                if (target != scroll.value) scroll.dispatchRawDelta((target - scroll.value).toFloat())
+            }
+            pass.lastViewport = viewport
+            pass.lastFixed = fixed
             contentP.forEach { it.placeRelative(pad, vertical) }
-            if (fixed) buttonsP.forEach { it.placeRelative(width - pad - it.width, pad + contentHeight + gap) }
+            buttonsP.forEach { it.placeRelative(width - pad - it.width, if (fixed) pad + contentHeight + gap else vertical) }
         }
     }
 }
+
+/**
+ * Keeps [ScrollingDialogPass.reserve] pixels at the end of the scrolled content (room for the buttons
+ * when they scroll). It reports no extra intrinsic size, so what the body needs does not depend on it.
+ */
+private class ReserveBelowElement(private val pass: ScrollingDialogPass) : ModifierNodeElement<ReserveBelowNode>() {
+    override fun create() = ReserveBelowNode(pass)
+    override fun update(node: ReserveBelowNode) {
+        node.pass = pass
+    }
+    override fun equals(other: Any?) = other is ReserveBelowElement && other.pass === pass
+    override fun hashCode() = System.identityHashCode(pass)
+}
+
+private class ReserveBelowNode(var pass: ScrollingDialogPass) : Modifier.Node(), LayoutModifierNode {
+    override fun onAttach() {
+        pass.reserveNode = this
+    }
+
+    override fun onDetach() {
+        if (pass.reserveNode === this) pass.reserveNode = null
+    }
+
+    override fun MeasureScope.measure(measurable: Measurable, constraints: Constraints): MeasureResult {
+        val placeable = measurable.measure(constraints)
+        return layout(placeable.width, placeable.height + pass.reserve) { placeable.place(0, 0) }
+    }
+
+    override fun IntrinsicMeasureScope.minIntrinsicWidth(measurable: IntrinsicMeasurable, height: Int): Int = measurable.minIntrinsicWidth(height)
+    override fun IntrinsicMeasureScope.maxIntrinsicWidth(measurable: IntrinsicMeasurable, height: Int): Int = measurable.maxIntrinsicWidth(height)
+    override fun IntrinsicMeasureScope.minIntrinsicHeight(measurable: IntrinsicMeasurable, width: Int): Int = measurable.minIntrinsicHeight(width)
+    override fun IntrinsicMeasureScope.maxIntrinsicHeight(measurable: IntrinsicMeasurable, width: Int): Int = measurable.maxIntrinsicHeight(width)
+}
+
+/**
+ * The window of the dialog's buttons. Measured with a fixed height (the buttons scroll), it is that
+ * tall and places the buttons in the room at the end of the scrolled content, following [scroll]
+ * (read while placing, so a scroll moves them); otherwise it is the buttons' own size. Its intrinsic
+ * sizes are the buttons'.
+ */
+private class ButtonsWindowPolicy(private val scroll: ScrollState, private val pass: ScrollingDialogPass) : MeasurePolicy {
+    override fun MeasureScope.measure(measurables: List<Measurable>, constraints: Constraints): MeasureResult {
+        val buttons = measurables.map { it.measure(Constraints(maxWidth = constraints.maxWidth)) }
+        val width = buttons.maxOfOrNull { it.width } ?: 0
+        val buttonsHeight = buttons.maxOfOrNull { it.height } ?: 0
+        if (!constraints.hasFixedHeight) {
+            return layout(width, buttonsHeight) { buttons.forEach { it.place(0, 0) } }
+        }
+        val window = constraints.maxHeight
+        return layout(width, window) {
+            // The scrolled content is window + maxValue tall; the buttons end it.
+            val y = window + scroll.maxValue - buttonsHeight - scroll.value
+            buttons.forEach { it.place(0, y) }
+        }
+    }
+
+    override fun IntrinsicMeasureScope.maxIntrinsicHeight(measurables: List<IntrinsicMeasurable>, width: Int): Int =
+        measurables.maxOfOrNull { it.maxIntrinsicHeight(width) } ?: 0
+
+    override fun IntrinsicMeasureScope.minIntrinsicHeight(measurables: List<IntrinsicMeasurable>, width: Int): Int =
+        measurables.maxOfOrNull { it.minIntrinsicHeight(width) } ?: 0
+
+    override fun IntrinsicMeasureScope.maxIntrinsicWidth(measurables: List<IntrinsicMeasurable>, height: Int): Int =
+        measurables.maxOfOrNull { it.maxIntrinsicWidth(height) } ?: 0
+
+    override fun IntrinsicMeasureScope.minIntrinsicWidth(measurables: List<IntrinsicMeasurable>, height: Int): Int =
+        measurables.maxOfOrNull { it.minIntrinsicWidth(height) } ?: 0
+}
+
+/**
+ * The scroll that shows the element from [top] to [bottom] (content coordinates) in a [viewport] now
+ * scrolled to [scroll]: unchanged when it shows whole, else the least move that shows it whole, and
+ * for one taller than the viewport its middle (a text field's line being typed).
+ */
+internal fun scrollToShow(top: Int, bottom: Int, scroll: Int, viewport: Int): Int = when {
+    bottom - top > viewport -> top + (bottom - top - viewport) / 2
+    top < scroll -> top
+    bottom > scroll + viewport -> bottom - viewport
+    else -> scroll
+}
+
+/**
+ * The top and bottom padding of a tight dialog of [height]: [tightPad] while the field typed into
+ * ([focused] tall) fits within it, less (down to 0) when it does not, so the field gets every pixel.
+ */
+internal fun tightPadding(height: Int, focused: Int, tightPad: Int): Int = ((height - focused) / 2).coerceIn(0, tightPad)
 
 /**
  * [InputDialog] for a search over a list: the title (scrolling within its share), the [header] at its
@@ -377,26 +578,6 @@ private fun CatalogDialogLayout(
 }
 
 /**
- * The scrolling copy of the dialog's buttons: shown only while [shown] (the dialog is tight), else no
- * size and not placed (not shown, not focusable, not in the accessibility tree). It reports no
- * intrinsic size in either case, so what the body needs does not depend on the mode.
- */
-private class TightButtonsCopy(private val shown: State<Boolean>) : LayoutModifier {
-    override fun MeasureScope.measure(measurable: Measurable, constraints: Constraints): MeasureResult =
-        if (!shown.value) {
-            layout(0, 0) {}
-        } else {
-            val placeable = measurable.measure(constraints)
-            layout(placeable.width, placeable.height) { placeable.place(0, 0) }
-        }
-
-    override fun IntrinsicMeasureScope.minIntrinsicWidth(measurable: IntrinsicMeasurable, height: Int): Int = 0
-    override fun IntrinsicMeasureScope.maxIntrinsicWidth(measurable: IntrinsicMeasurable, height: Int): Int = 0
-    override fun IntrinsicMeasureScope.minIntrinsicHeight(measurable: IntrinsicMeasurable, width: Int): Int = 0
-    override fun IntrinsicMeasureScope.maxIntrinsicHeight(measurable: IntrinsicMeasurable, width: Int): Int = 0
-}
-
-/**
  * Whether a dialog of [height] keeps its buttons ([buttons] tall) fixed under a scrolling body: when,
  * once the top and bottom paddings ([pad]), the [gap] above the buttons and the buttons are taken,
  * the body still gets what it [needed] (all of it shows) or at least [bodyKeeps]. Otherwise the
@@ -464,6 +645,13 @@ private val BUTTONS_LINE_GAP = 12.dp
 
 /** The height a dialog's body keeps before its buttons stop being fixed (a field with its label, and some). */
 private val BODY_KEEPS = 160.dp
+
+/**
+ * Around the focused text box of an outlined text field: above it the field's 16 dp inner padding and
+ * the floating label's upper half (8 dp), below it the 16 dp inner padding to the border.
+ */
+private val FOCUS_ABOVE = 24.dp
+private val FOCUS_BELOW = 16.dp
 
 /** The paddings when the height is tight. */
 private val TIGHT_PADDING = 12.dp

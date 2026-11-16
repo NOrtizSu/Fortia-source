@@ -49,7 +49,6 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.rememberTopAppBarState
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
@@ -59,20 +58,15 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
 import androidx.core.content.FileProvider
-import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.ProcessLifecycleOwner
 import androidx.lifecycle.ViewModelStoreOwner
-import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -124,7 +118,6 @@ fun TrainingSubPage(
     floatingActionButton: @Composable () -> Unit = {},
     content: @Composable (PaddingValues) -> Unit,
 ) {
-    RestTimerEffect(trainingViewModel())
     val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior(rememberTopAppBarState())
     Scaffold(
         modifier = modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
@@ -155,39 +148,6 @@ fun TrainingSubPage(
 /** The scaffold's [padding] plus room for the keyboard (the app draws edge to edge). */
 fun Modifier.subPageContent(padding: PaddingValues): Modifier =
     fillMaxSize().padding(padding).consumeWindowInsets(padding).imePadding()
-
-/**
- * Signals the end of the rest timer with two short haptic pulses, only on the screen in front and
- * while the app is open (no sound; the workout's notification only shows the countdown). A timer
- * that ended in the background, or long ago, is cleared silently; one standing still while the
- * workout is paused waits. Several screens may host this effect: the view model hands each end out
- * once.
- */
-@Composable
-fun RestTimerEffect(vm: TrainingViewModel) {
-    val rest by vm.rest.collectAsStateWithLifecycle()
-    val haptic = LocalHapticFeedback.current
-    val lifecycle = LocalLifecycleOwner.current.lifecycle
-    val timer = rest?.takeIf { !it.paused } ?: return
-    LaunchedEffect(timer) {
-        delay((timer.endsAt - System.currentTimeMillis()).coerceAtLeast(0))
-        val late = System.currentTimeMillis() - timer.endsAt > LATE_REST_END_MS
-        val appVisible = ProcessLifecycleOwner.get().lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)
-        when {
-            late || !appVisible -> vm.consumeRestEnd(timer.id)
-            lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED) -> if (vm.consumeRestEnd(timer.id)) {
-                haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                delay(REST_PULSE_GAP_MS)
-                haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-            }
-            // Another screen is in front: it signals the end if it hosts this effect, else it lapses.
-            else -> Unit
-        }
-    }
-}
-
-private const val LATE_REST_END_MS = 3_000L
-private const val REST_PULSE_GAP_MS = 180L
 
 /**
  * The exercise photo (null while loading, or when the file is missing on this phone). A missing

@@ -38,6 +38,7 @@ import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
@@ -79,7 +80,13 @@ import kotlinx.coroutines.launch
  * in Android's settings), when the "Alert when the rest is over" setting is on ([RestOverAlert]).
  * It goes out from the same places: the countdown's timeout (its delete intent carries the rest's
  * end, so a process started by it knows which rest ended), the backup alarm and, while the process
- * runs, a coroutine waiting for the end.
+ * runs, a coroutine waiting for the end. It sounds with Android's notification sound and volume
+ * (with the ringer on vibrate or silent, it only vibrates): an app that is not on screen may not
+ * take the audio focus (Android 15+) nor play at all (Android 17) without a foreground service.
+ *
+ * With the app on screen, [RestCues] signals the end instead (vibration, Fortia's tone, countdown;
+ * the haptic pulses with the alert off), and the one record of which end was signalled
+ * ([claimRestEnd]) keeps it to one signal per rest.
  */
 class WorkoutNotifications(
     private val context: Context,
@@ -88,6 +95,7 @@ class WorkoutNotifications(
     private val settings: TrainingSettings,
     private val scope: CoroutineScope,
     private val clock: () -> Long = System::currentTimeMillis,
+    private val cues: RestCues.Player = RestCuePlayer(context),
 ) {
     private val manager = NotificationManagerCompat.from(context)
     private val prompts = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
@@ -96,7 +104,7 @@ class WorkoutNotifications(
     /** What is on screen (main thread only); null when nothing is known to be, or it must be posted again. */
     private var posted: WorkoutNotice? = null
 
-    /** The end of the rest last announced by the "rest over" notification (main thread only). */
+    /** The end of the rest last signalled: by the "rest over" notification or on screen ([RestCues]; main thread only). */
     private var announcedRest: Long? = null
 
     /**
@@ -136,6 +144,19 @@ class WorkoutNotifications(
         }
         // While the process runs, each rest is announced when it ends.
         scope.launch { RestOverAlert.follow(rest.state, clock, ::announceRestEnd) }
+        // With the app on screen (any of its screens), the countdown and the end of each rest.
+        scope.launch {
+            val onScreen = ProcessLifecycleOwner.get().lifecycle.currentStateFlow.map { it.isAtLeast(Lifecycle.State.STARTED) }.distinctUntilChanged()
+            val options = combine(settings.restOverAlert, settings.restTone, settings.restCountdown, RestCues.Options::of)
+            RestCues.follow(combine(rest.state, onScreen, options, RestCues::Watch), clock, rest::consumeEnd, { it == announcedRest }, ::claimRestEnd, cues)
+        }
+    }
+
+    /** The end of the rest at [endsAt] is signalled now: true unless it was already (main thread only). */
+    private fun claimRestEnd(endsAt: Long): Boolean {
+        if (announcedRest == endsAt) return false
+        announcedRest = endsAt
+        return true
     }
 
     /**
@@ -390,8 +411,8 @@ class WorkoutNotifications(
         private const val NOTIFICATION_ID = 1001
         private const val REST_NOTIFICATION_ID = 1002
 
-        /** Two firm pulses (off, on, off, on in ms), felt through a pocket. */
-        private val REST_VIBRATION = longArrayOf(0, 400, 200, 400)
+        /** Two firm pulses (off, on, off, on in ms), felt through a pocket; also with Fortia on screen ([RestCuePlayer]). */
+        val REST_VIBRATION = longArrayOf(0, 400, 200, 400)
         private const val REQUEST_OPEN = 1
         private const val REQUEST_PAUSE = 2
         private const val REQUEST_RESUME = 3

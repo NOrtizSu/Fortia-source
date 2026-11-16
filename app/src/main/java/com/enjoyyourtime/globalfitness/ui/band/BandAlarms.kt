@@ -35,7 +35,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -165,9 +165,9 @@ fun AlarmEditorDialog(
         initialMinute = start.minute.coerceIn(0, 59),
         is24Hour = DateFormat.is24HourFormat(LocalContext.current),
     )
-    var days by remember { mutableIntStateOf(daysOf(start.repeat)) }
-    var smart by remember { mutableStateOf(start.smart) }
-    var daysEdited by remember { mutableStateOf(false) }
+    var days by rememberSaveable { mutableIntStateOf(daysOf(start.repeat)) }
+    var smart by rememberSaveable { mutableStateOf(start.smart) }
+    var daysEdited by rememberSaveable { mutableStateOf(false) }
 
     AlertDialog(
         onDismissRequest = onDismiss,

@@ -1,0 +1,6 @@
+# The end of a rest between sets: vibration, the tone at media volume and the 3-2-1 countdown with Fortia on screen; the notification with Fortia off screen
+rest_over_vibration_text = Gdy Fortia jest na ekranie, telefon wibruje po zakończeniu przerwy (poza trybem wyciszenia). Gdy telefon jest zablokowany lub Fortia działa w tle, o końcu przerwy informuje powiadomienie z dźwiękiem i głośnością powiadomień; w trybie wibracji tylko wibruje, a w trybie wyciszenia tylko się wyświetla.
+rest_tone_setting = Sygnał z głośnością multimediów
+rest_tone_setting_text = Tylko gdy Fortia jest na ekranie: krótki sygnał z głośnością multimediów po zakończeniu przerwy, także w trybie wibracji lub wyciszenia, przy muzyce (na chwilę ściszonej) i w słuchawkach. Przy głośności multimediów 0 nic nie słychać.
+rest_countdown_setting = Odliczanie 3-2-1
+rest_countdown_setting_text = Tylko gdy Fortia jest na ekranie: trzy krótkie piknięcia w ostatnich 3 sekundach, przed sygnałem. W tle Android nie pozwala aplikacji dokładnie odmierzać czasu.

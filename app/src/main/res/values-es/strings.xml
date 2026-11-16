@@ -4862,7 +4862,6 @@
     <string name="rest_over_title">Descanso terminado</string>
     <string name="rest_over_text">Es la hora de tu siguiente serie.</string>
     <string name="rest_over_setting">Avisar al terminar el descanso</string>
-    <string name="rest_over_setting_text">Con el móvil bloqueado o Fortia en segundo plano, una notificación vibra y suena al acabar el descanso. Su sonido se puede cambiar en los ajustes de notificaciones de Android.</string>
     <plurals name="training_month_workouts">
         <item quantity="one">%1$s · %2$s entreno</item>
         <item quantity="many">%1$s · %2$s entrenos</item>
@@ -5329,6 +5328,11 @@
     <string name="saved_meal_delete_title">¿Eliminar «%1$s»?</string>
     <string name="saved_meal_delete_text">Los alimentos que ya anotaste con ella siguen en tus días.</string>
     <string name="saved_meal_pick_title">Añadir a la comida guardada</string>
+    <string name="rest_over_vibration_text">Con Fortia en pantalla, el móvil vibra al acabar el descanso (no en modo silencio). Con el móvil bloqueado o Fortia en segundo plano avisa una notificación con el sonido y el volumen de notificaciones; en vibración solo vibra y en silencio solo aparece.</string>
+    <string name="rest_tone_setting">Tono a volumen multimedia</string>
+    <string name="rest_tone_setting_text">Solo con Fortia en pantalla: un tono corto a volumen multimedia al acabar el descanso, también con el móvil en vibración o silencio, con música (que baja un momento) y con auriculares. Con el volumen multimedia a 0 no suena.</string>
+    <string name="rest_countdown_setting">Cuenta atrás 3-2-1</string>
+    <string name="rest_countdown_setting_text">Solo con Fortia en pantalla: tres pitidos cortos en los 3 últimos segundos, antes del tono. En segundo plano Android no le deja llevar la cuenta a tiempo.</string>
     <string name="about_rate_app">Valorar Fortia</string>
     <string name="about_rate_app_text">Danos tu opinión en Google Play</string>
     <string name="notice_play_review">Pide una valoración en Google Play en un buen momento, con la tarjeta de Google.</string>

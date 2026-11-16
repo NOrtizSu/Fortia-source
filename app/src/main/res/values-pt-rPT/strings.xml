@@ -4862,7 +4862,6 @@
     <string name="rest_over_title">Descanso terminado</string>
     <string name="rest_over_text">Está na hora da sua próxima série.</string>
     <string name="rest_over_setting">Avisar no fim do descanso</string>
-    <string name="rest_over_setting_text">Com o telemóvel bloqueado ou o Fortia em segundo plano, uma notificação vibra e toca quando o descanso termina. O som pode ser alterado nas definições de notificações do Android.</string>
     <plurals name="training_month_workouts">
         <item quantity="one">%1$s · %2$s treino</item>
         <item quantity="many">%1$s · %2$s treinos</item>
@@ -5329,6 +5328,11 @@
     <string name="saved_meal_delete_title">Eliminar «%1$s»?</string>
     <string name="saved_meal_delete_text">Os alimentos que já registou com ela continuam nos seus dias.</string>
     <string name="saved_meal_pick_title">Adicionar à refeição guardada</string>
+    <string name="rest_over_vibration_text">Com o Fortia no ecrã, o telemóvel vibra quando o descanso termina (exceto em modo silencioso). Com o telemóvel bloqueado ou o Fortia em segundo plano, uma notificação avisa com o som e o volume das notificações; em modo de vibração só vibra e em modo silencioso só aparece.</string>
+    <string name="rest_tone_setting">Som no volume de multimédia</string>
+    <string name="rest_tone_setting_text">Só com o Fortia no ecrã: um som curto no volume de multimédia quando o descanso termina, também em modo de vibração ou silencioso, com música (que baixa por um momento) e com auscultadores. Com o volume de multimédia a 0, não toca.</string>
+    <string name="rest_countdown_setting">Contagem decrescente 3-2-1</string>
+    <string name="rest_countdown_setting_text">Só com o Fortia no ecrã: três bipes curtos nos últimos 3 segundos, antes do som. Em segundo plano, o Android não deixa a app contar o tempo com precisão.</string>
     <string name="about_rate_app">Avaliar o Fortia</string>
     <string name="about_rate_app_text">Diga-nos o que pensa no Google Play</string>
     <string name="notice_play_review">Pede uma avaliação no Google Play num bom momento, com o próprio cartão da Google.</string>

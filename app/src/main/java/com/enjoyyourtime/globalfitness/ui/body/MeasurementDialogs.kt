@@ -362,7 +362,7 @@ private val CHIP_LABEL_MIN = 10.sp
 @Composable
 fun MeasurementDetailSheet(entry: Entry, onDelete: () -> Unit, onDismiss: () -> Unit) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-    var confirmDelete by remember { mutableStateOf(false) }
+    var confirmDelete by rememberSaveable { mutableStateOf(false) }
     val m = entry.measurement
     val c = entry.composition
 

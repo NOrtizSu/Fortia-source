@@ -1,0 +1,6 @@
+# The end of a rest between sets: vibration, the tone at media volume and the 3-2-1 countdown with Fortia on screen; the notification with Fortia off screen
+rest_over_vibration_text = Saat Fortia ada di layar, ponsel bergetar ketika istirahat selesai (kecuali dalam mode senyap). Saat ponsel terkunci atau Fortia berjalan di latar belakang, notifikasi berbunyi dengan suara dan volume notifikasi; dalam mode getar hanya bergetar, dalam mode senyap hanya muncul.
+rest_tone_setting = Nada dengan volume media
+rest_tone_setting_text = Hanya saat Fortia ada di layar: nada singkat dengan volume media ketika istirahat selesai, juga dalam mode getar atau senyap, saat musik diputar (volumenya turun sesaat), dan lewat headphone. Tidak berbunyi jika volume media 0.
+rest_countdown_setting = Hitung mundur 3-2-1
+rest_countdown_setting_text = Hanya saat Fortia ada di layar: tiga bunyi bip singkat di 3 detik terakhir, sebelum nada. Di latar belakang, Android tidak mengizinkan Fortia menghitung waktu dengan tepat.

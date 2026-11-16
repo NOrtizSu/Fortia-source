@@ -61,7 +61,7 @@ import kotlinx.coroutines.launch
 private val REST_CHOICES = listOf(0, 30, 60, 90, 120, 180)
 
 /**
- * Load unit, rest timer (and whether its end is announced in the background), the workout's notification (and whether Android allows it), the day's music
+ * Load unit, rest timer (and how its end is signalled: vibration and notification, tone, 3-2-1 countdown), the workout's notification (and whether Android allows it), the day's music
  * suggestions (and whether their covers come from Spotify), the music controls (and the
  * notification access that shows the song) and where saving workouts to Health Connect is
  * configured.
@@ -72,6 +72,8 @@ fun TrainingSettingsScreen(onBack: () -> Unit) {
     val unit by vm.loadUnit.collectAsStateWithLifecycle()
     val rest by vm.restSeconds.collectAsStateWithLifecycle()
     val restOverAlert by vm.restOverAlert.collectAsStateWithLifecycle()
+    val restTone by vm.restTone.collectAsStateWithLifecycle()
+    val restCountdown by vm.restCountdown.collectAsStateWithLifecycle()
     val musicVm = musicViewModel()
     val music by musicVm.enabled.collectAsStateWithLifecycle()
     val covers by musicVm.spotifyCovers.collectAsStateWithLifecycle()
@@ -119,19 +121,35 @@ fun TrainingSettingsScreen(onBack: () -> Unit) {
                     FilterChip(selected = s == rest, onClick = { vm.setRestSeconds(s) }, label = { Text(restLabel(s)) })
                 }
             }
-            // Unavailable with the rest timer off: there is no rest to end.
+            // Unavailable with the rest timer off: there is no rest to end. The tone needs the alert,
+            // the countdown the tone.
+            val alertEnabled = rest > 0
+            val toneEnabled = alertEnabled && restOverAlert
+            val countdownEnabled = toneEnabled && restTone
             SwitchRow(
                 stringResource(R.string.rest_over_setting),
                 checked = restOverAlert,
-                enabled = rest > 0,
+                enabled = alertEnabled,
                 onChange = vm::setRestOverAlert,
                 modifier = Modifier.padding(top = 8.dp),
             )
-            Text(
-                stringResource(R.string.rest_over_setting_text),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = if (rest > 0) 1f else DISABLED_ALPHA),
+            SettingText(stringResource(R.string.rest_over_vibration_text), alertEnabled)
+            SwitchRow(
+                stringResource(R.string.rest_tone_setting),
+                checked = restTone,
+                enabled = toneEnabled,
+                onChange = vm::setRestTone,
+                modifier = Modifier.padding(top = 8.dp),
             )
+            SettingText(stringResource(R.string.rest_tone_setting_text), toneEnabled)
+            SwitchRow(
+                stringResource(R.string.rest_countdown_setting),
+                checked = restCountdown,
+                enabled = countdownEnabled,
+                onChange = vm::setRestCountdown,
+                modifier = Modifier.padding(top = 8.dp),
+            )
+            SettingText(stringResource(R.string.rest_countdown_setting_text), countdownEnabled)
             SectionTitle(stringResource(R.string.workout_notification_title), Modifier.padding(top = 8.dp))
             WorkoutNotificationSetting(vm)
             SectionTitle(stringResource(R.string.music_title), Modifier.padding(top = 8.dp))
@@ -183,6 +201,16 @@ fun TrainingSettingsScreen(onBack: () -> Unit) {
 
 /** Text disabled as Material 3 does it. */
 private const val DISABLED_ALPHA = 0.38f
+
+/** The explanation under a switch, dimmed with it. */
+@Composable
+private fun SettingText(text: String, enabled: Boolean) {
+    Text(
+        text,
+        style = MaterialTheme.typography.bodyMedium,
+        color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = if (enabled) 1f else DISABLED_ALPHA),
+    )
+}
 
 /**
  * "Workout notification" (on by default) and, while Android does not let the app post it, a row

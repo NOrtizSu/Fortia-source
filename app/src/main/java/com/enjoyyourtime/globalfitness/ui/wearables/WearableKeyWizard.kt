@@ -36,7 +36,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -73,9 +73,9 @@ fun WearableKeyWizardScreen(viewModel: WearableViewModel, driver: WearableDriver
     val help = driver.keyHelp
     val vendor = driver.vendorApp.orEmpty()
     val userId = driver.authKey == AuthKeyKind.NUMERIC_USER_ID
-    var visible by remember { mutableStateOf(false) }
-    var pasted by remember { mutableStateOf(false) }
-    var offerClearClipboard by remember { mutableStateOf(false) }
+    var visible by rememberSaveable { mutableStateOf(false) }
+    var pasted by rememberSaveable { mutableStateOf(false) }
+    var offerClearClipboard by rememberSaveable { mutableStateOf(false) }
     SecureWindow()
 
     fun save() {

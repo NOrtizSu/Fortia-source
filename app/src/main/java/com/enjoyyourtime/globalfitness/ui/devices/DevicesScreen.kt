@@ -89,8 +89,10 @@ fun DevicesScreen(
     val scanStatus by mainVm.scanStatus.collectAsStateWithLifecycle()
     val live by mainVm.live.collectAsStateWithLifecycle()
     val debug by mainVm.debug.collectAsStateWithLifecycle()
-    val dialogs = remember { ScaleDialogs() }
-    val wearableDialogs = remember { WearableDialogs() }
+    // Saved: an open dialog (the catalogs with what was typed, kept by the view models) survives a
+    // rotation or a font size change.
+    val dialogs = rememberSaveable(saver = ScaleDialogs.Saver) { ScaleDialogs() }
+    val wearableDialogs = rememberSaveable(saver = WearableDialogs.Saver) { WearableDialogs() }
     var diagnosticsOpen by rememberSaveable { mutableStateOf(false) }
     val snackbar = remember { SnackbarHostState() }
     val context = LocalContext.current

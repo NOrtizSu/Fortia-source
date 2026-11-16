@@ -60,7 +60,6 @@ import com.enjoyyourtime.globalfitness.band.BandLogLine
 import com.enjoyyourtime.globalfitness.band.BandPermissions
 import com.enjoyyourtime.globalfitness.ble.BluetoothSupport
 import com.enjoyyourtime.globalfitness.band.HeartRateSample
-import com.enjoyyourtime.globalfitness.band.xiaomi.AlarmSpec
 import com.enjoyyourtime.globalfitness.band.xiaomi.BandAlarm
 import com.enjoyyourtime.globalfitness.ui.Fmt
 import com.enjoyyourtime.globalfitness.ui.band.AlarmEditorDialog
@@ -99,7 +98,9 @@ fun WearableScreen(viewModel: WearableViewModel, onBack: () -> Unit) {
     val context = LocalContext.current
     val snackbar = remember { SnackbarHostState() }
     var showWizard by rememberSaveable { mutableStateOf(false) }
-    var editor by remember { mutableStateOf<AlarmEditorTarget?>(null) }
+    // The alarm editor, saved across a rotation: open, and the alarm it edits (null: a new alarm).
+    var editorOpen by rememberSaveable { mutableStateOf(false) }
+    var editorId by rememberSaveable { mutableStateOf<Int?>(null) }
     var permissionsGranted by remember { mutableStateOf(BandPermissions.hasConnect(context) && BandPermissions.hasScan(context)) }
     var vendorInstalled by remember { mutableStateOf(driver?.let { VendorApps.installed(context, it.family) }) }
 
@@ -236,8 +237,14 @@ fun WearableScreen(viewModel: WearableViewModel, onBack: () -> Unit) {
                             maxAlarms = state.maxAlarms,
                             busy = state.alarmsBusy,
                             onRefresh = viewModel::refreshAlarms,
-                            onAdd = { editor = AlarmEditorTarget(null, null) },
-                            onEdit = { alarm: BandAlarm -> editor = AlarmEditorTarget(alarm.id, alarm.spec) },
+                            onAdd = {
+                                editorId = null
+                                editorOpen = true
+                            },
+                            onEdit = { alarm: BandAlarm ->
+                                editorId = alarm.id
+                                editorOpen = true
+                            },
                             onToggle = { alarm, enabled -> viewModel.saveAlarm(alarm.id, alarm.spec.copy(enabled = enabled)) },
                             onDelete = { alarm -> viewModel.deleteAlarm(alarm.id) },
                             emptyText = stringResource(R.string.wearable_alarms_none),
@@ -269,22 +276,28 @@ fun WearableScreen(viewModel: WearableViewModel, onBack: () -> Unit) {
         }
     }
 
-    editor?.let { target ->
+    // An alarm being edited is found again by its id (also after a rotation: the view model keeps the
+    // list). One that is gone, or a list not there (band not connected, or the app restarted), closes
+    // the editor for good, so it does not pop up when the band connects later.
+    val editing = editorId?.let { id -> state.alarms?.firstOrNull { it.id == id } }
+    val editingLost = editorOpen && editorId != null && editing == null
+    LaunchedEffect(editingLost) {
+        if (editingLost) editorOpen = false
+    }
+    if (editorOpen && !editingLost) {
         val smart = driver?.family == WearableFamily.XIAOMI || driver?.family == WearableFamily.ZEPP_OS
         AlarmEditorDialog(
-            initial = target.spec,
-            isNew = target.id == null,
+            initial = editing?.spec,
+            isNew = editorId == null,
             allowSmart = smart,
             onSave = { spec ->
-                viewModel.saveAlarm(target.id, spec)
-                editor = null
+                viewModel.saveAlarm(editorId, spec)
+                editorOpen = false
             },
-            onDismiss = { editor = null },
+            onDismiss = { editorOpen = false },
         )
     }
 }
-
-private data class AlarmEditorTarget(val id: Int?, val spec: AlarmSpec?)
 
 fun keyTitleRes(kind: AuthKeyKind): Int =
     if (kind == AuthKeyKind.NUMERIC_USER_ID) R.string.wearable_key_user_id_title else R.string.band_key_title

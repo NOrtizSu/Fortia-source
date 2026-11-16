@@ -4803,7 +4803,6 @@
     <string name="rest_over_title">Pause vorbei</string>
     <string name="rest_over_text">Zeit für deinen nächsten Satz.</string>
     <string name="rest_over_setting">Am Ende der Pause benachrichtigen</string>
-    <string name="rest_over_setting_text">Wenn das Smartphone gesperrt ist oder Fortia im Hintergrund läuft, vibriert und klingelt eine Benachrichtigung, sobald die Pause endet. Ihren Ton kannst du in den Benachrichtigungseinstellungen von Android ändern.</string>
     <plurals name="training_month_workouts">
         <item quantity="one">%1$s · %2$s Training</item>
         <item quantity="other">%1$s · %2$s Trainings</item>
@@ -5261,6 +5260,11 @@
     <string name="saved_meal_delete_title">„%1$s“ löschen?</string>
     <string name="saved_meal_delete_text">Die Lebensmittel, die du damit schon eingetragen hast, bleiben in deinen Tagen.</string>
     <string name="saved_meal_pick_title">Zur gespeicherten Mahlzeit hinzufügen</string>
+    <string name="rest_over_vibration_text">Mit Fortia auf dem Bildschirm vibriert das Smartphone am Ende der Pause (nicht im Lautlos-Modus). Ist das Smartphone gesperrt oder Fortia im Hintergrund, ertönt eine Benachrichtigung mit Benachrichtigungston und -lautstärke; im Vibrationsmodus vibriert sie nur, im Lautlos-Modus wird sie nur angezeigt.</string>
+    <string name="rest_tone_setting">Ton in Medienlautstärke</string>
+    <string name="rest_tone_setting_text">Nur mit Fortia auf dem Bildschirm: ein kurzer Ton in Medienlautstärke am Ende der Pause, auch im Vibrations- oder Lautlos-Modus, bei laufender Musik (sie wird kurz leiser) und über Kopfhörer. Bei Medienlautstärke 0 ist nichts zu hören.</string>
+    <string name="rest_countdown_setting">3-2-1-Countdown</string>
+    <string name="rest_countdown_setting_text">Nur mit Fortia auf dem Bildschirm: drei kurze Pieptöne in den letzten 3 Sekunden, vor dem Ton. Im Hintergrund lässt Android Fortia nicht pünktlich mitzählen.</string>
     <string name="about_rate_app">Fortia bewerten</string>
     <string name="about_rate_app_text">Sag uns bei Google Play deine Meinung</string>
     <string name="notice_play_review">Bittet in einem passenden Moment um eine Bewertung bei Google Play, mit Googles eigener Karte.</string>

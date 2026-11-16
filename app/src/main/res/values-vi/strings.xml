@@ -4744,7 +4744,6 @@
     <string name="rest_over_title">Hết giờ nghỉ</string>
     <string name="rest_over_text">Đến lúc tập hiệp tiếp theo.</string>
     <string name="rest_over_setting">Báo khi hết giờ nghỉ</string>
-    <string name="rest_over_setting_text">Khi điện thoại bị khóa hoặc Fortia chạy nền, một thông báo sẽ rung và phát âm thanh khi hết giờ nghỉ. Bạn có thể đổi âm thanh này trong cài đặt thông báo của Android.</string>
     <plurals name="training_month_workouts">
         <item quantity="other">%1$s · %2$s buổi tập</item>
     </plurals>
@@ -5193,6 +5192,11 @@
     <string name="saved_meal_delete_title">Xóa “%1$s”?</string>
     <string name="saved_meal_delete_text">Các món bạn đã ghi bằng bữa này vẫn còn trong các ngày của bạn.</string>
     <string name="saved_meal_pick_title">Thêm vào bữa ăn đã lưu</string>
+    <string name="rest_over_vibration_text">Khi Fortia hiển thị trên màn hình, điện thoại sẽ rung khi hết giờ nghỉ (trừ chế độ im lặng). Khi điện thoại bị khóa hoặc Fortia chạy nền, một thông báo sẽ phát với âm thanh và âm lượng thông báo; ở chế độ rung thì chỉ rung, ở chế độ im lặng thì chỉ hiển thị.</string>
+    <string name="rest_tone_setting">Âm báo theo âm lượng nội dung nghe nhìn</string>
+    <string name="rest_tone_setting_text">Chỉ khi Fortia hiển thị trên màn hình: một âm báo ngắn theo âm lượng nội dung nghe nhìn khi hết giờ nghỉ, kể cả ở chế độ rung hoặc im lặng, khi đang phát nhạc (nhạc nhỏ đi trong giây lát) và qua tai nghe. Không có tiếng khi âm lượng nội dung nghe nhìn ở mức 0.</string>
+    <string name="rest_countdown_setting">Đếm ngược 3-2-1</string>
+    <string name="rest_countdown_setting_text">Chỉ khi Fortia hiển thị trên màn hình: ba tiếng bíp ngắn trong 3 giây cuối, trước âm báo. Khi chạy nền, Android không cho Fortia đếm giờ chính xác.</string>
     <string name="about_rate_app">Đánh giá Fortia</string>
     <string name="about_rate_app_text">Cho chúng tôi biết ý kiến của bạn trên Google Play</string>
     <string name="notice_play_review">Đề nghị bạn đánh giá trên Google Play vào thời điểm phù hợp, bằng thẻ của chính Google.</string>

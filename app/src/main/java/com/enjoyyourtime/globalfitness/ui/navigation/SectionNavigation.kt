@@ -45,7 +45,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.isSpecified
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.text.rememberTextMeasurer
 import com.enjoyyourtime.globalfitness.ui.components.largestFitting
+import com.enjoyyourtime.globalfitness.ui.components.oneLineWidth
 import com.enjoyyourtime.globalfitness.ui.components.normalScaleFloor
 
 /** How the five sections are reached: a bottom bar on a compact window, a rail at its side otherwise. */
@@ -126,18 +128,44 @@ fun SectionNavigationBar(section: TopLevel?, onSelect: (TopLevel) -> Unit) {
     // Five sections leave about 62 dp each at 360 dp: the item's share of the window limits its label.
     val window = LocalWindowInfo.current.containerSize.width
     val items = sectionItems(section)
-    val itemWidth = with(LocalDensity.current) { ((window.toDp() - NAV_BAR_INSETS) / items.size).coerceAtLeast(40.dp) }
+    val density = LocalDensity.current
+    val itemWidth = with(density) { ((window.toDp() - NAV_BAR_INSETS) / items.size).coerceAtLeast(40.dp) }
+    val labels = items.map { stringResource(it.section.label) }
+    // One size for the five labels: the largest at which every one of them fits its item, never smaller
+    // than font scale 1.0's (a label that does not fit even then still shrinks on its own, as before).
+    // At font scale 1.0 that floor is the full size, so the bar looks as it always did.
+    val style = LocalTextStyle.current.merge(MaterialTheme.typography.labelMedium)
+    val measurer = rememberTextMeasurer()
+    val shared = remember(labels, style, itemWidth, density, measurer) {
+        with(density) {
+            val width = itemWidth.roundToPx()
+            sharedLabelSize(
+                max = style.fontSize.value,
+                floor = normalScaleFloor(style.fontSize).value,
+                step = NAV_LABEL_STEP,
+                fits = labels.map { label -> { size: Float -> measurer.oneLineWidth(label, style.copy(fontSize = size.sp)) <= width } },
+            )
+        }
+    }
     NavigationBar {
-        items.forEach { item ->
+        items.forEachIndexed { i, item ->
             NavigationBarItem(
                 selected = item.selected,
                 onClick = { onSelect(item.section) },
                 icon = { Icon(item.icon, contentDescription = null) },
-                label = { NavLabel(stringResource(item.section.label), itemWidth) },
+                label = { NavLabel(labels[i], itemWidth, maxSize = shared.sp) },
             )
         }
     }
 }
+
+/**
+ * The size, in sp, the bottom bar's labels share: the largest of [max], [max] − [step], … at which
+ * every label [fits] its item (the most demanding one decides), never below [floor] (font scale
+ * 1.0's size). With the floor at or above [max] (font scale 1.0 and smaller) it is [max].
+ */
+internal fun sharedLabelSize(max: Float, floor: Float, step: Float, fits: List<(Float) -> Boolean>): Float =
+    if (floor >= max) max else fits.minOfOrNull { largestFitting(max, floor, step, it) } ?: max
 
 /**
  * The rail: the same sections, order and behaviour as [SectionNavigationBar]. When the five do not fit
@@ -278,3 +306,6 @@ private val RAIL_ITEM_GAP = 4.dp
 
 /** The steps, in sp, in which the rail's labels shrink together. */
 private const val RAIL_LABEL_STEP = 0.5f
+
+/** The steps, in sp, in which the bottom bar's shared label size is sought. */
+private const val NAV_LABEL_STEP = 0.5f

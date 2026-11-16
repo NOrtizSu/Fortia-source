@@ -7,7 +7,6 @@ rest_over_title = Hết giờ nghỉ
 rest_over_text = Đến lúc tập hiệp tiếp theo.
 # Profile → Training settings, under the rest timer choices: a switch (on by default) and its explanation
 rest_over_setting = Báo khi hết giờ nghỉ
-rest_over_setting_text = Khi điện thoại bị khóa hoặc Fortia chạy nền, một thông báo sẽ rung và phát âm thanh khi hết giờ nghỉ. Bạn có thể đổi âm thanh này trong cài đặt thông báo của Android.
 # Training history: heading of each month with its number of workouts. %1$s = the month and year ("November 2026"), %2$s = the number ("5")
 training_month_workouts{other} = %1$s · %2$s buổi tập
 # Hoy / Entreno cards while the workout is paused: the rest countdown that stands still, with the time it has left ("1:12")

@@ -82,6 +82,7 @@ import com.enjoyyourtime.globalfitness.ui.components.digitTemplate
 import com.enjoyyourtime.globalfitness.ui.components.fitsBeside
 import com.enjoyyourtime.globalfitness.ui.components.fitsWholeWords
 import com.enjoyyourtime.globalfitness.ui.components.oneLineWidth
+import com.enjoyyourtime.globalfitness.ui.components.writtenWithoutSpaces
 import com.enjoyyourtime.globalfitness.ui.devices.ScaleSuggestionCard
 import com.enjoyyourtime.globalfitness.ui.food.FoodTodayCard
 import com.enjoyyourtime.globalfitness.ui.food.FoodTodayUi
@@ -307,6 +308,42 @@ fun TodayScreen(
     }
 }
 
+/**
+ * The greeting [text] with the user's [name] in it, the space between the name and a Chinese or
+ * Japanese neighbour (the honorific in "こんにちは、QA さん") made a no-break space, so the name and
+ * its honorific never go to different lines. Spaces next to text in other scripts ("Hallo, QA") stay.
+ * Only when the name and what it is joined to [fitsOneLine] (measured in the greeting's style and
+ * width): a long name ("Christopher さん" at a large font on a narrow phone) keeps its normal space,
+ * so the name itself is never split to stay with its honorific.
+ */
+internal fun greetingKeepingName(text: String, name: String, fitsOneLine: (String) -> Boolean): String {
+    val at = text.indexOf(name)
+    if (name.isEmpty() || at < 0) return text
+    val end = at + name.length
+    val joinAfter = end + 1 < text.length && text[end] == ' ' && isUnspaced(text, end + 1)
+    val joinBefore = at >= 2 && text[at - 1] == ' ' && isUnspaced(text, at - 2)
+    if (!joinAfter && !joinBefore) return text
+    var from = at
+    if (joinBefore) {
+        from = at - 1
+        while (from > 0 && isUnspaced(text, from - 1)) from--
+    }
+    var to = end
+    if (joinAfter) {
+        to = end + 1
+        while (to < text.length && isUnspaced(text, to)) to++
+    }
+    val chars = text.toCharArray()
+    if (joinAfter) chars[end] = NO_BREAK_SPACE
+    if (joinBefore) chars[at - 1] = NO_BREAK_SPACE
+    val joined = String(chars)
+    return if (fitsOneLine(joined.substring(from, to))) joined else text
+}
+
+private fun isUnspaced(text: String, index: Int): Boolean = writtenWithoutSpaces(text.substring(index, index + 1))
+
+private const val NO_BREAK_SPACE = ' '
+
 /** The time now, moved on every 30 seconds while Hoy is shown. */
 @Composable
 private fun rememberClock(): State<Long> = produceState(System.currentTimeMillis()) {
@@ -329,12 +366,23 @@ private fun HeroCard(
     AppCard(containerColor = MaterialTheme.colorScheme.primaryContainer) {
         Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
             Column {
-                Text(
-                    name?.let { stringResource(R.string.today_greeting_name, it) } ?: stringResource(R.string.today_greeting),
-                    style = MaterialTheme.typography.headlineSmall,
-                    color = onContainer,
-                    modifier = Modifier.semantics { heading() },
-                )
+                val style = LocalTextStyle.current.merge(MaterialTheme.typography.headlineSmall)
+                val measurer = rememberTextMeasurer()
+                BoxWithConstraints {
+                    val max = constraints.maxWidth
+                    val greeting = name?.let { n ->
+                        val text = stringResource(R.string.today_greeting_name, n)
+                        remember(text, n, style, max, measurer) {
+                            greetingKeepingName(text, n) { part -> measurer.oneLineWidth(part, style) <= max }
+                        }
+                    } ?: stringResource(R.string.today_greeting)
+                    Text(
+                        greeting,
+                        style = style,
+                        color = onContainer,
+                        modifier = Modifier.semantics { heading() },
+                    )
+                }
                 Text(Fmt.longDate(LocalDate.now()), style = MaterialTheme.typography.bodyMedium, color = onContainer)
             }
             val connected = health.availability == HcAvailability.AVAILABLE && health.canRead
@@ -408,7 +456,13 @@ private fun Rings(d: HealthDashboard?, onOpenActivity: () -> Unit) {
                     RingLayout.THIRDS -> RingColumns(List(labels.size) { third.toDp() }, wrap = false)
                     RingLayout.WRAP -> {
                         val half = (max - RING_GAP.roundToPx()) / 2
-                        RingColumns(natural.map { maxOf(ring, minOf(it, half)).toDp() }, wrap = true)
+                        RingColumns(
+                            labels.indices.map { i ->
+                                val unspaced = writtenWithoutSpaces(labels[i]) || writtenWithoutSpaces(captions[i])
+                                wrappedRingColumnWidth(natural[i], ring, half, max, unspaced).toDp()
+                            },
+                            wrap = true,
+                        )
                     }
                 }
             }
@@ -480,6 +534,16 @@ private fun Rings(d: HealthDashboard?, onOpenActivity: () -> Unit) {
 
 /** The rings' column widths when they do not keep their natural ones, in one row or [wrap]ped. */
 private data class RingColumns(val widths: List<Dp>, val wrap: Boolean)
+
+/**
+ * A ring's column width when the rings wrap: its [natural] width (ring or one-line text), at most
+ * [half] the card so two share a line, at least the [ring]. A label or caption written without
+ * spaces ([unspaced]: Chinese, Japanese) that fits one line in the whole row ([max]) keeps its
+ * natural width instead (that ring takes a line of its own): "安静時心拍数" is not cut into
+ * "安静時心拍" / "数" to share a line.
+ */
+internal fun wrappedRingColumnWidth(natural: Int, ring: Int, half: Int, max: Int, unspaced: Boolean): Int =
+    if (unspaced && natural <= max) maxOf(ring, natural) else maxOf(ring, minOf(natural, half))
 
 /** How Hoy's three activity rings share the card. */
 internal enum class RingLayout { NATURAL, THIRDS, WRAP }

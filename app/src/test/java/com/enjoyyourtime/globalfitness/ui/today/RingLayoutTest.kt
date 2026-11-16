@@ -37,6 +37,18 @@ class RingLayoutTest {
     }
 
     @Test
+    fun aJapaneseLabelThatFitsTheRowTakesALineOfItsOwn() {
+        // Font 2.0, 411 dp (339 dp inside, half 165 dp): "安静時心拍数" is about 168 dp on one line.
+        assertEquals(168, wrappedRingColumnWidth(natural = 168, ring = 96, half = 165, max = 339, unspaced = true))
+        // The same width in German is capped at half and wraps between its words.
+        assertEquals(165, wrappedRingColumnWidth(natural = 168, ring = 96, half = 165, max = 339, unspaced = false))
+        // A Chinese label wider than the whole row cannot take one line anyway: capped as before.
+        assertEquals(165, wrappedRingColumnWidth(natural = 360, ring = 96, half = 165, max = 339, unspaced = true))
+        // Never narrower than the ring.
+        assertEquals(96, wrappedRingColumnWidth(natural = 96, ring = 96, half = 80, max = 170, unspaced = false))
+    }
+
+    @Test
     fun aNarrowPhoneWraps() {
         // 320 dp phone: 248 dp inside, a third (82 dp) is smaller than a ring.
         assertEquals(RingLayout.WRAP, ringLayout(248, ring, listOf(96, 96, 96), allFit))

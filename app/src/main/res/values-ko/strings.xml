@@ -4744,7 +4744,6 @@
     <string name="rest_over_title">휴식 종료</string>
     <string name="rest_over_text">다음 세트를 할 시간입니다.</string>
     <string name="rest_over_setting">휴식이 끝나면 알림</string>
-    <string name="rest_over_setting_text">휴대전화가 잠겨 있거나 Fortia가 백그라운드에 있을 때 휴식이 끝나면 알림이 진동하고 소리를 냅니다. 알림음은 Android 알림 설정에서 변경할 수 있습니다.</string>
     <plurals name="training_month_workouts">
         <item quantity="other">%1$s · 운동 %2$s회</item>
     </plurals>
@@ -5193,6 +5192,11 @@
     <string name="saved_meal_delete_title">‘%1$s’을(를) 삭제할까요?</string>
     <string name="saved_meal_delete_text">이 식사로 이미 기록한 음식은 해당 날짜에 그대로 남아 있습니다.</string>
     <string name="saved_meal_pick_title">저장한 식사에 추가</string>
+    <string name="rest_over_vibration_text">Fortia가 화면에 표시되어 있으면 휴식이 끝날 때 휴대전화가 진동합니다(무음 모드 제외). 휴대전화가 잠겨 있거나 Fortia가 백그라운드에 있으면 알림 소리와 알림 볼륨으로 알림이 울립니다. 진동 모드에서는 진동만 하고, 무음 모드에서는 표시만 됩니다.</string>
+    <string name="rest_tone_setting">미디어 볼륨으로 신호음</string>
+    <string name="rest_tone_setting_text">Fortia가 화면에 표시될 때만: 휴식이 끝나면 미디어 볼륨으로 짧은 신호음이 울립니다. 진동이나 무음 모드일 때, 음악 재생 중(잠깐 음악 소리가 줄어듭니다), 헤드폰 사용 시에도 들립니다. 미디어 볼륨이 0이면 울리지 않습니다.</string>
+    <string name="rest_countdown_setting">3-2-1 카운트다운</string>
+    <string name="rest_countdown_setting_text">Fortia가 화면에 표시될 때만: 신호음 전 마지막 3초 동안 짧은 비프음이 세 번 울립니다. 백그라운드에서는 Android가 정확한 시간 측정을 허용하지 않습니다.</string>
     <string name="about_rate_app">Fortia 평가하기</string>
     <string name="about_rate_app_text">Google Play에서 의견을 알려 주세요</string>
     <string name="notice_play_review">적절한 때에 Google 자체 카드로 Google Play 평점을 요청합니다.</string>
