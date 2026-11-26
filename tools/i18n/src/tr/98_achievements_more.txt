@@ -1,0 +1,98 @@
+# More achievements: training time, muscles, push-ups, plank, core, longest run, sports, weigh-ins, food and water
+achievements_category_activity = Kardiyo ve spor
+achievements_category_nutrition = Beslenme
+
+ach_training_hours_title = Antrenman süresi
+# %1$s: a number of hours ("25 h")
+ach_training_hours_goal = Toplamda %1$s antrenman yapın
+ach_training_hours_done = Toplamda %1$s antrenman yaptınız
+ach_training_hours_rule = Bitirdiğiniz antrenmanların duraklatmalar hariç aktif süresi.
+
+ach_muscles_title = Çalıştırılan kaslar
+ach_muscles_goal{one} = %1$s kas grubu çalıştırın
+ach_muscles_goal{other} = %1$s farklı kas grubu çalıştırın
+ach_muscles_done{one} = %1$s kas grubu çalıştırdınız
+ach_muscles_done{other} = %1$s farklı kas grubu çalıştırdınız
+# %1$s: how many muscle groups the app tracks ("16")
+ach_muscles_rule = Uygulamanın ayırt ettiği %1$s kas grubundan, en az bir tamamlanmış sette ana kas olanlar. Kardiyo, sporlar ve germe hareketleri sayılmaz.
+
+ach_push_ups_title = Şınav
+ach_push_ups_goal{one} = Tek sette %1$s şınav çekin
+ach_push_ups_goal{other} = Tek sette %1$s şınav çekin
+ach_push_ups_done{one} = Tek sette %1$s şınav
+ach_push_ups_done{other} = Tek sette %1$s şınav
+ach_push_ups_rule = Tek bir şınav setinde yapılan en çok tekrar: normal, ayaklar yüksekte, diamond, alkışlı, okçu, halkada, pseudo planche veya tek kol; ek ağırlıkla ya da ek ağırlık olmadan. Dizlerde ve eğimli şınavlar sayılmaz.
+
+ach_plank_title = Plank
+# %1$s: a time ("2 min")
+ach_plank_goal = %1$s boyunca plank yapın
+ach_plank_done = %1$s boyunca plank yaptınız
+ach_plank_rule = Ek ağırlıkla ya da ek ağırlık olmadan, ön plankta tamamlanan en uzun set.
+
+ach_core_sets_title = Core
+ach_core_sets_goal{one} = %1$s core seti yapın
+ach_core_sets_goal{other} = %1$s core seti yapın
+ach_core_sets_done{one} = %1$s core seti yaptınız
+ach_core_sets_done{other} = %1$s core seti yaptınız
+ach_core_sets_rule = Ana kasları arasında karın veya yan karın kasları bulunan egzersizlerin tamamlanan setleri.
+
+ach_longest_run_title = En uzun koşu
+# %1$s: a distance ("10 km")
+ach_longest_run_goal = Tek seferde %1$s koşun
+ach_longest_run_done = Tek seferde %1$s koştunuz
+ach_longest_run_rule = Açık havada koşu veya koşu bandında tamamlanan tek bir sette kat edilen en uzun mesafe. Son iki seviye yarı maraton ve maratondur.
+
+ach_sports_title = Sporlar
+ach_sports_goal{one} = İlk sporunuzu veya aktivitenizi yapın
+ach_sports_goal{other} = %1$s farklı spor veya aktivite yapın
+ach_sports_done{one} = İlk sporunuz veya aktiviteniz
+ach_sports_done{other} = %1$s farklı spor veya aktivite yaptınız
+ach_sports_rule = Katalogdan veya kendi eklediğiniz, en az bir tamamlanmış set içeren farklı sporlar ve aktiviteler.
+
+ach_sport_hours_title = Spor süresi
+# %1$s: a number of hours ("25 h")
+ach_sport_hours_goal = Spor ve aktivitelere %1$s ayırın
+ach_sport_hours_done = Spor ve aktivitelere %1$s ayırdınız
+ach_sport_hours_rule = Spor ve aktivitelerin tamamlanan tüm setlerinin süresi.
+
+ach_weigh_days_title = Tartımlar
+ach_weigh_days_goal{one} = İlk kez tartılın
+ach_weigh_days_goal{other} = %1$s farklı günde tartılın
+ach_weigh_days_done{one} = İlk tartımınız
+ach_weigh_days_done{other} = %1$s farklı günde tartıldınız
+ach_weigh_days_rule = Tartıdan gelen veya elle girilen en az bir tartım içeren günler.
+
+ach_weigh_weeks_title = Haftalık tartım
+ach_weigh_weeks_goal{one} = %1$s hafta içinde tartılın
+ach_weigh_weeks_goal{other} = Üst üste %1$s hafta boyunca her hafta tartılın
+ach_weigh_weeks_done{one} = %1$s hafta içinde tartıldınız
+ach_weigh_weeks_done{other} = Üst üste %1$s hafta boyunca her hafta tartıldınız
+ach_weigh_weeks_rule = En az bir tartım içeren art arda takvim haftaları. İçinde bulunduğunuz hafta, bitene kadar seriyi bozmaz.
+
+ach_food_days_title = Beslenme günlüğü
+ach_food_days_goal{one} = Yediklerinizi ilk kez kaydedin
+ach_food_days_goal{other} = Yediklerinizi %1$s gün kaydedin
+ach_food_days_done{one} = Yediklerinizi kaydettiğiniz ilk gün
+ach_food_days_done{other} = Yediklerinizi %1$s gün kaydettiniz
+ach_food_days_rule = En az bir yiyecek kaydedilen günler.
+
+ach_food_streak_title = Kayıt serisi
+ach_food_streak_goal{one} = Yediklerinizi %1$s gün üst üste kaydedin
+ach_food_streak_goal{other} = Yediklerinizi %1$s gün üst üste kaydedin
+ach_food_streak_done{one} = Yediklerinizi %1$s gün üst üste kaydettiniz
+ach_food_streak_done{other} = Yediklerinizi %1$s gün üst üste kaydettiniz
+ach_food_streak_rule = En az bir yiyecek kaydedilen art arda günler. Bugün, bitene kadar seriyi bozmaz.
+
+ach_water_days_title = Su hedefi
+ach_water_days_goal{one} = Su hedefinize ilk kez ulaşın
+ach_water_days_goal{other} = Su hedefinize %1$s gün ulaşın
+ach_water_days_done{one} = Su hedefinize ilk kez ulaştınız
+ach_water_days_done{other} = Su hedefinize %1$s gün ulaştınız
+ach_water_days_rule = Kaydettiğiniz suyun günlük hedefinize ulaştığı günler. Her gün mevcut hedefinize göre sayılır.
+
+ach_water_streak_title = Su serisi
+ach_water_streak_goal{one} = Su hedefinize %1$s gün üst üste ulaşın
+ach_water_streak_goal{other} = Su hedefinize %1$s gün üst üste ulaşın
+ach_water_streak_done{one} = Su hedefinize %1$s gün üst üste ulaştınız
+ach_water_streak_done{other} = Su hedefinize %1$s gün üst üste ulaştınız
+ach_water_streak_rule = Su hedefinize ulaştığınız art arda günler. Bugün, bitene kadar seriyi bozmaz.

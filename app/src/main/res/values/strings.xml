@@ -5160,6 +5160,130 @@
     <string name="ach_muscle_up_goal">Gain %1$s of muscle mass</string>
     <string name="ach_muscle_up_done">You\'ve gained %1$s of muscle mass</string>
     <string name="ach_muscle_up_rule">Rise of your 7-day average muscle mass since your first week of measurements.</string>
+    <!-- More achievements: training time, muscles, push-ups, plank, core, longest run, sports, weigh-ins, food and water -->
+    <string name="achievements_category_activity">Cardio and sports</string>
+    <string name="achievements_category_nutrition">Nutrition</string>
+    <string name="ach_training_hours_title">Training time</string>
+    <!-- %1$s: a number of hours ("25 h") -->
+    <string name="ach_training_hours_goal">Train for %1$s in total</string>
+    <string name="ach_training_hours_done">You\'ve trained for %1$s in total</string>
+    <string name="ach_training_hours_rule">Active time of your finished workouts, without the pauses.</string>
+    <string name="ach_muscles_title">Muscles trained</string>
+    <plurals name="ach_muscles_goal">
+        <item quantity="one">Train %1$s muscle group</item>
+        <item quantity="other">Train %1$s different muscle groups</item>
+    </plurals>
+    <plurals name="ach_muscles_done">
+        <item quantity="one">You\'ve trained %1$s muscle group</item>
+        <item quantity="other">You\'ve trained %1$s different muscle groups</item>
+    </plurals>
+    <!-- %1$s: how many muscle groups the app tracks ("16") -->
+    <string name="ach_muscles_rule">Muscle groups that were the main muscle of at least one completed set, out of the %1$s the app tracks. Cardio, sports and stretches do not count.</string>
+    <string name="ach_push_ups_title">Push-ups</string>
+    <plurals name="ach_push_ups_goal">
+        <item quantity="one">Do %1$s push-up in one set</item>
+        <item quantity="other">Do %1$s push-ups in one set</item>
+    </plurals>
+    <plurals name="ach_push_ups_done">
+        <item quantity="one">%1$s push-up in one set</item>
+        <item quantity="other">%1$s push-ups in one set</item>
+    </plurals>
+    <string name="ach_push_ups_rule">Most repetitions in one set of push-ups: standard, decline, diamond, clap, archer, on rings, pseudo planche or one-arm, with or without extra weight. Knee and incline push-ups do not count.</string>
+    <string name="ach_plank_title">Plank</string>
+    <!-- %1$s: a time ("2 min") -->
+    <string name="ach_plank_goal">Hold a plank for %1$s</string>
+    <string name="ach_plank_done">You\'ve held a plank for %1$s</string>
+    <string name="ach_plank_rule">Longest completed set of the front plank, with or without extra weight.</string>
+    <string name="ach_core_sets_title">Core</string>
+    <plurals name="ach_core_sets_goal">
+        <item quantity="one">Do %1$s core set</item>
+        <item quantity="other">Do %1$s core sets</item>
+    </plurals>
+    <plurals name="ach_core_sets_done">
+        <item quantity="one">You\'ve done %1$s core set</item>
+        <item quantity="other">You\'ve done %1$s core sets</item>
+    </plurals>
+    <string name="ach_core_sets_rule">Completed sets of exercises whose main muscles include the abs or the obliques.</string>
+    <string name="ach_longest_run_title">Longest run</string>
+    <!-- %1$s: a distance ("10 km") -->
+    <string name="ach_longest_run_goal">Run %1$s in one go</string>
+    <string name="ach_longest_run_done">You\'ve run %1$s in one go</string>
+    <string name="ach_longest_run_rule">Longest distance in one completed set of outdoor running or treadmill. The last two levels are a half marathon and a marathon.</string>
+    <string name="ach_sports_title">Sports</string>
+    <plurals name="ach_sports_goal">
+        <item quantity="one">Do your first sport or activity</item>
+        <item quantity="other">Do %1$s different sports or activities</item>
+    </plurals>
+    <plurals name="ach_sports_done">
+        <item quantity="one">Your first sport or activity</item>
+        <item quantity="other">You\'ve done %1$s different sports or activities</item>
+    </plurals>
+    <string name="ach_sports_rule">Different sports and activities, from the catalog or your own, with at least one completed set.</string>
+    <string name="ach_sport_hours_title">Sport time</string>
+    <!-- %1$s: a number of hours ("25 h") -->
+    <string name="ach_sport_hours_goal">Spend %1$s on sports and activities</string>
+    <string name="ach_sport_hours_done">You\'ve spent %1$s on sports and activities</string>
+    <string name="ach_sport_hours_rule">Time of every completed set of sports and activities.</string>
+    <string name="ach_weigh_days_title">Weigh-ins</string>
+    <plurals name="ach_weigh_days_goal">
+        <item quantity="one">Weigh yourself for the first time</item>
+        <item quantity="other">Weigh yourself on %1$s different days</item>
+    </plurals>
+    <plurals name="ach_weigh_days_done">
+        <item quantity="one">Your first weigh-in</item>
+        <item quantity="other">You\'ve weighed yourself on %1$s different days</item>
+    </plurals>
+    <string name="ach_weigh_days_rule">Days with at least one weighing, from the scale or entered by hand.</string>
+    <string name="ach_weigh_weeks_title">Weekly weigh-ins</string>
+    <plurals name="ach_weigh_weeks_goal">
+        <item quantity="one">Weigh yourself in %1$s week</item>
+        <item quantity="other">Weigh yourself every week for %1$s weeks in a row</item>
+    </plurals>
+    <plurals name="ach_weigh_weeks_done">
+        <item quantity="one">You\'ve weighed yourself in %1$s week</item>
+        <item quantity="other">You\'ve weighed yourself every week for %1$s weeks in a row</item>
+    </plurals>
+    <string name="ach_weigh_weeks_rule">Calendar weeks in a row with at least one weighing. The current week does not break the streak until it is over.</string>
+    <string name="ach_food_days_title">Food log</string>
+    <plurals name="ach_food_days_goal">
+        <item quantity="one">Log your food for the first time</item>
+        <item quantity="other">Log your food on %1$s days</item>
+    </plurals>
+    <plurals name="ach_food_days_done">
+        <item quantity="one">Your first day of food logged</item>
+        <item quantity="other">You\'ve logged your food on %1$s days</item>
+    </plurals>
+    <string name="ach_food_days_rule">Days with at least one food logged.</string>
+    <string name="ach_food_streak_title">Logging streak</string>
+    <plurals name="ach_food_streak_goal">
+        <item quantity="one">Log your food %1$s day in a row</item>
+        <item quantity="other">Log your food %1$s days in a row</item>
+    </plurals>
+    <plurals name="ach_food_streak_done">
+        <item quantity="one">You\'ve logged your food %1$s day in a row</item>
+        <item quantity="other">You\'ve logged your food %1$s days in a row</item>
+    </plurals>
+    <string name="ach_food_streak_rule">Days in a row with at least one food logged. Today does not break the streak until it is over.</string>
+    <string name="ach_water_days_title">Water goal</string>
+    <plurals name="ach_water_days_goal">
+        <item quantity="one">Reach your water goal for the first time</item>
+        <item quantity="other">Reach your water goal on %1$s days</item>
+    </plurals>
+    <plurals name="ach_water_days_done">
+        <item quantity="one">You\'ve reached your water goal for the first time</item>
+        <item quantity="other">You\'ve reached your water goal on %1$s days</item>
+    </plurals>
+    <string name="ach_water_days_rule">Days on which the water you log reaches your daily goal. Every day counts with your current goal.</string>
+    <string name="ach_water_streak_title">Water streak</string>
+    <plurals name="ach_water_streak_goal">
+        <item quantity="one">Reach your water goal %1$s day in a row</item>
+        <item quantity="other">Reach your water goal %1$s days in a row</item>
+    </plurals>
+    <plurals name="ach_water_streak_done">
+        <item quantity="one">You\'ve reached your water goal %1$s day in a row</item>
+        <item quantity="other">You\'ve reached your water goal %1$s days in a row</item>
+    </plurals>
+    <string name="ach_water_streak_rule">Days in a row on which you reach your water goal. Today does not break the streak until it is over.</string>
     <!-- Body shape of the muscle map figure (Progreso → Músculos): a segmented control compares the figure -->
     <!-- now with the figure some time ago; the caption says what shapes it and that it is only an illustration. -->
     <string name="body_shape_now">Now</string>

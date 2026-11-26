@@ -1,0 +1,118 @@
+# More achievements: training time, muscles, push-ups, plank, core, longest run, sports, weigh-ins, food and water
+achievements_category_activity = Cardio e sport
+achievements_category_nutrition = Alimentazione
+
+ach_training_hours_title = Tempo di allenamento
+# %1$s: a number of hours ("25 h")
+ach_training_hours_goal = Allenati per %1$s in totale
+ach_training_hours_done = Hai accumulato %1$s di allenamento in totale
+ach_training_hours_rule = Tempo attivo dei tuoi allenamenti terminati, senza le pause.
+
+ach_muscles_title = Muscoli allenati
+ach_muscles_goal{one} = Allena %1$s gruppo muscolare
+ach_muscles_goal{many} = Allena %1$s gruppi muscolari diversi
+ach_muscles_goal{other} = Allena %1$s gruppi muscolari diversi
+ach_muscles_done{one} = Hai allenato %1$s gruppo muscolare
+ach_muscles_done{many} = Hai allenato %1$s gruppi muscolari diversi
+ach_muscles_done{other} = Hai allenato %1$s gruppi muscolari diversi
+# %1$s: how many muscle groups the app tracks ("16")
+ach_muscles_rule = Gruppi muscolari che sono stati il muscolo principale di almeno una serie completata, tra i %1$s che l'app distingue. Cardio, sport e stretching non contano.
+
+ach_push_ups_title = Flessioni
+ach_push_ups_goal{one} = Fai %1$s flessione in una serie
+ach_push_ups_goal{many} = Fai %1$s flessioni in una serie
+ach_push_ups_goal{other} = Fai %1$s flessioni in una serie
+ach_push_ups_done{one} = %1$s flessione in una serie
+ach_push_ups_done{many} = %1$s flessioni in una serie
+ach_push_ups_done{other} = %1$s flessioni in una serie
+ach_push_ups_rule = Massimo di ripetizioni in una serie di flessioni: classiche, declinate, diamante, con battito di mani, arciere, agli anelli, pseudo planche o a un braccio, con o senza zavorra. Le flessioni sulle ginocchia e inclinate non contano.
+
+ach_plank_title = Plank
+# %1$s: a time ("2 min")
+ach_plank_goal = Tieni il plank per %1$s
+ach_plank_done = Hai tenuto il plank per %1$s
+ach_plank_rule = Serie completata più lunga di plank frontale, con o senza zavorra.
+
+ach_core_sets_title = Core
+ach_core_sets_goal{one} = Fai %1$s serie per il core
+ach_core_sets_goal{many} = Fai %1$s serie per il core
+ach_core_sets_goal{other} = Fai %1$s serie per il core
+ach_core_sets_done{one} = Hai fatto %1$s serie per il core
+ach_core_sets_done{many} = Hai fatto %1$s serie per il core
+ach_core_sets_done{other} = Hai fatto %1$s serie per il core
+ach_core_sets_rule = Serie completate di esercizi i cui muscoli principali includono gli addominali o gli obliqui.
+
+ach_longest_run_title = Corsa più lunga
+# %1$s: a distance ("10 km")
+ach_longest_run_goal = Corri %1$s in una sola volta
+ach_longest_run_done = Hai corso %1$s in una sola volta
+ach_longest_run_rule = Distanza maggiore in una serie completata di corsa all'aperto o sul tapis roulant. Gli ultimi due livelli sono una mezza maratona e una maratona.
+
+ach_sports_title = Sport
+ach_sports_goal{one} = Pratica il tuo primo sport o attività
+ach_sports_goal{many} = Pratica %1$s sport o attività diversi
+ach_sports_goal{other} = Pratica %1$s sport o attività diversi
+ach_sports_done{one} = Il tuo primo sport o attività
+ach_sports_done{many} = Hai praticato %1$s sport o attività diversi
+ach_sports_done{other} = Hai praticato %1$s sport o attività diversi
+ach_sports_rule = Sport e attività diversi, del catalogo o tuoi, con almeno una serie completata.
+
+ach_sport_hours_title = Tempo di sport
+# %1$s: a number of hours ("25 h")
+ach_sport_hours_goal = Dedica %1$s a sport e attività
+ach_sport_hours_done = Hai dedicato %1$s a sport e attività
+ach_sport_hours_rule = Tempo di tutte le serie completate di sport e attività.
+
+ach_weigh_days_title = Pesate
+ach_weigh_days_goal{one} = Pesati per la prima volta
+ach_weigh_days_goal{many} = Pesati in %1$s giorni diversi
+ach_weigh_days_goal{other} = Pesati in %1$s giorni diversi
+ach_weigh_days_done{one} = La tua prima pesata
+ach_weigh_days_done{many} = Pesate in %1$s giorni diversi
+ach_weigh_days_done{other} = Pesate in %1$s giorni diversi
+ach_weigh_days_rule = Giorni con almeno una pesata, dalla bilancia o inserita a mano.
+
+ach_weigh_weeks_title = Pesata settimanale
+ach_weigh_weeks_goal{one} = Pesati in %1$s settimana
+ach_weigh_weeks_goal{many} = Pesati ogni settimana per %1$s settimane di fila
+ach_weigh_weeks_goal{other} = Pesati ogni settimana per %1$s settimane di fila
+ach_weigh_weeks_done{one} = Una pesata in %1$s settimana
+ach_weigh_weeks_done{many} = Una pesata a settimana per %1$s settimane di fila
+ach_weigh_weeks_done{other} = Una pesata a settimana per %1$s settimane di fila
+ach_weigh_weeks_rule = Settimane di calendario consecutive con almeno una pesata. La settimana in corso non interrompe la striscia finché non è finita.
+
+ach_food_days_title = Diario alimentare
+ach_food_days_goal{one} = Registra i tuoi pasti per la prima volta
+ach_food_days_goal{many} = Registra i tuoi pasti in %1$s giorni
+ach_food_days_goal{other} = Registra i tuoi pasti in %1$s giorni
+ach_food_days_done{one} = Il tuo primo giorno nel diario alimentare
+ach_food_days_done{many} = Hai registrato i tuoi pasti in %1$s giorni
+ach_food_days_done{other} = Hai registrato i tuoi pasti in %1$s giorni
+ach_food_days_rule = Giorni con almeno un alimento registrato.
+
+ach_food_streak_title = Striscia del diario
+ach_food_streak_goal{one} = Registra i tuoi pasti per %1$s giorno di fila
+ach_food_streak_goal{many} = Registra i tuoi pasti per %1$s giorni di fila
+ach_food_streak_goal{other} = Registra i tuoi pasti per %1$s giorni di fila
+ach_food_streak_done{one} = Hai registrato i tuoi pasti per %1$s giorno di fila
+ach_food_streak_done{many} = Hai registrato i tuoi pasti per %1$s giorni di fila
+ach_food_streak_done{other} = Hai registrato i tuoi pasti per %1$s giorni di fila
+ach_food_streak_rule = Giorni di fila con almeno un alimento registrato. Il giorno di oggi non interrompe la striscia finché non è finito.
+
+ach_water_days_title = Obiettivo di acqua
+ach_water_days_goal{one} = Raggiungi il tuo obiettivo di acqua per la prima volta
+ach_water_days_goal{many} = Raggiungi il tuo obiettivo di acqua in %1$s giorni
+ach_water_days_goal{other} = Raggiungi il tuo obiettivo di acqua in %1$s giorni
+ach_water_days_done{one} = Hai raggiunto il tuo obiettivo di acqua per la prima volta
+ach_water_days_done{many} = Hai raggiunto il tuo obiettivo di acqua in %1$s giorni
+ach_water_days_done{other} = Hai raggiunto il tuo obiettivo di acqua in %1$s giorni
+ach_water_days_rule = Giorni in cui l'acqua che registri raggiunge il tuo obiettivo giornaliero. Tutti i giorni vengono valutati con il tuo obiettivo attuale.
+
+ach_water_streak_title = Striscia di idratazione
+ach_water_streak_goal{one} = Raggiungi il tuo obiettivo di acqua per %1$s giorno di fila
+ach_water_streak_goal{many} = Raggiungi il tuo obiettivo di acqua per %1$s giorni di fila
+ach_water_streak_goal{other} = Raggiungi il tuo obiettivo di acqua per %1$s giorni di fila
+ach_water_streak_done{one} = Hai raggiunto il tuo obiettivo di acqua per %1$s giorno di fila
+ach_water_streak_done{many} = Hai raggiunto il tuo obiettivo di acqua per %1$s giorni di fila
+ach_water_streak_done{other} = Hai raggiunto il tuo obiettivo di acqua per %1$s giorni di fila
+ach_water_streak_rule = Giorni di fila in cui raggiungi il tuo obiettivo di acqua. Il giorno di oggi non interrompe la striscia finché non è finito.

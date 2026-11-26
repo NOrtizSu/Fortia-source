@@ -32,9 +32,12 @@ class CelebrationTracker(private val ledger: CelebrationLedger, private val cloc
         val baseline = ledger.baselineAt()
         // What the waiting levels settle is not news again.
         val settled = waiting.flatMapTo(HashSet()) { it.keys }
-        val outcome = Celebrations.reconcile(board, baseline, ledger.handled() + settled, clock())
+        val known = ledger.knownLevels()
+        val outcome = Celebrations.reconcile(board, baseline, ledger.handled() + settled, clock(), known)
         if (baseline == null) ledger.setBaseline(outcome.baselineAt)
         ledger.addHandled(outcome.silent)
+        // After the silent ones: killed in between, the next start files them again from the same list.
+        if (outcome.known != known) ledger.setKnownLevels(outcome.known)
         val higher = outcome.show.mapTo(HashSet()) { it.achievement }
         _pending.value = waiting.filterNot { it.achievement in higher } + outcome.show
     }

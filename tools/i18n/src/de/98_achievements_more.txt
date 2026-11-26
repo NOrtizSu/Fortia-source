@@ -1,0 +1,98 @@
+# More achievements: training time, muscles, push-ups, plank, core, longest run, sports, weigh-ins, food and water
+achievements_category_activity = Cardio und Sport
+achievements_category_nutrition = Ernährung
+
+ach_training_hours_title = Trainingszeit
+# %1$s: a number of hours ("25 h")
+ach_training_hours_goal = Trainiere insgesamt %1$s
+ach_training_hours_done = Du hast insgesamt %1$s trainiert
+ach_training_hours_rule = Aktive Zeit deiner beendeten Trainings, ohne die Pausen.
+
+ach_muscles_title = Trainierte Muskeln
+ach_muscles_goal{one} = Trainiere %1$s Muskelgruppe
+ach_muscles_goal{other} = Trainiere %1$s verschiedene Muskelgruppen
+ach_muscles_done{one} = Du hast %1$s Muskelgruppe trainiert
+ach_muscles_done{other} = Du hast %1$s verschiedene Muskelgruppen trainiert
+# %1$s: how many muscle groups the app tracks ("16")
+ach_muscles_rule = Muskelgruppen, die bei mindestens einem erledigten Satz der Hauptmuskel waren, von den %1$s, die die App unterscheidet. Cardio, Sport und Dehnübungen zählen nicht.
+
+ach_push_ups_title = Liegestütze
+ach_push_ups_goal{one} = Schaffe %1$s Liegestütz in einem Satz
+ach_push_ups_goal{other} = Schaffe %1$s Liegestütze in einem Satz
+ach_push_ups_done{one} = %1$s Liegestütz in einem Satz
+ach_push_ups_done{other} = %1$s Liegestütze in einem Satz
+ach_push_ups_rule = Meiste Wiederholungen in einem Satz Liegestütze: klassisch, mit erhöhten Füßen, Diamant, Klatsch, Archer, an den Ringen, Pseudo-Planche oder einarmig, mit oder ohne Zusatzgewicht. Liegestütze auf den Knien und erhöhte Liegestütze zählen nicht.
+
+ach_plank_title = Unterarmstütz
+# %1$s: a time ("2 min")
+ach_plank_goal = Halte den Unterarmstütz %1$s
+ach_plank_done = Du hast den Unterarmstütz %1$s gehalten
+ach_plank_rule = Längster erledigter Satz im Unterarmstütz, mit oder ohne Zusatzgewicht.
+
+ach_core_sets_title = Rumpf und Bauch
+ach_core_sets_goal{one} = Mache %1$s Satz für Rumpf und Bauch
+ach_core_sets_goal{other} = Mache %1$s Sätze für Rumpf und Bauch
+ach_core_sets_done{one} = Du hast %1$s Satz für Rumpf und Bauch gemacht
+ach_core_sets_done{other} = Du hast %1$s Sätze für Rumpf und Bauch gemacht
+ach_core_sets_rule = Erledigte Sätze von Übungen, deren Hauptmuskeln den Bauch oder die schrägen Bauchmuskeln umfassen.
+
+ach_longest_run_title = Längster Lauf
+# %1$s: a distance ("10 km")
+ach_longest_run_goal = Laufe %1$s am Stück
+ach_longest_run_done = Du bist %1$s am Stück gelaufen
+ach_longest_run_rule = Größte Distanz in einem erledigten Satz Laufen im Freien oder auf dem Laufband. Die letzten beiden Stufen sind ein Halbmarathon und ein Marathon.
+
+ach_sports_title = Sportarten
+ach_sports_goal{one} = Betreibe deine erste Sportart oder Aktivität
+ach_sports_goal{other} = Betreibe %1$s verschiedene Sportarten oder Aktivitäten
+ach_sports_done{one} = Deine erste Sportart oder Aktivität
+ach_sports_done{other} = Du hast %1$s verschiedene Sportarten oder Aktivitäten betrieben
+ach_sports_rule = Verschiedene Sportarten und Aktivitäten, aus dem Katalog oder eigene, mit mindestens einem erledigten Satz.
+
+ach_sport_hours_title = Sportzeit
+# %1$s: a number of hours ("25 h")
+ach_sport_hours_goal = Verbringe %1$s mit Sport und Aktivitäten
+ach_sport_hours_done = Du hast %1$s mit Sport und Aktivitäten verbracht
+ach_sport_hours_rule = Zeit aller erledigten Sätze von Sport und Aktivitäten.
+
+ach_weigh_days_title = Wiegetage
+ach_weigh_days_goal{one} = Wiege dich zum ersten Mal
+ach_weigh_days_goal{other} = Wiege dich an %1$s verschiedenen Tagen
+ach_weigh_days_done{one} = Dein erstes Wiegen
+ach_weigh_days_done{other} = Du hast dich an %1$s verschiedenen Tagen gewogen
+ach_weigh_days_rule = Tage mit mindestens einer Messung, von der Waage oder manuell eingetragen.
+
+ach_weigh_weeks_title = Wöchentliches Wiegen
+ach_weigh_weeks_goal{one} = Wiege dich in %1$s Woche
+ach_weigh_weeks_goal{other} = Wiege dich %1$s Wochen in Folge jede Woche
+ach_weigh_weeks_done{one} = Du hast dich in %1$s Woche gewogen
+ach_weigh_weeks_done{other} = Du hast dich %1$s Wochen in Folge jede Woche gewogen
+ach_weigh_weeks_rule = Kalenderwochen in Folge mit mindestens einer Messung. Die laufende Woche unterbricht die Serie erst, wenn sie vorbei ist.
+
+ach_food_days_title = Esstagebuch
+ach_food_days_goal{one} = Trage zum ersten Mal dein Essen ein
+ach_food_days_goal{other} = Trage an %1$s Tagen dein Essen ein
+ach_food_days_done{one} = Dein erster Tag im Esstagebuch
+ach_food_days_done{other} = Du hast an %1$s Tagen dein Essen eingetragen
+ach_food_days_rule = Tage mit mindestens einem eingetragenen Lebensmittel.
+
+ach_food_streak_title = Eintragsserie
+ach_food_streak_goal{one} = Trage %1$s Tag in Folge dein Essen ein
+ach_food_streak_goal{other} = Trage %1$s Tage in Folge dein Essen ein
+ach_food_streak_done{one} = Du hast %1$s Tag in Folge dein Essen eingetragen
+ach_food_streak_done{other} = Du hast %1$s Tage in Folge dein Essen eingetragen
+ach_food_streak_rule = Tage in Folge mit mindestens einem eingetragenen Lebensmittel. Der heutige Tag unterbricht die Serie erst, wenn er vorbei ist.
+
+ach_water_days_title = Wasserziel
+ach_water_days_goal{one} = Erreiche zum ersten Mal dein Wasserziel
+ach_water_days_goal{other} = Erreiche an %1$s Tagen dein Wasserziel
+ach_water_days_done{one} = Du hast zum ersten Mal dein Wasserziel erreicht
+ach_water_days_done{other} = Du hast an %1$s Tagen dein Wasserziel erreicht
+ach_water_days_rule = Tage, an denen das Wasser, das du einträgst, dein Tagesziel erreicht. Alle Tage werden mit deinem aktuellen Ziel bewertet.
+
+ach_water_streak_title = Wasserserie
+ach_water_streak_goal{one} = Erreiche %1$s Tag in Folge dein Wasserziel
+ach_water_streak_goal{other} = Erreiche %1$s Tage in Folge dein Wasserziel
+ach_water_streak_done{one} = Du hast %1$s Tag in Folge dein Wasserziel erreicht
+ach_water_streak_done{other} = Du hast %1$s Tage in Folge dein Wasserziel erreicht
+ach_water_streak_rule = Tage in Folge, an denen du dein Wasserziel erreichst. Der heutige Tag unterbricht die Serie erst, wenn er vorbei ist.

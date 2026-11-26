@@ -4930,6 +4930,124 @@
     <string name="ach_muscle_up_goal">Baue %1$s Muskelmasse auf</string>
     <string name="ach_muscle_up_done">Du hast %1$s Muskelmasse aufgebaut</string>
     <string name="ach_muscle_up_rule">Zunahme deiner Muskelmasse im 7-Tage-Durchschnitt seit deiner ersten Woche mit Messungen.</string>
+    <string name="achievements_category_activity">Cardio und Sport</string>
+    <string name="achievements_category_nutrition">Ernährung</string>
+    <string name="ach_training_hours_title">Trainingszeit</string>
+    <string name="ach_training_hours_goal">Trainiere insgesamt %1$s</string>
+    <string name="ach_training_hours_done">Du hast insgesamt %1$s trainiert</string>
+    <string name="ach_training_hours_rule">Aktive Zeit deiner beendeten Trainings, ohne die Pausen.</string>
+    <string name="ach_muscles_title">Trainierte Muskeln</string>
+    <plurals name="ach_muscles_goal">
+        <item quantity="one">Trainiere %1$s Muskelgruppe</item>
+        <item quantity="other">Trainiere %1$s verschiedene Muskelgruppen</item>
+    </plurals>
+    <plurals name="ach_muscles_done">
+        <item quantity="one">Du hast %1$s Muskelgruppe trainiert</item>
+        <item quantity="other">Du hast %1$s verschiedene Muskelgruppen trainiert</item>
+    </plurals>
+    <string name="ach_muscles_rule">Muskelgruppen, die bei mindestens einem erledigten Satz der Hauptmuskel waren, von den %1$s, die die App unterscheidet. Cardio, Sport und Dehnübungen zählen nicht.</string>
+    <string name="ach_push_ups_title">Liegestütze</string>
+    <plurals name="ach_push_ups_goal">
+        <item quantity="one">Schaffe %1$s Liegestütz in einem Satz</item>
+        <item quantity="other">Schaffe %1$s Liegestütze in einem Satz</item>
+    </plurals>
+    <plurals name="ach_push_ups_done">
+        <item quantity="one">%1$s Liegestütz in einem Satz</item>
+        <item quantity="other">%1$s Liegestütze in einem Satz</item>
+    </plurals>
+    <string name="ach_push_ups_rule">Meiste Wiederholungen in einem Satz Liegestütze: klassisch, mit erhöhten Füßen, Diamant, Klatsch, Archer, an den Ringen, Pseudo-Planche oder einarmig, mit oder ohne Zusatzgewicht. Liegestütze auf den Knien und erhöhte Liegestütze zählen nicht.</string>
+    <string name="ach_plank_title">Unterarmstütz</string>
+    <string name="ach_plank_goal">Halte den Unterarmstütz %1$s</string>
+    <string name="ach_plank_done">Du hast den Unterarmstütz %1$s gehalten</string>
+    <string name="ach_plank_rule">Längster erledigter Satz im Unterarmstütz, mit oder ohne Zusatzgewicht.</string>
+    <string name="ach_core_sets_title">Rumpf und Bauch</string>
+    <plurals name="ach_core_sets_goal">
+        <item quantity="one">Mache %1$s Satz für Rumpf und Bauch</item>
+        <item quantity="other">Mache %1$s Sätze für Rumpf und Bauch</item>
+    </plurals>
+    <plurals name="ach_core_sets_done">
+        <item quantity="one">Du hast %1$s Satz für Rumpf und Bauch gemacht</item>
+        <item quantity="other">Du hast %1$s Sätze für Rumpf und Bauch gemacht</item>
+    </plurals>
+    <string name="ach_core_sets_rule">Erledigte Sätze von Übungen, deren Hauptmuskeln den Bauch oder die schrägen Bauchmuskeln umfassen.</string>
+    <string name="ach_longest_run_title">Längster Lauf</string>
+    <string name="ach_longest_run_goal">Laufe %1$s am Stück</string>
+    <string name="ach_longest_run_done">Du bist %1$s am Stück gelaufen</string>
+    <string name="ach_longest_run_rule">Größte Distanz in einem erledigten Satz Laufen im Freien oder auf dem Laufband. Die letzten beiden Stufen sind ein Halbmarathon und ein Marathon.</string>
+    <string name="ach_sports_title">Sportarten</string>
+    <plurals name="ach_sports_goal">
+        <item quantity="one">Betreibe deine erste Sportart oder Aktivität</item>
+        <item quantity="other">Betreibe %1$s verschiedene Sportarten oder Aktivitäten</item>
+    </plurals>
+    <plurals name="ach_sports_done">
+        <item quantity="one">Deine erste Sportart oder Aktivität</item>
+        <item quantity="other">Du hast %1$s verschiedene Sportarten oder Aktivitäten betrieben</item>
+    </plurals>
+    <string name="ach_sports_rule">Verschiedene Sportarten und Aktivitäten, aus dem Katalog oder eigene, mit mindestens einem erledigten Satz.</string>
+    <string name="ach_sport_hours_title">Sportzeit</string>
+    <string name="ach_sport_hours_goal">Verbringe %1$s mit Sport und Aktivitäten</string>
+    <string name="ach_sport_hours_done">Du hast %1$s mit Sport und Aktivitäten verbracht</string>
+    <string name="ach_sport_hours_rule">Zeit aller erledigten Sätze von Sport und Aktivitäten.</string>
+    <string name="ach_weigh_days_title">Wiegetage</string>
+    <plurals name="ach_weigh_days_goal">
+        <item quantity="one">Wiege dich zum ersten Mal</item>
+        <item quantity="other">Wiege dich an %1$s verschiedenen Tagen</item>
+    </plurals>
+    <plurals name="ach_weigh_days_done">
+        <item quantity="one">Dein erstes Wiegen</item>
+        <item quantity="other">Du hast dich an %1$s verschiedenen Tagen gewogen</item>
+    </plurals>
+    <string name="ach_weigh_days_rule">Tage mit mindestens einer Messung, von der Waage oder manuell eingetragen.</string>
+    <string name="ach_weigh_weeks_title">Wöchentliches Wiegen</string>
+    <plurals name="ach_weigh_weeks_goal">
+        <item quantity="one">Wiege dich in %1$s Woche</item>
+        <item quantity="other">Wiege dich %1$s Wochen in Folge jede Woche</item>
+    </plurals>
+    <plurals name="ach_weigh_weeks_done">
+        <item quantity="one">Du hast dich in %1$s Woche gewogen</item>
+        <item quantity="other">Du hast dich %1$s Wochen in Folge jede Woche gewogen</item>
+    </plurals>
+    <string name="ach_weigh_weeks_rule">Kalenderwochen in Folge mit mindestens einer Messung. Die laufende Woche unterbricht die Serie erst, wenn sie vorbei ist.</string>
+    <string name="ach_food_days_title">Esstagebuch</string>
+    <plurals name="ach_food_days_goal">
+        <item quantity="one">Trage zum ersten Mal dein Essen ein</item>
+        <item quantity="other">Trage an %1$s Tagen dein Essen ein</item>
+    </plurals>
+    <plurals name="ach_food_days_done">
+        <item quantity="one">Dein erster Tag im Esstagebuch</item>
+        <item quantity="other">Du hast an %1$s Tagen dein Essen eingetragen</item>
+    </plurals>
+    <string name="ach_food_days_rule">Tage mit mindestens einem eingetragenen Lebensmittel.</string>
+    <string name="ach_food_streak_title">Eintragsserie</string>
+    <plurals name="ach_food_streak_goal">
+        <item quantity="one">Trage %1$s Tag in Folge dein Essen ein</item>
+        <item quantity="other">Trage %1$s Tage in Folge dein Essen ein</item>
+    </plurals>
+    <plurals name="ach_food_streak_done">
+        <item quantity="one">Du hast %1$s Tag in Folge dein Essen eingetragen</item>
+        <item quantity="other">Du hast %1$s Tage in Folge dein Essen eingetragen</item>
+    </plurals>
+    <string name="ach_food_streak_rule">Tage in Folge mit mindestens einem eingetragenen Lebensmittel. Der heutige Tag unterbricht die Serie erst, wenn er vorbei ist.</string>
+    <string name="ach_water_days_title">Wasserziel</string>
+    <plurals name="ach_water_days_goal">
+        <item quantity="one">Erreiche zum ersten Mal dein Wasserziel</item>
+        <item quantity="other">Erreiche an %1$s Tagen dein Wasserziel</item>
+    </plurals>
+    <plurals name="ach_water_days_done">
+        <item quantity="one">Du hast zum ersten Mal dein Wasserziel erreicht</item>
+        <item quantity="other">Du hast an %1$s Tagen dein Wasserziel erreicht</item>
+    </plurals>
+    <string name="ach_water_days_rule">Tage, an denen das Wasser, das du einträgst, dein Tagesziel erreicht. Alle Tage werden mit deinem aktuellen Ziel bewertet.</string>
+    <string name="ach_water_streak_title">Wasserserie</string>
+    <plurals name="ach_water_streak_goal">
+        <item quantity="one">Erreiche %1$s Tag in Folge dein Wasserziel</item>
+        <item quantity="other">Erreiche %1$s Tage in Folge dein Wasserziel</item>
+    </plurals>
+    <plurals name="ach_water_streak_done">
+        <item quantity="one">Du hast %1$s Tag in Folge dein Wasserziel erreicht</item>
+        <item quantity="other">Du hast %1$s Tage in Folge dein Wasserziel erreicht</item>
+    </plurals>
+    <string name="ach_water_streak_rule">Tage in Folge, an denen du dein Wasserziel erreichst. Der heutige Tag unterbricht die Serie erst, wenn er vorbei ist.</string>
     <string name="body_shape_now">Jetzt</string>
     <plurals name="body_shape_months_ago">
         <item quantity="one">Vor %1$s Monat</item>

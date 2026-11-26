@@ -69,6 +69,17 @@ class FoodRepository(
     /** The meals the user saved to add them again in one tap, oldest first. */
     val savedMeals: StateFlow<List<SavedMeal>> = _savedMeals.asStateFlow()
 
+    private val _remoteVersions = MutableStateFlow(FoodVersions())
+
+    /**
+     * Entries and drinks as they last arrived from the cloud backup in this process (id → updatedAt,
+     * in [FoodVersions.entries] and [FoodVersions.water]): the achievements file what they reach
+     * without a celebration (the phone that logged them had it). A local edit gives the item another
+     * version, which is this phone's again. Updated before [entries] and [water]: read after them, it
+     * always covers the lists just read.
+     */
+    val remoteVersions: StateFlow<FoodVersions> = _remoteVersions.asStateFlow()
+
     /** Saved meals food.db holds that this version cannot read: never shown, uploaded nor replaced. */
     @Volatile
     private var unreadableMeals: Set<String> = emptySet()
@@ -392,6 +403,14 @@ class FoodRepository(
             withContext(io) { store.applyBatch(safe) }
             val removed = safe.removeEntries.toSet()
             val upserted = safe.upsertEntries.associateBy { it.id }
+            val removedWater = safe.removeWater.toSet()
+            val upsertedWater = safe.upsertWater.associateBy { it.id }
+            _remoteVersions.value.let { r ->
+                _remoteVersions.value = r.copy(
+                    entries = r.entries - removed + upserted.mapValues { it.value.updatedAt },
+                    water = r.water - removedWater + upsertedWater.mapValues { it.value.updatedAt },
+                )
+            }
             _entries.value = sorted(_entries.value.filterNot { it.id in removed || it.id in upserted } + upserted.values.filterNot { it.id in removed })
             // The foods of one plate share its photo: only a photo nothing else needs goes.
             val photos = safe.removeEntries.mapNotNull { entries[it]?.photo }.distinct().filterNot(::photoInUse)
@@ -399,8 +418,6 @@ class FoodRepository(
             val upsertedFoods = safe.upsertCustomFoods.associateBy { it.id }
             _customFoods.value = _customFoods.value.filterNot { it.id in removedFoods || it.id in upsertedFoods } +
                 upsertedFoods.values.filterNot { it.id in removedFoods }
-            val removedWater = safe.removeWater.toSet()
-            val upsertedWater = safe.upsertWater.associateBy { it.id }
             _water.value = sortedWater(_water.value.filterNot { it.id in removedWater || it.id in upsertedWater } + upsertedWater.values.filterNot { it.id in removedWater })
             val removedMeals = safe.removeSavedMeals.toSet()
             val upsertedMeals = safe.upsertSavedMeals.associateBy { it.id }

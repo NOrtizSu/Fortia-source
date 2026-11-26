@@ -84,8 +84,19 @@ class FoodSettings(prefs: () -> SharedPreferences, scope: CoroutineScope, io: Co
     /** The hydration permission was asked in context once (after the first drink saved). */
     val waterHealthPermissionAsked: StateFlow<Boolean> = _waterHcAsked.asStateFlow()
 
+    private val _loaded = MutableStateFlow(false)
+
+    /** The stored settings were read (until then the values are the defaults, e.g. the water goal). */
+    val loaded: StateFlow<Boolean> = _loaded.asStateFlow()
+
     init {
-        scope.launch(io) { load() }
+        scope.launch(io) {
+            try {
+                load()
+            } finally {
+                _loaded.value = true
+            }
+        }
     }
 
     private fun load() {

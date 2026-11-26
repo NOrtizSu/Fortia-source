@@ -4875,6 +4875,104 @@
     <string name="ach_muscle_up_goal">Tambah massa otot %1$s</string>
     <string name="ach_muscle_up_done">Massa otot Anda bertambah %1$s</string>
     <string name="ach_muscle_up_rule">Kenaikan rata-rata massa otot 7 hari Anda sejak minggu pertama pengukuran.</string>
+    <string name="achievements_category_activity">Kardio dan olahraga</string>
+    <string name="achievements_category_nutrition">Makanan</string>
+    <string name="ach_training_hours_title">Waktu latihan</string>
+    <string name="ach_training_hours_goal">Berlatih total %1$s</string>
+    <string name="ach_training_hours_done">Anda telah berlatih total %1$s</string>
+    <string name="ach_training_hours_rule">Waktu aktif dari latihan yang telah diselesaikan, tanpa jeda.</string>
+    <string name="ach_muscles_title">Otot yang dilatih</string>
+    <plurals name="ach_muscles_goal">
+        <item quantity="other">Latih %1$s kelompok otot berbeda</item>
+    </plurals>
+    <plurals name="ach_muscles_done">
+        <item quantity="other">Anda telah melatih %1$s kelompok otot berbeda</item>
+    </plurals>
+    <string name="ach_muscles_rule">Kelompok otot yang menjadi otot utama dalam minimal satu set yang selesai, dari %1$s kelompok otot yang dibedakan aplikasi. Kardio, olahraga, dan peregangan tidak dihitung.</string>
+    <string name="ach_push_ups_title">Push-up</string>
+    <plurals name="ach_push_ups_goal">
+        <item quantity="other">Lakukan %1$s push-up dalam satu set</item>
+    </plurals>
+    <plurals name="ach_push_ups_done">
+        <item quantity="other">%1$s push-up dalam satu set</item>
+    </plurals>
+    <string name="ach_push_ups_rule">Repetisi terbanyak dalam satu set push-up: standar, decline, diamond, clap, archer, ring, pseudo planche, atau satu tangan, dengan atau tanpa beban tambahan. Push-up lutut dan incline push-up tidak dihitung.</string>
+    <string name="ach_plank_title">Plank</string>
+    <string name="ach_plank_goal">Tahan plank selama %1$s</string>
+    <string name="ach_plank_done">Anda telah menahan plank selama %1$s</string>
+    <string name="ach_plank_rule">Set front plank terlama yang selesai, dengan atau tanpa beban tambahan.</string>
+    <string name="ach_core_sets_title">Core</string>
+    <plurals name="ach_core_sets_goal">
+        <item quantity="other">Lakukan %1$s set core</item>
+    </plurals>
+    <plurals name="ach_core_sets_done">
+        <item quantity="other">Anda telah melakukan %1$s set core</item>
+    </plurals>
+    <string name="ach_core_sets_rule">Set yang selesai dari gerakan yang otot utamanya mencakup perut atau oblik.</string>
+    <string name="ach_longest_run_title">Lari terjauh</string>
+    <string name="ach_longest_run_goal">Lari %1$s sekaligus</string>
+    <string name="ach_longest_run_done">Anda telah berlari %1$s sekaligus</string>
+    <string name="ach_longest_run_rule">Jarak terjauh dalam satu set lari di luar ruangan atau treadmill yang selesai. Dua level terakhir adalah setengah maraton dan maraton.</string>
+    <string name="ach_sports_title">Olahraga</string>
+    <plurals name="ach_sports_goal">
+        <item quantity="other">Lakukan %1$s jenis olahraga atau aktivitas</item>
+    </plurals>
+    <plurals name="ach_sports_done">
+        <item quantity="other">Anda telah melakukan %1$s jenis olahraga atau aktivitas</item>
+    </plurals>
+    <string name="ach_sports_rule">Olahraga dan aktivitas berbeda, dari katalog atau buatan Anda sendiri, dengan minimal satu set yang selesai.</string>
+    <string name="ach_sport_hours_title">Waktu olahraga</string>
+    <string name="ach_sport_hours_goal">Habiskan %1$s untuk olahraga dan aktivitas</string>
+    <string name="ach_sport_hours_done">Anda telah menghabiskan %1$s untuk olahraga dan aktivitas</string>
+    <string name="ach_sport_hours_rule">Waktu dari setiap set olahraga dan aktivitas yang selesai.</string>
+    <string name="ach_weigh_days_title">Penimbangan</string>
+    <plurals name="ach_weigh_days_goal">
+        <item quantity="other">Timbang berat badan Anda pada %1$s hari</item>
+    </plurals>
+    <plurals name="ach_weigh_days_done">
+        <item quantity="other">Anda telah menimbang berat badan pada %1$s hari</item>
+    </plurals>
+    <string name="ach_weigh_days_rule">Hari dengan minimal satu penimbangan, dari timbangan atau ditambahkan manual.</string>
+    <string name="ach_weigh_weeks_title">Penimbangan mingguan</string>
+    <plurals name="ach_weigh_weeks_goal">
+        <item quantity="other">Timbang berat badan setiap minggu selama %1$s minggu berturut-turut</item>
+    </plurals>
+    <plurals name="ach_weigh_weeks_done">
+        <item quantity="other">Anda telah menimbang berat badan setiap minggu selama %1$s minggu berturut-turut</item>
+    </plurals>
+    <string name="ach_weigh_weeks_rule">Minggu kalender berturut-turut dengan minimal satu penimbangan. Minggu yang sedang berjalan tidak memutus rangkaian beruntun sampai minggu itu berakhir.</string>
+    <string name="ach_food_days_title">Catatan makanan</string>
+    <plurals name="ach_food_days_goal">
+        <item quantity="other">Catat makanan Anda pada %1$s hari</item>
+    </plurals>
+    <plurals name="ach_food_days_done">
+        <item quantity="other">Anda telah mencatat makanan pada %1$s hari</item>
+    </plurals>
+    <string name="ach_food_days_rule">Hari dengan minimal satu makanan yang dicatat.</string>
+    <string name="ach_food_streak_title">Pencatatan beruntun</string>
+    <plurals name="ach_food_streak_goal">
+        <item quantity="other">Catat makanan Anda %1$s hari berturut-turut</item>
+    </plurals>
+    <plurals name="ach_food_streak_done">
+        <item quantity="other">Anda telah mencatat makanan %1$s hari berturut-turut</item>
+    </plurals>
+    <string name="ach_food_streak_rule">Hari berturut-turut dengan minimal satu makanan yang dicatat. Hari ini tidak memutus rangkaian beruntun sampai hari ini berakhir.</string>
+    <string name="ach_water_days_title">Target air</string>
+    <plurals name="ach_water_days_goal">
+        <item quantity="other">Capai target air pada %1$s hari</item>
+    </plurals>
+    <plurals name="ach_water_days_done">
+        <item quantity="other">Anda telah mencapai target air pada %1$s hari</item>
+    </plurals>
+    <string name="ach_water_days_rule">Hari ketika air yang Anda catat mencapai target harian Anda. Setiap hari dihitung dengan target Anda saat ini.</string>
+    <string name="ach_water_streak_title">Target air beruntun</string>
+    <plurals name="ach_water_streak_goal">
+        <item quantity="other">Capai target air %1$s hari berturut-turut</item>
+    </plurals>
+    <plurals name="ach_water_streak_done">
+        <item quantity="other">Anda telah mencapai target air %1$s hari berturut-turut</item>
+    </plurals>
+    <string name="ach_water_streak_rule">Hari berturut-turut ketika Anda mencapai target air. Hari ini tidak memutus rangkaian beruntun sampai hari ini berakhir.</string>
     <string name="body_shape_now">Sekarang</string>
     <plurals name="body_shape_months_ago">
         <item quantity="other">%1$s bulan lalu</item>

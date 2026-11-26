@@ -14,6 +14,8 @@ import com.enjoyyourtime.globalfitness.GlobalFitnessApp
 import com.enjoyyourtime.globalfitness.ble.LiveScale
 import com.enjoyyourtime.globalfitness.data.Measurement
 import com.enjoyyourtime.globalfitness.data.Sex
+import com.enjoyyourtime.globalfitness.food.model.FoodEntry
+import com.enjoyyourtime.globalfitness.food.model.WaterEntry
 import com.enjoyyourtime.globalfitness.training.data.CelebrationTracker
 import com.enjoyyourtime.globalfitness.training.data.SetEditBuffer
 import com.enjoyyourtime.globalfitness.training.data.TrainingRepository
@@ -23,6 +25,7 @@ import com.enjoyyourtime.globalfitness.training.domain.AchievementInput
 import com.enjoyyourtime.globalfitness.training.domain.Achievements
 import com.enjoyyourtime.globalfitness.training.domain.BodySample
 import com.enjoyyourtime.globalfitness.training.domain.Celebration
+import com.enjoyyourtime.globalfitness.training.domain.DayLog
 import com.enjoyyourtime.globalfitness.training.domain.ExerciseHistory
 import com.enjoyyourtime.globalfitness.training.domain.ExerciseSession
 import com.enjoyyourtime.globalfitness.training.domain.GoalAnchor
@@ -187,6 +190,12 @@ enum class UnfinishedSets { COMPLETE, DISCARD }
 
 /** Body samples with the measurement list they were derived from (to tell whether they are current). */
 private class BodySamples(val source: List<Measurement>, val samples: List<BodySample>)
+
+/** Food and water as the achievements count them by day, with the lists they came from (to tell whether they are current). */
+private class FoodLogs(val entries: List<FoodEntry>, val water: List<WaterEntry>, val food: List<DayLog>, val drinks: List<DayLog>)
+
+/** What the achievements read besides the workouts. */
+private class SideData(val body: BodySamples?, val logs: FoodLogs, val waterGoalMl: Int)
 
 /**
  * What of the workouts the achievements are evaluated again for: the workouts other than the one in
@@ -353,9 +362,35 @@ class TrainingViewModel(container: AppContainer) : ViewModel() {
             }
         }.flowOn(Dispatchers.Default)
 
-    /** Both data sets loaded, and not before the app's first frame: the evaluation never competes with it. */
+    private val food = container.food.repository
+
+    /**
+     * Food and water logged, by day. A version that came from the cloud backup is another phone's
+     * news: its stamp says so ([DayLog.touchedAt]).
+     */
+    private val foodLogs: Flow<FoodLogs> =
+        combine(food.entries, food.water) { entries, water ->
+            // Read after the lists, so it covers them (see FoodRepository.remoteVersions).
+            val remote = food.remoteVersions.value
+            FoodLogs(
+                entries = entries,
+                water = water,
+                food = entries.map { e -> DayLog(e.localDate, e.eatenAt, touchedAt = if (remote.entries[e.id] == e.updatedAt) Long.MIN_VALUE else e.updatedAt) },
+                drinks = water.map { w -> DayLog(w.localDate, w.drunkAt, w.ml.toDouble(), if (remote.water[w.id] == w.updatedAt) Long.MIN_VALUE else w.updatedAt) },
+            )
+        }.flowOn(Dispatchers.Default)
+
+    private val sideData: Flow<SideData> =
+        combine(bodySamples, foodLogs, container.food.settings.waterGoalMl) { body, logs, goal -> SideData(body, logs, goal) }
+
+    /** food.db read, or it could not be opened (the other achievements go on without food and water then). */
+    private val foodSettled: Flow<Boolean> = combine(food.loaded, food.loadError) { done, error -> done || error != null }
+
+    /** Every data set loaded, and not before the app's first frame: the evaluation never competes with it. */
     private val allLoaded: Flow<Boolean> =
-        combine(repo.loaded, container.repository.loaded, container.firstFrameDrawn) { a, b, drawn -> a && b && drawn }
+        combine(repo.loaded, container.repository.loaded, container.firstFrameDrawn, foodSettled, container.food.settings.loaded) { a, b, drawn, f, s ->
+            a && b && drawn && f && s
+        }
 
     private val ledger = container.training.celebrations
 
@@ -369,14 +404,15 @@ class TrainingViewModel(container: AppContainer) : ViewModel() {
         repo.workouts.map(AchievementTrigger::of).distinctUntilChanged()
 
     /**
-     * Every achievement, derived from the workouts and weighings (null until both are loaded and the
-     * profile exists), and whether the board may be celebrated. The flows combined only say that
-     * something changed: they are collected separately, so the data is read here, together. The body
-     * samples are derived on another dispatcher: a board made before they caught up with the
-     * measurements is shown but not celebrated (at start they arrive empty first).
+     * Every achievement, derived from the workouts, weighings, food and water (null until they are
+     * loaded and the profile exists), and whether the board may be celebrated. The flows combined only
+     * say that something changed: they are collected separately, so the data is read here, together.
+     * The body samples and the food days are derived on another dispatcher: a board made before they
+     * caught up with their lists is shown but not celebrated (at start they arrive empty first).
      */
     private val evaluation: StateFlow<Evaluation?> =
-        combine(allLoaded, workoutsForAchievements, repo.exercises, bodySamples, today) { loaded, _, exercises, body, _ ->
+        combine(allLoaded, workoutsForAchievements, repo.exercises, sideData, today) { loaded, _, exercises, side, _ ->
+            val body = side.body
             val profile = container.repository.profile.value
             if (!loaded || body == null || profile == null) return@combine null
             val workouts = repo.workouts.value
@@ -398,9 +434,14 @@ class TrainingViewModel(container: AppContainer) : ViewModel() {
                     now = now,
                     targetSetAt = anchor?.setAt,
                     remoteVersions = remote,
+                    food = side.logs.food,
+                    water = side.logs.drinks,
+                    waterGoalMl = side.waterGoalMl,
                 ),
             )
-            Evaluation(board, complete = body.source === container.repository.measurements.value)
+            val current = body.source === container.repository.measurements.value &&
+                side.logs.entries === food.entries.value && side.logs.water === food.water.value
+            Evaluation(board, complete = current)
         }
             .flowOn(Dispatchers.Default)
             .stateIn(viewModelScope, SharingStarted.Eagerly, null)

@@ -4930,6 +4930,124 @@
     <string name="ach_muscle_up_goal">%1$s kas kütlesi kazanın</string>
     <string name="ach_muscle_up_done">%1$s kas kütlesi kazandınız</string>
     <string name="ach_muscle_up_rule">İlk ölçüm haftanızdan bu yana 7 günlük ortalama kas kütlenizdeki artış.</string>
+    <string name="achievements_category_activity">Kardiyo ve spor</string>
+    <string name="achievements_category_nutrition">Beslenme</string>
+    <string name="ach_training_hours_title">Antrenman süresi</string>
+    <string name="ach_training_hours_goal">Toplamda %1$s antrenman yapın</string>
+    <string name="ach_training_hours_done">Toplamda %1$s antrenman yaptınız</string>
+    <string name="ach_training_hours_rule">Bitirdiğiniz antrenmanların duraklatmalar hariç aktif süresi.</string>
+    <string name="ach_muscles_title">Çalıştırılan kaslar</string>
+    <plurals name="ach_muscles_goal">
+        <item quantity="one">%1$s kas grubu çalıştırın</item>
+        <item quantity="other">%1$s farklı kas grubu çalıştırın</item>
+    </plurals>
+    <plurals name="ach_muscles_done">
+        <item quantity="one">%1$s kas grubu çalıştırdınız</item>
+        <item quantity="other">%1$s farklı kas grubu çalıştırdınız</item>
+    </plurals>
+    <string name="ach_muscles_rule">Uygulamanın ayırt ettiği %1$s kas grubundan, en az bir tamamlanmış sette ana kas olanlar. Kardiyo, sporlar ve germe hareketleri sayılmaz.</string>
+    <string name="ach_push_ups_title">Şınav</string>
+    <plurals name="ach_push_ups_goal">
+        <item quantity="one">Tek sette %1$s şınav çekin</item>
+        <item quantity="other">Tek sette %1$s şınav çekin</item>
+    </plurals>
+    <plurals name="ach_push_ups_done">
+        <item quantity="one">Tek sette %1$s şınav</item>
+        <item quantity="other">Tek sette %1$s şınav</item>
+    </plurals>
+    <string name="ach_push_ups_rule">Tek bir şınav setinde yapılan en çok tekrar: normal, ayaklar yüksekte, diamond, alkışlı, okçu, halkada, pseudo planche veya tek kol; ek ağırlıkla ya da ek ağırlık olmadan. Dizlerde ve eğimli şınavlar sayılmaz.</string>
+    <string name="ach_plank_title">Plank</string>
+    <string name="ach_plank_goal">%1$s boyunca plank yapın</string>
+    <string name="ach_plank_done">%1$s boyunca plank yaptınız</string>
+    <string name="ach_plank_rule">Ek ağırlıkla ya da ek ağırlık olmadan, ön plankta tamamlanan en uzun set.</string>
+    <string name="ach_core_sets_title">Core</string>
+    <plurals name="ach_core_sets_goal">
+        <item quantity="one">%1$s core seti yapın</item>
+        <item quantity="other">%1$s core seti yapın</item>
+    </plurals>
+    <plurals name="ach_core_sets_done">
+        <item quantity="one">%1$s core seti yaptınız</item>
+        <item quantity="other">%1$s core seti yaptınız</item>
+    </plurals>
+    <string name="ach_core_sets_rule">Ana kasları arasında karın veya yan karın kasları bulunan egzersizlerin tamamlanan setleri.</string>
+    <string name="ach_longest_run_title">En uzun koşu</string>
+    <string name="ach_longest_run_goal">Tek seferde %1$s koşun</string>
+    <string name="ach_longest_run_done">Tek seferde %1$s koştunuz</string>
+    <string name="ach_longest_run_rule">Açık havada koşu veya koşu bandında tamamlanan tek bir sette kat edilen en uzun mesafe. Son iki seviye yarı maraton ve maratondur.</string>
+    <string name="ach_sports_title">Sporlar</string>
+    <plurals name="ach_sports_goal">
+        <item quantity="one">İlk sporunuzu veya aktivitenizi yapın</item>
+        <item quantity="other">%1$s farklı spor veya aktivite yapın</item>
+    </plurals>
+    <plurals name="ach_sports_done">
+        <item quantity="one">İlk sporunuz veya aktiviteniz</item>
+        <item quantity="other">%1$s farklı spor veya aktivite yaptınız</item>
+    </plurals>
+    <string name="ach_sports_rule">Katalogdan veya kendi eklediğiniz, en az bir tamamlanmış set içeren farklı sporlar ve aktiviteler.</string>
+    <string name="ach_sport_hours_title">Spor süresi</string>
+    <string name="ach_sport_hours_goal">Spor ve aktivitelere %1$s ayırın</string>
+    <string name="ach_sport_hours_done">Spor ve aktivitelere %1$s ayırdınız</string>
+    <string name="ach_sport_hours_rule">Spor ve aktivitelerin tamamlanan tüm setlerinin süresi.</string>
+    <string name="ach_weigh_days_title">Tartımlar</string>
+    <plurals name="ach_weigh_days_goal">
+        <item quantity="one">İlk kez tartılın</item>
+        <item quantity="other">%1$s farklı günde tartılın</item>
+    </plurals>
+    <plurals name="ach_weigh_days_done">
+        <item quantity="one">İlk tartımınız</item>
+        <item quantity="other">%1$s farklı günde tartıldınız</item>
+    </plurals>
+    <string name="ach_weigh_days_rule">Tartıdan gelen veya elle girilen en az bir tartım içeren günler.</string>
+    <string name="ach_weigh_weeks_title">Haftalık tartım</string>
+    <plurals name="ach_weigh_weeks_goal">
+        <item quantity="one">%1$s hafta içinde tartılın</item>
+        <item quantity="other">Üst üste %1$s hafta boyunca her hafta tartılın</item>
+    </plurals>
+    <plurals name="ach_weigh_weeks_done">
+        <item quantity="one">%1$s hafta içinde tartıldınız</item>
+        <item quantity="other">Üst üste %1$s hafta boyunca her hafta tartıldınız</item>
+    </plurals>
+    <string name="ach_weigh_weeks_rule">En az bir tartım içeren art arda takvim haftaları. İçinde bulunduğunuz hafta, bitene kadar seriyi bozmaz.</string>
+    <string name="ach_food_days_title">Beslenme günlüğü</string>
+    <plurals name="ach_food_days_goal">
+        <item quantity="one">Yediklerinizi ilk kez kaydedin</item>
+        <item quantity="other">Yediklerinizi %1$s gün kaydedin</item>
+    </plurals>
+    <plurals name="ach_food_days_done">
+        <item quantity="one">Yediklerinizi kaydettiğiniz ilk gün</item>
+        <item quantity="other">Yediklerinizi %1$s gün kaydettiniz</item>
+    </plurals>
+    <string name="ach_food_days_rule">En az bir yiyecek kaydedilen günler.</string>
+    <string name="ach_food_streak_title">Kayıt serisi</string>
+    <plurals name="ach_food_streak_goal">
+        <item quantity="one">Yediklerinizi %1$s gün üst üste kaydedin</item>
+        <item quantity="other">Yediklerinizi %1$s gün üst üste kaydedin</item>
+    </plurals>
+    <plurals name="ach_food_streak_done">
+        <item quantity="one">Yediklerinizi %1$s gün üst üste kaydettiniz</item>
+        <item quantity="other">Yediklerinizi %1$s gün üst üste kaydettiniz</item>
+    </plurals>
+    <string name="ach_food_streak_rule">En az bir yiyecek kaydedilen art arda günler. Bugün, bitene kadar seriyi bozmaz.</string>
+    <string name="ach_water_days_title">Su hedefi</string>
+    <plurals name="ach_water_days_goal">
+        <item quantity="one">Su hedefinize ilk kez ulaşın</item>
+        <item quantity="other">Su hedefinize %1$s gün ulaşın</item>
+    </plurals>
+    <plurals name="ach_water_days_done">
+        <item quantity="one">Su hedefinize ilk kez ulaştınız</item>
+        <item quantity="other">Su hedefinize %1$s gün ulaştınız</item>
+    </plurals>
+    <string name="ach_water_days_rule">Kaydettiğiniz suyun günlük hedefinize ulaştığı günler. Her gün mevcut hedefinize göre sayılır.</string>
+    <string name="ach_water_streak_title">Su serisi</string>
+    <plurals name="ach_water_streak_goal">
+        <item quantity="one">Su hedefinize %1$s gün üst üste ulaşın</item>
+        <item quantity="other">Su hedefinize %1$s gün üst üste ulaşın</item>
+    </plurals>
+    <plurals name="ach_water_streak_done">
+        <item quantity="one">Su hedefinize %1$s gün üst üste ulaştınız</item>
+        <item quantity="other">Su hedefinize %1$s gün üst üste ulaştınız</item>
+    </plurals>
+    <string name="ach_water_streak_rule">Su hedefinize ulaştığınız art arda günler. Bugün, bitene kadar seriyi bozmaz.</string>
     <string name="body_shape_now">Şimdi</string>
     <plurals name="body_shape_months_ago">
         <item quantity="one">%1$s ay önce</item>

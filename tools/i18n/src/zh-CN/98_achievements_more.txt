@@ -1,0 +1,78 @@
+# More achievements: training time, muscles, push-ups, plank, core, longest run, sports, weigh-ins, food and water
+achievements_category_activity = 有氧与运动
+achievements_category_nutrition = 饮食
+
+ach_training_hours_title = 训练时长
+# %1$s: a number of hours ("25 h")
+ach_training_hours_goal = 累计训练 %1$s
+ach_training_hours_done = 你已累计训练 %1$s
+ach_training_hours_rule = 已结束训练的活动时间，不含暂停时间。
+
+ach_muscles_title = 训练肌群
+ach_muscles_goal{other} = 训练 %1$s 个不同的肌群
+ach_muscles_done{other} = 你已训练 %1$s 个不同的肌群
+# %1$s: how many muscle groups the app tracks ("16")
+ach_muscles_rule = 在至少一个已完成组中作为主要肌肉的肌群，应用共区分 %1$s 个肌群。有氧、运动和拉伸不计入。
+
+ach_push_ups_title = 俯卧撑
+ach_push_ups_goal{other} = 单组完成 %1$s 个俯卧撑
+ach_push_ups_done{other} = 单组 %1$s 个俯卧撑
+ach_push_ups_rule = 单组俯卧撑的最多次数：标准、下斜、钻石、击掌、弓箭手、吊环、伪俄挺或单臂俯卧撑，负重与否均可。跪姿俯卧撑和上斜俯卧撑不计入。
+
+ach_plank_title = 平板支撑
+# %1$s: a time ("2 min")
+ach_plank_goal = 平板支撑坚持 %1$s
+ach_plank_done = 你的平板支撑已坚持 %1$s
+ach_plank_rule = 正面平板支撑最长的已完成组，负重与否均可。
+
+ach_core_sets_title = 核心
+ach_core_sets_goal{other} = 完成 %1$s 组核心训练
+ach_core_sets_done{other} = 你已完成 %1$s 组核心训练
+ach_core_sets_rule = 主要肌肉包括腹肌或腹斜肌的动作的已完成组。
+
+ach_longest_run_title = 最长跑步
+# %1$s: a distance ("10 km")
+ach_longest_run_goal = 一次跑完 %1$s
+ach_longest_run_done = 你已一次跑完 %1$s
+ach_longest_run_rule = 户外跑步或跑步机的单个已完成组中的最长距离。最后两级分别是半程马拉松和全程马拉松。
+
+ach_sports_title = 运动项目
+ach_sports_goal{other} = 进行 %1$s 种运动或活动
+ach_sports_done{other} = 你已进行过 %1$s 种运动或活动
+ach_sports_rule = 至少完成一组的不同运动和活动，来自动作库或你自己添加的均可。
+
+ach_sport_hours_title = 运动时长
+# %1$s: a number of hours ("25 h")
+ach_sport_hours_goal = 运动与活动累计 %1$s
+ach_sport_hours_done = 你的运动与活动已累计 %1$s
+ach_sport_hours_rule = 所有已完成的运动与活动组的时间。
+
+ach_weigh_days_title = 称重
+ach_weigh_days_goal{other} = 累计称重 %1$s 天
+ach_weigh_days_done{other} = 你已累计称重 %1$s 天
+ach_weigh_days_rule = 至少有一次称重的日子，来自体重秤或手动添加。
+
+ach_weigh_weeks_title = 每周称重
+ach_weigh_weeks_goal{other} = 连续 %1$s 周每周称重
+ach_weigh_weeks_done{other} = 你已连续 %1$s 周每周称重
+ach_weigh_weeks_rule = 连续的自然周，每周至少有一次称重。本周结束前不会中断连续周数。
+
+ach_food_days_title = 饮食记录
+ach_food_days_goal{other} = 累计记录 %1$s 天饮食
+ach_food_days_done{other} = 你已累计记录 %1$s 天饮食
+ach_food_days_rule = 至少记录了一种食物的日子。
+
+ach_food_streak_title = 连续记录饮食
+ach_food_streak_goal{other} = 连续 %1$s 天记录饮食
+ach_food_streak_done{other} = 你已连续 %1$s 天记录饮食
+ach_food_streak_rule = 每天至少记录一种食物的连续天数。今天结束前不会中断连续天数。
+
+ach_water_days_title = 饮水目标
+ach_water_days_goal{other} = 累计 %1$s 天达成饮水目标
+ach_water_days_done{other} = 你已累计 %1$s 天达成饮水目标
+ach_water_days_rule = 你记录的饮水量达到每日目标的日子。所有日子都按你当前的目标计算。
+
+ach_water_streak_title = 连续饮水达标
+ach_water_streak_goal{other} = 连续 %1$s 天达成饮水目标
+ach_water_streak_done{other} = 你已连续 %1$s 天达成饮水目标
+ach_water_streak_rule = 达成饮水目标的连续天数。今天结束前不会中断连续天数。

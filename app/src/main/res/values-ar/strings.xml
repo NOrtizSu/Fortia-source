@@ -5150,6 +5150,204 @@
     <string name="ach_muscle_up_goal">اكسب %1$s من الكتلة العضلية</string>
     <string name="ach_muscle_up_done">اكتسبت %1$s من الكتلة العضلية</string>
     <string name="ach_muscle_up_rule">زيادة متوسط كتلتك العضلية خلال 7 أيام منذ أسبوعك الأول من القياسات.</string>
+    <string name="achievements_category_activity">الكارديو والرياضة</string>
+    <string name="achievements_category_nutrition">التغذية</string>
+    <string name="ach_training_hours_title">وقت التدريب</string>
+    <string name="ach_training_hours_goal">تدرّب لمدة %1$s إجمالًا</string>
+    <string name="ach_training_hours_done">تدرّبت لمدة %1$s إجمالًا</string>
+    <string name="ach_training_hours_rule">الوقت النشط لحصصك التدريبية المنتهية، دون فترات الإيقاف المؤقت.</string>
+    <string name="ach_muscles_title">العضلات المدرَّبة</string>
+    <plurals name="ach_muscles_goal">
+        <item quantity="zero">درّب %1$s عضلة</item>
+        <item quantity="one">درّب عضلة واحدة</item>
+        <item quantity="two">درّب عضلتين مختلفتين</item>
+        <item quantity="few">درّب %1$s عضلات مختلفة</item>
+        <item quantity="many">درّب %1$s عضلة مختلفة</item>
+        <item quantity="other">درّب %1$s عضلة مختلفة</item>
+    </plurals>
+    <plurals name="ach_muscles_done">
+        <item quantity="zero">درّبت %1$s عضلة</item>
+        <item quantity="one">درّبت عضلة واحدة</item>
+        <item quantity="two">درّبت عضلتين مختلفتين</item>
+        <item quantity="few">درّبت %1$s عضلات مختلفة</item>
+        <item quantity="many">درّبت %1$s عضلة مختلفة</item>
+        <item quantity="other">درّبت %1$s عضلة مختلفة</item>
+    </plurals>
+    <string name="ach_muscles_rule">العضلات التي كانت العضلة الرئيسية في مجموعة مكتملة واحدة على الأقل، من بين %1$s عضلة يميّزها التطبيق. لا يُحتسب الكارديو والرياضات والإطالة.</string>
+    <string name="ach_push_ups_title">تمرين الضغط</string>
+    <plurals name="ach_push_ups_goal">
+        <item quantity="zero">نفّذ %1$s تكرار من تمرين الضغط في مجموعة واحدة</item>
+        <item quantity="one">نفّذ تكرارًا واحدًا من تمرين الضغط في مجموعة واحدة</item>
+        <item quantity="two">نفّذ تكرارين من تمرين الضغط في مجموعة واحدة</item>
+        <item quantity="few">نفّذ %1$s تكرارات من تمرين الضغط في مجموعة واحدة</item>
+        <item quantity="many">نفّذ %1$s تكرارًا من تمرين الضغط في مجموعة واحدة</item>
+        <item quantity="other">نفّذ %1$s تكرار من تمرين الضغط في مجموعة واحدة</item>
+    </plurals>
+    <plurals name="ach_push_ups_done">
+        <item quantity="zero">%1$s تكرار من تمرين الضغط في مجموعة واحدة</item>
+        <item quantity="one">تكرار واحد من تمرين الضغط في مجموعة واحدة</item>
+        <item quantity="two">تكراران من تمرين الضغط في مجموعة واحدة</item>
+        <item quantity="few">%1$s تكرارات من تمرين الضغط في مجموعة واحدة</item>
+        <item quantity="many">%1$s تكرارًا من تمرين الضغط في مجموعة واحدة</item>
+        <item quantity="other">%1$s تكرار من تمرين الضغط في مجموعة واحدة</item>
+    </plurals>
+    <string name="ach_push_ups_rule">أكبر عدد من التكرارات في مجموعة واحدة من تمرين الضغط: العادي، أو بقدمين مرتفعتين، أو الماسة، أو مع التصفيق، أو الرامي، أو على الحلقات، أو سودو بلانش، أو بذراع واحدة، بوزن إضافي أو بدونه. لا يُحتسب الضغط على الركبتين ولا الضغط بيدين مرتفعتين.</string>
+    <string name="ach_plank_title">البلانك</string>
+    <string name="ach_plank_goal">حافظ على وضعية البلانك لمدة %1$s</string>
+    <string name="ach_plank_done">حافظت على وضعية البلانك لمدة %1$s</string>
+    <string name="ach_plank_rule">أطول مجموعة مكتملة من البلانك الأمامي، بوزن إضافي أو بدونه.</string>
+    <string name="ach_core_sets_title">عضلات الجذع</string>
+    <plurals name="ach_core_sets_goal">
+        <item quantity="zero">نفّذ %1$s مجموعة لعضلات الجذع</item>
+        <item quantity="one">نفّذ مجموعة واحدة لعضلات الجذع</item>
+        <item quantity="two">نفّذ مجموعتين لعضلات الجذع</item>
+        <item quantity="few">نفّذ %1$s مجموعات لعضلات الجذع</item>
+        <item quantity="many">نفّذ %1$s مجموعة لعضلات الجذع</item>
+        <item quantity="other">نفّذ %1$s مجموعة لعضلات الجذع</item>
+    </plurals>
+    <plurals name="ach_core_sets_done">
+        <item quantity="zero">نفّذت %1$s مجموعة لعضلات الجذع</item>
+        <item quantity="one">نفّذت مجموعة واحدة لعضلات الجذع</item>
+        <item quantity="two">نفّذت مجموعتين لعضلات الجذع</item>
+        <item quantity="few">نفّذت %1$s مجموعات لعضلات الجذع</item>
+        <item quantity="many">نفّذت %1$s مجموعة لعضلات الجذع</item>
+        <item quantity="other">نفّذت %1$s مجموعة لعضلات الجذع</item>
+    </plurals>
+    <string name="ach_core_sets_rule">المجموعات المكتملة من تمارين تشمل عضلاتها الرئيسية البطن أو الخواصر.</string>
+    <string name="ach_longest_run_title">أطول مسافة جري</string>
+    <string name="ach_longest_run_goal">اجرِ %1$s في مرة واحدة</string>
+    <string name="ach_longest_run_done">جريت %1$s في مرة واحدة</string>
+    <string name="ach_longest_run_rule">أطول مسافة في مجموعة مكتملة واحدة من الجري في الهواء الطلق أو على جهاز المشي. المستويان الأخيران هما نصف ماراثون وماراثون.</string>
+    <string name="ach_sports_title">الرياضات</string>
+    <plurals name="ach_sports_goal">
+        <item quantity="zero">مارس %1$s رياضة أو نشاط</item>
+        <item quantity="one">مارس أول رياضة أو نشاط لك</item>
+        <item quantity="two">مارس رياضتين أو نشاطين مختلفين</item>
+        <item quantity="few">مارس %1$s رياضات أو أنشطة مختلفة</item>
+        <item quantity="many">مارس %1$s رياضة أو نشاطًا مختلفًا</item>
+        <item quantity="other">مارس %1$s رياضة أو نشاط مختلف</item>
+    </plurals>
+    <plurals name="ach_sports_done">
+        <item quantity="zero">مارست %1$s رياضة أو نشاط</item>
+        <item quantity="one">أول رياضة أو نشاط لك</item>
+        <item quantity="two">مارست رياضتين أو نشاطين مختلفين</item>
+        <item quantity="few">مارست %1$s رياضات أو أنشطة مختلفة</item>
+        <item quantity="many">مارست %1$s رياضة أو نشاطًا مختلفًا</item>
+        <item quantity="other">مارست %1$s رياضة أو نشاط مختلف</item>
+    </plurals>
+    <string name="ach_sports_rule">رياضات وأنشطة مختلفة، من الكتالوج أو التي أضفتها بنفسك، فيها مجموعة مكتملة واحدة على الأقل.</string>
+    <string name="ach_sport_hours_title">وقت الرياضة</string>
+    <string name="ach_sport_hours_goal">اقضِ %1$s في الرياضات والأنشطة</string>
+    <string name="ach_sport_hours_done">قضيت %1$s في الرياضات والأنشطة</string>
+    <string name="ach_sport_hours_rule">وقت كل المجموعات المكتملة من الرياضات والأنشطة.</string>
+    <string name="ach_weigh_days_title">قياسات الوزن</string>
+    <plurals name="ach_weigh_days_goal">
+        <item quantity="zero">اصعد على الميزان في %1$s يوم مختلف</item>
+        <item quantity="one">اصعد على الميزان لأول مرة</item>
+        <item quantity="two">اصعد على الميزان في يومين مختلفين</item>
+        <item quantity="few">اصعد على الميزان في %1$s أيام مختلفة</item>
+        <item quantity="many">اصعد على الميزان في %1$s يومًا مختلفًا</item>
+        <item quantity="other">اصعد على الميزان في %1$s يوم مختلف</item>
+    </plurals>
+    <plurals name="ach_weigh_days_done">
+        <item quantity="zero">صعدت على الميزان في %1$s يوم مختلف</item>
+        <item quantity="one">أول قياس لوزنك</item>
+        <item quantity="two">صعدت على الميزان في يومين مختلفين</item>
+        <item quantity="few">صعدت على الميزان في %1$s أيام مختلفة</item>
+        <item quantity="many">صعدت على الميزان في %1$s يومًا مختلفًا</item>
+        <item quantity="other">صعدت على الميزان في %1$s يوم مختلف</item>
+    </plurals>
+    <string name="ach_weigh_days_rule">أيام فيها قياس وزن واحد على الأقل، من الميزان أو مُدخل يدويًا.</string>
+    <string name="ach_weigh_weeks_title">قياس الوزن الأسبوعي</string>
+    <plurals name="ach_weigh_weeks_goal">
+        <item quantity="zero">اصعد على الميزان كل أسبوع لمدة %1$s أسبوع متتالٍ</item>
+        <item quantity="one">اصعد على الميزان خلال أسبوع</item>
+        <item quantity="two">اصعد على الميزان كل أسبوع لأسبوعين متتاليين</item>
+        <item quantity="few">اصعد على الميزان كل أسبوع لمدة %1$s أسابيع متتالية</item>
+        <item quantity="many">اصعد على الميزان كل أسبوع لمدة %1$s أسبوعًا متتاليًا</item>
+        <item quantity="other">اصعد على الميزان كل أسبوع لمدة %1$s أسبوع متتالٍ</item>
+    </plurals>
+    <plurals name="ach_weigh_weeks_done">
+        <item quantity="zero">صعدت على الميزان كل أسبوع لمدة %1$s أسبوع متتالٍ</item>
+        <item quantity="one">صعدت على الميزان خلال أسبوع</item>
+        <item quantity="two">صعدت على الميزان كل أسبوع لأسبوعين متتاليين</item>
+        <item quantity="few">صعدت على الميزان كل أسبوع لمدة %1$s أسابيع متتالية</item>
+        <item quantity="many">صعدت على الميزان كل أسبوع لمدة %1$s أسبوعًا متتاليًا</item>
+        <item quantity="other">صعدت على الميزان كل أسبوع لمدة %1$s أسبوع متتالٍ</item>
+    </plurals>
+    <string name="ach_weigh_weeks_rule">أسابيع تقويمية متتالية في كل منها قياس وزن واحد على الأقل. لا يكسر الأسبوع الحالي السلسلة حتى ينتهي.</string>
+    <string name="ach_food_days_title">سجل الطعام</string>
+    <plurals name="ach_food_days_goal">
+        <item quantity="zero">سجّل طعامك في %1$s يوم</item>
+        <item quantity="one">سجّل طعامك لأول مرة</item>
+        <item quantity="two">سجّل طعامك في يومين</item>
+        <item quantity="few">سجّل طعامك في %1$s أيام</item>
+        <item quantity="many">سجّل طعامك في %1$s يومًا</item>
+        <item quantity="other">سجّل طعامك في %1$s يوم</item>
+    </plurals>
+    <plurals name="ach_food_days_done">
+        <item quantity="zero">سجّلت طعامك في %1$s يوم</item>
+        <item quantity="one">أول يوم سجّلت فيه طعامك</item>
+        <item quantity="two">سجّلت طعامك في يومين</item>
+        <item quantity="few">سجّلت طعامك في %1$s أيام</item>
+        <item quantity="many">سجّلت طعامك في %1$s يومًا</item>
+        <item quantity="other">سجّلت طعامك في %1$s يوم</item>
+    </plurals>
+    <string name="ach_food_days_rule">أيام سُجّل فيها طعام واحد على الأقل.</string>
+    <string name="ach_food_streak_title">سلسلة التسجيل</string>
+    <plurals name="ach_food_streak_goal">
+        <item quantity="zero">سجّل طعامك لمدة %1$s يوم متتالٍ</item>
+        <item quantity="one">سجّل طعامك ليوم واحد</item>
+        <item quantity="two">سجّل طعامك ليومين متتاليين</item>
+        <item quantity="few">سجّل طعامك لمدة %1$s أيام متتالية</item>
+        <item quantity="many">سجّل طعامك لمدة %1$s يومًا متتاليًا</item>
+        <item quantity="other">سجّل طعامك لمدة %1$s يوم متتالٍ</item>
+    </plurals>
+    <plurals name="ach_food_streak_done">
+        <item quantity="zero">سجّلت طعامك لمدة %1$s يوم متتالٍ</item>
+        <item quantity="one">سجّلت طعامك ليوم واحد</item>
+        <item quantity="two">سجّلت طعامك ليومين متتاليين</item>
+        <item quantity="few">سجّلت طعامك لمدة %1$s أيام متتالية</item>
+        <item quantity="many">سجّلت طعامك لمدة %1$s يومًا متتاليًا</item>
+        <item quantity="other">سجّلت طعامك لمدة %1$s يوم متتالٍ</item>
+    </plurals>
+    <string name="ach_food_streak_rule">أيام متتالية سُجّل في كل منها طعام واحد على الأقل. لا يكسر اليوم الحالي السلسلة حتى ينتهي.</string>
+    <string name="ach_water_days_title">هدف الماء</string>
+    <plurals name="ach_water_days_goal">
+        <item quantity="zero">حقّق هدف الماء في %1$s يوم</item>
+        <item quantity="one">حقّق هدف الماء لأول مرة</item>
+        <item quantity="two">حقّق هدف الماء في يومين</item>
+        <item quantity="few">حقّق هدف الماء في %1$s أيام</item>
+        <item quantity="many">حقّق هدف الماء في %1$s يومًا</item>
+        <item quantity="other">حقّق هدف الماء في %1$s يوم</item>
+    </plurals>
+    <plurals name="ach_water_days_done">
+        <item quantity="zero">حقّقت هدف الماء في %1$s يوم</item>
+        <item quantity="one">حقّقت هدف الماء لأول مرة</item>
+        <item quantity="two">حقّقت هدف الماء في يومين</item>
+        <item quantity="few">حقّقت هدف الماء في %1$s أيام</item>
+        <item quantity="many">حقّقت هدف الماء في %1$s يومًا</item>
+        <item quantity="other">حقّقت هدف الماء في %1$s يوم</item>
+    </plurals>
+    <string name="ach_water_days_rule">أيام يصل فيها الماء الذي تسجّله إلى هدفك اليومي. تُحتسب كل الأيام وفق هدفك الحالي.</string>
+    <string name="ach_water_streak_title">سلسلة الماء</string>
+    <plurals name="ach_water_streak_goal">
+        <item quantity="zero">حقّق هدف الماء لمدة %1$s يوم متتالٍ</item>
+        <item quantity="one">حقّق هدف الماء ليوم واحد</item>
+        <item quantity="two">حقّق هدف الماء ليومين متتاليين</item>
+        <item quantity="few">حقّق هدف الماء لمدة %1$s أيام متتالية</item>
+        <item quantity="many">حقّق هدف الماء لمدة %1$s يومًا متتاليًا</item>
+        <item quantity="other">حقّق هدف الماء لمدة %1$s يوم متتالٍ</item>
+    </plurals>
+    <plurals name="ach_water_streak_done">
+        <item quantity="zero">حقّقت هدف الماء لمدة %1$s يوم متتالٍ</item>
+        <item quantity="one">حقّقت هدف الماء ليوم واحد</item>
+        <item quantity="two">حقّقت هدف الماء ليومين متتاليين</item>
+        <item quantity="few">حقّقت هدف الماء لمدة %1$s أيام متتالية</item>
+        <item quantity="many">حقّقت هدف الماء لمدة %1$s يومًا متتاليًا</item>
+        <item quantity="other">حقّقت هدف الماء لمدة %1$s يوم متتالٍ</item>
+    </plurals>
+    <string name="ach_water_streak_rule">أيام متتالية تحقّق فيها هدف الماء. لا يكسر اليوم الحالي السلسلة حتى ينتهي.</string>
     <string name="body_shape_now">الآن</string>
     <plurals name="body_shape_months_ago">
         <item quantity="zero">منذ %1$s شهر</item>

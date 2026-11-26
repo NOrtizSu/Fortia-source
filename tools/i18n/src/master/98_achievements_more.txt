@@ -1,0 +1,98 @@
+# More achievements: training time, muscles, push-ups, plank, core, longest run, sports, weigh-ins, food and water
+achievements_category_activity = Cardio and sports ||| Cardio y deporte
+achievements_category_nutrition = Nutrition ||| Alimentación
+
+ach_training_hours_title = Training time ||| Tiempo entrenado
+# %1$s: a number of hours ("25 h")
+ach_training_hours_goal = Train for %1$s in total ||| Entrena %1$s en total
+ach_training_hours_done = You've trained for %1$s in total ||| Has entrenado %1$s en total
+ach_training_hours_rule = Active time of your finished workouts, without the pauses. ||| Tiempo activo de tus entrenos terminados, sin las pausas.
+
+ach_muscles_title = Muscles trained ||| Músculos trabajados
+ach_muscles_goal{one} = Train %1$s muscle group ||| Trabaja %1$s grupo muscular
+ach_muscles_goal{other} = Train %1$s different muscle groups ||| Trabaja %1$s grupos musculares distintos
+ach_muscles_done{one} = You've trained %1$s muscle group ||| Has trabajado %1$s grupo muscular
+ach_muscles_done{other} = You've trained %1$s different muscle groups ||| Has trabajado %1$s grupos musculares distintos
+# %1$s: how many muscle groups the app tracks ("16")
+ach_muscles_rule = Muscle groups that were the main muscle of at least one completed set, out of the %1$s the app tracks. Cardio, sports and stretches do not count. ||| Grupos musculares que fueron el músculo principal de al menos una serie completada, de los %1$s que distingue la app. El cardio, los deportes y los estiramientos no cuentan.
+
+ach_push_ups_title = Push-ups ||| Flexiones
+ach_push_ups_goal{one} = Do %1$s push-up in one set ||| Haz %1$s flexión en una serie
+ach_push_ups_goal{other} = Do %1$s push-ups in one set ||| Haz %1$s flexiones en una serie
+ach_push_ups_done{one} = %1$s push-up in one set ||| %1$s flexión en una serie
+ach_push_ups_done{other} = %1$s push-ups in one set ||| %1$s flexiones en una serie
+ach_push_ups_rule = Most repetitions in one set of push-ups: standard, decline, diamond, clap, archer, on rings, pseudo planche or one-arm, with or without extra weight. Knee and incline push-ups do not count. ||| Máximo de repeticiones en una serie de flexiones: normales, declinadas, diamante, con palmada, arquero, en anillas, pseudo plancha o a una mano, con o sin lastre. Las flexiones de rodillas e inclinadas no cuentan.
+
+ach_plank_title = Plank ||| Plancha
+# %1$s: a time ("2 min")
+ach_plank_goal = Hold a plank for %1$s ||| Aguanta la plancha %1$s
+ach_plank_done = You've held a plank for %1$s ||| Has aguantado la plancha %1$s
+ach_plank_rule = Longest completed set of the front plank, with or without extra weight. ||| Serie completada más larga de plancha frontal, con o sin lastre.
+
+ach_core_sets_title = Core ||| Core
+ach_core_sets_goal{one} = Do %1$s core set ||| Haz %1$s serie de core
+ach_core_sets_goal{other} = Do %1$s core sets ||| Haz %1$s series de core
+ach_core_sets_done{one} = You've done %1$s core set ||| Has hecho %1$s serie de core
+ach_core_sets_done{other} = You've done %1$s core sets ||| Has hecho %1$s series de core
+ach_core_sets_rule = Completed sets of exercises whose main muscles include the abs or the obliques. ||| Series completadas de ejercicios cuyos músculos principales incluyen el abdomen o los oblicuos.
+
+ach_longest_run_title = Longest run ||| Carrera más larga
+# %1$s: a distance ("10 km")
+ach_longest_run_goal = Run %1$s in one go ||| Corre %1$s de una vez
+ach_longest_run_done = You've run %1$s in one go ||| Has corrido %1$s de una vez
+ach_longest_run_rule = Longest distance in one completed set of outdoor running or treadmill. The last two levels are a half marathon and a marathon. ||| Mayor distancia en una serie completada de carrera al aire libre o en cinta. Los dos últimos niveles son una media maratón y una maratón.
+
+ach_sports_title = Sports ||| Deportes
+ach_sports_goal{one} = Do your first sport or activity ||| Practica tu primer deporte o actividad
+ach_sports_goal{other} = Do %1$s different sports or activities ||| Practica %1$s deportes o actividades distintos
+ach_sports_done{one} = Your first sport or activity ||| Tu primer deporte o actividad
+ach_sports_done{other} = You've done %1$s different sports or activities ||| Has practicado %1$s deportes o actividades distintos
+ach_sports_rule = Different sports and activities, from the catalog or your own, with at least one completed set. ||| Deportes y actividades distintos, del catálogo o tuyos, con al menos una serie completada.
+
+ach_sport_hours_title = Sport time ||| Tiempo de deporte
+# %1$s: a number of hours ("25 h")
+ach_sport_hours_goal = Spend %1$s on sports and activities ||| Dedica %1$s a deportes y actividades
+ach_sport_hours_done = You've spent %1$s on sports and activities ||| Has dedicado %1$s a deportes y actividades
+ach_sport_hours_rule = Time of every completed set of sports and activities. ||| Tiempo de todas las series completadas de deportes y actividades.
+
+ach_weigh_days_title = Weigh-ins ||| Pesajes
+ach_weigh_days_goal{one} = Weigh yourself for the first time ||| Pésate por primera vez
+ach_weigh_days_goal{other} = Weigh yourself on %1$s different days ||| Pésate %1$s días distintos
+ach_weigh_days_done{one} = Your first weigh-in ||| Tu primer pesaje
+ach_weigh_days_done{other} = You've weighed yourself on %1$s different days ||| Te has pesado %1$s días distintos
+ach_weigh_days_rule = Days with at least one weighing, from the scale or entered by hand. ||| Días con al menos un pesaje, de la báscula o a mano.
+
+ach_weigh_weeks_title = Weekly weigh-ins ||| Pesaje semanal
+ach_weigh_weeks_goal{one} = Weigh yourself in %1$s week ||| Pésate en %1$s semana
+ach_weigh_weeks_goal{other} = Weigh yourself every week for %1$s weeks in a row ||| Pésate cada semana durante %1$s semanas seguidas
+ach_weigh_weeks_done{one} = You've weighed yourself in %1$s week ||| Te has pesado en %1$s semana
+ach_weigh_weeks_done{other} = You've weighed yourself every week for %1$s weeks in a row ||| Llevas %1$s semanas seguidas pesándote cada semana
+ach_weigh_weeks_rule = Calendar weeks in a row with at least one weighing. The current week does not break the streak until it is over. ||| Semanas naturales seguidas con al menos un pesaje. La semana en curso no rompe la racha hasta que termina.
+
+ach_food_days_title = Food log ||| Registro de comida
+ach_food_days_goal{one} = Log your food for the first time ||| Registra tu comida por primera vez
+ach_food_days_goal{other} = Log your food on %1$s days ||| Registra tu comida %1$s días
+ach_food_days_done{one} = Your first day of food logged ||| Tu primer día de comida registrado
+ach_food_days_done{other} = You've logged your food on %1$s days ||| Has registrado tu comida %1$s días
+ach_food_days_rule = Days with at least one food logged. ||| Días con al menos un alimento registrado.
+
+ach_food_streak_title = Logging streak ||| Racha de registro
+ach_food_streak_goal{one} = Log your food %1$s day in a row ||| Registra tu comida %1$s día seguido
+ach_food_streak_goal{other} = Log your food %1$s days in a row ||| Registra tu comida %1$s días seguidos
+ach_food_streak_done{one} = You've logged your food %1$s day in a row ||| Llevas %1$s día seguido registrando tu comida
+ach_food_streak_done{other} = You've logged your food %1$s days in a row ||| Llevas %1$s días seguidos registrando tu comida
+ach_food_streak_rule = Days in a row with at least one food logged. Today does not break the streak until it is over. ||| Días seguidos con al menos un alimento registrado. El día de hoy no rompe la racha hasta que termina.
+
+ach_water_days_title = Water goal ||| Meta de agua
+ach_water_days_goal{one} = Reach your water goal for the first time ||| Llega a tu meta de agua por primera vez
+ach_water_days_goal{other} = Reach your water goal on %1$s days ||| Llega a tu meta de agua %1$s días
+ach_water_days_done{one} = You've reached your water goal for the first time ||| Has llegado a tu meta de agua por primera vez
+ach_water_days_done{other} = You've reached your water goal on %1$s days ||| Has llegado a tu meta de agua %1$s días
+ach_water_days_rule = Days on which the water you log reaches your daily goal. Every day counts with your current goal. ||| Días en los que el agua que registras llega a tu meta diaria. Todos los días cuentan con tu meta actual.
+
+ach_water_streak_title = Water streak ||| Racha de agua
+ach_water_streak_goal{one} = Reach your water goal %1$s day in a row ||| Llega a tu meta de agua %1$s día seguido
+ach_water_streak_goal{other} = Reach your water goal %1$s days in a row ||| Llega a tu meta de agua %1$s días seguidos
+ach_water_streak_done{one} = You've reached your water goal %1$s day in a row ||| Llevas %1$s día seguido llegando a tu meta de agua
+ach_water_streak_done{other} = You've reached your water goal %1$s days in a row ||| Llevas %1$s días seguidos llegando a tu meta de agua
+ach_water_streak_rule = Days in a row on which you reach your water goal. Today does not break the streak until it is over. ||| Días seguidos en los que llegas a tu meta de agua. El día de hoy no rompe la racha hasta que termina.

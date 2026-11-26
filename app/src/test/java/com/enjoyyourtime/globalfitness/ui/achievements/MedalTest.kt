@@ -21,6 +21,7 @@ class MedalTest {
             val colours = (1..a.levels).map { MedalColors.of(a, it) }
             assertEquals("${a.key} repeats a colour", colours.size, colours.toSet().size)
         }
+        assertTrue("a ladder longer than the colours", Achievement.entries.all { it.levels <= MedalColors.tiers.size })
         // A single level is gold, the third colour of every ladder.
         assertEquals(MedalColors.of(Achievement.WORKOUTS, 3), MedalColors.of(Achievement.GOAL_REACHED, 1))
     }

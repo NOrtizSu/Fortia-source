@@ -1,0 +1,138 @@
+# More achievements: training time, muscles, push-ups, plank, core, longest run, sports, weigh-ins, food and water
+achievements_category_activity = Кардио и спорт
+achievements_category_nutrition = Питание
+
+ach_training_hours_title = Время тренировок
+# %1$s: a number of hours ("25 h")
+ach_training_hours_goal = Тренируйтесь %1$s в сумме
+ach_training_hours_done = Вы тренировались %1$s в сумме
+ach_training_hours_rule = Активное время ваших завершённых тренировок, без пауз.
+
+ach_muscles_title = Проработанные мышцы
+ach_muscles_goal{one} = Проработайте %1$s группу мышц
+ach_muscles_goal{few} = Проработайте %1$s разные группы мышц
+ach_muscles_goal{many} = Проработайте %1$s разных групп мышц
+ach_muscles_goal{other} = Проработайте %1$s разной группы мышц
+ach_muscles_done{one} = Вы проработали %1$s группу мышц
+ach_muscles_done{few} = Вы проработали %1$s разные группы мышц
+ach_muscles_done{many} = Вы проработали %1$s разных групп мышц
+ach_muscles_done{other} = Вы проработали %1$s разной группы мышц
+# %1$s: how many muscle groups the app tracks ("16")
+ach_muscles_rule = Группы мышц, которые были основными хотя бы в одном выполненном подходе, из %1$s, которые различает приложение. Кардио, спорт и растяжка не учитываются.
+
+ach_push_ups_title = Отжимания
+ach_push_ups_goal{one} = Отожмитесь %1$s раз за один подход
+ach_push_ups_goal{few} = Отожмитесь %1$s раза за один подход
+ach_push_ups_goal{many} = Отожмитесь %1$s раз за один подход
+ach_push_ups_goal{other} = Отожмитесь %1$s раза за один подход
+ach_push_ups_done{one} = %1$s отжимание за один подход
+ach_push_ups_done{few} = %1$s отжимания за один подход
+ach_push_ups_done{many} = %1$s отжиманий за один подход
+ach_push_ups_done{other} = %1$s отжимания за один подход
+ach_push_ups_rule = Максимум повторений за один подход отжиманий: обычных, ногами на возвышении, алмазных, с хлопком, лучника, на кольцах, псевдопланш или на одной руке, с отягощением или без. Отжимания с колен и руками на возвышении не учитываются.
+
+ach_plank_title = Планка
+# %1$s: a time ("2 min")
+ach_plank_goal = Простойте в планке %1$s
+ach_plank_done = Вы простояли в планке %1$s
+ach_plank_rule = Самый долгий выполненный подход классической планки, с отягощением или без.
+
+ach_core_sets_title = Кор
+ach_core_sets_goal{one} = Выполните %1$s подход на кор
+ach_core_sets_goal{few} = Выполните %1$s подхода на кор
+ach_core_sets_goal{many} = Выполните %1$s подходов на кор
+ach_core_sets_goal{other} = Выполните %1$s подхода на кор
+ach_core_sets_done{one} = Вы выполнили %1$s подход на кор
+ach_core_sets_done{few} = Вы выполнили %1$s подхода на кор
+ach_core_sets_done{many} = Вы выполнили %1$s подходов на кор
+ach_core_sets_done{other} = Вы выполнили %1$s подхода на кор
+ach_core_sets_rule = Выполненные подходы упражнений, основные мышцы которых включают пресс или косые мышцы живота.
+
+ach_longest_run_title = Самая длинная пробежка
+# %1$s: a distance ("10 km")
+ach_longest_run_goal = Пробегите %1$s за один раз
+ach_longest_run_done = Вы пробежали %1$s за один раз
+ach_longest_run_rule = Самое большое расстояние в одном выполненном подходе бега на улице или на беговой дорожке. Два последних уровня — полумарафон и марафон.
+
+ach_sports_title = Виды спорта
+ach_sports_goal{one} = Попробуйте первый вид спорта или активность
+ach_sports_goal{few} = Попробуйте %1$s разных вида спорта или активности
+ach_sports_goal{many} = Попробуйте %1$s разных видов спорта или активностей
+ach_sports_goal{other} = Попробуйте %1$s разного вида спорта или активности
+ach_sports_done{one} = Ваш первый вид спорта или активность
+ach_sports_done{few} = Вы попробовали %1$s разных вида спорта или активности
+ach_sports_done{many} = Вы попробовали %1$s разных видов спорта или активностей
+ach_sports_done{other} = Вы попробовали %1$s разного вида спорта или активности
+ach_sports_rule = Разные виды спорта и активности, из каталога или ваши собственные, хотя бы с одним выполненным подходом.
+
+ach_sport_hours_title = Время занятий спортом
+# %1$s: a number of hours ("25 h")
+ach_sport_hours_goal = Уделите %1$s спорту и активностям
+ach_sport_hours_done = Вы уделили %1$s спорту и активностям
+ach_sport_hours_rule = Время всех выполненных подходов в спорте и активностях.
+
+ach_weigh_days_title = Взвешивания
+ach_weigh_days_goal{one} = Взвесьтесь в первый раз
+ach_weigh_days_goal{few} = Взвесьтесь %1$s раза в разные дни
+ach_weigh_days_goal{many} = Взвесьтесь %1$s раз в разные дни
+ach_weigh_days_goal{other} = Взвесьтесь %1$s раза в разные дни
+ach_weigh_days_done{one} = Ваше первое взвешивание
+ach_weigh_days_done{few} = Вы взвесились %1$s раза в разные дни
+ach_weigh_days_done{many} = Вы взвесились %1$s раз в разные дни
+ach_weigh_days_done{other} = Вы взвесились %1$s раза в разные дни
+ach_weigh_days_rule = Дни хотя бы с одним взвешиванием: на весах или вручную.
+
+ach_weigh_weeks_title = Еженедельное взвешивание
+ach_weigh_weeks_goal{one} = Взвешивайтесь каждую неделю %1$s неделю подряд
+ach_weigh_weeks_goal{few} = Взвешивайтесь каждую неделю %1$s недели подряд
+ach_weigh_weeks_goal{many} = Взвешивайтесь каждую неделю %1$s недель подряд
+ach_weigh_weeks_goal{other} = Взвешивайтесь каждую неделю %1$s недели подряд
+ach_weigh_weeks_done{one} = Вы взвешивались каждую неделю %1$s неделю подряд
+ach_weigh_weeks_done{few} = Вы взвешивались каждую неделю %1$s недели подряд
+ach_weigh_weeks_done{many} = Вы взвешивались каждую неделю %1$s недель подряд
+ach_weigh_weeks_done{other} = Вы взвешивались каждую неделю %1$s недели подряд
+ach_weigh_weeks_rule = Календарные недели подряд, в каждой из которых хотя бы одно взвешивание. Текущая неделя не прерывает серию, пока не закончится.
+
+ach_food_days_title = Дневник питания
+ach_food_days_goal{one} = Сделайте первую запись в дневнике питания
+ach_food_days_goal{few} = Ведите дневник питания %1$s дня
+ach_food_days_goal{many} = Ведите дневник питания %1$s дней
+ach_food_days_goal{other} = Ведите дневник питания %1$s дня
+ach_food_days_done{one} = Ваш первый день в дневнике питания
+ach_food_days_done{few} = Вы вели дневник питания %1$s дня
+ach_food_days_done{many} = Вы вели дневник питания %1$s дней
+ach_food_days_done{other} = Вы вели дневник питания %1$s дня
+ach_food_days_rule = Дни, в которые записан хотя бы один продукт.
+
+ach_food_streak_title = Серия записей
+ach_food_streak_goal{one} = Ведите дневник питания %1$s день подряд
+ach_food_streak_goal{few} = Ведите дневник питания %1$s дня подряд
+ach_food_streak_goal{many} = Ведите дневник питания %1$s дней подряд
+ach_food_streak_goal{other} = Ведите дневник питания %1$s дня подряд
+ach_food_streak_done{one} = Вы вели дневник питания %1$s день подряд
+ach_food_streak_done{few} = Вы вели дневник питания %1$s дня подряд
+ach_food_streak_done{many} = Вы вели дневник питания %1$s дней подряд
+ach_food_streak_done{other} = Вы вели дневник питания %1$s дня подряд
+ach_food_streak_rule = Дни подряд, в каждый из которых записан хотя бы один продукт. Сегодняшний день не прерывает серию, пока не закончится.
+
+ach_water_days_title = Цель по воде
+ach_water_days_goal{one} = Впервые достигните цели по воде
+ach_water_days_goal{few} = Достигайте цели по воде %1$s дня
+ach_water_days_goal{many} = Достигайте цели по воде %1$s дней
+ach_water_days_goal{other} = Достигайте цели по воде %1$s дня
+ach_water_days_done{one} = Вы впервые достигли цели по воде
+ach_water_days_done{few} = Вы достигали цели по воде %1$s дня
+ach_water_days_done{many} = Вы достигали цели по воде %1$s дней
+ach_water_days_done{other} = Вы достигали цели по воде %1$s дня
+ach_water_days_rule = Дни, в которые записанная вами вода достигает дневной цели. Все дни считаются по вашей текущей цели.
+
+ach_water_streak_title = Серия по воде
+ach_water_streak_goal{one} = Достигайте цели по воде %1$s день подряд
+ach_water_streak_goal{few} = Достигайте цели по воде %1$s дня подряд
+ach_water_streak_goal{many} = Достигайте цели по воде %1$s дней подряд
+ach_water_streak_goal{other} = Достигайте цели по воде %1$s дня подряд
+ach_water_streak_done{one} = Вы достигали цели по воде %1$s день подряд
+ach_water_streak_done{few} = Вы достигали цели по воде %1$s дня подряд
+ach_water_streak_done{many} = Вы достигали цели по воде %1$s дней подряд
+ach_water_streak_done{other} = Вы достигали цели по воде %1$s дня подряд
+ach_water_streak_rule = Дни подряд, в которые вы достигаете цели по воде. Сегодняшний день не прерывает серию, пока не закончится.

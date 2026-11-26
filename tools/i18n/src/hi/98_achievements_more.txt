@@ -1,0 +1,98 @@
+# More achievements: training time, muscles, push-ups, plank, core, longest run, sports, weigh-ins, food and water
+achievements_category_activity = कार्डियो और खेल
+achievements_category_nutrition = पोषण
+
+ach_training_hours_title = ट्रेनिंग का समय
+# %1$s: a number of hours ("25 h")
+ach_training_hours_goal = कुल %1$s ट्रेनिंग करें
+ach_training_hours_done = आपने कुल %1$s ट्रेनिंग कर ली है
+ach_training_hours_rule = आपके पूरे किए गए वर्कआउट का एक्टिव समय, रोके गए समय को छोड़कर।
+
+ach_muscles_title = ट्रेन की गई मांसपेशियां
+ach_muscles_goal{one} = %1$s मांसपेशी समूह ट्रेन करें
+ach_muscles_goal{other} = %1$s अलग-अलग मांसपेशी समूह ट्रेन करें
+ach_muscles_done{one} = आपने %1$s मांसपेशी समूह ट्रेन किया है
+ach_muscles_done{other} = आपने %1$s अलग-अलग मांसपेशी समूह ट्रेन किए हैं
+# %1$s: how many muscle groups the app tracks ("16")
+ach_muscles_rule = वे मांसपेशी समूह जो कम से कम एक पूरे किए गए सेट में मुख्य मांसपेशी थे, ऐप में गिने जाने वाले %1$s समूहों में से। कार्डियो, खेल और स्ट्रेचिंग नहीं गिने जाते।
+
+ach_push_ups_title = पुश-अप
+ach_push_ups_goal{one} = एक सेट में %1$s पुश-अप करें
+ach_push_ups_goal{other} = एक सेट में %1$s पुश-अप करें
+ach_push_ups_done{one} = एक सेट में %1$s पुश-अप
+ach_push_ups_done{other} = एक सेट में %1$s पुश-अप
+ach_push_ups_rule = पुश-अप के एक सेट में सबसे ज़्यादा रेप्स: नॉर्मल, डिक्लाइन, डायमंड, क्लैप, आर्चर, रिंग, स्यूडो प्लांश या वन-आर्म, अतिरिक्त वज़न के साथ या उसके बिना। नी पुश-अप और इनक्लाइन पुश-अप नहीं गिने जाते।
+
+ach_plank_title = प्लैंक
+# %1$s: a time ("2 min")
+ach_plank_goal = %1$s तक प्लैंक होल्ड करें
+ach_plank_done = आपने %1$s तक प्लैंक होल्ड किया है
+ach_plank_rule = फ़्रंट प्लैंक का सबसे लंबा पूरा किया गया सेट, अतिरिक्त वज़न के साथ या उसके बिना।
+
+ach_core_sets_title = कोर
+ach_core_sets_goal{one} = %1$s कोर सेट करें
+ach_core_sets_goal{other} = %1$s कोर सेट करें
+ach_core_sets_done{one} = आपने %1$s कोर सेट किया है
+ach_core_sets_done{other} = आपने %1$s कोर सेट किए हैं
+ach_core_sets_rule = उन एक्सरसाइज़ के पूरे किए गए सेट, जिनकी मुख्य मांसपेशियों में एब्स या ऑब्लिक्स शामिल हों।
+
+ach_longest_run_title = सबसे लंबी दौड़
+# %1$s: a distance ("10 km")
+ach_longest_run_goal = एक बार में %1$s दौड़ें
+ach_longest_run_done = आपने एक बार में %1$s की दौड़ पूरी कर ली है
+ach_longest_run_rule = बाहर दौड़ने या ट्रेडमिल के एक पूरे किए गए सेट में सबसे लंबी दूरी। आखिरी दो लेवल हाफ़ मैराथन और मैराथन हैं।
+
+ach_sports_title = खेल
+ach_sports_goal{one} = अपना पहला खेल या गतिविधि आज़माएं
+ach_sports_goal{other} = %1$s अलग-अलग खेल या गतिविधियां आज़माएं
+ach_sports_done{one} = आपका पहला खेल या गतिविधि
+ach_sports_done{other} = आपने %1$s अलग-अलग खेल या गतिविधियां आज़माई हैं
+ach_sports_rule = अलग-अलग खेल और गतिविधियां, कैटलॉग से या आपकी अपनी, जिनमें कम से कम एक सेट पूरा हुआ हो।
+
+ach_sport_hours_title = खेल का समय
+# %1$s: a number of hours ("25 h")
+ach_sport_hours_goal = खेल और गतिविधियों में %1$s बिताएं
+ach_sport_hours_done = आपने खेल और गतिविधियों में %1$s बिताए हैं
+ach_sport_hours_rule = खेल और गतिविधियों के हर पूरे किए गए सेट का समय।
+
+ach_weigh_days_title = वज़न माप
+ach_weigh_days_goal{one} = पहली बार अपना वज़न मापें
+ach_weigh_days_goal{other} = %1$s अलग-अलग दिन अपना वज़न मापें
+ach_weigh_days_done{one} = आपका पहला वज़न माप
+ach_weigh_days_done{other} = आपने %1$s अलग-अलग दिन अपना वज़न मापा है
+ach_weigh_days_rule = वे दिन जिनमें कम से कम एक बार वज़न मापा गया हो, स्केल से या मैन्युअल रूप से दर्ज करके।
+
+ach_weigh_weeks_title = साप्ताहिक वज़न माप
+ach_weigh_weeks_goal{one} = %1$s हफ़्ते में अपना वज़न मापें
+ach_weigh_weeks_goal{other} = लगातार %1$s हफ़्ते, हर हफ़्ते अपना वज़न मापें
+ach_weigh_weeks_done{one} = आपने %1$s हफ़्ते में अपना वज़न मापा है
+ach_weigh_weeks_done{other} = आपने लगातार %1$s हफ़्ते, हर हफ़्ते अपना वज़न मापा है
+ach_weigh_weeks_rule = लगातार कैलेंडर हफ़्ते, जिनमें कम से कम एक बार वज़न मापा गया हो। मौजूदा हफ़्ता खत्म होने तक स्ट्रीक नहीं तोड़ता।
+
+ach_food_days_title = खाने का रिकॉर्ड
+ach_food_days_goal{one} = पहली बार अपना खाना दर्ज करें
+ach_food_days_goal{other} = %1$s दिन अपना खाना दर्ज करें
+ach_food_days_done{one} = खाना दर्ज करने का आपका पहला दिन
+ach_food_days_done{other} = आपने %1$s दिन अपना खाना दर्ज किया है
+ach_food_days_rule = वे दिन जिनमें कम से कम एक फ़ूड आइटम दर्ज किया गया हो।
+
+ach_food_streak_title = खाना दर्ज करने की स्ट्रीक
+ach_food_streak_goal{one} = लगातार %1$s दिन अपना खाना दर्ज करें
+ach_food_streak_goal{other} = लगातार %1$s दिन अपना खाना दर्ज करें
+ach_food_streak_done{one} = आपने लगातार %1$s दिन अपना खाना दर्ज किया है
+ach_food_streak_done{other} = आपने लगातार %1$s दिन अपना खाना दर्ज किया है
+ach_food_streak_rule = लगातार दिन, जिनमें कम से कम एक फ़ूड आइटम दर्ज किया गया हो। आज का दिन खत्म होने तक स्ट्रीक नहीं तोड़ता।
+
+ach_water_days_title = पानी का लक्ष्य
+ach_water_days_goal{one} = पहली बार अपना पानी का लक्ष्य पूरा करें
+ach_water_days_goal{other} = %1$s दिन अपना पानी का लक्ष्य पूरा करें
+ach_water_days_done{one} = आपने पहली बार अपना पानी का लक्ष्य पूरा किया है
+ach_water_days_done{other} = आपने %1$s दिन अपना पानी का लक्ष्य पूरा किया है
+ach_water_days_rule = वे दिन जिनमें आपका दर्ज किया गया पानी आपके रोज़ के लक्ष्य तक पहुंचे। सभी दिन आपके मौजूदा लक्ष्य से गिने जाते हैं।
+
+ach_water_streak_title = पानी की स्ट्रीक
+ach_water_streak_goal{one} = लगातार %1$s दिन अपना पानी का लक्ष्य पूरा करें
+ach_water_streak_goal{other} = लगातार %1$s दिन अपना पानी का लक्ष्य पूरा करें
+ach_water_streak_done{one} = आपने लगातार %1$s दिन अपना पानी का लक्ष्य पूरा किया है
+ach_water_streak_done{other} = आपने लगातार %1$s दिन अपना पानी का लक्ष्य पूरा किया है
+ach_water_streak_rule = लगातार दिन, जिनमें आप अपना पानी का लक्ष्य पूरा करते हैं। आज का दिन खत्म होने तक स्ट्रीक नहीं तोड़ता।

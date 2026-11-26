@@ -1,0 +1,78 @@
+# More achievements: training time, muscles, push-ups, plank, core, longest run, sports, weigh-ins, food and water
+achievements_category_activity = Cardio và thể thao
+achievements_category_nutrition = Ăn uống
+
+ach_training_hours_title = Thời gian tập
+# %1$s: a number of hours ("25 h")
+ach_training_hours_goal = Tập tổng cộng %1$s
+ach_training_hours_done = Bạn đã tập tổng cộng %1$s
+ach_training_hours_rule = Thời gian tập thực tế của các buổi tập đã kết thúc, không tính thời gian tạm dừng.
+
+ach_muscles_title = Nhóm cơ đã tập
+ach_muscles_goal{other} = Tập %1$s nhóm cơ khác nhau
+ach_muscles_done{other} = Bạn đã tập %1$s nhóm cơ khác nhau
+# %1$s: how many muscle groups the app tracks ("16")
+ach_muscles_rule = Các nhóm cơ là cơ chính của ít nhất một hiệp đã hoàn thành, trong số %1$s nhóm cơ mà ứng dụng phân biệt. Cardio, thể thao và giãn cơ không được tính.
+
+ach_push_ups_title = Hít đất
+ach_push_ups_goal{other} = Hít đất %1$s lần trong một hiệp
+ach_push_ups_done{other} = %1$s lần hít đất trong một hiệp
+ach_push_ups_rule = Số lần nhiều nhất trong một hiệp hít đất: thường, dốc xuống, kim cương, vỗ tay, kiểu cung thủ, trên vòng treo, pseudo planche hoặc một tay, có hoặc không đeo thêm tạ. Hít đất quỳ gối và hít đất dốc lên không được tính.
+
+ach_plank_title = Plank
+# %1$s: a time ("2 min")
+ach_plank_goal = Giữ plank %1$s
+ach_plank_done = Bạn đã giữ plank %1$s
+ach_plank_rule = Hiệp plank thường dài nhất đã hoàn thành, có hoặc không đeo thêm tạ.
+
+ach_core_sets_title = Core
+ach_core_sets_goal{other} = Tập %1$s hiệp core
+ach_core_sets_done{other} = Bạn đã tập %1$s hiệp core
+ach_core_sets_rule = Các hiệp đã hoàn thành của những bài tập có cơ chính gồm cơ bụng hoặc cơ liên sườn.
+
+ach_longest_run_title = Chạy xa nhất
+# %1$s: a distance ("10 km")
+ach_longest_run_goal = Chạy %1$s một mạch
+ach_longest_run_done = Bạn đã chạy %1$s một mạch
+ach_longest_run_rule = Quãng đường xa nhất trong một hiệp chạy bộ ngoài trời hoặc trên máy chạy bộ đã hoàn thành. Hai cấp cuối là bán marathon và marathon.
+
+ach_sports_title = Thể thao
+ach_sports_goal{other} = Tham gia %1$s môn thể thao hoặc hoạt động
+ach_sports_done{other} = Bạn đã tham gia %1$s môn thể thao hoặc hoạt động
+ach_sports_rule = Các môn thể thao và hoạt động khác nhau, từ danh mục hoặc do bạn tự tạo, có ít nhất một hiệp đã hoàn thành.
+
+ach_sport_hours_title = Thời gian thể thao
+# %1$s: a number of hours ("25 h")
+ach_sport_hours_goal = Dành %1$s cho thể thao và hoạt động
+ach_sport_hours_done = Bạn đã dành %1$s cho thể thao và hoạt động
+ach_sport_hours_rule = Thời gian của mọi hiệp thể thao và hoạt động đã hoàn thành.
+
+ach_weigh_days_title = Lần cân
+ach_weigh_days_goal{other} = Ghi cân nặng vào %1$s ngày
+ach_weigh_days_done{other} = Bạn đã ghi cân nặng vào %1$s ngày
+ach_weigh_days_rule = Các ngày có ít nhất một lần cân, từ cân hoặc nhập tay.
+
+ach_weigh_weeks_title = Cân hàng tuần
+ach_weigh_weeks_goal{other} = Cân mỗi tuần trong %1$s tuần liên tiếp
+ach_weigh_weeks_done{other} = Bạn đã cân mỗi tuần trong %1$s tuần liên tiếp
+ach_weigh_weeks_rule = Các tuần lịch liên tiếp có ít nhất một lần cân. Tuần hiện tại không làm đứt chuỗi cho đến khi tuần đó kết thúc.
+
+ach_food_days_title = Nhật ký ăn uống
+ach_food_days_goal{other} = Ghi nhật ký ăn uống vào %1$s ngày
+ach_food_days_done{other} = Bạn đã ghi nhật ký ăn uống vào %1$s ngày
+ach_food_days_rule = Các ngày có ghi ít nhất một món.
+
+ach_food_streak_title = Chuỗi ghi nhật ký
+ach_food_streak_goal{other} = Ghi nhật ký ăn uống %1$s ngày liên tiếp
+ach_food_streak_done{other} = Bạn đã ghi nhật ký ăn uống %1$s ngày liên tiếp
+ach_food_streak_rule = Các ngày liên tiếp có ghi ít nhất một món. Hôm nay không làm đứt chuỗi cho đến khi ngày kết thúc.
+
+ach_water_days_title = Mục tiêu nước
+ach_water_days_goal{other} = Đạt mục tiêu nước vào %1$s ngày
+ach_water_days_done{other} = Bạn đã đạt mục tiêu nước vào %1$s ngày
+ach_water_days_rule = Các ngày mà lượng nước bạn ghi đạt mục tiêu mỗi ngày. Mọi ngày đều được tính theo mục tiêu hiện tại của bạn.
+
+ach_water_streak_title = Chuỗi uống nước
+ach_water_streak_goal{other} = Đạt mục tiêu nước %1$s ngày liên tiếp
+ach_water_streak_done{other} = Bạn đã đạt mục tiêu nước %1$s ngày liên tiếp
+ach_water_streak_rule = Các ngày liên tiếp bạn đạt mục tiêu nước. Hôm nay không làm đứt chuỗi cho đến khi ngày kết thúc.

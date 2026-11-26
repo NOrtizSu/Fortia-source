@@ -11,14 +11,17 @@ import com.enjoyyourtime.globalfitness.training.domain.AchievementInput
 import com.enjoyyourtime.globalfitness.training.domain.Achievements
 import com.enjoyyourtime.globalfitness.training.domain.BodySample
 import com.enjoyyourtime.globalfitness.training.domain.BodyweightTimeline
+import com.enjoyyourtime.globalfitness.training.domain.DayLog
 import com.enjoyyourtime.globalfitness.training.domain.GoalAnchor
 import com.enjoyyourtime.globalfitness.training.domain.LoadModel
+import com.enjoyyourtime.globalfitness.training.domain.TrainingMath
 import com.enjoyyourtime.globalfitness.training.model.Equipment
 import com.enjoyyourtime.globalfitness.training.model.Exercise
 import com.enjoyyourtime.globalfitness.training.model.ExerciseKind
 import com.enjoyyourtime.globalfitness.training.model.Muscle
 import com.enjoyyourtime.globalfitness.training.model.Workout
 import com.enjoyyourtime.globalfitness.training.model.WorkoutEntry
+import com.enjoyyourtime.globalfitness.training.model.WorkoutPause
 import com.enjoyyourtime.globalfitness.training.model.WorkoutSet
 import com.enjoyyourtime.globalfitness.ui.training.WorkoutRecords
 import org.junit.Assert.assertEquals
@@ -26,6 +29,7 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.time.DayOfWeek
+import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.ZoneId
 import kotlin.random.Random
@@ -71,8 +75,14 @@ class AchievementsTest {
         firstDay: DayOfWeek = DayOfWeek.MONDAY,
         targetSetAt: Long? = null,
         remote: List<Workout> = emptyList(),
+        food: List<DayLog> = emptyList(),
+        water: List<DayLog> = emptyList(),
+        waterGoal: Int = 2_000,
     ): AchievementBoard = Achievements.evaluate(
-        AchievementInput(workouts, lookup, body, sex, age, target, zone, firstDay, now, targetSetAt, remote.associate { it.id to it.updatedAt }),
+        AchievementInput(
+            workouts, lookup, body, sex, age, target, zone, firstDay, now, targetSetAt, remote.associate { it.id to it.updatedAt },
+            food = food, water = water, waterGoalMl = waterGoal,
+        ),
     )
 
     private fun AchievementBoard.of(a: Achievement) = checkNotNull(state(a))
@@ -359,10 +369,10 @@ class AchievementsTest {
 
     @Test
     fun everyLevelOnOffer() {
-        // The page's "12 of 70 medals" is computed: every level, less the weight milestones beyond the target.
-        assertEquals(70, Achievement.entries.sumOf { it.levels })
-        assertEquals(70, board().total)
-        assertEquals(70 - 3, board(body = daily(0, List(7) { 70.0 }), target = 68.0).total)
+        // The page's "12 of 149 medals" is computed: every level, less the weight milestones beyond the target.
+        assertEquals(149, Achievement.entries.sumOf { it.levels })
+        assertEquals(149, board().total)
+        assertEquals(149 - 3, board(body = daily(0, List(7) { 70.0 }), target = 68.0).total)
     }
 
     // ---- variety and cardio ----------------------------------------------------------------
@@ -551,5 +561,204 @@ class AchievementsTest {
         assertEquals(Achievement.VOLUME, b.latest!!.first.achievement)
         // 3 of 5 workouts is the closest level (variety: 1 of 5; records: none yet).
         assertEquals(Achievement.WORKOUTS, b.closest!!.achievement)
+        // Food is closer (6 of 7 days) but has its own tab: the Entreno card leaves it out.
+        val fed = board(starts.map { simple(it) }, food = (2..7).map { log("2026-03-0$it") }, now = at("2026-03-08"))
+        assertEquals(6.0, fed.of(Achievement.FOOD_DAYS).progress!!, 0.0)
+        assertEquals(Achievement.WORKOUTS, fed.closest!!.achievement)
+    }
+
+    // ---- training time, muscles, push-ups, plank, core ----------------------------------------
+
+    @Test
+    fun trainingTimeIsTheActiveTimeOfFinishedWorkouts() {
+        // Six workouts of an hour with a 10-minute pause each: 5 hours of active time.
+        val starts = (0 until 6).map { at("2026-03-02") + it * day }
+        val paused = starts.map { start ->
+            simple(start).copy(pauses = listOf(WorkoutPause(start + 20 * 60_000, start + 30 * 60_000)))
+        }
+        val live = workout(at("2026-03-10"), "barbell_bench_press" to listOf(set(40.0, 10, at("2026-03-10", "18:05"))), end = null)
+        val s = board(paused + live).of(Achievement.TRAINING_TIME)
+        assertEquals(5.0, s.progress!!, 1e-9)
+        assertEquals(1, s.level)
+        assertEquals(starts[5] + hour, s.unlocked[0].at)
+    }
+
+    @Test
+    fun musclesTrainedAreTheMainMusclesOfHardSets() {
+        val t = at("2026-03-02")
+        val five = listOf("chest", "lats", "quads", "biceps", "triceps").map { "m:$it" to listOf(set(20.0, 10, t)) }
+        // A warm-up and a sport train nothing new.
+        val other = listOf(
+            "m:calves" to listOf(set(20.0, 10, t, warmup = true)),
+            "football" to listOf(set(null, null, t, durationSec = 3_600)),
+        )
+        val s = board(listOf(workout(t, *(five + other).toTypedArray()))).of(Achievement.MUSCLES_TRAINED)
+        assertEquals(5.0, s.progress!!, 0.0)
+        assertEquals(0, s.level)
+        val more = board(listOf(workout(t, *(five + other + ("m:glutes" to listOf(set(20.0, 10, t + 1)))).toTypedArray()))).of(Achievement.MUSCLES_TRAINED)
+        assertEquals(1, more.level)
+        assertEquals(t + 1, more.unlocked[0].at)
+    }
+
+    @Test
+    fun everyMuscleCanBeTrained() {
+        // The last level asks for all of them: each is the main muscle of some catalog exercise.
+        for (m in Muscle.entries) {
+            assertTrue("$m", catalog.values.any { TrainingMath.countsForMuscles(it) && m in it.primary })
+        }
+        assertEquals(Muscle.entries.size.toDouble(), Achievement.MUSCLES_TRAINED.thresholds(Sex.MALE).last(), 0.0)
+        for (id in Achievements.PUSH_UP_IDS + Achievements.PLANK_IDS + Achievements.RUN_IDS) assertTrue(id, id in catalog)
+    }
+
+    @Test
+    fun pushUpsAndPlankTakeTheBestSet() {
+        val t = at("2026-03-02")
+        val w = workout(
+            t,
+            "push_up" to listOf(set(null, 12, t), set(null, 8, t + 1)),
+            "diamond_push_up" to listOf(set(null, 26, t + 2)),
+            // Easier variants do not count.
+            "knee_push_up" to listOf(set(null, 60, t + 3)),
+            "plank" to listOf(set(null, null, t + 4, durationSec = 95), set(null, null, t + 5, durationSec = 125)),
+            "side_plank" to listOf(set(null, null, t + 6, durationSec = 400)),
+        )
+        val b = board(listOf(w))
+        val push = b.of(Achievement.PUSH_UPS)
+        assertEquals(26.0, push.progress!!, 0.0)
+        assertEquals(2, push.level)
+        assertEquals(t + 2, push.unlocked[1].at)
+        val plank = b.of(Achievement.PLANK)
+        assertEquals(125.0, plank.progress!!, 0.0)
+        assertEquals(listOf(t + 4, t + 5), plank.unlocked.map { it.at })
+    }
+
+    @Test
+    fun coreSetsAreHardSetsOfTheAbsAndObliques() {
+        val t = at("2026-03-02")
+        val abs = (0 until 30).map { set(null, 15, t + it) }
+        val obliques = (0 until 20).map { set(null, 15, t + 100 + it) }
+        val w = workout(t, "m:abs" to abs + set(null, 15, t, warmup = true), "m:obliques" to obliques, "m:chest" to listOf(set(40.0, 10, t)))
+        val s = board(listOf(w)).of(Achievement.CORE_SETS)
+        assertEquals(50.0, s.progress!!, 0.0)
+        assertEquals(1, s.level)
+        assertEquals(t + 119, s.unlocked[0].at)
+    }
+
+    // ---- cardio and sports ------------------------------------------------------------------
+
+    @Test
+    fun theLongestRunIsOneSet() {
+        val t = at("2026-03-02")
+        val runs = workout(
+            t,
+            "outdoor_run" to listOf(set(null, null, t, distanceM = 5_200.0, durationSec = 1_800), set(null, null, t + 1, distanceM = 4_000.0)),
+            "treadmill" to listOf(set(null, null, t + 2, distanceM = 21_100.0, durationSec = 7_200)),
+            // A long ride is no run.
+            "outdoor_cycling" to listOf(set(null, null, t + 3, distanceM = 60_000.0)),
+        )
+        val s = board(listOf(runs)).of(Achievement.LONGEST_RUN)
+        assertEquals(21.1, s.progress!!, 1e-9)
+        assertEquals(3, s.level)
+        assertEquals(listOf(t, t + 2, t + 2), s.unlocked.map { it.at })
+        assertEquals(Achievements.MARATHON_KM, s.next!!, 0.0)
+    }
+
+    @Test
+    fun sportsCountDifferentActivitiesAndTheirTime() {
+        val t = at("2026-03-02")
+        val football = (0 until 3).map { i -> workout(t + i * day, "football" to listOf(set(null, null, t + i * day, durationSec = 5_400))) }
+        val padel = workout(t + 3 * day, "padel" to listOf(set(null, null, t + 3 * day + 1, durationSec = 3_600)))
+        val gym = simple(t + 4 * day)
+        val b = board(football + padel + gym)
+        val kinds = b.of(Achievement.SPORTS_VARIETY)
+        assertEquals(2.0, kinds.progress!!, 0.0)
+        assertEquals(1, kinds.level)
+        assertEquals(t, kinds.unlocked[0].at)
+        val time = b.of(Achievement.SPORT_TIME)
+        assertEquals(5.5, time.progress!!, 1e-9)
+        assertEquals(1, time.level)
+        assertEquals(t + 3 * day + 1, time.unlocked[0].at)
+        // Sports are cardio: no core sets, no muscles.
+        assertEquals(1.0, b.of(Achievement.MUSCLES_TRAINED).progress!!, 0.0)
+    }
+
+    // ---- days logged ------------------------------------------------------------------------
+
+    private fun log(date: String, time: String = "13:00", amount: Double = 1.0, touched: Long? = null) =
+        at(date, time).let { DayLog(LocalDate.parse(date), it, amount, touched ?: it) }
+
+    @Test
+    fun weighInsCountDaysAndWeeksInARow() {
+        // Mondays 2, 9, 16 and Thursday 26 March: four weeks in a row; two weighings on the 9th are one day.
+        val days = listOf("2026-03-02", "2026-03-09", "2026-03-09", "2026-03-16", "2026-03-26")
+        val body = days.mapIndexed { i, d -> BodySample(at(d, if (i == 2) "21:00" else "08:00"), 80.0) }
+        val b = board(body = body, now = at("2026-04-01"))
+        val count = b.of(Achievement.WEIGH_DAYS)
+        assertEquals(4.0, count.progress!!, 0.0)
+        assertEquals(1, count.level)
+        assertEquals(at("2026-03-02", "08:00"), count.unlocked[0].at)
+        val weeks = b.of(Achievement.WEIGH_WEEKS)
+        assertEquals(1, weeks.level)
+        assertEquals(at("2026-03-26", "08:00"), weeks.unlocked[0].at)
+        // The week of 30 March has no weighing yet: the streak still stands.
+        assertEquals(4.0, weeks.progress!!, 0.0)
+        // A whole week without one breaks it.
+        assertEquals(0.0, board(body = body, now = at("2026-04-08")).of(Achievement.WEIGH_WEEKS).progress!!, 0.0)
+        // Imported weighings count but were never this phone's news.
+        val imported = board(body = body.map { it.copy(imported = true) }, now = at("2026-04-01")).of(Achievement.WEIGH_DAYS)
+        assertEquals(Long.MIN_VALUE, imported.unlocked[0].touchedAt)
+    }
+
+    @Test
+    fun foodDaysAndTheLoggingStreak() {
+        // Seven days in a row, several foods a day, then a gap and two more days.
+        val week = (2..8).flatMap { d -> listOf(log("2026-03-0$d", "08:00"), log("2026-03-0$d", "21:00")) }
+        val later = listOf(log("2026-03-11"), log("2026-03-12"))
+        // A meal planned ahead does not count yet.
+        val ahead = log("2026-03-20")
+        val b = board(food = week + later + ahead, now = at("2026-03-13", "09:00"))
+        val days = b.of(Achievement.FOOD_DAYS)
+        assertEquals(9.0, days.progress!!, 0.0)
+        assertEquals(2, days.level)
+        assertEquals(at("2026-03-08", "08:00"), days.unlocked[1].at)
+        val streak = b.of(Achievement.FOOD_STREAK)
+        assertEquals(2, streak.level)
+        assertEquals(at("2026-03-04", "08:00"), streak.unlocked[0].at)
+        // Nothing logged yet today: the streak that ended yesterday still counts.
+        assertEquals(2.0, streak.progress!!, 0.0)
+        assertEquals(0.0, board(food = week + later, now = at("2026-03-14", "09:00")).of(Achievement.FOOD_STREAK).progress!!, 0.0)
+    }
+
+    @Test
+    fun aDayLoggedLaterIsNewsForTheLevelsItPushes() {
+        val old = (2..4).map { d -> log("2026-03-0$d", touched = at("2026-03-0$d")) }
+        // The 1st, logged today, joins the others into a streak: the level it brings is news.
+        val backfill = log("2026-03-01", touched = at("2026-03-20"))
+        val streak = board(food = old + backfill, now = at("2026-03-20")).of(Achievement.FOOD_STREAK)
+        assertEquals(1, streak.level)
+        assertEquals(at("2026-03-20"), streak.unlocked[0].touchedAt)
+        // What came only from the cloud backup is never news.
+        val synced = board(food = (old + backfill).map { it.copy(touchedAt = Long.MIN_VALUE) }, now = at("2026-03-20")).of(Achievement.FOOD_STREAK)
+        assertEquals(Long.MIN_VALUE, synced.unlocked[0].touchedAt)
+    }
+
+    @Test
+    fun waterDaysReachTheGoalWithTheDrinkThatCrossesIt() {
+        val monday = listOf(log("2026-03-02", "09:00", 1_000.0), log("2026-03-02", "15:00", 1_000.0), log("2026-03-02", "20:00", 500.0))
+        val tuesday = listOf(log("2026-03-03", "09:00", 1_500.0))
+        val wednesday = listOf(log("2026-03-04", "10:00", 2_500.0))
+        val b = board(water = monday + tuesday + wednesday, now = at("2026-03-05", "08:00"))
+        val days = b.of(Achievement.WATER_DAYS)
+        assertEquals(2.0, days.progress!!, 0.0)
+        assertEquals(at("2026-03-02", "15:00"), days.unlocked[0].at)
+        // Tuesday fell short: no streak of three, and the current one is Wednesday alone.
+        val streak = b.of(Achievement.WATER_STREAK)
+        assertEquals(0, streak.level)
+        assertEquals(1.0, streak.progress!!, 0.0)
+        // With a lower goal every day reaches it.
+        val low = board(water = monday + tuesday + wednesday, now = at("2026-03-05", "08:00"), waterGoal = 1_500)
+        assertEquals(3.0, low.of(Achievement.WATER_DAYS).progress!!, 0.0)
+        assertEquals(1, low.of(Achievement.WATER_STREAK).level)
+        assertEquals(at("2026-03-02", "15:00"), low.of(Achievement.WATER_DAYS).unlocked[0].at)
     }
 }

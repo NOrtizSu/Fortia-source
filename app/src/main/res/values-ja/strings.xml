@@ -4875,6 +4875,104 @@
     <string name="ach_muscle_up_goal">筋肉量を %1$s 増やす</string>
     <string name="ach_muscle_up_done">筋肉量が %1$s 増えました</string>
     <string name="ach_muscle_up_rule">測定を始めた最初の週から、7 日間の平均筋肉量がどれだけ増えたか。</string>
+    <string name="achievements_category_activity">有酸素とスポーツ</string>
+    <string name="achievements_category_nutrition">食事</string>
+    <string name="ach_training_hours_title">トレーニング時間</string>
+    <string name="ach_training_hours_goal">合計 %1$s トレーニングする</string>
+    <string name="ach_training_hours_done">合計 %1$s トレーニングしました</string>
+    <string name="ach_training_hours_rule">終了済みのワークアウトの運動時間。一時停止中の時間は含みません。</string>
+    <string name="ach_muscles_title">鍛えた筋肉群</string>
+    <plurals name="ach_muscles_goal">
+        <item quantity="other">%1$s 種類の筋肉群を鍛える</item>
+    </plurals>
+    <plurals name="ach_muscles_done">
+        <item quantity="other">%1$s 種類の筋肉群を鍛えました</item>
+    </plurals>
+    <string name="ach_muscles_rule">完了したセットが 1 つ以上あり、その主な筋肉だった筋肉群。アプリが区別する %1$s 種類が対象です。有酸素運動、スポーツ、ストレッチはカウントされません。</string>
+    <string name="ach_push_ups_title">腕立て伏せ</string>
+    <plurals name="ach_push_ups_goal">
+        <item quantity="other">1 セットで腕立て伏せを %1$s 回行う</item>
+    </plurals>
+    <plurals name="ach_push_ups_done">
+        <item quantity="other">1 セットで腕立て伏せを %1$s 回達成</item>
+    </plurals>
+    <string name="ach_push_ups_rule">腕立て伏せの 1 セットでの最多回数。通常、デクライン、ダイヤモンド、クラップ、アーチャー、リング、疑似プランシェ、片手のいずれも対象で、追加重量の有無は問いません。膝つき腕立て伏せとインクライン腕立て伏せはカウントされません。</string>
+    <string name="ach_plank_title">プランク</string>
+    <string name="ach_plank_goal">プランクを %1$s キープする</string>
+    <string name="ach_plank_done">プランクを %1$s キープしました</string>
+    <string name="ach_plank_rule">フロントプランクの完了したセットのうち、最も長いもの。追加重量の有無は問いません。</string>
+    <string name="ach_core_sets_title">体幹</string>
+    <plurals name="ach_core_sets_goal">
+        <item quantity="other">体幹種目を %1$s セット行う</item>
+    </plurals>
+    <plurals name="ach_core_sets_done">
+        <item quantity="other">体幹種目を %1$s セット行いました</item>
+    </plurals>
+    <string name="ach_core_sets_rule">主な筋肉に腹筋または腹斜筋を含む種目の、完了したセット。</string>
+    <string name="ach_longest_run_title">最長ラン</string>
+    <string name="ach_longest_run_goal">一度に %1$s 走る</string>
+    <string name="ach_longest_run_done">一度に %1$s 走りました</string>
+    <string name="ach_longest_run_rule">屋外ランニングまたはトレッドミルの、完了した 1 セットでの最長距離。最後の 2 レベルはハーフマラソンとフルマラソンです。</string>
+    <string name="ach_sports_title">スポーツ</string>
+    <plurals name="ach_sports_goal">
+        <item quantity="other">%1$s 種類のスポーツやアクティビティを行う</item>
+    </plurals>
+    <plurals name="ach_sports_done">
+        <item quantity="other">%1$s 種類のスポーツやアクティビティを行いました</item>
+    </plurals>
+    <string name="ach_sports_rule">完了したセットが 1 つ以上ある、異なるスポーツとアクティビティ。カタログのものも、自分で追加したものも含みます。</string>
+    <string name="ach_sport_hours_title">スポーツの時間</string>
+    <string name="ach_sport_hours_goal">スポーツとアクティビティに合計 %1$s 取り組む</string>
+    <string name="ach_sport_hours_done">スポーツとアクティビティに合計 %1$s 取り組みました</string>
+    <string name="ach_sport_hours_rule">完了したすべてのスポーツとアクティビティのセットの時間。</string>
+    <string name="ach_weigh_days_title">体重測定</string>
+    <plurals name="ach_weigh_days_goal">
+        <item quantity="other">%1$s 日分の体重を記録する</item>
+    </plurals>
+    <plurals name="ach_weigh_days_done">
+        <item quantity="other">%1$s 日分の体重を記録しました</item>
+    </plurals>
+    <string name="ach_weigh_days_rule">体重計または手動で、体重を 1 回以上記録した日。</string>
+    <string name="ach_weigh_weeks_title">毎週の体重測定</string>
+    <plurals name="ach_weigh_weeks_goal">
+        <item quantity="other">%1$s 週連続で毎週体重を測る</item>
+    </plurals>
+    <plurals name="ach_weigh_weeks_done">
+        <item quantity="other">%1$s 週連続で毎週体重を測りました</item>
+    </plurals>
+    <string name="ach_weigh_weeks_rule">体重の記録が 1 回以上ある暦週が連続した数。進行中の週は、終わるまで連続記録を途切れさせません。</string>
+    <string name="ach_food_days_title">食事の記録</string>
+    <plurals name="ach_food_days_goal">
+        <item quantity="other">%1$s 日分の食事を記録する</item>
+    </plurals>
+    <plurals name="ach_food_days_done">
+        <item quantity="other">%1$s 日分の食事を記録しました</item>
+    </plurals>
+    <string name="ach_food_days_rule">食品を 1 つ以上記録した日。</string>
+    <string name="ach_food_streak_title">食事の連続記録</string>
+    <plurals name="ach_food_streak_goal">
+        <item quantity="other">%1$s 日連続で食事を記録する</item>
+    </plurals>
+    <plurals name="ach_food_streak_done">
+        <item quantity="other">%1$s 日連続で食事を記録しました</item>
+    </plurals>
+    <string name="ach_food_streak_rule">食品を 1 つ以上記録した日が連続した数。今日は、終わるまで連続記録を途切れさせません。</string>
+    <string name="ach_water_days_title">水分目標</string>
+    <plurals name="ach_water_days_goal">
+        <item quantity="other">水分目標を %1$s 日達成する</item>
+    </plurals>
+    <plurals name="ach_water_days_done">
+        <item quantity="other">水分目標を %1$s 日達成しました</item>
+    </plurals>
+    <string name="ach_water_days_rule">記録した水の量が 1 日の目標に達した日。どの日も現在の目標で判定されます。</string>
+    <string name="ach_water_streak_title">水分の連続記録</string>
+    <plurals name="ach_water_streak_goal">
+        <item quantity="other">%1$s 日連続で水分目標を達成する</item>
+    </plurals>
+    <plurals name="ach_water_streak_done">
+        <item quantity="other">%1$s 日連続で水分目標を達成しました</item>
+    </plurals>
+    <string name="ach_water_streak_rule">水分目標を達成した日が連続した数。今日は、終わるまで連続記録を途切れさせません。</string>
     <string name="body_shape_now">現在</string>
     <plurals name="body_shape_months_ago">
         <item quantity="other">%1$s か月前</item>

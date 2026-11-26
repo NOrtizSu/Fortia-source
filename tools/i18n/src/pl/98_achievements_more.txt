@@ -1,0 +1,138 @@
+# More achievements: training time, muscles, push-ups, plank, core, longest run, sports, weigh-ins, food and water
+achievements_category_activity = Cardio i sport
+achievements_category_nutrition = Odżywianie
+
+ach_training_hours_title = Czas treningu
+# %1$s: a number of hours ("25 h")
+ach_training_hours_goal = Trenuj łącznie przez %1$s
+ach_training_hours_done = Masz za sobą łącznie %1$s treningu
+ach_training_hours_rule = Aktywny czas Twoich ukończonych treningów, bez pauz.
+
+ach_muscles_title = Trenowane mięśnie
+ach_muscles_goal{one} = Przećwicz %1$s partię mięśni
+ach_muscles_goal{few} = Przećwicz %1$s różne partie mięśni
+ach_muscles_goal{many} = Przećwicz %1$s różnych partii mięśni
+ach_muscles_goal{other} = Przećwicz %1$s różnej partii mięśni
+ach_muscles_done{one} = Masz już %1$s przećwiczoną partię mięśni
+ach_muscles_done{few} = Masz już %1$s przećwiczone partie mięśni
+ach_muscles_done{many} = Masz już %1$s przećwiczonych partii mięśni
+ach_muscles_done{other} = Masz już %1$s przećwiczonej partii mięśni
+# %1$s: how many muscle groups the app tracks ("16")
+ach_muscles_rule = Partie mięśni, które były głównym mięśniem co najmniej jednej wykonanej serii, spośród %1$s rozróżnianych przez aplikację. Cardio, sporty i rozciąganie się nie liczą.
+
+ach_push_ups_title = Pompki
+ach_push_ups_goal{one} = Zrób %1$s pompkę w jednej serii
+ach_push_ups_goal{few} = Zrób %1$s pompki w jednej serii
+ach_push_ups_goal{many} = Zrób %1$s pompek w jednej serii
+ach_push_ups_goal{other} = Zrób %1$s pompki w jednej serii
+ach_push_ups_done{one} = %1$s pompka w jednej serii
+ach_push_ups_done{few} = %1$s pompki w jednej serii
+ach_push_ups_done{many} = %1$s pompek w jednej serii
+ach_push_ups_done{other} = %1$s pompki w jednej serii
+ach_push_ups_rule = Najwięcej powtórzeń w jednej serii pompek: klasycznych, z nogami na podwyższeniu, diamentowych, z klaśnięciem, łucznika, na kółkach, pseudo planche lub na jednej ręce, z dodatkowym ciężarem lub bez. Pompki na kolanach i z rękami na podwyższeniu się nie liczą.
+
+ach_plank_title = Deska
+# %1$s: a time ("2 min")
+ach_plank_goal = Utrzymaj deskę przez %1$s
+ach_plank_done = Deska utrzymana przez %1$s
+ach_plank_rule = Najdłuższa wykonana seria klasycznej deski, z dodatkowym ciężarem lub bez.
+
+ach_core_sets_title = Core
+ach_core_sets_goal{one} = Zrób %1$s serię na core
+ach_core_sets_goal{few} = Zrób %1$s serie na core
+ach_core_sets_goal{many} = Zrób %1$s serii na core
+ach_core_sets_goal{other} = Zrób %1$s serii na core
+ach_core_sets_done{one} = Masz za sobą %1$s serię na core
+ach_core_sets_done{few} = Masz za sobą %1$s serie na core
+ach_core_sets_done{many} = Masz za sobą %1$s serii na core
+ach_core_sets_done{other} = Masz za sobą %1$s serii na core
+ach_core_sets_rule = Wykonane serie ćwiczeń, których główne mięśnie obejmują brzuch lub mięśnie skośne brzucha.
+
+ach_longest_run_title = Najdłuższy bieg
+# %1$s: a distance ("10 km")
+ach_longest_run_goal = Przebiegnij %1$s za jednym razem
+ach_longest_run_done = Masz za sobą bieg na %1$s
+ach_longest_run_rule = Najdłuższy dystans w jednej wykonanej serii biegania na zewnątrz lub na bieżni. Dwa ostatnie poziomy to półmaraton i maraton.
+
+ach_sports_title = Sporty
+ach_sports_goal{one} = Spróbuj pierwszego sportu lub aktywności
+ach_sports_goal{few} = Spróbuj %1$s różnych sportów lub aktywności
+ach_sports_goal{many} = Spróbuj %1$s różnych sportów lub aktywności
+ach_sports_goal{other} = Spróbuj %1$s różnego sportu lub aktywności
+ach_sports_done{one} = Twój pierwszy sport lub aktywność
+ach_sports_done{few} = Masz za sobą %1$s różne sporty lub aktywności
+ach_sports_done{many} = Masz za sobą %1$s różnych sportów lub aktywności
+ach_sports_done{other} = Masz za sobą %1$s różnego sportu lub aktywności
+ach_sports_rule = Różne sporty i aktywności, z katalogu lub własne, z co najmniej jedną wykonaną serią.
+
+ach_sport_hours_title = Czas uprawiania sportu
+# %1$s: a number of hours ("25 h")
+ach_sport_hours_goal = Poświęć %1$s na sporty i aktywności
+ach_sport_hours_done = Masz za sobą %1$s sportu i aktywności
+ach_sport_hours_rule = Czas wszystkich wykonanych serii sportów i aktywności.
+
+ach_weigh_days_title = Ważenia
+ach_weigh_days_goal{one} = Zważ się pierwszy raz
+ach_weigh_days_goal{few} = Zważ się %1$s razy w różne dni
+ach_weigh_days_goal{many} = Zważ się %1$s razy w różne dni
+ach_weigh_days_goal{other} = Zważ się %1$s raza w różne dni
+ach_weigh_days_done{one} = Twoje pierwsze ważenie
+ach_weigh_days_done{few} = Masz za sobą %1$s ważenia w różne dni
+ach_weigh_days_done{many} = Masz za sobą %1$s ważeń w różne dni
+ach_weigh_days_done{other} = Masz za sobą %1$s ważenia w różne dni
+ach_weigh_days_rule = Dni z co najmniej jednym ważeniem, z wagi lub wpisanym ręcznie.
+
+ach_weigh_weeks_title = Ważenie co tydzień
+ach_weigh_weeks_goal{one} = Zważ się w ciągu tygodnia
+ach_weigh_weeks_goal{few} = Waż się co tydzień przez %1$s tygodnie z rzędu
+ach_weigh_weeks_goal{many} = Waż się co tydzień przez %1$s tygodni z rzędu
+ach_weigh_weeks_goal{other} = Waż się co tydzień przez %1$s tygodnia z rzędu
+ach_weigh_weeks_done{one} = Masz za sobą tydzień z ważeniem
+ach_weigh_weeks_done{few} = Już %1$s tygodnie z rzędu ważysz się co tydzień
+ach_weigh_weeks_done{many} = Już %1$s tygodni z rzędu ważysz się co tydzień
+ach_weigh_weeks_done{other} = Już %1$s tygodnia z rzędu ważysz się co tydzień
+ach_weigh_weeks_rule = Kolejne tygodnie kalendarzowe z co najmniej jednym ważeniem. Bieżący tydzień nie przerywa passy, dopóki się nie skończy.
+
+ach_food_days_title = Dziennik posiłków
+ach_food_days_goal{one} = Pierwszy raz zapisz, co jesz
+ach_food_days_goal{few} = Prowadź dziennik posiłków przez %1$s dni
+ach_food_days_goal{many} = Prowadź dziennik posiłków przez %1$s dni
+ach_food_days_goal{other} = Prowadź dziennik posiłków przez %1$s dnia
+ach_food_days_done{one} = Twój pierwszy dzień w dzienniku posiłków
+ach_food_days_done{few} = Masz za sobą %1$s dni w dzienniku posiłków
+ach_food_days_done{many} = Masz za sobą %1$s dni w dzienniku posiłków
+ach_food_days_done{other} = Masz za sobą %1$s dnia w dzienniku posiłków
+ach_food_days_rule = Dni z co najmniej jednym zapisanym produktem.
+
+ach_food_streak_title = Passa zapisów
+ach_food_streak_goal{one} = Prowadź dziennik posiłków %1$s dzień z rzędu
+ach_food_streak_goal{few} = Prowadź dziennik posiłków %1$s dni z rzędu
+ach_food_streak_goal{many} = Prowadź dziennik posiłków %1$s dni z rzędu
+ach_food_streak_goal{other} = Prowadź dziennik posiłków %1$s dnia z rzędu
+ach_food_streak_done{one} = Już %1$s dzień z rzędu prowadzisz dziennik posiłków
+ach_food_streak_done{few} = Już %1$s dni z rzędu prowadzisz dziennik posiłków
+ach_food_streak_done{many} = Już %1$s dni z rzędu prowadzisz dziennik posiłków
+ach_food_streak_done{other} = Już %1$s dnia z rzędu prowadzisz dziennik posiłków
+ach_food_streak_rule = Kolejne dni z co najmniej jednym zapisanym produktem. Dzisiejszy dzień nie przerywa passy, dopóki się nie skończy.
+
+ach_water_days_title = Cel picia wody
+ach_water_days_goal{one} = Pierwszy raz osiągnij cel picia wody
+ach_water_days_goal{few} = Osiągaj cel picia wody przez %1$s dni
+ach_water_days_goal{many} = Osiągaj cel picia wody przez %1$s dni
+ach_water_days_goal{other} = Osiągaj cel picia wody przez %1$s dnia
+ach_water_days_done{one} = Cel picia wody osiągnięty pierwszy raz
+ach_water_days_done{few} = Masz za sobą %1$s dni z osiągniętym celem picia wody
+ach_water_days_done{many} = Masz za sobą %1$s dni z osiągniętym celem picia wody
+ach_water_days_done{other} = Masz za sobą %1$s dnia z osiągniętym celem picia wody
+ach_water_days_rule = Dni, w których zapisana woda osiąga Twój dzienny cel. Każdy dzień liczy się według Twojego obecnego celu.
+
+ach_water_streak_title = Passa picia wody
+ach_water_streak_goal{one} = Osiągaj cel picia wody %1$s dzień z rzędu
+ach_water_streak_goal{few} = Osiągaj cel picia wody %1$s dni z rzędu
+ach_water_streak_goal{many} = Osiągaj cel picia wody %1$s dni z rzędu
+ach_water_streak_goal{other} = Osiągaj cel picia wody %1$s dnia z rzędu
+ach_water_streak_done{one} = Już %1$s dzień z rzędu osiągasz cel picia wody
+ach_water_streak_done{few} = Już %1$s dni z rzędu osiągasz cel picia wody
+ach_water_streak_done{many} = Już %1$s dni z rzędu osiągasz cel picia wody
+ach_water_streak_done{other} = Już %1$s dnia z rzędu osiągasz cel picia wody
+ach_water_streak_rule = Kolejne dni, w których osiągasz cel picia wody. Dzisiejszy dzień nie przerywa passy, dopóki się nie skończy.

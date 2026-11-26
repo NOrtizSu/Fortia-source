@@ -9,6 +9,7 @@ import com.enjoyyourtime.globalfitness.training.domain.AchievementState
 import com.enjoyyourtime.globalfitness.training.domain.Achievements
 import com.enjoyyourtime.globalfitness.training.domain.Celebration
 import com.enjoyyourtime.globalfitness.training.model.LoadUnit
+import com.enjoyyourtime.globalfitness.training.model.Muscle
 import com.enjoyyourtime.globalfitness.ui.Fmt
 import com.enjoyyourtime.globalfitness.ui.training.TrainingFormat
 import com.enjoyyourtime.globalfitness.ui.training.kmText
@@ -41,13 +42,29 @@ object AchievementTexts {
         Achievement.GOAL_PROGRESS -> R.string.ach_goal_progress_title
         Achievement.BODY_FAT -> R.string.ach_fat_down_title
         Achievement.MUSCLE_MASS -> R.string.ach_muscle_up_title
+        Achievement.TRAINING_TIME -> R.string.ach_training_hours_title
+        Achievement.MUSCLES_TRAINED -> R.string.ach_muscles_title
+        Achievement.PUSH_UPS -> R.string.ach_push_ups_title
+        Achievement.PLANK -> R.string.ach_plank_title
+        Achievement.CORE_SETS -> R.string.ach_core_sets_title
+        Achievement.LONGEST_RUN -> R.string.ach_longest_run_title
+        Achievement.SPORTS_VARIETY -> R.string.ach_sports_title
+        Achievement.SPORT_TIME -> R.string.ach_sport_hours_title
+        Achievement.WEIGH_DAYS -> R.string.ach_weigh_days_title
+        Achievement.WEIGH_WEEKS -> R.string.ach_weigh_weeks_title
+        Achievement.FOOD_DAYS -> R.string.ach_food_days_title
+        Achievement.FOOD_STREAK -> R.string.ach_food_streak_title
+        Achievement.WATER_DAYS -> R.string.ach_water_days_title
+        Achievement.WATER_STREAK -> R.string.ach_water_streak_title
     }
 
     @StringRes
     fun category(c: AchievementCategory): Int = when (c) {
         AchievementCategory.TRAINING -> R.string.achievements_category_training
         AchievementCategory.STRENGTH -> R.string.achievements_category_strength
+        AchievementCategory.ACTIVITY -> R.string.achievements_category_activity
         AchievementCategory.BODY -> R.string.achievements_category_body
+        AchievementCategory.NUTRITION -> R.string.achievements_category_nutrition
     }
 
     /** How the achievement is counted. */
@@ -68,6 +85,20 @@ object AchievementTexts {
         Achievement.GOAL_PROGRESS -> Fmt.string(R.string.ach_goal_progress_rule_target)
         Achievement.BODY_FAT -> Fmt.string(R.string.ach_fat_down_rule)
         Achievement.MUSCLE_MASS -> Fmt.string(R.string.ach_muscle_up_rule)
+        Achievement.TRAINING_TIME -> Fmt.string(R.string.ach_training_hours_rule)
+        Achievement.MUSCLES_TRAINED -> Fmt.string(R.string.ach_muscles_rule, Fmt.count(Muscle.entries.size.toLong()))
+        Achievement.PUSH_UPS -> Fmt.string(R.string.ach_push_ups_rule)
+        Achievement.PLANK -> Fmt.string(R.string.ach_plank_rule)
+        Achievement.CORE_SETS -> Fmt.string(R.string.ach_core_sets_rule)
+        Achievement.LONGEST_RUN -> Fmt.string(R.string.ach_longest_run_rule)
+        Achievement.SPORTS_VARIETY -> Fmt.string(R.string.ach_sports_rule)
+        Achievement.SPORT_TIME -> Fmt.string(R.string.ach_sport_hours_rule)
+        Achievement.WEIGH_DAYS -> Fmt.string(R.string.ach_weigh_days_rule)
+        Achievement.WEIGH_WEEKS -> Fmt.string(R.string.ach_weigh_weeks_rule)
+        Achievement.FOOD_DAYS -> Fmt.string(R.string.ach_food_days_rule)
+        Achievement.FOOD_STREAK -> Fmt.string(R.string.ach_food_streak_rule)
+        Achievement.WATER_DAYS -> Fmt.string(R.string.ach_water_days_rule)
+        Achievement.WATER_STREAK -> Fmt.string(R.string.ach_water_streak_rule)
     }
 
     @StringRes
@@ -103,6 +134,20 @@ object AchievementTexts {
             Achievement.GOAL_PROGRESS -> Fmt.string(if (losing) R.string.ach_goal_progress_goal_loss else R.string.ach_goal_progress_goal_gain, value)
             Achievement.BODY_FAT -> Fmt.plural(R.plurals.ach_fat_down_goal, n, value)
             Achievement.MUSCLE_MASS -> Fmt.string(R.string.ach_muscle_up_goal, value)
+            Achievement.TRAINING_TIME -> Fmt.string(R.string.ach_training_hours_goal, value)
+            Achievement.MUSCLES_TRAINED -> Fmt.plural(R.plurals.ach_muscles_goal, n, value)
+            Achievement.PUSH_UPS -> Fmt.plural(R.plurals.ach_push_ups_goal, n, value)
+            Achievement.PLANK -> Fmt.string(R.string.ach_plank_goal, value)
+            Achievement.CORE_SETS -> Fmt.plural(R.plurals.ach_core_sets_goal, n, value)
+            Achievement.LONGEST_RUN -> Fmt.string(R.string.ach_longest_run_goal, value)
+            Achievement.SPORTS_VARIETY -> Fmt.plural(R.plurals.ach_sports_goal, n, value)
+            Achievement.SPORT_TIME -> Fmt.string(R.string.ach_sport_hours_goal, value)
+            Achievement.WEIGH_DAYS -> Fmt.plural(R.plurals.ach_weigh_days_goal, n, value)
+            Achievement.WEIGH_WEEKS -> Fmt.plural(R.plurals.ach_weigh_weeks_goal, n, value)
+            Achievement.FOOD_DAYS -> Fmt.plural(R.plurals.ach_food_days_goal, n, value)
+            Achievement.FOOD_STREAK -> Fmt.plural(R.plurals.ach_food_streak_goal, n, value)
+            Achievement.WATER_DAYS -> Fmt.plural(R.plurals.ach_water_days_goal, n, value)
+            Achievement.WATER_STREAK -> Fmt.plural(R.plurals.ach_water_streak_goal, n, value)
         }
     }
 
@@ -127,6 +172,20 @@ object AchievementTexts {
             Achievement.GOAL_PROGRESS -> Fmt.string(if (c.losing) R.string.ach_goal_progress_done_loss else R.string.ach_goal_progress_done_gain, value)
             Achievement.BODY_FAT -> Fmt.plural(R.plurals.ach_fat_down_done, n, value)
             Achievement.MUSCLE_MASS -> Fmt.string(R.string.ach_muscle_up_done, value)
+            Achievement.TRAINING_TIME -> Fmt.string(R.string.ach_training_hours_done, value)
+            Achievement.MUSCLES_TRAINED -> Fmt.plural(R.plurals.ach_muscles_done, n, value)
+            Achievement.PUSH_UPS -> Fmt.plural(R.plurals.ach_push_ups_done, n, value)
+            Achievement.PLANK -> Fmt.string(R.string.ach_plank_done, value)
+            Achievement.CORE_SETS -> Fmt.plural(R.plurals.ach_core_sets_done, n, value)
+            Achievement.LONGEST_RUN -> Fmt.string(R.string.ach_longest_run_done, value)
+            Achievement.SPORTS_VARIETY -> Fmt.plural(R.plurals.ach_sports_done, n, value)
+            Achievement.SPORT_TIME -> Fmt.string(R.string.ach_sport_hours_done, value)
+            Achievement.WEIGH_DAYS -> Fmt.plural(R.plurals.ach_weigh_days_done, n, value)
+            Achievement.WEIGH_WEEKS -> Fmt.plural(R.plurals.ach_weigh_weeks_done, n, value)
+            Achievement.FOOD_DAYS -> Fmt.plural(R.plurals.ach_food_days_done, n, value)
+            Achievement.FOOD_STREAK -> Fmt.plural(R.plurals.ach_food_streak_done, n, value)
+            Achievement.WATER_DAYS -> Fmt.plural(R.plurals.ach_water_days_done, n, value)
+            Achievement.WATER_STREAK -> Fmt.plural(R.plurals.ach_water_streak_done, n, value)
         }
     }
 
@@ -143,7 +202,12 @@ object AchievementTexts {
     fun value(a: Achievement, v: Double, unit: LoadUnit): String {
         val locale = Fmt.locale
         return when (a) {
-            Achievement.CARDIO_DISTANCE -> kmText(TrainingFormat.number(v, if (v >= 100) 0 else 1, locale))
+            Achievement.CARDIO_DISTANCE, Achievement.LONGEST_RUN -> kmText(TrainingFormat.number(v, if (v >= 100) 0 else 1, locale))
+            Achievement.TRAINING_TIME, Achievement.SPORT_TIME -> Fmt.string(R.string.value_hours, TrainingFormat.number(v, if (v >= 10) 0 else 1, locale))
+            // Whole minutes as "2 min" (the levels), anything else as a time ("1:35").
+            Achievement.PLANK -> floor(v).toInt().let { s ->
+                if (s > 0 && s % 60 == 0) Fmt.string(R.string.value_minutes, Fmt.count((s / 60).toLong())) else TrainingFormat.duration(s, locale)
+            }
             Achievement.VOLUME -> when (unit) {
                 LoadUnit.KG -> (v / 1000.0).let { t -> Fmt.string(R.string.achievements_value_tonnes, TrainingFormat.number(t, if (t >= 100) 0 else 1, locale)) }
                 LoadUnit.LB -> volumeText(v, unit)
@@ -158,7 +222,9 @@ object AchievementTexts {
 
     private fun isCount(a: Achievement): Boolean = when (a) {
         Achievement.WORKOUTS, Achievement.WEEK_STREAK, Achievement.BALANCED_WEEKS, Achievement.EXERCISE_VARIETY,
-        Achievement.RECORDS, Achievement.PULL_UPS,
+        Achievement.RECORDS, Achievement.PULL_UPS, Achievement.MUSCLES_TRAINED, Achievement.PUSH_UPS, Achievement.PLANK,
+        Achievement.CORE_SETS, Achievement.SPORTS_VARIETY, Achievement.WEIGH_DAYS, Achievement.WEIGH_WEEKS,
+        Achievement.FOOD_DAYS, Achievement.FOOD_STREAK, Achievement.WATER_DAYS, Achievement.WATER_STREAK,
         -> true
         else -> false
     }

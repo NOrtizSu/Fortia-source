@@ -4875,6 +4875,104 @@
     <string name="ach_muscle_up_goal">근육량 %1$s 늘리기</string>
     <string name="ach_muscle_up_done">근육량이 %1$s 늘었습니다</string>
     <string name="ach_muscle_up_rule">측정을 시작한 첫 주 이후 7일 평균 근육량이 늘어난 양.</string>
+    <string name="achievements_category_activity">유산소와 스포츠</string>
+    <string name="achievements_category_nutrition">식단</string>
+    <string name="ach_training_hours_title">운동 시간</string>
+    <string name="ach_training_hours_goal">총 %1$s 운동하기</string>
+    <string name="ach_training_hours_done">총 %1$s 운동했습니다</string>
+    <string name="ach_training_hours_rule">완료한 운동의 실제 운동 시간이며, 일시중지한 시간은 제외됩니다.</string>
+    <string name="ach_muscles_title">단련한 근육군</string>
+    <plurals name="ach_muscles_goal">
+        <item quantity="other">서로 다른 근육군 %1$s개 운동하기</item>
+    </plurals>
+    <plurals name="ach_muscles_done">
+        <item quantity="other">서로 다른 근육군 %1$s개를 운동했습니다</item>
+    </plurals>
+    <string name="ach_muscles_rule">완료한 세트 1개 이상에서 주요 근육이었던 근육군으로, 앱이 구분하는 %1$s개 중에서 계산합니다. 유산소, 스포츠, 스트레칭은 제외됩니다.</string>
+    <string name="ach_push_ups_title">푸시업</string>
+    <plurals name="ach_push_ups_goal">
+        <item quantity="other">한 세트에 푸시업 %1$s회 하기</item>
+    </plurals>
+    <plurals name="ach_push_ups_done">
+        <item quantity="other">한 세트에 푸시업 %1$s회 달성</item>
+    </plurals>
+    <string name="ach_push_ups_rule">푸시업 한 세트의 최다 횟수. 일반, 디클라인, 다이아몬드, 박수, 아처, 링, 슈도 플란체, 원암 푸시업이 인정되며 추가 중량 유무와 관계없습니다. 무릎 푸시업과 인클라인 푸시업은 제외됩니다.</string>
+    <string name="ach_plank_title">플랭크</string>
+    <string name="ach_plank_goal">플랭크 %1$s 버티기</string>
+    <string name="ach_plank_done">플랭크를 %1$s 버텼습니다</string>
+    <string name="ach_plank_rule">프론트 플랭크에서 완료한 가장 긴 세트. 추가 중량 유무와 관계없이 인정됩니다.</string>
+    <string name="ach_core_sets_title">코어</string>
+    <plurals name="ach_core_sets_goal">
+        <item quantity="other">코어 세트 %1$s개 하기</item>
+    </plurals>
+    <plurals name="ach_core_sets_done">
+        <item quantity="other">코어 세트를 %1$s개 했습니다</item>
+    </plurals>
+    <string name="ach_core_sets_rule">주요 근육에 복근 또는 복사근이 포함된 종목의 완료한 세트.</string>
+    <string name="ach_longest_run_title">최장 거리 러닝</string>
+    <string name="ach_longest_run_goal">한 번에 %1$s 달리기</string>
+    <string name="ach_longest_run_done">한 번에 %1$s 달렸습니다</string>
+    <string name="ach_longest_run_rule">야외 러닝 또는 러닝머신에서 완료한 한 세트의 가장 긴 거리. 마지막 두 레벨은 하프 마라톤과 마라톤입니다.</string>
+    <string name="ach_sports_title">스포츠</string>
+    <plurals name="ach_sports_goal">
+        <item quantity="other">스포츠 또는 활동 %1$s가지 하기</item>
+    </plurals>
+    <plurals name="ach_sports_done">
+        <item quantity="other">스포츠 또는 활동을 %1$s가지 했습니다</item>
+    </plurals>
+    <string name="ach_sports_rule">완료한 세트가 1개 이상인 서로 다른 스포츠 및 활동(카탈로그 또는 직접 추가한 것).</string>
+    <string name="ach_sport_hours_title">스포츠 시간</string>
+    <string name="ach_sport_hours_goal">스포츠 및 활동 총 %1$s 하기</string>
+    <string name="ach_sport_hours_done">스포츠 및 활동을 총 %1$s 했습니다</string>
+    <string name="ach_sport_hours_rule">완료한 모든 스포츠 및 활동 세트의 시간.</string>
+    <string name="ach_weigh_days_title">체중 측정</string>
+    <plurals name="ach_weigh_days_goal">
+        <item quantity="other">%1$s일 체중 측정하기</item>
+    </plurals>
+    <plurals name="ach_weigh_days_done">
+        <item quantity="other">%1$s일 체중을 측정했습니다</item>
+    </plurals>
+    <string name="ach_weigh_days_rule">체중계로 측정했거나 직접 추가한 체중 기록이 1개 이상 있는 날.</string>
+    <string name="ach_weigh_weeks_title">주간 체중 측정</string>
+    <plurals name="ach_weigh_weeks_goal">
+        <item quantity="other">%1$s주 연속 매주 체중 측정하기</item>
+    </plurals>
+    <plurals name="ach_weigh_weeks_done">
+        <item quantity="other">%1$s주 연속 매주 체중을 측정했습니다</item>
+    </plurals>
+    <string name="ach_weigh_weeks_rule">체중 기록이 1개 이상인 달력 기준 주가 연속된 횟수. 진행 중인 주는 끝나기 전까지 연속 기록을 끊지 않습니다.</string>
+    <string name="ach_food_days_title">식단 기록</string>
+    <plurals name="ach_food_days_goal">
+        <item quantity="other">%1$s일 식단 기록하기</item>
+    </plurals>
+    <plurals name="ach_food_days_done">
+        <item quantity="other">%1$s일 식단을 기록했습니다</item>
+    </plurals>
+    <string name="ach_food_days_rule">음식을 1개 이상 기록한 날.</string>
+    <string name="ach_food_streak_title">연속 식단 기록</string>
+    <plurals name="ach_food_streak_goal">
+        <item quantity="other">%1$s일 연속 식단 기록하기</item>
+    </plurals>
+    <plurals name="ach_food_streak_done">
+        <item quantity="other">%1$s일 연속 식단을 기록했습니다</item>
+    </plurals>
+    <string name="ach_food_streak_rule">음식을 1개 이상 기록한 날이 연속된 횟수. 오늘은 끝나기 전까지 연속 기록을 끊지 않습니다.</string>
+    <string name="ach_water_days_title">물 목표</string>
+    <plurals name="ach_water_days_goal">
+        <item quantity="other">%1$s일 물 목표 달성하기</item>
+    </plurals>
+    <plurals name="ach_water_days_done">
+        <item quantity="other">%1$s일 물 목표를 달성했습니다</item>
+    </plurals>
+    <string name="ach_water_days_rule">기록한 물이 일일 목표에 도달한 날. 모든 날은 현재 목표를 기준으로 계산됩니다.</string>
+    <string name="ach_water_streak_title">물 연속 기록</string>
+    <plurals name="ach_water_streak_goal">
+        <item quantity="other">%1$s일 연속 물 목표 달성하기</item>
+    </plurals>
+    <plurals name="ach_water_streak_done">
+        <item quantity="other">%1$s일 연속 물 목표를 달성했습니다</item>
+    </plurals>
+    <string name="ach_water_streak_rule">물 목표를 달성한 날이 연속된 횟수. 오늘은 끝나기 전까지 연속 기록을 끊지 않습니다.</string>
     <string name="body_shape_now">현재</string>
     <plurals name="body_shape_months_ago">
         <item quantity="other">%1$s개월 전</item>

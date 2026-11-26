@@ -4875,6 +4875,104 @@
     <string name="ach_muscle_up_goal">Tăng %1$s khối lượng cơ</string>
     <string name="ach_muscle_up_done">Khối lượng cơ của bạn đã tăng %1$s</string>
     <string name="ach_muscle_up_rule">Mức tăng khối lượng cơ trung bình 7 ngày của bạn kể từ tuần đo đầu tiên.</string>
+    <string name="achievements_category_activity">Cardio và thể thao</string>
+    <string name="achievements_category_nutrition">Ăn uống</string>
+    <string name="ach_training_hours_title">Thời gian tập</string>
+    <string name="ach_training_hours_goal">Tập tổng cộng %1$s</string>
+    <string name="ach_training_hours_done">Bạn đã tập tổng cộng %1$s</string>
+    <string name="ach_training_hours_rule">Thời gian tập thực tế của các buổi tập đã kết thúc, không tính thời gian tạm dừng.</string>
+    <string name="ach_muscles_title">Nhóm cơ đã tập</string>
+    <plurals name="ach_muscles_goal">
+        <item quantity="other">Tập %1$s nhóm cơ khác nhau</item>
+    </plurals>
+    <plurals name="ach_muscles_done">
+        <item quantity="other">Bạn đã tập %1$s nhóm cơ khác nhau</item>
+    </plurals>
+    <string name="ach_muscles_rule">Các nhóm cơ là cơ chính của ít nhất một hiệp đã hoàn thành, trong số %1$s nhóm cơ mà ứng dụng phân biệt. Cardio, thể thao và giãn cơ không được tính.</string>
+    <string name="ach_push_ups_title">Hít đất</string>
+    <plurals name="ach_push_ups_goal">
+        <item quantity="other">Hít đất %1$s lần trong một hiệp</item>
+    </plurals>
+    <plurals name="ach_push_ups_done">
+        <item quantity="other">%1$s lần hít đất trong một hiệp</item>
+    </plurals>
+    <string name="ach_push_ups_rule">Số lần nhiều nhất trong một hiệp hít đất: thường, dốc xuống, kim cương, vỗ tay, kiểu cung thủ, trên vòng treo, pseudo planche hoặc một tay, có hoặc không đeo thêm tạ. Hít đất quỳ gối và hít đất dốc lên không được tính.</string>
+    <string name="ach_plank_title">Plank</string>
+    <string name="ach_plank_goal">Giữ plank %1$s</string>
+    <string name="ach_plank_done">Bạn đã giữ plank %1$s</string>
+    <string name="ach_plank_rule">Hiệp plank thường dài nhất đã hoàn thành, có hoặc không đeo thêm tạ.</string>
+    <string name="ach_core_sets_title">Core</string>
+    <plurals name="ach_core_sets_goal">
+        <item quantity="other">Tập %1$s hiệp core</item>
+    </plurals>
+    <plurals name="ach_core_sets_done">
+        <item quantity="other">Bạn đã tập %1$s hiệp core</item>
+    </plurals>
+    <string name="ach_core_sets_rule">Các hiệp đã hoàn thành của những bài tập có cơ chính gồm cơ bụng hoặc cơ liên sườn.</string>
+    <string name="ach_longest_run_title">Chạy xa nhất</string>
+    <string name="ach_longest_run_goal">Chạy %1$s một mạch</string>
+    <string name="ach_longest_run_done">Bạn đã chạy %1$s một mạch</string>
+    <string name="ach_longest_run_rule">Quãng đường xa nhất trong một hiệp chạy bộ ngoài trời hoặc trên máy chạy bộ đã hoàn thành. Hai cấp cuối là bán marathon và marathon.</string>
+    <string name="ach_sports_title">Thể thao</string>
+    <plurals name="ach_sports_goal">
+        <item quantity="other">Tham gia %1$s môn thể thao hoặc hoạt động</item>
+    </plurals>
+    <plurals name="ach_sports_done">
+        <item quantity="other">Bạn đã tham gia %1$s môn thể thao hoặc hoạt động</item>
+    </plurals>
+    <string name="ach_sports_rule">Các môn thể thao và hoạt động khác nhau, từ danh mục hoặc do bạn tự tạo, có ít nhất một hiệp đã hoàn thành.</string>
+    <string name="ach_sport_hours_title">Thời gian thể thao</string>
+    <string name="ach_sport_hours_goal">Dành %1$s cho thể thao và hoạt động</string>
+    <string name="ach_sport_hours_done">Bạn đã dành %1$s cho thể thao và hoạt động</string>
+    <string name="ach_sport_hours_rule">Thời gian của mọi hiệp thể thao và hoạt động đã hoàn thành.</string>
+    <string name="ach_weigh_days_title">Lần cân</string>
+    <plurals name="ach_weigh_days_goal">
+        <item quantity="other">Ghi cân nặng vào %1$s ngày</item>
+    </plurals>
+    <plurals name="ach_weigh_days_done">
+        <item quantity="other">Bạn đã ghi cân nặng vào %1$s ngày</item>
+    </plurals>
+    <string name="ach_weigh_days_rule">Các ngày có ít nhất một lần cân, từ cân hoặc nhập tay.</string>
+    <string name="ach_weigh_weeks_title">Cân hàng tuần</string>
+    <plurals name="ach_weigh_weeks_goal">
+        <item quantity="other">Cân mỗi tuần trong %1$s tuần liên tiếp</item>
+    </plurals>
+    <plurals name="ach_weigh_weeks_done">
+        <item quantity="other">Bạn đã cân mỗi tuần trong %1$s tuần liên tiếp</item>
+    </plurals>
+    <string name="ach_weigh_weeks_rule">Các tuần lịch liên tiếp có ít nhất một lần cân. Tuần hiện tại không làm đứt chuỗi cho đến khi tuần đó kết thúc.</string>
+    <string name="ach_food_days_title">Nhật ký ăn uống</string>
+    <plurals name="ach_food_days_goal">
+        <item quantity="other">Ghi nhật ký ăn uống vào %1$s ngày</item>
+    </plurals>
+    <plurals name="ach_food_days_done">
+        <item quantity="other">Bạn đã ghi nhật ký ăn uống vào %1$s ngày</item>
+    </plurals>
+    <string name="ach_food_days_rule">Các ngày có ghi ít nhất một món.</string>
+    <string name="ach_food_streak_title">Chuỗi ghi nhật ký</string>
+    <plurals name="ach_food_streak_goal">
+        <item quantity="other">Ghi nhật ký ăn uống %1$s ngày liên tiếp</item>
+    </plurals>
+    <plurals name="ach_food_streak_done">
+        <item quantity="other">Bạn đã ghi nhật ký ăn uống %1$s ngày liên tiếp</item>
+    </plurals>
+    <string name="ach_food_streak_rule">Các ngày liên tiếp có ghi ít nhất một món. Hôm nay không làm đứt chuỗi cho đến khi ngày kết thúc.</string>
+    <string name="ach_water_days_title">Mục tiêu nước</string>
+    <plurals name="ach_water_days_goal">
+        <item quantity="other">Đạt mục tiêu nước vào %1$s ngày</item>
+    </plurals>
+    <plurals name="ach_water_days_done">
+        <item quantity="other">Bạn đã đạt mục tiêu nước vào %1$s ngày</item>
+    </plurals>
+    <string name="ach_water_days_rule">Các ngày mà lượng nước bạn ghi đạt mục tiêu mỗi ngày. Mọi ngày đều được tính theo mục tiêu hiện tại của bạn.</string>
+    <string name="ach_water_streak_title">Chuỗi uống nước</string>
+    <plurals name="ach_water_streak_goal">
+        <item quantity="other">Đạt mục tiêu nước %1$s ngày liên tiếp</item>
+    </plurals>
+    <plurals name="ach_water_streak_done">
+        <item quantity="other">Bạn đã đạt mục tiêu nước %1$s ngày liên tiếp</item>
+    </plurals>
+    <string name="ach_water_streak_rule">Các ngày liên tiếp bạn đạt mục tiêu nước. Hôm nay không làm đứt chuỗi cho đến khi ngày kết thúc.</string>
     <string name="body_shape_now">Hiện tại</string>
     <plurals name="body_shape_months_ago">
         <item quantity="other">%1$s tháng trước</item>

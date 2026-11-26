@@ -4985,6 +4985,144 @@
     <string name="ach_muscle_up_goal">Ganhe %1$s de massa muscular</string>
     <string name="ach_muscle_up_done">Ganhou %1$s de massa muscular</string>
     <string name="ach_muscle_up_rule">Aumento da sua massa muscular média de 7 dias desde a sua primeira semana de medições.</string>
+    <string name="achievements_category_activity">Cardio e desporto</string>
+    <string name="achievements_category_nutrition">Alimentação</string>
+    <string name="ach_training_hours_title">Tempo de treino</string>
+    <string name="ach_training_hours_goal">Treine %1$s no total</string>
+    <string name="ach_training_hours_done">Treinou %1$s no total</string>
+    <string name="ach_training_hours_rule">Tempo ativo dos seus treinos terminados, sem as pausas.</string>
+    <string name="ach_muscles_title">Músculos trabalhados</string>
+    <plurals name="ach_muscles_goal">
+        <item quantity="one">Trabalhe %1$s grupo muscular</item>
+        <item quantity="many">Trabalhe %1$s grupos musculares diferentes</item>
+        <item quantity="other">Trabalhe %1$s grupos musculares diferentes</item>
+    </plurals>
+    <plurals name="ach_muscles_done">
+        <item quantity="one">Trabalhou %1$s grupo muscular</item>
+        <item quantity="many">Trabalhou %1$s grupos musculares diferentes</item>
+        <item quantity="other">Trabalhou %1$s grupos musculares diferentes</item>
+    </plurals>
+    <string name="ach_muscles_rule">Grupos musculares que foram o músculo principal de pelo menos uma série feita, dos %1$s que a app distingue. O cardio, os desportos e os alongamentos não contam.</string>
+    <string name="ach_push_ups_title">Flexões</string>
+    <plurals name="ach_push_ups_goal">
+        <item quantity="one">Faça %1$s flexão numa série</item>
+        <item quantity="many">Faça %1$s flexões numa série</item>
+        <item quantity="other">Faça %1$s flexões numa série</item>
+    </plurals>
+    <plurals name="ach_push_ups_done">
+        <item quantity="one">%1$s flexão numa série</item>
+        <item quantity="many">%1$s flexões numa série</item>
+        <item quantity="other">%1$s flexões numa série</item>
+    </plurals>
+    <string name="ach_push_ups_rule">Máximo de repetições numa série de flexões: normais, declinadas, diamante, com palma, arqueiro, nas argolas, pseudo planche ou a uma mão, com ou sem carga extra. As flexões de joelhos e inclinadas não contam.</string>
+    <string name="ach_plank_title">Prancha</string>
+    <string name="ach_plank_goal">Aguente a prancha durante %1$s</string>
+    <string name="ach_plank_done">Aguentou a prancha durante %1$s</string>
+    <string name="ach_plank_rule">Maior tempo numa série feita de prancha frontal, com ou sem carga extra.</string>
+    <string name="ach_core_sets_title">Core</string>
+    <plurals name="ach_core_sets_goal">
+        <item quantity="one">Faça %1$s série de core</item>
+        <item quantity="many">Faça %1$s séries de core</item>
+        <item quantity="other">Faça %1$s séries de core</item>
+    </plurals>
+    <plurals name="ach_core_sets_done">
+        <item quantity="one">Fez %1$s série de core</item>
+        <item quantity="many">Fez %1$s séries de core</item>
+        <item quantity="other">Fez %1$s séries de core</item>
+    </plurals>
+    <string name="ach_core_sets_rule">Séries feitas de exercícios cujos músculos principais incluem os abdominais ou os oblíquos.</string>
+    <string name="ach_longest_run_title">Corrida mais longa</string>
+    <string name="ach_longest_run_goal">Corra %1$s de uma só vez</string>
+    <string name="ach_longest_run_done">Correu %1$s de uma só vez</string>
+    <string name="ach_longest_run_rule">Maior distância numa série feita de corrida ao ar livre ou na passadeira. Os dois últimos níveis são uma meia maratona e uma maratona.</string>
+    <string name="ach_sports_title">Desportos</string>
+    <plurals name="ach_sports_goal">
+        <item quantity="one">Pratique o seu primeiro desporto ou atividade</item>
+        <item quantity="many">Pratique %1$s desportos ou atividades diferentes</item>
+        <item quantity="other">Pratique %1$s desportos ou atividades diferentes</item>
+    </plurals>
+    <plurals name="ach_sports_done">
+        <item quantity="one">O seu primeiro desporto ou atividade</item>
+        <item quantity="many">Praticou %1$s desportos ou atividades diferentes</item>
+        <item quantity="other">Praticou %1$s desportos ou atividades diferentes</item>
+    </plurals>
+    <string name="ach_sports_rule">Desportos e atividades diferentes, do catálogo ou seus, com pelo menos uma série feita.</string>
+    <string name="ach_sport_hours_title">Tempo de desporto</string>
+    <string name="ach_sport_hours_goal">Dedique %1$s a desportos e atividades</string>
+    <string name="ach_sport_hours_done">Dedicou %1$s a desportos e atividades</string>
+    <string name="ach_sport_hours_rule">Tempo de todas as séries feitas de desportos e atividades.</string>
+    <string name="ach_weigh_days_title">Pesagens</string>
+    <plurals name="ach_weigh_days_goal">
+        <item quantity="one">Pese-se pela primeira vez</item>
+        <item quantity="many">Pese-se em %1$s dias diferentes</item>
+        <item quantity="other">Pese-se em %1$s dias diferentes</item>
+    </plurals>
+    <plurals name="ach_weigh_days_done">
+        <item quantity="one">A sua primeira pesagem</item>
+        <item quantity="many">Pesou-se em %1$s dias diferentes</item>
+        <item quantity="other">Pesou-se em %1$s dias diferentes</item>
+    </plurals>
+    <string name="ach_weigh_days_rule">Dias com pelo menos uma pesagem, da balança ou adicionada manualmente.</string>
+    <string name="ach_weigh_weeks_title">Pesagem semanal</string>
+    <plurals name="ach_weigh_weeks_goal">
+        <item quantity="one">Pese-se em %1$s semana</item>
+        <item quantity="many">Pese-se todas as semanas durante %1$s semanas seguidas</item>
+        <item quantity="other">Pese-se todas as semanas durante %1$s semanas seguidas</item>
+    </plurals>
+    <plurals name="ach_weigh_weeks_done">
+        <item quantity="one">Pesou-se em %1$s semana</item>
+        <item quantity="many">Pesa-se todas as semanas há %1$s semanas seguidas</item>
+        <item quantity="other">Pesa-se todas as semanas há %1$s semanas seguidas</item>
+    </plurals>
+    <string name="ach_weigh_weeks_rule">Semanas de calendário seguidas com pelo menos uma pesagem. A semana em curso não quebra a sequência até terminar.</string>
+    <string name="ach_food_days_title">Diário alimentar</string>
+    <plurals name="ach_food_days_goal">
+        <item quantity="one">Registe a sua alimentação pela primeira vez</item>
+        <item quantity="many">Registe a sua alimentação em %1$s dias</item>
+        <item quantity="other">Registe a sua alimentação em %1$s dias</item>
+    </plurals>
+    <plurals name="ach_food_days_done">
+        <item quantity="one">O seu primeiro dia no diário alimentar</item>
+        <item quantity="many">Registou a sua alimentação em %1$s dias</item>
+        <item quantity="other">Registou a sua alimentação em %1$s dias</item>
+    </plurals>
+    <string name="ach_food_days_rule">Dias com pelo menos um alimento registado.</string>
+    <string name="ach_food_streak_title">Sequência de registo</string>
+    <plurals name="ach_food_streak_goal">
+        <item quantity="one">Registe a sua alimentação durante %1$s dia seguido</item>
+        <item quantity="many">Registe a sua alimentação durante %1$s dias seguidos</item>
+        <item quantity="other">Registe a sua alimentação durante %1$s dias seguidos</item>
+    </plurals>
+    <plurals name="ach_food_streak_done">
+        <item quantity="one">Registou a sua alimentação durante %1$s dia seguido</item>
+        <item quantity="many">Regista a sua alimentação há %1$s dias seguidos</item>
+        <item quantity="other">Regista a sua alimentação há %1$s dias seguidos</item>
+    </plurals>
+    <string name="ach_food_streak_rule">Dias seguidos com pelo menos um alimento registado. O dia de hoje não quebra a sequência até terminar.</string>
+    <string name="ach_water_days_title">Objetivo de água</string>
+    <plurals name="ach_water_days_goal">
+        <item quantity="one">Alcance o seu objetivo de água pela primeira vez</item>
+        <item quantity="many">Alcance o seu objetivo de água em %1$s dias</item>
+        <item quantity="other">Alcance o seu objetivo de água em %1$s dias</item>
+    </plurals>
+    <plurals name="ach_water_days_done">
+        <item quantity="one">Alcançou o seu objetivo de água pela primeira vez</item>
+        <item quantity="many">Alcançou o seu objetivo de água em %1$s dias</item>
+        <item quantity="other">Alcançou o seu objetivo de água em %1$s dias</item>
+    </plurals>
+    <string name="ach_water_days_rule">Dias em que a água que regista alcança o seu objetivo diário. Todos os dias são avaliados com o seu objetivo atual.</string>
+    <string name="ach_water_streak_title">Sequência de água</string>
+    <plurals name="ach_water_streak_goal">
+        <item quantity="one">Alcance o seu objetivo de água durante %1$s dia seguido</item>
+        <item quantity="many">Alcance o seu objetivo de água durante %1$s dias seguidos</item>
+        <item quantity="other">Alcance o seu objetivo de água durante %1$s dias seguidos</item>
+    </plurals>
+    <plurals name="ach_water_streak_done">
+        <item quantity="one">Alcançou o seu objetivo de água durante %1$s dia seguido</item>
+        <item quantity="many">Alcança o seu objetivo de água há %1$s dias seguidos</item>
+        <item quantity="other">Alcança o seu objetivo de água há %1$s dias seguidos</item>
+    </plurals>
+    <string name="ach_water_streak_rule">Dias seguidos em que alcança o seu objetivo de água. O dia de hoje não quebra a sequência até terminar.</string>
     <string name="body_shape_now">Agora</string>
     <plurals name="body_shape_months_ago">
         <item quantity="one">Há %1$s mês</item>

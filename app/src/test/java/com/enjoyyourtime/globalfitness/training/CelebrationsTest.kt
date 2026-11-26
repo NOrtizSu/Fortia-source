@@ -3,6 +3,7 @@ package com.enjoyyourtime.globalfitness.training
 import com.enjoyyourtime.globalfitness.data.Sex
 import com.enjoyyourtime.globalfitness.training.catalog.ExerciseCatalog
 import com.enjoyyourtime.globalfitness.training.data.CelebrationLedger
+import com.enjoyyourtime.globalfitness.training.data.CelebrationStore
 import com.enjoyyourtime.globalfitness.training.data.CelebrationTracker
 import com.enjoyyourtime.globalfitness.training.data.TrainingRepository
 import com.enjoyyourtime.globalfitness.training.domain.Achievement
@@ -33,6 +34,7 @@ class CelebrationsTest {
         var baseline: Long? = null
         val keys = LinkedHashSet<String>()
         var anchor: GoalAnchor? = null
+        var known: Map<String, Int>? = null
 
         override fun baselineAt(): Long? = baseline
 
@@ -51,7 +53,16 @@ class CelebrationsTest {
         override fun setGoalAnchor(anchor: GoalAnchor) {
             this.anchor = anchor
         }
+
+        override fun knownLevels(): Map<String, Int>? = known
+
+        override fun setKnownLevels(levels: Map<String, Int>) {
+            known = levels
+        }
     }
+
+    /** The levels this version offers, as its ledger keeps them once it evaluated. */
+    private val current = Achievement.entries.associate { it.key to it.levels }
 
     private fun board(vararg states: AchievementState) = AchievementBoard(states.toList())
 
@@ -134,7 +145,7 @@ class CelebrationsTest {
         // A first workout that unlocks as many is celebrated whole.
         val first = Achievement.entries.filter { it.category != AchievementCategory.BODY }.take(Celebrations.FLOOD_LIMIT + 2)
             .map { reached(it, 1, at = now - 60_000) }
-        assertEquals(first.size, Celebrations.reconcile(AchievementBoard(first), baseline, emptySet(), now).show.size)
+        assertEquals(first.size, Celebrations.reconcile(AchievementBoard(first), baseline, emptySet(), now, current).show.size)
     }
 
     @Test
@@ -237,10 +248,10 @@ class CelebrationsTest {
         tracker.onBoard(evaluate(old, clock))
         assertTrue(tracker.pending.value.isEmpty())
         assertTrue("workouts:3" in ledger.keys && "volume:1" in ledger.keys)
-        // The 25th, finished today, is news: 25 workouts and 10 t lifted.
+        // The 25th, finished today, is news: 25 workouts, 25 hours trained and 10 t lifted.
         clock += day
         tracker.onBoard(evaluate(old + workout(clock - 3_600_000, updatedAt = clock), clock))
-        assertEquals(listOf("workouts:4", "volume:2"), tracker.pending.value.map { it.key })
+        assertEquals(listOf("workouts:4", "training_hours:2", "volume:2"), tracker.pending.value.map { it.key })
     }
 
     @Test
@@ -249,9 +260,9 @@ class CelebrationsTest {
         val tracker = CelebrationTracker(ledger) { now }
         val four = (0 until 4).map { workout(now - (20 - it) * day) }
         tracker.onBoard(evaluate(four))
-        // Logged today for a day before the others: it is not the 5th by date, but it made the 5th.
+        // Logged today for a day before the others: it is not the 5th by date, but it made the 5th (and the 5th hour).
         tracker.onBoard(evaluate(four + workout(now - 30 * day, updatedAt = now)))
-        assertEquals(listOf("workouts:2"), tracker.pending.value.map { it.key })
+        assertEquals(listOf("workouts:2", "training_hours:1"), tracker.pending.value.map { it.key })
     }
 
     @Test
@@ -286,5 +297,60 @@ class CelebrationsTest {
         tracker.onBoard(board(AchievementState(Achievement.WORKOUTS, Achievement.WORKOUTS.thresholds(Sex.MALE), progress = 0.0)))
         tracker.onBoard(board(workouts(1, now, now)))
         assertTrue(tracker.pending.value.isEmpty())
+    }
+    // ---- updates that bring achievements -----------------------------------------------------
+
+    @Test
+    fun anUpdateFilesWhatTheHistoryAlreadyReachedOfItsNewAchievements() {
+        // A ledger of 1.12.0: a baseline, the levels it handled, no list of known levels.
+        val ledger = FakeLedger().apply {
+            baseline = now - 90 * day
+            keys += (1..4).map { "variety:$it" } + (1..2).map { "workouts:$it" }
+        }
+        val tracker = CelebrationTracker(ledger) { now }
+        // Yesterday's data reaches food days 2 (new), variety 5 (a new level) and workouts 3 (as before).
+        val yesterday = now - day
+        tracker.onBoard(
+            board(
+                reached(Achievement.FOOD_DAYS, 2, yesterday),
+                reached(Achievement.EXERCISE_VARIETY, 5, yesterday),
+                workouts(3, yesterday, yesterday),
+            ),
+        )
+        assertEquals(listOf("workouts:3"), tracker.keys)
+        assertTrue(ledger.keys.containsAll(listOf("food_days:1", "food_days:2", "variety:5")))
+        assertEquals(current, ledger.known)
+        // From now on they are news like the others.
+        tracker.onBoard(board(reached(Achievement.FOOD_DAYS, 3, now - 60_000), reached(Achievement.EXERCISE_VARIETY, 6, now - 60_000), workouts(3, yesterday, yesterday)))
+        assertEquals(listOf("workouts:3", "variety:6", "food_days:3"), tracker.keys)
+    }
+
+    @Test
+    fun aNewInstallKnowsEveryLevelFromTheStart() {
+        val ledger = FakeLedger()
+        var clock = now - 10 * 60_000
+        val tracker = CelebrationTracker(ledger) { clock }
+        tracker.onBoard(board(reached(Achievement.FOOD_DAYS, 0, clock)))
+        assertEquals(current, ledger.known)
+        // The first food logged is celebrated.
+        clock = now
+        tracker.onBoard(board(reached(Achievement.FOOD_DAYS, 1, now - 60_000)))
+        assertEquals(listOf("food_days:1"), tracker.keys)
+    }
+
+    @Test
+    fun knownLevelsNeverShrink() {
+        // Written by a newer version: more levels, and an achievement this one does not have.
+        val newer = current + mapOf("workouts" to 12, "future_medal" to 3)
+        val outcome = Celebrations.reconcile(board(workouts(9, now - 60_000, now - 60_000)), now - 30 * day, emptySet(), now, newer)
+        assertEquals(newer, outcome.known)
+        assertEquals(listOf("workouts:9"), outcome.show.map { it.key })
+    }
+
+    @Test
+    fun knownLevelsSurviveTheirStorage() {
+        val stored = CelebrationStore.encodeKnown(mapOf("workouts" to 9, "food_days" to 5))
+        assertEquals(setOf("workouts=9", "food_days=5"), stored)
+        assertEquals(mapOf("workouts" to 9, "food_days" to 5), CelebrationStore.decodeKnown(stored + "junk" + "x=" + "=3"))
     }
 }

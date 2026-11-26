@@ -5040,6 +5040,164 @@
     <string name="ach_muscle_up_goal">Наберите %1$s мышечной массы</string>
     <string name="ach_muscle_up_done">Вы набрали %1$s мышечной массы</string>
     <string name="ach_muscle_up_rule">Прирост вашей средней мышечной массы за 7 дней с первой недели измерений.</string>
+    <string name="achievements_category_activity">Кардио и спорт</string>
+    <string name="achievements_category_nutrition">Питание</string>
+    <string name="ach_training_hours_title">Время тренировок</string>
+    <string name="ach_training_hours_goal">Тренируйтесь %1$s в сумме</string>
+    <string name="ach_training_hours_done">Вы тренировались %1$s в сумме</string>
+    <string name="ach_training_hours_rule">Активное время ваших завершённых тренировок, без пауз.</string>
+    <string name="ach_muscles_title">Проработанные мышцы</string>
+    <plurals name="ach_muscles_goal">
+        <item quantity="one">Проработайте %1$s группу мышц</item>
+        <item quantity="few">Проработайте %1$s разные группы мышц</item>
+        <item quantity="many">Проработайте %1$s разных групп мышц</item>
+        <item quantity="other">Проработайте %1$s разной группы мышц</item>
+    </plurals>
+    <plurals name="ach_muscles_done">
+        <item quantity="one">Вы проработали %1$s группу мышц</item>
+        <item quantity="few">Вы проработали %1$s разные группы мышц</item>
+        <item quantity="many">Вы проработали %1$s разных групп мышц</item>
+        <item quantity="other">Вы проработали %1$s разной группы мышц</item>
+    </plurals>
+    <string name="ach_muscles_rule">Группы мышц, которые были основными хотя бы в одном выполненном подходе, из %1$s, которые различает приложение. Кардио, спорт и растяжка не учитываются.</string>
+    <string name="ach_push_ups_title">Отжимания</string>
+    <plurals name="ach_push_ups_goal">
+        <item quantity="one">Отожмитесь %1$s раз за один подход</item>
+        <item quantity="few">Отожмитесь %1$s раза за один подход</item>
+        <item quantity="many">Отожмитесь %1$s раз за один подход</item>
+        <item quantity="other">Отожмитесь %1$s раза за один подход</item>
+    </plurals>
+    <plurals name="ach_push_ups_done">
+        <item quantity="one">%1$s отжимание за один подход</item>
+        <item quantity="few">%1$s отжимания за один подход</item>
+        <item quantity="many">%1$s отжиманий за один подход</item>
+        <item quantity="other">%1$s отжимания за один подход</item>
+    </plurals>
+    <string name="ach_push_ups_rule">Максимум повторений за один подход отжиманий: обычных, ногами на возвышении, алмазных, с хлопком, лучника, на кольцах, псевдопланш или на одной руке, с отягощением или без. Отжимания с колен и руками на возвышении не учитываются.</string>
+    <string name="ach_plank_title">Планка</string>
+    <string name="ach_plank_goal">Простойте в планке %1$s</string>
+    <string name="ach_plank_done">Вы простояли в планке %1$s</string>
+    <string name="ach_plank_rule">Самый долгий выполненный подход классической планки, с отягощением или без.</string>
+    <string name="ach_core_sets_title">Кор</string>
+    <plurals name="ach_core_sets_goal">
+        <item quantity="one">Выполните %1$s подход на кор</item>
+        <item quantity="few">Выполните %1$s подхода на кор</item>
+        <item quantity="many">Выполните %1$s подходов на кор</item>
+        <item quantity="other">Выполните %1$s подхода на кор</item>
+    </plurals>
+    <plurals name="ach_core_sets_done">
+        <item quantity="one">Вы выполнили %1$s подход на кор</item>
+        <item quantity="few">Вы выполнили %1$s подхода на кор</item>
+        <item quantity="many">Вы выполнили %1$s подходов на кор</item>
+        <item quantity="other">Вы выполнили %1$s подхода на кор</item>
+    </plurals>
+    <string name="ach_core_sets_rule">Выполненные подходы упражнений, основные мышцы которых включают пресс или косые мышцы живота.</string>
+    <string name="ach_longest_run_title">Самая длинная пробежка</string>
+    <string name="ach_longest_run_goal">Пробегите %1$s за один раз</string>
+    <string name="ach_longest_run_done">Вы пробежали %1$s за один раз</string>
+    <string name="ach_longest_run_rule">Самое большое расстояние в одном выполненном подходе бега на улице или на беговой дорожке. Два последних уровня — полумарафон и марафон.</string>
+    <string name="ach_sports_title">Виды спорта</string>
+    <plurals name="ach_sports_goal">
+        <item quantity="one">Попробуйте первый вид спорта или активность</item>
+        <item quantity="few">Попробуйте %1$s разных вида спорта или активности</item>
+        <item quantity="many">Попробуйте %1$s разных видов спорта или активностей</item>
+        <item quantity="other">Попробуйте %1$s разного вида спорта или активности</item>
+    </plurals>
+    <plurals name="ach_sports_done">
+        <item quantity="one">Ваш первый вид спорта или активность</item>
+        <item quantity="few">Вы попробовали %1$s разных вида спорта или активности</item>
+        <item quantity="many">Вы попробовали %1$s разных видов спорта или активностей</item>
+        <item quantity="other">Вы попробовали %1$s разного вида спорта или активности</item>
+    </plurals>
+    <string name="ach_sports_rule">Разные виды спорта и активности, из каталога или ваши собственные, хотя бы с одним выполненным подходом.</string>
+    <string name="ach_sport_hours_title">Время занятий спортом</string>
+    <string name="ach_sport_hours_goal">Уделите %1$s спорту и активностям</string>
+    <string name="ach_sport_hours_done">Вы уделили %1$s спорту и активностям</string>
+    <string name="ach_sport_hours_rule">Время всех выполненных подходов в спорте и активностях.</string>
+    <string name="ach_weigh_days_title">Взвешивания</string>
+    <plurals name="ach_weigh_days_goal">
+        <item quantity="one">Взвесьтесь в первый раз</item>
+        <item quantity="few">Взвесьтесь %1$s раза в разные дни</item>
+        <item quantity="many">Взвесьтесь %1$s раз в разные дни</item>
+        <item quantity="other">Взвесьтесь %1$s раза в разные дни</item>
+    </plurals>
+    <plurals name="ach_weigh_days_done">
+        <item quantity="one">Ваше первое взвешивание</item>
+        <item quantity="few">Вы взвесились %1$s раза в разные дни</item>
+        <item quantity="many">Вы взвесились %1$s раз в разные дни</item>
+        <item quantity="other">Вы взвесились %1$s раза в разные дни</item>
+    </plurals>
+    <string name="ach_weigh_days_rule">Дни хотя бы с одним взвешиванием: на весах или вручную.</string>
+    <string name="ach_weigh_weeks_title">Еженедельное взвешивание</string>
+    <plurals name="ach_weigh_weeks_goal">
+        <item quantity="one">Взвешивайтесь каждую неделю %1$s неделю подряд</item>
+        <item quantity="few">Взвешивайтесь каждую неделю %1$s недели подряд</item>
+        <item quantity="many">Взвешивайтесь каждую неделю %1$s недель подряд</item>
+        <item quantity="other">Взвешивайтесь каждую неделю %1$s недели подряд</item>
+    </plurals>
+    <plurals name="ach_weigh_weeks_done">
+        <item quantity="one">Вы взвешивались каждую неделю %1$s неделю подряд</item>
+        <item quantity="few">Вы взвешивались каждую неделю %1$s недели подряд</item>
+        <item quantity="many">Вы взвешивались каждую неделю %1$s недель подряд</item>
+        <item quantity="other">Вы взвешивались каждую неделю %1$s недели подряд</item>
+    </plurals>
+    <string name="ach_weigh_weeks_rule">Календарные недели подряд, в каждой из которых хотя бы одно взвешивание. Текущая неделя не прерывает серию, пока не закончится.</string>
+    <string name="ach_food_days_title">Дневник питания</string>
+    <plurals name="ach_food_days_goal">
+        <item quantity="one">Сделайте первую запись в дневнике питания</item>
+        <item quantity="few">Ведите дневник питания %1$s дня</item>
+        <item quantity="many">Ведите дневник питания %1$s дней</item>
+        <item quantity="other">Ведите дневник питания %1$s дня</item>
+    </plurals>
+    <plurals name="ach_food_days_done">
+        <item quantity="one">Ваш первый день в дневнике питания</item>
+        <item quantity="few">Вы вели дневник питания %1$s дня</item>
+        <item quantity="many">Вы вели дневник питания %1$s дней</item>
+        <item quantity="other">Вы вели дневник питания %1$s дня</item>
+    </plurals>
+    <string name="ach_food_days_rule">Дни, в которые записан хотя бы один продукт.</string>
+    <string name="ach_food_streak_title">Серия записей</string>
+    <plurals name="ach_food_streak_goal">
+        <item quantity="one">Ведите дневник питания %1$s день подряд</item>
+        <item quantity="few">Ведите дневник питания %1$s дня подряд</item>
+        <item quantity="many">Ведите дневник питания %1$s дней подряд</item>
+        <item quantity="other">Ведите дневник питания %1$s дня подряд</item>
+    </plurals>
+    <plurals name="ach_food_streak_done">
+        <item quantity="one">Вы вели дневник питания %1$s день подряд</item>
+        <item quantity="few">Вы вели дневник питания %1$s дня подряд</item>
+        <item quantity="many">Вы вели дневник питания %1$s дней подряд</item>
+        <item quantity="other">Вы вели дневник питания %1$s дня подряд</item>
+    </plurals>
+    <string name="ach_food_streak_rule">Дни подряд, в каждый из которых записан хотя бы один продукт. Сегодняшний день не прерывает серию, пока не закончится.</string>
+    <string name="ach_water_days_title">Цель по воде</string>
+    <plurals name="ach_water_days_goal">
+        <item quantity="one">Впервые достигните цели по воде</item>
+        <item quantity="few">Достигайте цели по воде %1$s дня</item>
+        <item quantity="many">Достигайте цели по воде %1$s дней</item>
+        <item quantity="other">Достигайте цели по воде %1$s дня</item>
+    </plurals>
+    <plurals name="ach_water_days_done">
+        <item quantity="one">Вы впервые достигли цели по воде</item>
+        <item quantity="few">Вы достигали цели по воде %1$s дня</item>
+        <item quantity="many">Вы достигали цели по воде %1$s дней</item>
+        <item quantity="other">Вы достигали цели по воде %1$s дня</item>
+    </plurals>
+    <string name="ach_water_days_rule">Дни, в которые записанная вами вода достигает дневной цели. Все дни считаются по вашей текущей цели.</string>
+    <string name="ach_water_streak_title">Серия по воде</string>
+    <plurals name="ach_water_streak_goal">
+        <item quantity="one">Достигайте цели по воде %1$s день подряд</item>
+        <item quantity="few">Достигайте цели по воде %1$s дня подряд</item>
+        <item quantity="many">Достигайте цели по воде %1$s дней подряд</item>
+        <item quantity="other">Достигайте цели по воде %1$s дня подряд</item>
+    </plurals>
+    <plurals name="ach_water_streak_done">
+        <item quantity="one">Вы достигали цели по воде %1$s день подряд</item>
+        <item quantity="few">Вы достигали цели по воде %1$s дня подряд</item>
+        <item quantity="many">Вы достигали цели по воде %1$s дней подряд</item>
+        <item quantity="other">Вы достигали цели по воде %1$s дня подряд</item>
+    </plurals>
+    <string name="ach_water_streak_rule">Дни подряд, в которые вы достигаете цели по воде. Сегодняшний день не прерывает серию, пока не закончится.</string>
     <string name="body_shape_now">Сейчас</string>
     <plurals name="body_shape_months_ago">
         <item quantity="one">%1$s месяц назад</item>

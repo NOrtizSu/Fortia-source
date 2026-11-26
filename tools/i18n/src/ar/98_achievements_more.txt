@@ -1,0 +1,178 @@
+# More achievements: training time, muscles, push-ups, plank, core, longest run, sports, weigh-ins, food and water
+achievements_category_activity = الكارديو والرياضة
+achievements_category_nutrition = التغذية
+
+ach_training_hours_title = وقت التدريب
+# %1$s: a number of hours ("25 h")
+ach_training_hours_goal = تدرّب لمدة %1$s إجمالًا
+ach_training_hours_done = تدرّبت لمدة %1$s إجمالًا
+ach_training_hours_rule = الوقت النشط لحصصك التدريبية المنتهية، دون فترات الإيقاف المؤقت.
+
+ach_muscles_title = العضلات المدرَّبة
+ach_muscles_goal{zero} = درّب %1$s عضلة
+ach_muscles_goal{one} = درّب عضلة واحدة
+ach_muscles_goal{two} = درّب عضلتين مختلفتين
+ach_muscles_goal{few} = درّب %1$s عضلات مختلفة
+ach_muscles_goal{many} = درّب %1$s عضلة مختلفة
+ach_muscles_goal{other} = درّب %1$s عضلة مختلفة
+ach_muscles_done{zero} = درّبت %1$s عضلة
+ach_muscles_done{one} = درّبت عضلة واحدة
+ach_muscles_done{two} = درّبت عضلتين مختلفتين
+ach_muscles_done{few} = درّبت %1$s عضلات مختلفة
+ach_muscles_done{many} = درّبت %1$s عضلة مختلفة
+ach_muscles_done{other} = درّبت %1$s عضلة مختلفة
+# %1$s: how many muscle groups the app tracks ("16")
+ach_muscles_rule = العضلات التي كانت العضلة الرئيسية في مجموعة مكتملة واحدة على الأقل، من بين %1$s عضلة يميّزها التطبيق. لا يُحتسب الكارديو والرياضات والإطالة.
+
+ach_push_ups_title = تمرين الضغط
+ach_push_ups_goal{zero} = نفّذ %1$s تكرار من تمرين الضغط في مجموعة واحدة
+ach_push_ups_goal{one} = نفّذ تكرارًا واحدًا من تمرين الضغط في مجموعة واحدة
+ach_push_ups_goal{two} = نفّذ تكرارين من تمرين الضغط في مجموعة واحدة
+ach_push_ups_goal{few} = نفّذ %1$s تكرارات من تمرين الضغط في مجموعة واحدة
+ach_push_ups_goal{many} = نفّذ %1$s تكرارًا من تمرين الضغط في مجموعة واحدة
+ach_push_ups_goal{other} = نفّذ %1$s تكرار من تمرين الضغط في مجموعة واحدة
+ach_push_ups_done{zero} = %1$s تكرار من تمرين الضغط في مجموعة واحدة
+ach_push_ups_done{one} = تكرار واحد من تمرين الضغط في مجموعة واحدة
+ach_push_ups_done{two} = تكراران من تمرين الضغط في مجموعة واحدة
+ach_push_ups_done{few} = %1$s تكرارات من تمرين الضغط في مجموعة واحدة
+ach_push_ups_done{many} = %1$s تكرارًا من تمرين الضغط في مجموعة واحدة
+ach_push_ups_done{other} = %1$s تكرار من تمرين الضغط في مجموعة واحدة
+ach_push_ups_rule = أكبر عدد من التكرارات في مجموعة واحدة من تمرين الضغط: العادي، أو بقدمين مرتفعتين، أو الماسة، أو مع التصفيق، أو الرامي، أو على الحلقات، أو سودو بلانش، أو بذراع واحدة، بوزن إضافي أو بدونه. لا يُحتسب الضغط على الركبتين ولا الضغط بيدين مرتفعتين.
+
+ach_plank_title = البلانك
+# %1$s: a time ("2 min")
+ach_plank_goal = حافظ على وضعية البلانك لمدة %1$s
+ach_plank_done = حافظت على وضعية البلانك لمدة %1$s
+ach_plank_rule = أطول مجموعة مكتملة من البلانك الأمامي، بوزن إضافي أو بدونه.
+
+ach_core_sets_title = عضلات الجذع
+ach_core_sets_goal{zero} = نفّذ %1$s مجموعة لعضلات الجذع
+ach_core_sets_goal{one} = نفّذ مجموعة واحدة لعضلات الجذع
+ach_core_sets_goal{two} = نفّذ مجموعتين لعضلات الجذع
+ach_core_sets_goal{few} = نفّذ %1$s مجموعات لعضلات الجذع
+ach_core_sets_goal{many} = نفّذ %1$s مجموعة لعضلات الجذع
+ach_core_sets_goal{other} = نفّذ %1$s مجموعة لعضلات الجذع
+ach_core_sets_done{zero} = نفّذت %1$s مجموعة لعضلات الجذع
+ach_core_sets_done{one} = نفّذت مجموعة واحدة لعضلات الجذع
+ach_core_sets_done{two} = نفّذت مجموعتين لعضلات الجذع
+ach_core_sets_done{few} = نفّذت %1$s مجموعات لعضلات الجذع
+ach_core_sets_done{many} = نفّذت %1$s مجموعة لعضلات الجذع
+ach_core_sets_done{other} = نفّذت %1$s مجموعة لعضلات الجذع
+ach_core_sets_rule = المجموعات المكتملة من تمارين تشمل عضلاتها الرئيسية البطن أو الخواصر.
+
+ach_longest_run_title = أطول مسافة جري
+# %1$s: a distance ("10 km")
+ach_longest_run_goal = اجرِ %1$s في مرة واحدة
+ach_longest_run_done = جريت %1$s في مرة واحدة
+ach_longest_run_rule = أطول مسافة في مجموعة مكتملة واحدة من الجري في الهواء الطلق أو على جهاز المشي. المستويان الأخيران هما نصف ماراثون وماراثون.
+
+ach_sports_title = الرياضات
+ach_sports_goal{zero} = مارس %1$s رياضة أو نشاط
+ach_sports_goal{one} = مارس أول رياضة أو نشاط لك
+ach_sports_goal{two} = مارس رياضتين أو نشاطين مختلفين
+ach_sports_goal{few} = مارس %1$s رياضات أو أنشطة مختلفة
+ach_sports_goal{many} = مارس %1$s رياضة أو نشاطًا مختلفًا
+ach_sports_goal{other} = مارس %1$s رياضة أو نشاط مختلف
+ach_sports_done{zero} = مارست %1$s رياضة أو نشاط
+ach_sports_done{one} = أول رياضة أو نشاط لك
+ach_sports_done{two} = مارست رياضتين أو نشاطين مختلفين
+ach_sports_done{few} = مارست %1$s رياضات أو أنشطة مختلفة
+ach_sports_done{many} = مارست %1$s رياضة أو نشاطًا مختلفًا
+ach_sports_done{other} = مارست %1$s رياضة أو نشاط مختلف
+ach_sports_rule = رياضات وأنشطة مختلفة، من الكتالوج أو التي أضفتها بنفسك، فيها مجموعة مكتملة واحدة على الأقل.
+
+ach_sport_hours_title = وقت الرياضة
+# %1$s: a number of hours ("25 h")
+ach_sport_hours_goal = اقضِ %1$s في الرياضات والأنشطة
+ach_sport_hours_done = قضيت %1$s في الرياضات والأنشطة
+ach_sport_hours_rule = وقت كل المجموعات المكتملة من الرياضات والأنشطة.
+
+ach_weigh_days_title = قياسات الوزن
+ach_weigh_days_goal{zero} = اصعد على الميزان في %1$s يوم مختلف
+ach_weigh_days_goal{one} = اصعد على الميزان لأول مرة
+ach_weigh_days_goal{two} = اصعد على الميزان في يومين مختلفين
+ach_weigh_days_goal{few} = اصعد على الميزان في %1$s أيام مختلفة
+ach_weigh_days_goal{many} = اصعد على الميزان في %1$s يومًا مختلفًا
+ach_weigh_days_goal{other} = اصعد على الميزان في %1$s يوم مختلف
+ach_weigh_days_done{zero} = صعدت على الميزان في %1$s يوم مختلف
+ach_weigh_days_done{one} = أول قياس لوزنك
+ach_weigh_days_done{two} = صعدت على الميزان في يومين مختلفين
+ach_weigh_days_done{few} = صعدت على الميزان في %1$s أيام مختلفة
+ach_weigh_days_done{many} = صعدت على الميزان في %1$s يومًا مختلفًا
+ach_weigh_days_done{other} = صعدت على الميزان في %1$s يوم مختلف
+ach_weigh_days_rule = أيام فيها قياس وزن واحد على الأقل، من الميزان أو مُدخل يدويًا.
+
+ach_weigh_weeks_title = قياس الوزن الأسبوعي
+ach_weigh_weeks_goal{zero} = اصعد على الميزان كل أسبوع لمدة %1$s أسبوع متتالٍ
+ach_weigh_weeks_goal{one} = اصعد على الميزان خلال أسبوع
+ach_weigh_weeks_goal{two} = اصعد على الميزان كل أسبوع لأسبوعين متتاليين
+ach_weigh_weeks_goal{few} = اصعد على الميزان كل أسبوع لمدة %1$s أسابيع متتالية
+ach_weigh_weeks_goal{many} = اصعد على الميزان كل أسبوع لمدة %1$s أسبوعًا متتاليًا
+ach_weigh_weeks_goal{other} = اصعد على الميزان كل أسبوع لمدة %1$s أسبوع متتالٍ
+ach_weigh_weeks_done{zero} = صعدت على الميزان كل أسبوع لمدة %1$s أسبوع متتالٍ
+ach_weigh_weeks_done{one} = صعدت على الميزان خلال أسبوع
+ach_weigh_weeks_done{two} = صعدت على الميزان كل أسبوع لأسبوعين متتاليين
+ach_weigh_weeks_done{few} = صعدت على الميزان كل أسبوع لمدة %1$s أسابيع متتالية
+ach_weigh_weeks_done{many} = صعدت على الميزان كل أسبوع لمدة %1$s أسبوعًا متتاليًا
+ach_weigh_weeks_done{other} = صعدت على الميزان كل أسبوع لمدة %1$s أسبوع متتالٍ
+ach_weigh_weeks_rule = أسابيع تقويمية متتالية في كل منها قياس وزن واحد على الأقل. لا يكسر الأسبوع الحالي السلسلة حتى ينتهي.
+
+ach_food_days_title = سجل الطعام
+ach_food_days_goal{zero} = سجّل طعامك في %1$s يوم
+ach_food_days_goal{one} = سجّل طعامك لأول مرة
+ach_food_days_goal{two} = سجّل طعامك في يومين
+ach_food_days_goal{few} = سجّل طعامك في %1$s أيام
+ach_food_days_goal{many} = سجّل طعامك في %1$s يومًا
+ach_food_days_goal{other} = سجّل طعامك في %1$s يوم
+ach_food_days_done{zero} = سجّلت طعامك في %1$s يوم
+ach_food_days_done{one} = أول يوم سجّلت فيه طعامك
+ach_food_days_done{two} = سجّلت طعامك في يومين
+ach_food_days_done{few} = سجّلت طعامك في %1$s أيام
+ach_food_days_done{many} = سجّلت طعامك في %1$s يومًا
+ach_food_days_done{other} = سجّلت طعامك في %1$s يوم
+ach_food_days_rule = أيام سُجّل فيها طعام واحد على الأقل.
+
+ach_food_streak_title = سلسلة التسجيل
+ach_food_streak_goal{zero} = سجّل طعامك لمدة %1$s يوم متتالٍ
+ach_food_streak_goal{one} = سجّل طعامك ليوم واحد
+ach_food_streak_goal{two} = سجّل طعامك ليومين متتاليين
+ach_food_streak_goal{few} = سجّل طعامك لمدة %1$s أيام متتالية
+ach_food_streak_goal{many} = سجّل طعامك لمدة %1$s يومًا متتاليًا
+ach_food_streak_goal{other} = سجّل طعامك لمدة %1$s يوم متتالٍ
+ach_food_streak_done{zero} = سجّلت طعامك لمدة %1$s يوم متتالٍ
+ach_food_streak_done{one} = سجّلت طعامك ليوم واحد
+ach_food_streak_done{two} = سجّلت طعامك ليومين متتاليين
+ach_food_streak_done{few} = سجّلت طعامك لمدة %1$s أيام متتالية
+ach_food_streak_done{many} = سجّلت طعامك لمدة %1$s يومًا متتاليًا
+ach_food_streak_done{other} = سجّلت طعامك لمدة %1$s يوم متتالٍ
+ach_food_streak_rule = أيام متتالية سُجّل في كل منها طعام واحد على الأقل. لا يكسر اليوم الحالي السلسلة حتى ينتهي.
+
+ach_water_days_title = هدف الماء
+ach_water_days_goal{zero} = حقّق هدف الماء في %1$s يوم
+ach_water_days_goal{one} = حقّق هدف الماء لأول مرة
+ach_water_days_goal{two} = حقّق هدف الماء في يومين
+ach_water_days_goal{few} = حقّق هدف الماء في %1$s أيام
+ach_water_days_goal{many} = حقّق هدف الماء في %1$s يومًا
+ach_water_days_goal{other} = حقّق هدف الماء في %1$s يوم
+ach_water_days_done{zero} = حقّقت هدف الماء في %1$s يوم
+ach_water_days_done{one} = حقّقت هدف الماء لأول مرة
+ach_water_days_done{two} = حقّقت هدف الماء في يومين
+ach_water_days_done{few} = حقّقت هدف الماء في %1$s أيام
+ach_water_days_done{many} = حقّقت هدف الماء في %1$s يومًا
+ach_water_days_done{other} = حقّقت هدف الماء في %1$s يوم
+ach_water_days_rule = أيام يصل فيها الماء الذي تسجّله إلى هدفك اليومي. تُحتسب كل الأيام وفق هدفك الحالي.
+
+ach_water_streak_title = سلسلة الماء
+ach_water_streak_goal{zero} = حقّق هدف الماء لمدة %1$s يوم متتالٍ
+ach_water_streak_goal{one} = حقّق هدف الماء ليوم واحد
+ach_water_streak_goal{two} = حقّق هدف الماء ليومين متتاليين
+ach_water_streak_goal{few} = حقّق هدف الماء لمدة %1$s أيام متتالية
+ach_water_streak_goal{many} = حقّق هدف الماء لمدة %1$s يومًا متتاليًا
+ach_water_streak_goal{other} = حقّق هدف الماء لمدة %1$s يوم متتالٍ
+ach_water_streak_done{zero} = حقّقت هدف الماء لمدة %1$s يوم متتالٍ
+ach_water_streak_done{one} = حقّقت هدف الماء ليوم واحد
+ach_water_streak_done{two} = حقّقت هدف الماء ليومين متتاليين
+ach_water_streak_done{few} = حقّقت هدف الماء لمدة %1$s أيام متتالية
+ach_water_streak_done{many} = حقّقت هدف الماء لمدة %1$s يومًا متتاليًا
+ach_water_streak_done{other} = حقّقت هدف الماء لمدة %1$s يوم متتالٍ
+ach_water_streak_rule = أيام متتالية تحقّق فيها هدف الماء. لا يكسر اليوم الحالي السلسلة حتى ينتهي.
