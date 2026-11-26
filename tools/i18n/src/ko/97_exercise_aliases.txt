@@ -72,7 +72,7 @@ exa_kettlebell_high_pull = 스모 하이 풀, 하이풀, 케틀벨 하이풀
 exa_push_up = 팔굽혀펴기, 푸쉬업, 엎드려 팔굽혀펴기, pushup
 exa_pull_up = 턱걸이, 철봉, 풀 업, pullup
 exa_parallel_bar_dip = 딥스, 딥, 평행봉, dips
-exa_burpee = 버피 테스트, 버피테스트, 스쿼트 쓰러스트
+exa_burpee = 버피 테스트, 버피테스트
 exa_mountain_climber = 마운틴클라이머, 클라이머, 마운틴
 exa_plank = 엘보 플랭크, 프론트 플랭크, 전완 플랭크, 플랑크
 exa_farmers_carry = 파머스 캐리, 파머스워크, 파머 워크, 농부 걷기
@@ -91,7 +91,7 @@ exa_high_knees = 제자리 뛰기, 제자리 달리기, 무릎 높이 들기, �
 exa_butt_kicks = 벗킥, 엉덩이 차기, 뒤꿈치 차기, 힐 킥
 exa_box_jump = 박스점프, 플라이오 박스, 플라이오메트릭, 상자 점프
 exa_tuck_jump = 턱점프, 니 턱, 무릎 당겨 점프, 무릎 점프
-exa_skater_jump = 스케이터, 스케이터즈, 래터럴 바운드, 옆으로 점프
+exa_skater_jump = 스케이터, 스케이터즈, 옆으로 점프
 exa_bear_crawl = 베어크롤, 곰 걷기, 곰걸음, 크롤링
 exa_shadow_boxing = 섀도 복싱, 섀도복싱, 쉐도우복싱, 펀치, 잽, 스트레이트, 원투
 exa_step_aerobics = 스텝, 스텝박스, 에어로빅, 스텝 클래스
@@ -227,3 +227,61 @@ exa_dumbbell_punches = 복싱, 펀치, 쉐도우
 exa_bag_kicks = 킥복싱, 무에타이, 킥, 미들킥, 라운드킥
 exa_knee_strikes = 무에타이, 무릎 차기, 무릎
 exa_sprawl = mma, 종합격투기, 레슬링, 테이크다운 방어
+
+# After 1.11: Core [core]
+exa_ab_wheel_rollout = 복근 롤러, 앱롤러, 앱휠, 복근 휠, 롤아웃, 복근 바퀴
+exa_plank_shoulder_tap = 숄더 탭, 어깨 터치, 플랭크 탭, 하이 플랭크, 어깨 두드리기
+exa_plank_up_down = 업다운 플랭크, 플랭크 업 다운, 팔꿈치 손 번갈아, 코만도, 동적 플랭크
+exa_flutter_kicks = 플러터, 플러터킥, 발차기, 다리 발차기, 아랫배, 하복부
+exa_scissor_kicks = 시저스, 시저킥, 가위차기, 다리 교차, 아랫배, 하복부
+exa_heel_taps = 힐 터치, 발뒤꿈치 터치, 발목 터치, 복사근, 옆구리, 옆복근
+exa_toe_touch_crunch = 토 터치, 발끝 터치, 발 터치, 다리 들고 크런치, 복근
+exa_decline_sit_up = 디클라인 윗몸 일으키기, 경사 윗몸일으키기, 복근 벤치, 디클라인 크런치, 경사 복근, 복근 운동
+exa_side_plank_hip_dip = 힙 딥, 사이드 플랭크 골반, 골반 내리기, 복사근, 옆구리, 옆복근
+exa_hanging_oblique_knee_raise = 매달려 옆구리, 행잉 니 레이즈 옆, 매달려 무릎 비틀기, 복사근, 옆구리, 옆복근
+exa_lying_windshield_wiper = 와이퍼, 윈드실드 와이퍼, 자동차 와이퍼, 다리 돌리기, 복사근, 누워서 다리 넘기기
+exa_cable_side_bend = 사이드 벤드, 옆구리 굽히기, 측굴, 케이블 복사근, 복사근, 옆구리
+
+# After 1.11: Glutes, hips and legs [legs]
+exa_clamshell = 클램쉘, 클램셸, 조개, 조개 운동, 중둔근, 고관절 외전, 미니 밴드
+exa_fire_hydrant = 파이어 하이드런트, 소화전, 강아지 자세, 네발 자세 다리 들기, 중둔근, 엉덩이 옆
+exa_side_lying_leg_raise = 옆으로 누워 다리 들기, 사이드 레그 레이즈, 누워서 다리 들기, 옆다리 들기, 중둔근, 고관절 외전
+exa_monster_walk = 몬스터 워크, 밴드 워크, 옆으로 걷기, 미니 밴드, 엉덩이 활성화, 중둔근
+exa_frog_pump = 프로그 펌프, 개구리 자세, 개구리 브릿지, 나비 브릿지, 힙업, 엉덩이
+exa_single_leg_hip_thrust = 한발 힙 쓰러스트, 외다리 힙 쓰러스트, 원레그 힙 쓰러스트, 한 다리 힙 쓰러스트, 힙업, 엉덩이
+exa_b_stance_hip_thrust = B스탠스, 비스탠스, 킥스탠드 힙 쓰러스트, 한 발 앞 힙 쓰러스트, 엉덩이
+exa_curtsy_lunge = 커트시 런지, 커시 런지, 크로스 런지, 교차 런지, 인사 런지, 엉덩이
+exa_glute_ham_raise = GHR, GHD, 햄 레이즈, 글루트 햄, 햄스트링, 허벅지 뒤
+exa_slider_hamstring_curl = 슬라이더, 슬라이딩 디스크, 수건 레그 컬, 바닥 레그 컬, 햄스트링, 허벅지 뒤
+exa_box_squat = 박스스쿼트, 벤치 스쿼트, 상자 스쿼트, 앉았다 일어나기 스쿼트, 스쿼트, 하체
+exa_stiff_leg_deadlift = 스티프 레그, 스티프레그 데드, 스티프 데드리프트, 곧은 다리 데드리프트, 허벅지 뒤
+exa_step_down = 스텝다운, 계단 내려가기, 박스 스텝 다운, 한발 스쿼트, 무릎, 하체
+
+# After 1.11: Upper body [upper]
+exa_spider_curl = 스파이더컬, 엎드려 컬, 인클라인 엎드려 컬, 이두, 알통
+exa_dumbbell_preacher_curl = 프리처 컬, 스콧 컬, 한 손 프리처, 원암 프리처 컬, 이두, 알통
+exa_bayesian_cable_curl = 베이지안 컬, 베이지안, 케이블 컬 뒤로, 한 팔 케이블 컬, 이두, 알통
+exa_drag_curl = 드래그컬, 바벨 드래그, 끌어올리기 컬, 이두, 알통
+exa_cross_body_hammer_curl = 크로스바디 컬, 핀휠 컬, 대각선 해머 컬, 상완근, 전완
+exa_tate_press = 테이트프레스, 팔꿈치 벌려 익스텐션, 덤벨 익스텐션 팔꿈치 밖, 삼두, 팔뚝 뒤
+exa_dumbbell_skull_crusher = 덤벨 스컬크러셔, 덤벨 라잉 익스텐션, 덤벨 프렌치 프레스, 누워서 덤벨 삼두, 삼두, 팔뚝 뒤
+exa_single_arm_cable_pushdown = 한 손 푸시다운, 원핸드 푸시다운, 한 팔 푸시다운, 삼두, 팔뚝 뒤
+exa_decline_dumbbell_press = 디클라인 프레스, 디클라인 벤치, 가슴 하부, 아랫가슴, 덤벨 프레스, 가슴
+exa_dumbbell_squeeze_press = 스퀴즈 프레스, 크러시 프레스, 헥스 프레스, 덤벨 붙여서, 가슴, 대흉근
+exa_seal_row = 씰로우, 엎드려 로우, 벤치 로우, 프론 로우, 엎드려서 바벨 로우, 등
+exa_meadows_row = 메도우스 로우, 메도스 로우, 랜드마인 로우, 한 팔 랜드마인, 한 팔 바벨 로우, 등, 광배근
+exa_single_arm_lat_pulldown = 한 손 랫 풀다운, 한 팔 랫 풀다운, 원핸드 풀다운, 한 손 풀다운, 등, 광배근
+exa_z_press = Z프레스, 제트 프레스, 바닥 앉아 프레스, 앉아서 오버헤드 프레스, 바닥 숄더 프레스, 어깨
+exa_prone_y_t_w_raise = YTW, Y T W, 와이티더블유, Y 레이즈, T 레이즈, W 레이즈, 견갑골, 회전근개
+exa_scapular_pull_up = 스캐풀라 풀업, 견갑골 풀업, 견갑골 턱걸이, 매달리기, 견갑골 하강, 턱걸이
+
+# After 1.11: Plyometrics and conditioning [plyo]
+exa_broad_jump = 제자리멀리뛰기, 제자리 멀리뛰기, 멀리뛰기, 브로드점프, 앞으로 점프, 플라이오메트릭
+exa_lateral_bound = 옆 바운드, 사이드 바운드, 한발 옆 점프, 래터럴 홉, 좌우 바운딩, 플라이오메트릭
+exa_depth_jump = 드롭 점프, 박스 내려와 점프, 반동 점프, 박스 드롭, 플라이오메트릭
+exa_star_jump = 스타 점프, 별 점프, 엑스 점프, 대자 점프, 스쿼트 점프 별, 플라이오메트릭
+exa_squat_thrust = 하프 버피, 푸시업 없는 버피, 4카운트 버피, 쉬운 버피, 스쿼트쓰러스트
+exa_jumping_lunge = 점프 런지, 런지 점프, 스플릿 점프, 교차 점핑 런지, 플라이오 런지, 플라이오메트릭
+exa_inchworm = 인치웜, 애벌레, 자벌레, 핸드 워크아웃, 워크아웃, 손으로 걷기
+exa_burpee_pull_up = 버피 턱걸이, 버피 치닝, 버피 앤 풀업, 버피와 턱걸이, 크로스핏
+exa_lateral_shuffle = 사이드 셔플, 옆으로 이동, 수비 스텝, 사이드 스텝, 슬라이드 스텝, 민첩성

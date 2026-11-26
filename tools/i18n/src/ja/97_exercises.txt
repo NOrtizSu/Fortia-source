@@ -407,3 +407,61 @@ ex_dumbbell_punches = ダンベルパンチ
 ex_bag_kicks = 回し蹴り（サンドバッグ）
 ex_knee_strikes = 膝蹴り（サンドバッグ）
 ex_sprawl = スプロール
+
+# After 1.11: Core [core]
+ex_ab_wheel_rollout = アブローラー
+ex_plank_shoulder_tap = プランクショルダータップ
+ex_plank_up_down = プランクアップダウン
+ex_flutter_kicks = フラッターキック
+ex_scissor_kicks = シザースキック
+ex_heel_taps = ヒールタップ
+ex_toe_touch_crunch = トゥタッチクランチ
+ex_decline_sit_up = デクラインシットアップ
+ex_side_plank_hip_dip = サイドプランクヒップディップ
+ex_hanging_oblique_knee_raise = ハンギングオブリークニーレイズ
+ex_lying_windshield_wiper = ライイングワイパー
+ex_cable_side_bend = ケーブルサイドベンド
+
+# After 1.11: Glutes, hips and legs [legs]
+ex_clamshell = バンドクラムシェル
+ex_fire_hydrant = ファイヤーハイドラント
+ex_side_lying_leg_raise = サイドライイングレッグレイズ
+ex_monster_walk = バンドモンスターウォーク
+ex_frog_pump = フロッグポンプ
+ex_single_leg_hip_thrust = シングルレッグヒップスラスト
+ex_b_stance_hip_thrust = Bスタンスヒップスラスト
+ex_curtsy_lunge = ダンベルカーテシーランジ
+ex_glute_ham_raise = グルートハムレイズ
+ex_slider_hamstring_curl = スライダーハムストリングカール
+ex_box_squat = ボックススクワット
+ex_stiff_leg_deadlift = スティッフレッグデッドリフト
+ex_step_down = ステップダウン
+
+# After 1.11: Upper body [upper]
+ex_spider_curl = スパイダーカール
+ex_dumbbell_preacher_curl = ダンベルプリーチャーカール
+ex_bayesian_cable_curl = ベイジアンケーブルカール
+ex_drag_curl = バーベルドラッグカール
+ex_cross_body_hammer_curl = クロスボディハンマーカール
+ex_tate_press = テイトプレス
+ex_dumbbell_skull_crusher = ダンベルスカルクラッシャー
+ex_single_arm_cable_pushdown = ワンアームケーブルプッシュダウン
+ex_decline_dumbbell_press = デクラインダンベルプレス
+ex_dumbbell_squeeze_press = ダンベルスクイーズプレス
+ex_seal_row = シールロー
+ex_meadows_row = ミドウズロー
+ex_single_arm_lat_pulldown = ワンアームラットプルダウン
+ex_z_press = Zプレス
+ex_prone_y_t_w_raise = プローンY・T・Wレイズ
+ex_scapular_pull_up = スキャプラプルアップ
+
+# After 1.11: Plyometrics and conditioning [plyo]
+ex_broad_jump = ブロードジャンプ
+ex_lateral_bound = ラテラルバウンド
+ex_depth_jump = デプスジャンプ
+ex_star_jump = スクワットスタージャンプ
+ex_squat_thrust = スクワットスラスト
+ex_jumping_lunge = ジャンピングランジ
+ex_inchworm = インチワーム
+ex_burpee_pull_up = バーピープルアップ
+ex_lateral_shuffle = ラテラルシャッフル

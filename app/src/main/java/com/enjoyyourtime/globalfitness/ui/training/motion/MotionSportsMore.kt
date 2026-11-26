@@ -165,15 +165,16 @@ internal fun kayaking() = Motion.cycle(2.0f, camera = Camera(40f, 18f)) { phase 
     val shaft = v(0.2f * cos(a), -0.42f * cos(a), 0.88f).unit()
     val center = body.onChest(0.3f, -0.24f) - V3.X * (0.05f * sin(a))
     for (side in Side.entries) body.arm(side, center + shaft * (side.sign * 0.31f), v(-0.3f, -1f, side.sign * 0.6f))
-    add(Rod(center - shaft * 1.0f, center + shaft * 1.0f, 0.016f, Ink.METAL, fit = false))
-    for (s in listOf(-1f, 1f)) add(Disc(center + shaft * (s * 1.08f), orthogonal(V3.X, shaft), 0.1f, 0.015f, Ink.BAND, fit = false))
+    // The whole paddle stays in the fitted view, blades included.
+    add(Rod(center - shaft * 1.0f, center + shaft * 1.0f, 0.016f, Ink.METAL))
+    for (s in listOf(-1f, 1f)) add(Disc(center + shaft * (s * 1.08f), orthogonal(V3.X, shaft), 0.1f, 0.015f, Ink.BAND))
     add(Block(v(0.15f, 0.13f), Basis.UPRIGHT, v(1.6f, 0.08f, 0.3f), Ink.PAD, fit = false, bias = -0.3f))
     add(Cord(List(25) { i -> val x = -2.2f + 4.4f * i / 24; v(x, 0.06f + 0.015f * sin(x * 6f - a), -0.6f) }, 0.018f, Ink.FRAME, fit = false, bias = BEHIND))
 }
 
 /** Rugby: running with the ball held in both hands in front of the chest, ready to pass; the pitch goes by. */
 internal fun rugby() = Motion.cycle(1.44f, cycles = 2, camera = Camera(24f)) { phase ->
-    body.torso(v(0f, 0.85f + 0.025f * cos(phase * TAU * 2)), Basis.UPRIGHT.pitch(12f), nod = -6f)
+    body.torso(v(0f, runPelvis(phase, 0.3f, 0.38f) - 0.035f), Basis.UPRIGHT.pitch(12f), nod = -6f)
     for (side in Side.entries) gaitLeg(side, (phase + if (side == Side.NEAR) 0f else 0.5f) % 1f, reach = 0.3f, lift = 0.1f, stance = 0.38f, heelKick = 0.22f)
     val ball = body.onChest(0.34f, -0.3f) + V3.Y * (0.015f * sin(phase * TAU * 2))
     for (side in Side.entries) body.arm(side, ball + v(-0.02f, -0.03f, side.sign * 0.12f), v(-0.3f, -1f, side.sign * 0.6f))

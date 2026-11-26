@@ -417,3 +417,61 @@ ex_dumbbell_punches = Удары с гантелями
 ex_bag_kicks = Боковые удары ногой по мешку
 ex_knee_strikes = Удары коленом по мешку
 ex_sprawl = Спрол (sprawl)
+
+# After 1.11: Core [core]
+ex_ab_wheel_rollout = Ролик для пресса
+ex_plank_shoulder_tap = Планка с касанием плеч
+ex_plank_up_down = Планка с переходом с локтей на ладони
+ex_flutter_kicks = Вертикальные ножницы
+ex_scissor_kicks = Горизонтальные ножницы
+ex_heel_taps = Касания пяток лёжа
+ex_toe_touch_crunch = Скручивания с касанием носков
+ex_decline_sit_up = Подъёмы корпуса на наклонной скамье
+ex_side_plank_hip_dip = Боковая планка с опусканием таза
+ex_hanging_oblique_knee_raise = Подъём коленей в висе в сторону
+ex_lying_windshield_wiper = Дворники лёжа
+ex_cable_side_bend = Наклоны в сторону на блоке
+
+# After 1.11: Glutes, hips and legs [legs]
+ex_clamshell = Ракушка с резинкой
+ex_fire_hydrant = Пожарный гидрант
+ex_side_lying_leg_raise = Отведение ноги лёжа на боку
+ex_monster_walk = Шаги монстра с резинкой
+ex_frog_pump = Ягодичный мостик «лягушка»
+ex_single_leg_hip_thrust = Хип-траст на одной ноге
+ex_b_stance_hip_thrust = Хип-траст B-stance
+ex_curtsy_lunge = Выпады-реверансы с гантелями
+ex_glute_ham_raise = Глют-хэм рейз (GHR)
+ex_slider_hamstring_curl = Сгибание ног со слайдерами
+ex_box_squat = Приседания на ящик
+ex_stiff_leg_deadlift = Становая тяга на прямых ногах
+ex_step_down = Спуски со ступени
+
+# After 1.11: Upper body [upper]
+ex_spider_curl = Сгибание рук «паук»
+ex_dumbbell_preacher_curl = Сгибание руки с гантелью на скамье Скотта
+ex_bayesian_cable_curl = Сгибание руки на блоке (bayesian curl)
+ex_drag_curl = Драг-курл со штангой
+ex_cross_body_hammer_curl = Сгибание рук «молот» накрест
+ex_tate_press = Жим Тейта
+ex_dumbbell_skull_crusher = Французский жим с гантелями
+ex_single_arm_cable_pushdown = Разгибание одной руки на блоке
+ex_decline_dumbbell_press = Жим гантелей головой вниз
+ex_dumbbell_squeeze_press = Сквиз-жим гантелей
+ex_seal_row = Тяга «тюлень» (seal row)
+ex_meadows_row = Тяга Медоуза
+ex_single_arm_lat_pulldown = Тяга верхнего блока одной рукой
+ex_z_press = Z-жим
+ex_prone_y_t_w_raise = Подъёмы рук Y-T-W лёжа
+ex_scapular_pull_up = Лопаточные подтягивания
+
+# After 1.11: Plyometrics and conditioning [plyo]
+ex_broad_jump = Прыжок в длину с места
+ex_lateral_bound = Боковые прыжки на одной ноге
+ex_depth_jump = Глубинные прыжки
+ex_star_jump = Прыжок «звезда» из приседа
+ex_squat_thrust = Упор присев, упор лёжа
+ex_jumping_lunge = Выпады с прыжком
+ex_inchworm = Гусеница (inchworm)
+ex_burpee_pull_up = Бёрпи с подтягиванием
+ex_lateral_shuffle = Боковые приставные шаги

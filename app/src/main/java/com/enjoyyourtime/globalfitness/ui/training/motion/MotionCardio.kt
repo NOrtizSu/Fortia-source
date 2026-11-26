@@ -12,12 +12,12 @@ private const val TAU = 2 * PI.toFloat()
 /** Running on a treadmill: two strides per loop with a flight phase, arms swinging bent; the belt moves. */
 internal fun treadmillRun() = Motion.cycle(1.44f, cycles = 2, camera = Camera(22f)) { phase ->
     val deck = 0.18f
-    val reach = 0.3f
-    val stance = 0.38f
-    body.torso(v(0f, deck + 0.85f + 0.025f * cos(phase * TAU * 2)), Basis.UPRIGHT.pitch(9f), nod = -8f)
+    val reach = RUN_REACH
+    val stance = RUN_STANCE
+    body.torso(v(0f, runPelvis(phase, reach, stance, floor = deck, center = RUN_CENTER)), Basis.UPRIGHT.pitch(9f), nod = -8f)
     for (side in Side.entries) {
         val legPhase = (phase + if (side == Side.NEAR) 0f else 0.5f) % 1f
-        gaitLeg(side, legPhase, reach = reach, lift = 0.1f, stance = stance, floor = deck, heelKick = 0.22f)
+        gaitLeg(side, legPhase, reach = reach, lift = 0.1f, stance = stance, floor = deck, heelKick = 0.22f, center = RUN_CENTER)
         val swing = 34f * sin((legPhase + 0.5f) * TAU + 0.6f)
         body.armAngles(side, limbDir(body.chest, side, swing, 6f), 92f, fold = body.chest.f + body.chest.u * 0.2f)
     }
@@ -104,7 +104,8 @@ internal fun bike(kind: Bike) = Motion.cycle(2f, cycles = 2, camera = Camera(22f
 /** Elliptical: feet on long pedals tracing an ellipse, hands on the moving arms, alternating. */
 internal fun elliptical() = Motion.cycle(1.6f, cycles = 1, camera = Camera(22f)) { phase ->
     val center = v(0.02f, 0.3f)
-    body.torso(v(-0.08f, 1.05f + 0.01f * cos(phase * TAU * 2)), Basis.UPRIGHT.pitch(6f), nod = -4f)
+    // Tall: each leg nearly straightens as its pedal passes low at the back.
+    body.torso(v(-0.08f, 1.12f + 0.01f * cos(phase * TAU * 2)), Basis.UPRIGHT.pitch(6f), nod = -4f)
     val angle = -phase * TAU
     for (side in Side.entries) {
         val a = angle + if (side == Side.NEAR) 0f else PI.toFloat()
@@ -117,9 +118,9 @@ internal fun elliptical() = Motion.cycle(1.6f, cycles = 1, camera = Camera(22f))
         add(Block(point - up * 0.015f + dir * 0.03f, Basis(dir, up, V3.Z), v(0.2f, 0.015f, 0.07f), Ink.STACK, bias = 0.02f))
         add(Rod(point + dir * 0.2f, v(0.62f, 0.45f, side.sign * 0.13f), 0.022f, Ink.FRAME, bias = -0.2f))
         val swing = 14f * sin(a + PI.toFloat())
-        val hand = v(0.45f, 0.62f) + dirXY(100f + swing) * 0.66f + V3.Z * (side.sign * 0.25f)
+        val hand = v(0.45f, 0.69f) + dirXY(100f + swing) * 0.66f + V3.Z * (side.sign * 0.25f)
         body.arm(side, hand, v(-0.3f, -1f, side.sign * 0.6f))
-        add(Rod(v(0.45f, 0.62f, side.sign * 0.25f), hand + V3.Y * 0.06f, 0.024f, Ink.METAL, bias = -0.1f))
+        add(Rod(v(0.45f, 0.69f, side.sign * 0.25f), hand + V3.Y * 0.06f, 0.024f, Ink.METAL, bias = -0.1f))
     }
     add(Block(v(0.68f, 0.4f), Basis.UPRIGHT, v(0.14f, 0.38f, 0.16f), Ink.STACK, bias = -0.4f))
     add(Rod(v(-0.6f, 0.03f), v(0.8f, 0.03f), 0.03f, Ink.FRAME, bias = -0.4f))
@@ -134,7 +135,8 @@ internal fun rowingMachine() = Motion.rep(Track.rep(go = 0.8f, hold = 0.1f, back
     val swing = Ease.IN_OUT.apply(((r - 0.3f) / 0.4f).coerceIn(0f, 1f))
     val arms = Ease.IN_OUT.apply(((r - 0.55f) / 0.45f).coerceIn(0f, 1f))
     val seatTop = 0.4f
-    val seatX = lerp(0.1f, -0.19f, legs)
+    // The seat slides back until the legs are long at the finish.
+    val seatX = lerp(0.1f, -0.228f, legs)
     body.torso(v(seatX, seatTop + SEAT_HIP), Basis.UPRIGHT.pitch(lerp(26f, -22f, swing)), nod = -6f)
     for (side in Side.entries) body.leg(side, v(0.62f, 0.38f, side.sign * 0.1f), v(0.3f, 1f, 0f), Foot(dirXY(58f), dirXY(148f)))
     val shoulders = body.shoulders()
@@ -160,7 +162,8 @@ internal fun stairClimber() = Motion.cycle(1.6f, cycles = 1, camera = Camera(22f
     val depth = 0.26f
     val base = v(0.02f, 0.3f)
     fun level(l: Float) = base + v(depth * l, rise * l)
-    body.torso(level(0.5f) + v(-0.2f, 0.78f), Basis.UPRIGHT.pitch(14f), nod = -8f)
+    // High enough that the pushing leg straightens as its step reaches the bottom.
+    body.torso(level(0.5f) + v(-0.2f, 0.825f), Basis.UPRIGHT.pitch(14f), nod = -8f)
     for (side in Side.entries) {
         val psi = (phase + if (side == Side.NEAR) 0f else 0.5f) % 1f
         val foot = if (psi < 0.5f) {
@@ -170,7 +173,7 @@ internal fun stairClimber() = Motion.cycle(1.6f, cycles = 1, camera = Camera(22f
             level(s) + V3.Y * (0.12f * sin(PI.toFloat() * s))
         }
         body.leg(side, foot + V3.Y * BodySize.ANKLE + V3.Z * (side.sign * 0.11f), v(1f, 0.2f, 0f), Foot.flat(side, 4f))
-        body.arm(side, v(0.35f, 1.2f, side.sign * 0.32f), v(-0.3f, -1f, side.sign * 0.6f))
+        body.arm(side, v(0.35f, 1.25f, side.sign * 0.32f), v(-0.3f, -1f, side.sign * 0.6f))
     }
     // Treads moving down one level per half loop; the low ones sink behind the base.
     val sigma = (2 * phase) % 1f
@@ -179,19 +182,22 @@ internal fun stairClimber() = Motion.cycle(1.6f, cycles = 1, camera = Camera(22f
         box(v(top.x - depth / 2, top.y - rise, -0.32f), v(top.x + depth / 2, top.y, 0.32f), Ink.STACK, fit = false, bias = -0.3f)
     }
     box(v(-0.6f, 0f, -0.4f), v(0.7f, base.y - 0.02f, 0.4f), Ink.FRAME, fit = false, bias = 0.4f)
-    for (s in listOf(-1f, 1f)) add(Rod(v(0.55f, base.y, s * 0.32f), v(0.35f, 1.2f, s * 0.32f), 0.025f, Ink.METAL, fit = false, bias = -0.2f))
+    for (s in listOf(-1f, 1f)) add(Rod(v(0.55f, base.y, s * 0.32f), v(0.35f, 1.25f, s * 0.32f), 0.025f, Ink.METAL, fit = false, bias = -0.2f))
 }
 
 /** Ski erg: both handles pulled from overhead down past the thighs with a hip hinge and a knee bend. */
 internal fun skiErg() = Motion.rep(Track.rep(go = 0.6f, hold = 0.08f, back = 0.95f, rest = 0.12f), Camera(26f)) { p ->
     val lean = lerp(2f, 42f, p)
-    body.torso(v(lerp(0f, -0.14f, p), lerp(BodySize.STAND, 0.8f, p)), Basis.UPRIGHT.pitch(lean), nod = -lean * 0.4f)
+    // A hinge with a soft knee bend (about 40°), not a squat.
+    body.torso(v(lerp(0f, -0.15f, p), lerp(BodySize.STAND, 0.875f, p)), Basis.UPRIGHT.pitch(lean), nod = -lean * 0.4f)
     body.standOn(0f, width = 0.3f, pole = v(1f, 0.1f, 0.1f))
-    val top = v(0.3f, 1.82f)
-    val bottom = v(0.3f, 0.72f)
-    val hands = lerp(top, bottom, Ease.IN_OUT.apply(p))
+    // The handles finish past the knees, beside the thighs.
+    // Down in front of the body first (the elbows bending as the hands pass the shoulders), then back
+    // past the knees to beside the thighs.
+    val e = Ease.IN_OUT.apply(p)
+    val hands = v(0.3f + 0.1f * sin(PI.toFloat() * e) - 0.24f * e * e, lerp(1.82f, 0.68f, e))
     for (side in Side.entries) {
-        val hand = hands.withZ(side.sign * 0.17f)
+        val hand = hands.withZ(side.sign * lerp(0.17f, 0.21f, p))
         body.arm(side, hand, v(-0.4f, -0.4f, side.sign * 0.6f))
         add(Rod(hand - V3.Y * 0.06f, hand + V3.Y * 0.06f, 0.02f, Ink.METAL))
         add(Cord(listOf(v(0.6f, 2.05f, side.sign * 0.12f), hand + V3.Y * 0.06f), 0.01f, Ink.CABLE, fit = false, bias = -0.1f))

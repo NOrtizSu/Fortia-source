@@ -77,16 +77,17 @@ internal fun blendKeys(keys: List<BodyKey>, time: Float): KeyFrame {
 
 /**
  * Places the body of a [KeyFrame]: the trunk, the feet [feet] apart (pointed while they hop, never
- * below the floor) and the arms to the hands, elbows towards [elbows].
+ * below the floor) and the arms to the hands, elbows towards [elbows]. [kneesOut] turns the knees
+ * out over the toes when squatting (wider, so the arms can reach down between them).
  */
-internal fun FrameBuilder.keyedBody(k: KeyFrame, feet: Float = 0.24f, elbows: (Side) -> V3 = { v(-1f, -0.2f, it.sign * 0.5f) }) {
+internal fun FrameBuilder.keyedBody(k: KeyFrame, feet: Float = 0.24f, kneesOut: Float = 0.2f, elbows: (Side) -> V3 = { v(-1f, -0.2f, it.sign * 0.5f) }) {
     body.torso(k.pelvis, Basis.UPRIGHT.pitch(k.lean), nod = -k.lean * 0.4f)
     val point = lerp(k.foot, -72f, k.air)
     val foot = Foot(dirXY(point), dirXY(point + 90f))
     // Knees forward when standing or squatting, towards the floor in a plank (on the toes).
     val plank = ((-k.foot - 40f) / 25f).coerceIn(0f, 1f)
     for (side in Side.entries) {
-        val pole = lerp(v(1f, 0.2f, side.sign * 0.2f), v(0.2f, -1f, side.sign * 0.1f), plank)
+        val pole = lerp(v(1f, 0.2f, side.sign * kneesOut), v(0.2f, -1f, side.sign * 0.1f), plank)
         body.leg(side, footAbove(k.ankle + V3.Y * k.lift, foot).withZ(side.sign * feet / 2), pole, foot)
         // Raised past the shoulder (a press, a snatch), the elbows turn to point forward and out.
         val hand = k.hands.getValue(side)
@@ -146,26 +147,40 @@ internal fun trapBarDeadlift() = Motion.rep(Track.rep(go = 1.0f, hold = 0.35f, b
     trapBar(v(0.02f, barY), handZ)
 }
 
-/** Kettlebell halo: the bell held upside down by the horns circles round the head at ear height, the trunk still. */
+/**
+ * Kettlebell halo: the bell held upside down by the horns circles round the head, the trunk still.
+ * The hands go round at chin and neck height (the bell above them at head height): in front of the
+ * face, past each ear and low behind the neck, so the arms pass under the head, never through it.
+ */
 internal fun kettlebellHalo() = Motion.cycle(3.2f, camera = Camera(48f, 12f)) { phase ->
     body.torso(v(0f, BodySize.STAND - 0.005f), Basis.UPRIGHT.pitch(2f), nod = -3f)
     body.standOn(0f, width = 0.3f, out = 10f, pole = v(1f, 0.1f, 0.2f))
     val a = phase * TAU
-    val radial = v(cos(a), 0f, sin(a))
-    val tangent = v(-sin(a), 0f, cos(a))
-    val grip = body.neck + v(0.015f, 0.1f, 0f) + radial * 0.27f
-    // The elbows point away from the bell: down and out while it is in front of the face, forward and up while it is
-    // behind the head, and the arm on the bell's side points its elbow down while the other one reaches across.
+    val c = cos(a)
+    val s = sin(a)
+    val radial = v(c, 0f, s)
+    val tangent = v(-s, 0f, c)
+    val front = maxOf(0f, c)
+    val back = maxOf(0f, -c)
+    // Further out and lower behind the neck than at the sides, so the bell clears the back of the head.
+    val reach = 0.28f * front * front + 0.26f * back * back + 0.28f * s * s
+    val height = -0.04f * back * back + 0.08f * s * s
+    val grip = body.neck + v(0.015f, height, 0f) + radial * reach
+    // Where each elbow points as the bell goes round (keyed every quarter turn, from in front towards
+    // that arm's side): down and out with the bell in front, forward and out with it by that ear, back,
+    // up and out with it behind the neck, and forward and down while that arm reaches across in front
+    // of the throat to the other ear. The elbows stay off the head and always bend the way elbows do.
     for (side in Side.entries) {
-        val pole = v(
-            0.2f - 0.6f * radial.x,
-            0.4f * maxOf(0f, -radial.x) - 0.5f * maxOf(0f, radial.x) - 0.4f * maxOf(0f, side.sign * radial.z),
-            side.sign * 0.6f - 0.4f * radial.z,
-        )
-        body.arm(side, grip + tangent * (side.sign * 0.045f), pole)
+        val turned = ((if (side == Side.NEAR) phase else 1f - phase) * 4f) % 4f
+        val quarter = turned.toInt().coerceIn(0, 3)
+        val key = lerp(HALO_ELBOWS[quarter], HALO_ELBOWS[(quarter + 1) % 4], Ease.IN_OUT.apply(turned - quarter))
+        body.arm(side, grip + tangent * (side.sign * 0.045f), key.withZ(key.z * side.sign))
     }
     kettlebell(grip, down = V3.Y, across = tangent, radius = 0.095f)
 }
+
+/** The elbow directions of [kettlebellHalo] for the near arm with the bell in front, by its ear, behind and by the other ear. */
+private val HALO_ELBOWS = listOf(v(-0.2f, -1f, 0.7f), v(0.6f, 0f, 0.8f), v(-0.6f, 0.4f, 1f), v(0.6f, -1f, 0.4f))
 
 /** Kettlebell bottoms-up press: the bell balanced upside down above the fist, pressed from the shoulder to overhead. */
 internal fun kettlebellBottomsUpPress() = Motion.rep(Track.rep(go = 1.1f, hold = 0.3f, back = 1.3f, rest = 0.5f), Camera(26f)) { p ->
@@ -205,7 +220,8 @@ internal fun singleArmKettlebellSwing() = Motion.rep(
     body.standOn(0f, width = 0.42f, out = 14f, pole = v(1f, 0.1f, 0.35f))
     val swing = lerp(-28f, 92f, p)
     val dir = dirXY(swing - 90f)
-    val grip = body.shoulder(Side.NEAR) + dir * 0.555f - V3.Z * 0.1f
+    // In the hike the hand passes back between the thighs on the midline, clear of the near thigh.
+    val grip = body.shoulder(Side.NEAR) + dir * 0.555f - V3.Z * lerp(0.17f, 0.1f, Ease.IN_OUT.apply((p / 0.35f).coerceAtMost(1f)))
     body.arm(Side.NEAR, grip, dirXY(swing + 180f) + V3.Z * 0.3f)
     body.swingArm(Side.FAR, lerp(-20f, 60f, p), out = 12f, elbow = 20f)
     kettlebell(grip, down = dir)
@@ -230,12 +246,14 @@ internal fun americanKettlebellSwing() = Motion.rep(
     kettlebell(grip, down = dir)
 }
 
-/** Overhead carry: walking tall with a kettlebell locked out overhead in the near hand, the far arm swinging. */
+/**
+ * Overhead carry: walking tall (the stance knee nearly straight at mid-stance, where the hips ride
+ * highest) with a kettlebell locked out overhead in the near hand, the far arm swinging.
+ */
 internal fun overheadCarry() = Motion.cycle(2.2f, cycles = 2, camera = Camera(26f)) { phase ->
-    val bob = cos(phase * TAU * 2)
-    body.torso(v(0f, 0.875f + 0.012f * bob), Basis.UPRIGHT.pitch(1f), nod = -2f)
+    body.torso(v(0f, gaitPelvis(phase, 0.24f, 0.6f)), Basis.UPRIGHT.pitch(1f), nod = -2f)
     for (side in Side.entries) gaitLeg(side, (phase + if (side == Side.NEAR) 0f else 0.5f) % 1f, reach = 0.24f, lift = 0.07f, stance = 0.6f)
-    val top = body.shoulder(Side.NEAR) + v(-0.01f, 0.565f, 0.02f)
+    val top = body.shoulder(Side.NEAR) + v(-0.01f, armReach(0.02f, -0.01f, 0.99f), 0.02f)
     body.arm(Side.NEAR, top, v(0.3f, 0f, 1f))
     kettlebell(top, down = v(-0.3f, -0.5f, 0.1f), radius = 0.1f)
     body.hang(Side.FAR, forward = 14f * sin((phase + 0.5f) * TAU), out = 8f)
@@ -265,7 +283,7 @@ internal fun renegadeRow() = Motion.cycle(3.2f, camera = Camera(34f, 12f)) { pha
 
 // ---- Burpee family -----------------------------------------------------------------------------------
 
-/** Dumbbells planted on the floor beside the hands' plank position. */
+/** Dumbbells planted on the floor beside the hands' plank position (between the knees in the squat down to them). */
 private fun dbFloor(x: Float = 0.3f): Map<Side, KeyHand> = keyHands(v(x, DB_FLOOR, 0.22f), planted = true)
 
 /**
@@ -281,8 +299,8 @@ internal fun devilPress(): Motion {
         BodyKey(1.15f, PLANK_ANKLE + dirXY(7f) * LEGS, 83f, PLANK_ANKLE, dbFloor(), CHEST_DOWN_FOOT),
         BodyKey(1.45f, PLANK_PELVIS, PLANK_LEAN, PLANK_ANKLE, dbFloor(), PLANK_FOOT, hop = 0.1f),
         BodyKey(1.8f, v(-0.2f, 0.48f), 76f, FLAT, dbFloor()),
-        BodyKey(2.15f, v(-0.25f, 0.62f), 58f, FLAT, keyHands(v(-0.12f, -0.5f, 0.15f))),
-        BodyKey(2.55f, v(0f, 0.93f), -2f, FLAT, keyHands(v(0.38f, 0.1f, 0.2f))),
+        BodyKey(2.15f, v(-0.25f, 0.62f), 58f, FLAT, keyHands(v(-0.12f, -0.5f, 0.09f))),
+        BodyKey(2.55f, v(0f, 0.93f), -2f, FLAT, keyHands(v(0.54f, 0.12f, 0.2f))),
         BodyKey(2.8f, STANDING, 0f, FLAT, keyHands(v(-0.02f, 0.56f, 0.2f))),
         BodyKey(3.1f, STANDING, 0f, FLAT, keyHands(v(-0.02f, 0.56f, 0.2f))),
         BodyKey(3.6f, STANDING, 2f, FLAT, keyHands(v(0.3f, -0.25f, 0.21f))),
@@ -290,7 +308,8 @@ internal fun devilPress(): Motion {
     )
     return Motion.cycle(4.0f, camera = Camera(24f)) { phase ->
         val k = blendKeys(keys, phase * 4.0f)
-        keyedBody(k, feet = 0.26f)
+        // Feet wide and knees out, so the arms reach the dumbbells and swing them back between the knees.
+        keyedBody(k, feet = 0.4f, kneesOut = 0.8f) { side -> v(-1f, -0.3f, side.sign * 0.12f) }
         for (side in Side.entries) dumbbell(k.hands.getValue(side), axis = V3.X)
     }
 }
@@ -324,7 +343,10 @@ internal fun manMaker(): Motion {
     )
     return Motion.cycle(5.8f, camera = Camera(26f, 6f)) { phase ->
         val k = blendKeys(keys, phase * 5.8f)
-        keyedBody(k, feet = 0.3f) { side -> v(-1f, 0.2f, side.sign * 0.5f) }
+        // Elbows back along the body in the plank and the rows; forward and down under the dumbbells
+        // in the rack once standing (not flared out to the sides).
+        val upright = ((40f - k.lean) / 30f).coerceIn(0f, 1f)
+        keyedBody(k, feet = 0.36f, kneesOut = 0.8f) { side -> lerp(v(-1f, 0.2f, side.sign * 0.5f), v(1f, -0.6f, side.sign * 0.3f), upright) }
         for (side in Side.entries) dumbbell(k.hands.getValue(side), axis = V3.X)
     }
 }
@@ -371,9 +393,9 @@ private const val BOX_SIDE = 0.5f
  * walking with short quick steps and an upright trunk.
  */
 internal fun yokeCarry() = Motion.cycle(1.6f, cycles = 2, camera = Camera(30f, 8f)) { phase ->
-    val bob = cos(phase * TAU * 2)
     val basis = Basis.UPRIGHT.pitch(6f)
-    body.torso(v(-0.02f, 0.86f + 0.01f * bob), basis, nod = -4f, shrug = 0.02f)
+    // Short steps under a heavy frame: the knees stay a little softer than in a plain walk.
+    body.torso(v(-0.02f, gaitPelvis(phase, 0.16f, 0.65f, knee = 18f, pelvisX = -0.02f)), basis, nod = -4f, shrug = 0.02f)
     for (side in Side.entries) gaitLeg(side, (phase + if (side == Side.NEAR) 0f else 0.5f) % 1f, reach = 0.16f, lift = 0.05f, stance = 0.65f)
     val bar = body.neck + basis.dir(-0.11f, -0.04f, 0f)
     val upright = 0.5f
@@ -403,8 +425,9 @@ internal fun atlasStone() = Motion.cycle(4.8f, camera = Camera(30f, 6f)) { phase
     val pelvis = vramp(t, 0.3f to v(-0.2f, 0.47f), 1.0f to v(-0.32f, 0.5f), 1.3f to v(-0.3f, 0.52f), 1.75f to v(0.0f, 0.9f), 2.05f to v(0.12f, 0.88f), 2.4f to v(0.12f, 0.88f), 3.05f to v(0.0f, 0.9f), 3.7f to v(-0.3f, 0.52f), 4.3f to v(-0.2f, 0.47f))
     val lean = ramp(t, 0.3f to 66f, 1.0f to 44f, 1.3f to 40f, 1.75f to -8f, 2.05f to 8f, 2.4f to 8f, 3.05f to -4f, 3.7f to 40f, 4.3f to 66f)
     body.torso(pelvis, Basis.UPRIGHT.pitch(lean), nod = -lean * 0.4f)
-    body.standOn(0f, width = 0.52f, out = 22f, pole = v(1f, 0.1f, 0.6f))
-    for (side in Side.entries) body.arm(side, stone + v(-0.04f, -0.09f, side.sign * 0.2f), v(-0.5f, -0.3f, side.sign * 1f))
+    // Knees spread wide round the stone, so the arms hug it between them (elbows out and a little forward).
+    body.standOn(0f, width = 0.52f, out = 22f, pole = v(1f, 0.1f, 0.9f))
+    for (side in Side.entries) body.arm(side, stone + v(-0.04f, -0.09f, side.sign * 0.2f), v(0.5f, -0.3f, side.sign * 1f))
     add(Ball(stone, r, Ink.PLATE, bias = 0.02f))
     box(v(0.42f, 0f, -0.36f), v(0.95f, 1.0f, 0.36f), Ink.PAD, fit = false, bias = -0.4f)
 }
@@ -434,7 +457,8 @@ internal fun tyreFlip() = Motion.cycle(5.0f, camera = Camera(28f, 6f)) { phase -
     val axis = turned(0f, 1f, rad(flip))
     add(Disc(center - V3.X * shift, axis, radius, thick, Ink.PLATE, hub = 0.32f, bias = -0.1f))
     // The lifter, in world terms.
-    val px = ramp(t, 0.4f to -0.3f, 1.3f to 0.15f, 1.45f to 0.18f, 2.2f to 0.85f, 2.6f to 0.85f, 3.75f to 1.2f, 4.6f to -0.3f + travel)
+    // In the squat at the tyre the hips sit close to the heels, so the shoulders are in front of the knees.
+    val px = ramp(t, 0.4f to -0.22f, 1.3f to 0.15f, 1.45f to 0.18f, 2.2f to 0.85f, 2.6f to 0.85f, 3.75f to 1.2f, 4.6f to -0.22f + travel)
     val py = ramp(t, 0.4f to 0.4f, 1.3f to 0.8f, 1.45f to 0.8f, 2.2f to 0.84f, 2.6f to 0.86f, 3.75f to 0.86f, 4.6f to 0.4f)
     val lean = ramp(t, 0.4f to 70f, 1.3f to 24f, 1.5f to 22f, 2.2f to 14f, 2.6f to 6f, 3.9f to 6f, 4.6f to 70f)
     body.torso(v(px - shift, py), Basis.UPRIGHT.pitch(lean), nod = -lean * 0.4f)
@@ -463,8 +487,9 @@ internal fun tyreFlip() = Motion.cycle(5.0f, camera = Camera(28f, 6f)) { phase -
     val reachEdge = v(near + travel + 0.02f, 0.04f) - V3.X * shift
     for (side in Side.entries) {
         val contact = if (t < 3.9f) lerp(edge, face, push) - V3.X * shift else reachEdge
-        val hand = lerp(contact, idle, free).withZ(side.sign * 0.28f)
-        body.arm(side, within(body.shoulder(side), hand), v(-0.4f, -1f, side.sign * 0.6f))
+        // A grip wider than the knees, so the arms come down outside them.
+        val hand = lerp(contact, idle, free).withZ(side.sign * 0.36f)
+        body.arm(side, within(body.shoulder(side), hand), v(-0.4f, -1f, side.sign * 0.8f))
     }
     val spacing = 0.48f
     var x = 1.6f - shift % spacing
@@ -482,23 +507,26 @@ internal fun sandbagToShoulder() = Motion.cycle(4.2f, camera = Camera(30f, 6f)) 
     val t = phase * 4.2f
     val floor = v(0.14f, 0.14f)
     val lap = v(0.04f, 0.56f)
-    val shoulder = v(0.0f, 1.54f, 0.14f)
+    // On top of the near shoulder, its inner side clear of the head.
+    val shoulder = v(0.0f, 1.5f, 0.27f)
     val bag = vramp(t, 0.3f to floor, 0.95f to lap, 1.25f to lap, 1.7f to shoulder, 2.1f to shoulder)
     val fall = Ease.IN.apply(((t - 2.1f) / 0.45f).coerceIn(0f, 1f))
     val held = if (t < 2.1f) bag else lerp(shoulder, floor, fall)
     val turn = ramp(t, 1.25f to 0f, 1.7f to 1f, 2.1f to 1f, 2.55f to 0f)
     val axis = lerp(V3.Z, V3.X, turn).unit()
-    val pelvis = vramp(t, 0.3f to v(-0.26f, 0.42f), 0.95f to v(-0.3f, 0.5f), 1.25f to v(-0.28f, 0.52f), 1.7f to v(0f, 0.92f), 2.1f to v(0f, 0.92f), 2.7f to v(-0.05f, 0.86f), 3.6f to v(-0.26f, 0.42f))
+    val pelvis = vramp(t, 0.3f to v(-0.26f, 0.42f), 0.95f to v(-0.3f, 0.5f), 1.25f to v(-0.28f, 0.52f), 1.7f to v(0f, 0.9f), 2.1f to v(0f, 0.9f), 2.7f to v(-0.05f, 0.86f), 3.6f to v(-0.26f, 0.42f))
     val lean = ramp(t, 0.3f to 70f, 0.95f to 40f, 1.25f to 36f, 1.7f to 0f, 2.1f to 0f, 2.7f to 10f, 3.6f to 70f)
     body.torso(pelvis, Basis.UPRIGHT.pitch(lean), nod = -lean * 0.4f)
-    body.standOn(0f, width = 0.46f, out = 18f, pole = v(1f, 0.1f, 0.4f))
+    body.standOn(0f, width = 0.52f, out = 20f, pole = v(1f, 0.1f, 1f))
     // The hands let go of the bag as it drops from the shoulder and take it again on the floor.
     val release = ramp(t, 2.05f to 0f, 2.25f to 1f, 3.2f to 1f, 3.6f to 0f)
     val shoulders = body.shoulders()
     for (side in Side.entries) {
-        val grip = lerp(v(-0.04f, -0.09f, side.sign * 0.2f), if (side == Side.NEAR) v(0.24f, -0.02f, 0f) else v(0.12f, -0.1f, -0.16f), turn)
+        val grip = lerp(v(-0.04f, -0.09f, side.sign * 0.17f), if (side == Side.NEAR) v(0.2f, -0.02f, -0.05f) else v(0.12f, -0.1f, -0.29f), turn)
         val idle = shoulders + v(0.25f, -0.45f, side.sign * 0.2f)
-        body.arm(side, within(body.shoulder(side), lerp(held + grip, idle, release)), v(-0.5f, -0.4f, side.sign * 1f))
+        // Low over the bag the arms hug it between the spread knees; up on the shoulder the elbows point out and down.
+        val pole = lerp(v(0.5f, -0.3f, side.sign * 1f), v(-0.5f, -0.4f, side.sign * 1f), turn)
+        body.arm(side, within(body.shoulder(side), lerp(held + grip, idle, release)), pole)
     }
-    add(Rod(held - axis * 0.26f, held + axis * 0.26f, 0.14f, Ink.PAD, bias = 0.02f))
+    add(Rod(held - axis * 0.22f, held + axis * 0.22f, 0.14f, Ink.PAD, bias = 0.02f))
 }

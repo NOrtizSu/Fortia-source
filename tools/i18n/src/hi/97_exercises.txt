@@ -412,3 +412,61 @@ ex_dumbbell_punches = डंबल पंच
 ex_bag_kicks = बैग पर राउंडहाउस किक
 ex_knee_strikes = बैग पर नी स्ट्राइक
 ex_sprawl = स्प्रॉल
+
+# After 1.11: Core [core]
+ex_ab_wheel_rollout = एब व्हील रोलआउट
+ex_plank_shoulder_tap = प्लैंक शोल्डर टैप
+ex_plank_up_down = प्लैंक अप-डाउन
+ex_flutter_kicks = फ़्लटर किक्स
+ex_scissor_kicks = सिज़र किक्स
+ex_heel_taps = हील टैप
+ex_toe_touch_crunch = टो-टच क्रंच
+ex_decline_sit_up = डिक्लाइन सिट-अप
+ex_side_plank_hip_dip = साइड प्लैंक हिप डिप
+ex_hanging_oblique_knee_raise = हैंगिंग ऑब्लिक नी रेज़
+ex_lying_windshield_wiper = लाइंग विंडशील्ड वाइपर
+ex_cable_side_bend = केबल साइड बेंड
+
+# After 1.11: Glutes, hips and legs [legs]
+ex_clamshell = बैंड क्लैमशेल
+ex_fire_hydrant = फ़ायर हाइड्रेंट
+ex_side_lying_leg_raise = साइड-लाइंग लेग रेज़
+ex_monster_walk = बैंड मॉन्स्टर वॉक
+ex_frog_pump = फ़्रॉग पंप
+ex_single_leg_hip_thrust = सिंगल-लेग हिप थ्रस्ट
+ex_b_stance_hip_thrust = B-स्टैंस हिप थ्रस्ट
+ex_curtsy_lunge = डंबल कर्ट्सी लंज
+ex_glute_ham_raise = ग्लूट-हैम रेज़
+ex_slider_hamstring_curl = स्लाइडर हैमस्ट्रिंग कर्ल
+ex_box_squat = बॉक्स स्क्वाट
+ex_stiff_leg_deadlift = स्टिफ़-लेग डेडलिफ़्ट
+ex_step_down = स्टेप-डाउन
+
+# After 1.11: Upper body [upper]
+ex_spider_curl = स्पाइडर कर्ल
+ex_dumbbell_preacher_curl = डंबल प्रीचर कर्ल
+ex_bayesian_cable_curl = बेज़ियन केबल कर्ल
+ex_drag_curl = बारबेल ड्रैग कर्ल
+ex_cross_body_hammer_curl = क्रॉस-बॉडी हैमर कर्ल
+ex_tate_press = टेट प्रेस
+ex_dumbbell_skull_crusher = डंबल स्कल क्रशर
+ex_single_arm_cable_pushdown = सिंगल-आर्म केबल पुशडाउन
+ex_decline_dumbbell_press = डिक्लाइन डंबल प्रेस
+ex_dumbbell_squeeze_press = डंबल स्क्वीज़ प्रेस
+ex_seal_row = सील रो
+ex_meadows_row = मीडोज़ रो
+ex_single_arm_lat_pulldown = सिंगल-आर्म लैट पुलडाउन
+ex_z_press = Z प्रेस
+ex_prone_y_t_w_raise = प्रोन Y-T-W रेज़
+ex_scapular_pull_up = स्कैपुलर पुल-अप
+
+# After 1.11: Plyometrics and conditioning [plyo]
+ex_broad_jump = ब्रॉड जंप
+ex_lateral_bound = लेटरल बाउंड
+ex_depth_jump = डेप्थ जंप
+ex_star_jump = स्क्वाट स्टार जंप
+ex_squat_thrust = स्क्वाट थ्रस्ट
+ex_jumping_lunge = जंपिंग लंज
+ex_inchworm = इंचवर्म
+ex_burpee_pull_up = बर्पी पुल-अप
+ex_lateral_shuffle = लेटरल शफ़ल

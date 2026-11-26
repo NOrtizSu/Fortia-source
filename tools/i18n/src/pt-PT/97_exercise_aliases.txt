@@ -91,7 +91,7 @@ exa_high_knees = skipping, corrida no sítio, joelhos acima, high knees
 exa_butt_kicks = skipping atrás, calcanhares, calcanhar ao glúteo, butt kicks
 exa_box_jump = caixa, pliometria, box jump, saltos à caixa
 exa_tuck_jump = salto agrupado, joelhos ao peito, tuck jump
-exa_skater_jump = patinador, saltos laterais, skaters
+exa_skater_jump = patinador, skaters
 exa_bear_crawl = urso, gatinhar, rastejar, passo do urso
 exa_shadow_boxing = boxe, socos, murros, shadow boxing, jab, direto, um-dois
 exa_step_aerobics = step, aeróbica, aula de step
@@ -236,3 +236,61 @@ exa_dumbbell_punches = boxe, socos, murros
 exa_bag_kicks = kickboxing, muay thai, pontapés, pontapé circular
 exa_knee_strikes = muay thai, joelhada, joelho
 exa_sprawl = mma, luta, wrestling, defesa de queda
+
+# After 1.11: Core [core]
+exa_ab_wheel_rollout = roda abdominal, roda de abdominais, rolo abdominal, ab wheel, rollout, ab roller
+exa_plank_shoulder_tap = toques no ombro, prancha alta, prancha com toques, shoulder taps, toques nos ombros
+exa_plank_up_down = prancha dinâmica, sobe e desce, prancha sobe e desce, comando, up-down, do antebraço para a mão
+exa_flutter_kicks = pernas alternadas, batimento de pernas, abdominais inferiores, flutter, pernas no ar
+exa_scissor_kicks = tesouras, tesouras abdominais, pernas cruzadas, abdominais inferiores, scissor, tesoura
+exa_heel_taps = toques no calcanhar, tocar no calcanhar, oblíquos, oblíquos deitado, heel taps
+exa_toe_touch_crunch = tocar nos pés, crunch a tocar nos pés, crunch com pernas no ar, toe touch, alcançar os pés
+exa_decline_sit_up = sit-up declinado, banco declinado, abdominais no banco declinado, abdominais declinados, crunch declinado
+exa_side_plank_hip_dip = descida da anca, prancha lateral dinâmica, oblíquos, hip dips, prancha lateral com anca
+exa_hanging_oblique_knee_raise = joelhos ao lado, elevação lateral de joelhos, oblíquos suspenso, oblíquos na barra, joelhos para o lado
+exa_lying_windshield_wiper = limpa para-brisas, limpa-vidros, oblíquos deitado, rotação de pernas, pernas de um lado para o outro
+exa_cable_side_bend = flexão lateral, inclinação lateral na polia, oblíquos na polia, side bend, lateral na polia
+
+# After 1.11: Glutes, hips and legs [legs]
+exa_clamshell = concha, amêijoa, clam, clamshell, glúteo médio, abdução deitado, minibanda
+exa_fire_hydrant = hidrante, fire hydrant, cãozinho, pontapé lateral, quatro apoios, glúteo médio
+exa_side_lying_leg_raise = elevação lateral da perna, abdução deitado, perna de lado, glúteo médio, levantar perna deitado
+exa_monster_walk = monster walk, passo de monstro, caminhada com banda, ativação do glúteo, minibanda
+exa_frog_pump = frog pump, ponte sapo, ponte rã, ponte borboleta, glúteos
+exa_single_leg_hip_thrust = hip thrust a uma perna, hip thrust unilateral, ponte no banco a uma perna, hip thrust uma perna
+exa_b_stance_hip_thrust = b stance, hip thrust b-stance, hip thrust escalonado, hip thrust unilateral com barra
+exa_curtsy_lunge = curtsy, afundos cruzados, afundo cruzado, vénia, curtsy lunge, passada cruzada
+exa_glute_ham_raise = ghr, ghd, glute ham, glute ham raise, isquiotibiais, femorais
+exa_slider_hamstring_curl = sliders, slider, discos deslizantes, toalha, curl femoral no chão, isquiotibiais
+exa_box_squat = box squat, agachamento na caixa, agachamento ao banco, agachamento a sentar na caixa
+exa_stiff_leg_deadlift = stiff, stiff com barra, peso morto stiff, peso morto de pernas direitas
+exa_step_down = step down, descida do degrau, descida do banco, descida excêntrica, descer do degrau
+
+# After 1.11: Upper body [upper]
+exa_spider_curl = spider curl, curl aranha, curl no banco inclinado de bruços, curl de bruços
+exa_dumbbell_preacher_curl = curl scott, curl scott com halter, curl no banco scott, preacher curl, curl unilateral scott
+exa_bayesian_cable_curl = curl bayesiano, bayesian curl, curl na polia por trás do corpo, curl polia baixa de costas
+exa_drag_curl = drag curl, curl drag, curl a arrastar a barra, curl com a barra junto ao corpo
+exa_cross_body_hammer_curl = curl martelo cruzado, curl cruzado, martelo cruzado, pinwheel curl, curl martelo ao peito
+exa_tate_press = tate press, tríceps com cotovelos abertos, tríceps deitado com halteres, extensão tate
+exa_dumbbell_skull_crusher = extensão de tríceps deitado com halteres, tríceps testa com halteres, skull crusher com halteres, francês deitado com halteres
+exa_single_arm_cable_pushdown = tríceps na polia a uma mão, pushdown unilateral, extensão de tríceps unilateral, tríceps polia um braço
+exa_decline_dumbbell_press = supino declinado com halteres, supino declinado, banco declinado, peitoral inferior
+exa_dumbbell_squeeze_press = squeeze press, crush press, hex press, supino com halteres juntos, supino com halteres unidos
+exa_seal_row = seal row, remada seal, remada deitado no banco, remada de bruços no banco, remada no banco alto
+exa_meadows_row = remada meadows, meadows row, remada landmine, remada com barra a uma mão, remada com landmine
+exa_single_arm_lat_pulldown = puxada a uma mão, puxada unilateral, puxada com um braço, puxada à frente unilateral, polia alta a uma mão
+exa_z_press = z press, press sentado no chão, press z, press militar sentado
+exa_prone_y_t_w_raise = ytw, y t w, elevação em y, elevações y t w, manguito rotador, omoplatas, de bruços
+exa_scapular_pull_up = elevações escapulares, escápulas na barra, suspensão ativa, depressão escapular, scap pull up
+
+# After 1.11: Plyometrics and conditioning [plyo]
+exa_broad_jump = salto em comprimento, salto horizontal, salto em comprimento parado, broad jump, salto para a frente, pliometria
+exa_lateral_bound = lateral bound, lateral bounds, salto lateral unilateral, saltos laterais a uma perna, saltos de um lado ao outro, pliometria
+exa_depth_jump = depth jump, salto em profundidade, salto de queda, drop jump, salto da caixa, pliometria
+exa_star_jump = salto estrela, salto em x, star jump, salto explosivo, pliometria
+exa_squat_thrust = squat thrust, meio burpee, burpee sem flexão, burpee sem salto
+exa_jumping_lunge = afundos com salto, afundo com salto, salto alternado, troca de perna no ar, pliometria
+exa_inchworm = inchworm, lagarta, caminhada com as mãos, caminhada de mãos, mãos até à prancha
+exa_burpee_pull_up = burpee com barra, burpee e elevação, burpee pull up, crossfit
+exa_lateral_shuffle = shuffle, deslocamento lateral, passos laterais, deslize defensivo, agilidade, side shuffle

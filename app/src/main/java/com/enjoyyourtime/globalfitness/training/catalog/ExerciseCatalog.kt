@@ -1847,6 +1847,243 @@ object ExerciseCatalog {
             "sprawl", R.string.ex_sprawl, BODYWEIGHT_REPS, BODYWEIGHT,
             primary = setOf(ABS, QUADS), secondary = setOf(SHOULDERS, CHEST, GLUTES),
         ),
+        // After 1.11: Core [core]
+        CatalogExercise(
+            "ab_wheel_rollout", R.string.ex_ab_wheel_rollout, BODYWEIGHT_REPS, OTHER,
+            primary = setOf(ABS), secondary = setOf(OBLIQUES, LATS),
+        ),
+        CatalogExercise(
+            "plank_shoulder_tap", R.string.ex_plank_shoulder_tap, BODYWEIGHT_REPS, BODYWEIGHT,
+            primary = setOf(ABS), secondary = setOf(OBLIQUES, SHOULDERS),
+            hcSegment = ExerciseSegment.EXERCISE_SEGMENT_TYPE_PLANK,
+        ),
+        CatalogExercise(
+            "plank_up_down", R.string.ex_plank_up_down, BODYWEIGHT_REPS, BODYWEIGHT,
+            primary = setOf(ABS), secondary = setOf(TRICEPS, SHOULDERS),
+            hcSegment = ExerciseSegment.EXERCISE_SEGMENT_TYPE_PLANK,
+        ),
+        CatalogExercise(
+            "flutter_kicks", R.string.ex_flutter_kicks, DURATION, BODYWEIGHT,
+            primary = setOf(ABS), secondary = setOf(OBLIQUES),
+        ),
+        CatalogExercise(
+            "scissor_kicks", R.string.ex_scissor_kicks, DURATION, BODYWEIGHT,
+            primary = setOf(ABS), secondary = setOf(OBLIQUES, ADDUCTORS),
+        ),
+        CatalogExercise(
+            "heel_taps", R.string.ex_heel_taps, BODYWEIGHT_REPS, BODYWEIGHT,
+            primary = setOf(OBLIQUES), secondary = setOf(ABS),
+        ),
+        CatalogExercise(
+            "toe_touch_crunch", R.string.ex_toe_touch_crunch, BODYWEIGHT_REPS, BODYWEIGHT,
+            primary = setOf(ABS),
+            hcSegment = ExerciseSegment.EXERCISE_SEGMENT_TYPE_CRUNCH,
+        ),
+        CatalogExercise(
+            "decline_sit_up", R.string.ex_decline_sit_up, BODYWEIGHT_REPS, BODYWEIGHT,
+            primary = setOf(ABS),
+            hcSegment = ExerciseSegment.EXERCISE_SEGMENT_TYPE_BENCH_SIT_UP,
+        ),
+        CatalogExercise(
+            "side_plank_hip_dip", R.string.ex_side_plank_hip_dip, BODYWEIGHT_REPS, BODYWEIGHT,
+            primary = setOf(OBLIQUES), secondary = setOf(ABS),
+            hcSegment = ExerciseSegment.EXERCISE_SEGMENT_TYPE_PLANK,
+        ),
+        CatalogExercise(
+            "hanging_oblique_knee_raise", R.string.ex_hanging_oblique_knee_raise, BODYWEIGHT_REPS, BODYWEIGHT,
+            primary = setOf(OBLIQUES), secondary = setOf(ABS, FOREARMS),
+            hcSegment = ExerciseSegment.EXERCISE_SEGMENT_TYPE_LEG_RAISE,
+        ),
+        CatalogExercise(
+            "lying_windshield_wiper", R.string.ex_lying_windshield_wiper, BODYWEIGHT_REPS, BODYWEIGHT,
+            primary = setOf(OBLIQUES), secondary = setOf(ABS),
+        ),
+        CatalogExercise(
+            "cable_side_bend", R.string.ex_cable_side_bend, WEIGHT_REPS, CABLE,
+            primary = setOf(OBLIQUES), secondary = setOf(LOWER_BACK),
+        ),
+
+        // After 1.11: Glutes, hips and legs [legs]
+        CatalogExercise(
+            "clamshell", R.string.ex_clamshell, BODYWEIGHT_REPS, BAND,
+            primary = setOf(GLUTES),
+        ),
+        CatalogExercise(
+            "fire_hydrant", R.string.ex_fire_hydrant, BODYWEIGHT_REPS, BODYWEIGHT,
+            primary = setOf(GLUTES),
+        ),
+        CatalogExercise(
+            "side_lying_leg_raise", R.string.ex_side_lying_leg_raise, BODYWEIGHT_REPS, BODYWEIGHT,
+            primary = setOf(GLUTES),
+        ),
+        CatalogExercise(
+            "monster_walk", R.string.ex_monster_walk, BODYWEIGHT_REPS, BAND,
+            primary = setOf(GLUTES),
+        ),
+        CatalogExercise(
+            "frog_pump", R.string.ex_frog_pump, BODYWEIGHT_REPS, BODYWEIGHT,
+            primary = setOf(GLUTES),
+            hcSegment = ExerciseSegment.EXERCISE_SEGMENT_TYPE_HIP_THRUST,
+        ),
+        CatalogExercise(
+            "single_leg_hip_thrust", R.string.ex_single_leg_hip_thrust, BODYWEIGHT_REPS, BODYWEIGHT,
+            primary = setOf(GLUTES), secondary = setOf(HAMSTRINGS),
+            hcSegment = ExerciseSegment.EXERCISE_SEGMENT_TYPE_HIP_THRUST,
+        ),
+        CatalogExercise(
+            "b_stance_hip_thrust", R.string.ex_b_stance_hip_thrust, WEIGHT_REPS, BARBELL,
+            primary = setOf(GLUTES), secondary = setOf(HAMSTRINGS),
+            hcSegment = ExerciseSegment.EXERCISE_SEGMENT_TYPE_HIP_THRUST,
+        ),
+        CatalogExercise(
+            "curtsy_lunge", R.string.ex_curtsy_lunge, WEIGHT_REPS, DUMBBELL,
+            primary = setOf(GLUTES, QUADS), secondary = setOf(ADDUCTORS, HAMSTRINGS),
+            hcSegment = ExerciseSegment.EXERCISE_SEGMENT_TYPE_LUNGE,
+        ),
+        CatalogExercise(
+            "glute_ham_raise", R.string.ex_glute_ham_raise, BODYWEIGHT_REPS, BODYWEIGHT,
+            primary = setOf(HAMSTRINGS), secondary = setOf(GLUTES, CALVES),
+            hcSegment = ExerciseSegment.EXERCISE_SEGMENT_TYPE_LEG_CURL,
+        ),
+        CatalogExercise(
+            "slider_hamstring_curl", R.string.ex_slider_hamstring_curl, BODYWEIGHT_REPS, OTHER,
+            primary = setOf(HAMSTRINGS, GLUTES),
+            hcSegment = ExerciseSegment.EXERCISE_SEGMENT_TYPE_LEG_CURL,
+        ),
+        CatalogExercise(
+            "box_squat", R.string.ex_box_squat, WEIGHT_REPS, BARBELL,
+            primary = setOf(QUADS, GLUTES), secondary = setOf(ADDUCTORS, HAMSTRINGS, LOWER_BACK),
+            hcSegment = ExerciseSegment.EXERCISE_SEGMENT_TYPE_SQUAT,
+        ),
+        CatalogExercise(
+            "stiff_leg_deadlift", R.string.ex_stiff_leg_deadlift, WEIGHT_REPS, BARBELL,
+            primary = setOf(HAMSTRINGS, GLUTES), secondary = setOf(LOWER_BACK, ADDUCTORS, FOREARMS),
+            hcSegment = ExerciseSegment.EXERCISE_SEGMENT_TYPE_DEADLIFT,
+        ),
+        CatalogExercise(
+            "step_down", R.string.ex_step_down, BODYWEIGHT_REPS, BODYWEIGHT,
+            primary = setOf(QUADS), secondary = setOf(GLUTES),
+        ),
+
+        // After 1.11: Upper body [upper]
+        CatalogExercise(
+            "spider_curl", R.string.ex_spider_curl, WEIGHT_REPS, DUMBBELL,
+            primary = setOf(BICEPS), secondary = setOf(FOREARMS),
+            hcSegment = ExerciseSegment.EXERCISE_SEGMENT_TYPE_ARM_CURL,
+        ),
+        CatalogExercise(
+            "dumbbell_preacher_curl", R.string.ex_dumbbell_preacher_curl, WEIGHT_REPS, DUMBBELL,
+            primary = setOf(BICEPS), secondary = setOf(FOREARMS),
+            hcSegment = ExerciseSegment.EXERCISE_SEGMENT_TYPE_ARM_CURL,
+        ),
+        CatalogExercise(
+            "bayesian_cable_curl", R.string.ex_bayesian_cable_curl, WEIGHT_REPS, CABLE,
+            primary = setOf(BICEPS), secondary = setOf(FOREARMS),
+            hcSegment = ExerciseSegment.EXERCISE_SEGMENT_TYPE_ARM_CURL,
+        ),
+        CatalogExercise(
+            "drag_curl", R.string.ex_drag_curl, WEIGHT_REPS, BARBELL,
+            primary = setOf(BICEPS), secondary = setOf(FOREARMS),
+            hcSegment = ExerciseSegment.EXERCISE_SEGMENT_TYPE_ARM_CURL,
+        ),
+        CatalogExercise(
+            "cross_body_hammer_curl", R.string.ex_cross_body_hammer_curl, WEIGHT_REPS, DUMBBELL,
+            primary = setOf(BICEPS, FOREARMS),
+            hcSegment = ExerciseSegment.EXERCISE_SEGMENT_TYPE_ARM_CURL,
+        ),
+        CatalogExercise(
+            "tate_press", R.string.ex_tate_press, WEIGHT_REPS, DUMBBELL,
+            primary = setOf(TRICEPS),
+            hcSegment = ExerciseSegment.EXERCISE_SEGMENT_TYPE_DUMBBELL_TRICEPS_EXTENSION_TWO_ARM,
+        ),
+        CatalogExercise(
+            "dumbbell_skull_crusher", R.string.ex_dumbbell_skull_crusher, WEIGHT_REPS, DUMBBELL,
+            primary = setOf(TRICEPS),
+            hcSegment = ExerciseSegment.EXERCISE_SEGMENT_TYPE_DUMBBELL_TRICEPS_EXTENSION_TWO_ARM,
+        ),
+        CatalogExercise(
+            "single_arm_cable_pushdown", R.string.ex_single_arm_cable_pushdown, WEIGHT_REPS, CABLE,
+            primary = setOf(TRICEPS),
+            hcSegment = ExerciseSegment.EXERCISE_SEGMENT_TYPE_SINGLE_ARM_TRICEPS_EXTENSION,
+        ),
+        CatalogExercise(
+            "decline_dumbbell_press", R.string.ex_decline_dumbbell_press, WEIGHT_REPS, DUMBBELL,
+            primary = setOf(CHEST), secondary = setOf(TRICEPS, SHOULDERS),
+            hcSegment = ExerciseSegment.EXERCISE_SEGMENT_TYPE_BENCH_PRESS,
+        ),
+        CatalogExercise(
+            "dumbbell_squeeze_press", R.string.ex_dumbbell_squeeze_press, WEIGHT_REPS, DUMBBELL,
+            primary = setOf(CHEST), secondary = setOf(TRICEPS, SHOULDERS),
+            hcSegment = ExerciseSegment.EXERCISE_SEGMENT_TYPE_BENCH_PRESS,
+        ),
+        CatalogExercise(
+            "seal_row", R.string.ex_seal_row, WEIGHT_REPS, BARBELL,
+            primary = setOf(LATS, TRAPS), secondary = setOf(BICEPS, SHOULDERS),
+        ),
+        CatalogExercise(
+            "meadows_row", R.string.ex_meadows_row, WEIGHT_REPS, BARBELL,
+            primary = setOf(LATS, TRAPS), secondary = setOf(BICEPS, SHOULDERS),
+        ),
+        CatalogExercise(
+            "single_arm_lat_pulldown", R.string.ex_single_arm_lat_pulldown, WEIGHT_REPS, CABLE,
+            primary = setOf(LATS), secondary = setOf(BICEPS, FOREARMS, TRAPS),
+            hcSegment = ExerciseSegment.EXERCISE_SEGMENT_TYPE_LAT_PULL_DOWN,
+        ),
+        CatalogExercise(
+            "z_press", R.string.ex_z_press, WEIGHT_REPS, BARBELL,
+            primary = setOf(SHOULDERS), secondary = setOf(TRICEPS, TRAPS),
+            hcSegment = ExerciseSegment.EXERCISE_SEGMENT_TYPE_BARBELL_SHOULDER_PRESS,
+        ),
+        CatalogExercise(
+            "prone_y_t_w_raise", R.string.ex_prone_y_t_w_raise, WEIGHT_REPS, DUMBBELL,
+            primary = setOf(SHOULDERS, TRAPS),
+        ),
+        CatalogExercise(
+            "scapular_pull_up", R.string.ex_scapular_pull_up, BODYWEIGHT_REPS, BODYWEIGHT,
+            primary = setOf(TRAPS, LATS), secondary = setOf(FOREARMS),
+            bodyweightFactor = 1.0,
+        ),
+
+        // After 1.11: Plyometrics and conditioning [plyo]
+        CatalogExercise(
+            "broad_jump", R.string.ex_broad_jump, BODYWEIGHT_REPS, BODYWEIGHT,
+            primary = setOf(QUADS, GLUTES), secondary = setOf(HAMSTRINGS, CALVES),
+        ),
+        CatalogExercise(
+            "lateral_bound", R.string.ex_lateral_bound, BODYWEIGHT_REPS, BODYWEIGHT,
+            primary = setOf(GLUTES, QUADS), secondary = setOf(ADDUCTORS, CALVES),
+        ),
+        CatalogExercise(
+            "depth_jump", R.string.ex_depth_jump, BODYWEIGHT_REPS, BODYWEIGHT,
+            primary = setOf(QUADS, CALVES), secondary = setOf(GLUTES),
+        ),
+        CatalogExercise(
+            "star_jump", R.string.ex_star_jump, BODYWEIGHT_REPS, BODYWEIGHT,
+            primary = setOf(QUADS, GLUTES), secondary = setOf(CALVES),
+        ),
+        CatalogExercise(
+            "squat_thrust", R.string.ex_squat_thrust, BODYWEIGHT_REPS, BODYWEIGHT,
+            primary = setOf(QUADS, ABS), secondary = setOf(GLUTES, SHOULDERS),
+        ),
+        CatalogExercise(
+            "jumping_lunge", R.string.ex_jumping_lunge, BODYWEIGHT_REPS, BODYWEIGHT,
+            primary = setOf(QUADS, GLUTES), secondary = setOf(ADDUCTORS, CALVES),
+            hcSegment = ExerciseSegment.EXERCISE_SEGMENT_TYPE_LUNGE,
+        ),
+        CatalogExercise(
+            "inchworm", R.string.ex_inchworm, BODYWEIGHT_REPS, BODYWEIGHT,
+            primary = setOf(ABS, SHOULDERS), secondary = setOf(TRICEPS),
+        ),
+        CatalogExercise(
+            "burpee_pull_up", R.string.ex_burpee_pull_up, BODYWEIGHT_REPS, BODYWEIGHT,
+            primary = setOf(LATS, QUADS, CHEST), secondary = setOf(BICEPS, GLUTES, SHOULDERS, TRICEPS),
+            hcSegment = ExerciseSegment.EXERCISE_SEGMENT_TYPE_BURPEE,
+        ),
+        CatalogExercise(
+            "lateral_shuffle", R.string.ex_lateral_shuffle, DURATION, BODYWEIGHT,
+            primary = setOf(GLUTES, QUADS), secondary = setOf(ADDUCTORS, CALVES),
+        ),
+
     ) + SportsCatalog.all
 
     private val byId: Map<String, CatalogExercise> = all.associateBy { it.id }

@@ -76,16 +76,17 @@ internal fun pushUpVariant(kind: PushUp) = Motion.rep(Tempo.lowerFirst(), Camera
 
 /**
  * Pike push-up: hands and feet on the floor with the hips high, the legs straight (on the balls of
- * the feet) and the trunk in line with the arms; the elbows bend back at about 45° from the trunk
- * and the head drops towards the floor between the hands, the hips easing a little forward.
+ * the feet) and the trunk in line with the straight arms; the elbows bend back at about 45° from
+ * the trunk and the top of the head comes down to just above the floor, a little in front of the
+ * hands, the hips easing forward over them.
  */
 internal fun pikePushUp() = Motion.rep(Tempo.lowerFirst(), Camera(24f)) { p ->
-    val hands = v(0.48f, BodySize.FIST_RADIUS)
+    val hands = v(0.44f, BodySize.FIST_RADIUS)
     val lift = 35f
     val ankle = v(-0.6f, BodySize.FOOT_RADIUS + BodySize.SOLE * cos(rad(lift)) + BodySize.TOE * sin(rad(lift)))
-    // Straight legs: the hips turn about the ankles, forward and a little lower as the head goes down.
-    val pelvis = ankle + dirXY(lerp(58f, 52f, p)) * (BodySize.THIGH + BodySize.SHIN - 0.004f)
-    val reach = lerp(0.57f, 0.36f, p)
+    // Straight legs: the hips turn about the ankles, forward and lower as the head goes down.
+    val pelvis = ankle + dirXY(lerp(59.5f, 40f, p)) * (BodySize.THIGH + BodySize.SHIN - 0.004f)
+    val reach = lerp(0.585f, 0.3f, p)
     val spine = BodySize.LOWER_SPINE + BodySize.UPPER_SPINE - BodySize.SHOULDER_DROP
     // The shoulders sit [spine] from the hips and [reach] from the hands (two circles meeting).
     val toHands = hands - pelvis
@@ -151,22 +152,43 @@ internal fun FrameBuilder.landmine(pivot: V3, end: V3) {
 }
 
 /**
- * Landmine rotation, seen from the front: both hands on the end of the bar at arm's length, the
- * trunk turns it in an arc from one hip to the other.
+ * Landmine rotation, seen from the front: both hands on the end of the bar at arm's length, about
+ * shoulder height in the middle; the trunk and hips turn to bring it down in a wide arc beside one
+ * hip, back up through the middle and down beside the other, the trailing heel pivoting up.
  */
 internal fun landmineRotation() = Motion.cycle(3.6f, camera = Camera(64f, 10f)) { phase ->
     val swing = sin(phase * TAU)
-    val pivot = v(1.6f, 0.05f)
-    body.torso(v(-0.02f, BodySize.STAND - 0.06f), Basis.UPRIGHT.pitch(8f).turn(12f * swing), twist = 33f * swing)
-    body.standOn(0f, width = 0.44f, out = 12f, pole = v(1f, 0.1f, 0.3f))
-    val radius = 1.7f
-    val azimuth = rad(13f * swing)
-    val elevation = rad(lerp(46f, 39f, abs(swing)))
-    val end = pivot + v(-cos(elevation) * cos(azimuth), sin(elevation), cos(elevation) * sin(azimuth)) * radius
+    // Smooth at the top of the arc (no corner where the bar passes the middle).
+    val low = swing * swing
+    body.torso(v(-0.08f, BodySize.STAND - 0.05f - 0.05f * low), Basis.UPRIGHT.pitch(6f + 6f * low).turn(18f * swing), twist = 30f * swing)
+    for (side in Side.entries) {
+        // The heel of the foot the bar turns away from lifts and the foot pivots on its ball.
+        val trail = (-side.sign * swing).coerceAtLeast(0f)
+        body.stand(side, -0.06f, z = side.sign * 0.22f, lift = 22f * trail, out = 12f + 22f * trail, pole = v(1f, 0.1f, side.sign * 0.3f))
+    }
+    // The end of the bar stays [LANDMINE_ARMS] from the shoulders and [LANDMINE_BAR] from the pivot:
+    // it travels on the circle where those two spheres meet, from its top (in front, about shoulder
+    // height) round and down beside each hip, so the arms stay long all the way.
+    val pivot = v(1.8f, 0.05f)
+    val m = body.shoulders()
+    val toPivot = pivot - m
+    val d = toPivot.length
+    val axis = toPivot * (1f / d)
+    val a = (d * d + LANDMINE_ARMS * LANDMINE_ARMS - LANDMINE_BAR * LANDMINE_BAR) / (2 * d)
+    val h = kotlin.math.sqrt((LANDMINE_ARMS * LANDMINE_ARMS - a * a).coerceAtLeast(0f))
+    val up = orthogonal(V3.Y, axis)
+    val lateral = (axis cross up).unit()
+    val turn = rad(125f * swing)
+    val end = m + axis * a + (up * cos(turn) + lateral * sin(turn)) * h
     val along = (end - pivot).unit()
-    for (side in Side.entries) body.arm(side, end - along * (if (side == Side.NEAR) 0.02f else 0.1f) + V3.Z * (side.sign * 0.03f), v(-0.3f, -1f, side.sign * 0.6f))
+    val across = orthogonal(V3.Z, along)
+    for (side in Side.entries) body.arm(side, end - along * 0.05f + across * (side.sign * 0.035f), v(-0.3f, -1f, side.sign * 0.6f))
     landmine(pivot, end)
 }
+
+/** Shoulders to the end of the bar in the landmine rotation, and the bar's length from its pivot. */
+private const val LANDMINE_ARMS = 0.52f
+private const val LANDMINE_BAR = 1.9f
 
 /**
  * Smith machine row: hinged with a flat back, the bar travels straight up the rails to the lower
@@ -249,17 +271,25 @@ internal fun smithShrug() = Motion.rep(Tempo.short(), Camera(38f)) { p ->
 private fun FrameBuilder.kettlebellStage(stage: Float) {
     val clean = stage.coerceIn(0f, 1f)
     val press = (stage - 1f).coerceIn(0f, 1f)
-    val lean = lerp(30f, 2f, clean)
-    body.torso(v(lerp(-0.12f, 0f, clean), lerp(0.8f, BodySize.STAND, clean)), Basis.UPRIGHT.pitch(lean), nod = -lean * 0.5f)
-    body.standOn(0f, width = 0.4f, out = 12f, pole = v(1f, 0.1f, 0.3f))
+    // The clean starts from the hike: hinged, the bell back between the legs; the hips snap forward
+    // first (the bell swings out on a straight arm), then the elbow bends and pulls it in close so it
+    // rolls round the hand onto the forearm in the rack.
+    val hips = Ease.IN_OUT.apply((clean / 0.55f).coerceIn(0f, 1f))
+    val lean = lerp(50f, 2f, hips)
+    body.torso(v(lerp(-0.22f, 0f, hips), lerp(0.8f, BodySize.STAND, hips)), Basis.UPRIGHT.pitch(lean), nod = -lean * 0.5f)
+    body.standOn(0f, width = 0.44f, out = 14f, pole = v(1f, 0.1f, 0.35f))
     val s = body.shoulder(Side.NEAR)
-    val hang = s + v(0.06f, -0.56f, -0.1f)
     val rack = body.onChest(0.13f, -0.03f, 0.1f)
     val overhead = s + v(-0.02f, 0.565f, 0.02f)
-    val hand = if (stage <= 1f) lerp(hang, rack, clean) + V3.X * (0.12f * sin(PI.toFloat() * clean)) else lerp(rack, overhead, press)
-    body.arm(Side.NEAR, hand, if (stage <= 1f) v(-0.4f, -1f, 0.3f) else v(0.2f, -1f, lerp(0.3f, 1f, press)))
-    body.armAngles(Side.FAR, limbDir(body.chest, Side.FAR, 8f, 24f), 12f, fold = body.chest.f)
-    val down = if (stage <= 1f) lerp(-V3.Y, v(-0.6f, -0.6f, 0f), clean) else lerp(v(-0.6f, -0.6f, 0f), v(-0.35f, -0.6f, 0f), press)
+    val swing = lerp(-30f, 12f, (clean / 0.5f).coerceAtMost(1f))
+    val armDir = dirXY(swing - 90f)
+    // Back between the thighs the hand is on the midline, clear of the near thigh.
+    val straight = s + armDir * 0.555f - V3.Z * lerp(0.17f, 0.1f, (clean / 0.5f).coerceAtMost(1f))
+    val pull = Ease.IN_OUT.apply(((clean - 0.45f) / 0.55f).coerceIn(0f, 1f))
+    val hand = if (stage <= 1f) lerp(straight, rack, pull) else lerp(rack, overhead, press)
+    body.arm(Side.NEAR, hand, if (stage <= 1f) lerp(dirXY(swing + 180f) + V3.Z * 0.3f, v(-0.4f, -1f, 0.3f), pull) else v(0.2f, -1f, lerp(0.3f, 1f, press)))
+    body.armAngles(Side.FAR, limbDir(body.chest, Side.FAR, lerp(-15f, 8f, hips), 24f), 12f, fold = body.chest.f)
+    val down = if (stage <= 1f) lerp(armDir, v(-0.6f, -0.6f, 0f), pull).unit() else lerp(v(-0.6f, -0.6f, 0f), v(-0.35f, -0.6f, 0f), press)
     kettlebell(hand, down = down)
 }
 
@@ -308,7 +338,9 @@ internal fun bandChestPress() = Motion.rep(Tempo.liftFirst(), Camera(28f)) { p -
     val anchor = v(-0.78f, shoulders.y - 0.12f)
     for (side in Side.entries) {
         val start = body.onChest(0.16f, -0.12f, side.sign * 0.3f)
-        val end = (shoulders + dirXY(2f) * 0.55f).withZ(side.sign * 0.2f)
+        // Pressed out to straight arms, the hands a little inside the shoulders.
+        val inward = BodySize.SHOULDER_HALF - 0.15f
+        val end = body.shoulder(side) + dirXY(2f) * armReach(inward, straightness = 0.99f) - V3.Z * (side.sign * inward)
         val hand = lerp(start, end, p)
         body.arm(side, hand, v(-0.4f, -1f, side.sign * 0.9f))
         band(listOf(anchor.withZ(side.sign * 0.04f), hand))
@@ -323,7 +355,9 @@ internal fun bandRow() = Motion.rep(Tempo.liftFirst(), Camera(26f)) { p ->
     val shoulders = body.shoulders()
     val anchor = v(1.1f, shoulders.y - 0.2f)
     for (side in Side.entries) {
-        val start = v(shoulders.x + 0.52f, shoulders.y - 0.18f, side.sign * 0.15f)
+        // From straight arms reaching towards the anchor to the lower ribs.
+        val s = body.shoulder(side)
+        val start = s + (anchor.withZ(side.sign * 0.15f) - s).unit() * ((BodySize.UPPER_ARM + BodySize.FOREARM) * 0.99f)
         val end = body.onChest(0.12f, -0.3f, side.sign * 0.2f)
         val hand = lerp(start, end, p)
         body.arm(side, hand, v(-1f, -0.2f, side.sign * 0.4f))
@@ -360,18 +394,19 @@ internal fun bandLateralRaise() = Motion.rep(Tempo.liftFirst(), Camera(84f)) { p
 }
 
 /**
- * Band external rotation, seen from above the front: the near elbow pinned at the side and bent
- * 90°, the forearm turns out from across the waist against a band anchored on the far side.
+ * Band external rotation, seen from the front and a little above: the near elbow pinned at the side
+ * and bent 90°, the forearm turns out from across the waist against a band anchored at elbow height
+ * on a post on the far side. A gentle tilt keeps the feet and the post's foot on the floor line.
  */
-internal fun bandExternalRotation() = Motion.rep(Tempo.liftFirst(), Camera(55f, 40f)) { p ->
+internal fun bandExternalRotation() = Motion.rep(Tempo.liftFirst(), Camera(58f, 14f)) { p ->
     body.torso(v(0f, BodySize.STAND))
     body.standOn(0f, width = 0.3f)
     val a = rad(lerp(-55f, 50f, p))
     body.armAngles(Side.NEAR, v(0.03f, -1f, 0.08f), 90f, fold = v(cos(a), 0f, sin(a)))
     body.hang(Side.FAR)
     val hand = body.handOf(Side.NEAR)
-    band(listOf(v(0.1f, hand.y, -0.92f), hand))
-    post(0.1f, 1.9f, z = -0.96f)
+    band(listOf(v(0.1f, hand.y, -0.68f), hand))
+    post(0.1f, 1.9f, z = -0.72f)
 }
 
 /** Band biceps curl: standing on the band, elbows by the sides, curling the handles to the shoulders. */
@@ -413,20 +448,11 @@ internal fun bandPushdown() = Motion.rep(Tempo.liftFirst(), Camera(24f)) { p ->
 }
 
 /**
- * Dumbbell wrist curl: seated, forearms along the thighs with the wrists past the knees; only the
- * hands move. [reverse] holds the dumbbells palms down.
+ * Dumbbell wrist curl: seated, forearms resting along the thighs with the wrists just past the
+ * knees; only the hands move. [reverse] holds the dumbbells palms down (under the fists).
  */
-internal fun dumbbellWristCurl(reverse: Boolean) = Motion.rep(Tempo.short(), Camera(34f)) { p ->
-    val seatTop = Kit.BENCH_TOP
-    body.torso(v(-0.15f, seatTop + SEAT_HIP), Basis.UPRIGHT.pitch(38f), nod = 18f)
-    body.standOn(0.33f, width = 0.32f, out = 6f)
-    flatBench(-0.6f, 0.05f, seatTop)
-    val bend = if (reverse) lerp(-25f, 50f, p) else lerp(-55f, 62f, p)
-    for (side in Side.entries) {
-        val leg = body.legOf(side)
-        val fore = (leg.knee - leg.hip).unit()
-        val wrist = leg.knee + fore * 0.06f + V3.Y * 0.075f
-        body.armWrist(side, wrist.withZ(side.sign * 0.13f), v(-0.3f, -1f, side.sign * 0.5f), dirXY(angleXY(fore) + bend))
-        dumbbell(body.handOf(side), headRadius = 0.06f)
-    }
+internal fun dumbbellWristCurl(reverse: Boolean) = Motion.rep(Tempo.short(), Camera(48f)) { p ->
+    val center = forearmsOnThighs(if (reverse) lerp(-25f, 50f, p) else lerp(-55f, 62f, p), reverse)
+    val palm = center - (body.handOf(Side.NEAR) + body.handOf(Side.FAR)) * 0.5f
+    for (side in Side.entries) dumbbell(body.handOf(side) + palm, headRadius = 0.06f)
 }

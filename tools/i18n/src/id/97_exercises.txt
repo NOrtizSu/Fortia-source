@@ -415,3 +415,61 @@ ex_foam_roll_glutes = Foam roller: bokong
 ex_foam_roll_it_band = Foam roller: IT band (sisi luar paha)
 ex_foam_roll_upper_back = Foam roller: punggung atas
 ex_foam_roll_lats = Foam roller: latissimus
+
+# After 1.11: Core [core]
+ex_ab_wheel_rollout = Ab wheel rollout
+ex_plank_shoulder_tap = Plank shoulder tap
+ex_plank_up_down = Plank up-down
+ex_flutter_kicks = Flutter kick
+ex_scissor_kicks = Scissor kick
+ex_heel_taps = Heel tap
+ex_toe_touch_crunch = Toe-touch crunch
+ex_decline_sit_up = Decline sit-up
+ex_side_plank_hip_dip = Side plank hip dip
+ex_hanging_oblique_knee_raise = Hanging oblique knee raise
+ex_lying_windshield_wiper = Windshield wiper berbaring
+ex_cable_side_bend = Side bend kabel
+
+# After 1.11: Glutes, hips and legs [legs]
+ex_clamshell = Clamshell dengan band
+ex_fire_hydrant = Fire hydrant
+ex_side_lying_leg_raise = Side-lying leg raise
+ex_monster_walk = Monster walk dengan band
+ex_frog_pump = Frog pump
+ex_single_leg_hip_thrust = Hip thrust satu kaki
+ex_b_stance_hip_thrust = B-stance hip thrust
+ex_curtsy_lunge = Curtsy lunge dumbel
+ex_glute_ham_raise = Glute-ham raise
+ex_slider_hamstring_curl = Hamstring curl dengan slider
+ex_box_squat = Box squat
+ex_stiff_leg_deadlift = Stiff-leg deadlift
+ex_step_down = Step-down
+
+# After 1.11: Upper body [upper]
+ex_spider_curl = Spider curl
+ex_dumbbell_preacher_curl = Preacher curl dumbel
+ex_bayesian_cable_curl = Bayesian curl kabel
+ex_drag_curl = Drag curl barbel
+ex_cross_body_hammer_curl = Cross-body hammer curl
+ex_tate_press = Tate press
+ex_dumbbell_skull_crusher = Skull crusher dumbel
+ex_single_arm_cable_pushdown = Triceps pushdown kabel satu lengan
+ex_decline_dumbbell_press = Decline press dumbel
+ex_dumbbell_squeeze_press = Squeeze press dumbel
+ex_seal_row = Seal row
+ex_meadows_row = Meadows row
+ex_single_arm_lat_pulldown = Lat pulldown satu lengan
+ex_z_press = Z press
+ex_prone_y_t_w_raise = Prone Y-T-W raise
+ex_scapular_pull_up = Scapular pull-up
+
+# After 1.11: Plyometrics and conditioning [plyo]
+ex_broad_jump = Broad jump
+ex_lateral_bound = Lateral bound
+ex_depth_jump = Depth jump
+ex_star_jump = Star jump
+ex_squat_thrust = Squat thrust
+ex_jumping_lunge = Jumping lunge
+ex_inchworm = Inchworm
+ex_burpee_pull_up = Burpee pull-up
+ex_lateral_shuffle = Lateral shuffle

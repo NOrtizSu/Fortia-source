@@ -52,6 +52,18 @@ class MotionGymCatalogTest {
     }
 
     @Test
+    fun theNextMotionsAreCatalogExercisesNotAlreadyMapped() {
+        val ids = ExerciseCatalog.all.map { it.id }.toSet()
+        assertEquals(emptySet<String>(), nextMotions.keys - ids)
+        for (other in listOf(MotionCatalog.baseIds, sportsMotions.keys, gymMotions.keys, moreMotions.keys, latestMotions.keys)) {
+            assertEquals(emptySet<String>(), nextMotions.keys intersect other)
+        }
+        // The additions after 1.11: core, glutes and legs, upper-body variants, plyometrics.
+        assertEquals(50, nextMotions.size)
+        for (id in listOf("ab_wheel_rollout", "clamshell", "spider_curl", "broad_jump", "z_press", "inchworm")) assertTrue(id, id in nextMotions.keys)
+    }
+
+    @Test
     fun aDomeStandsOnItsBase() {
         val dome = Dome(v(0f, 0.03f), radius = 0.315f, height = 0.21f)
         assertEquals(0.21f, dome.surface(0f), 1e-4f)

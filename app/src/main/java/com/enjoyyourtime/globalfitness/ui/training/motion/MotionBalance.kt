@@ -1,6 +1,7 @@
 package com.enjoyyourtime.globalfitness.ui.training.motion
 
 import kotlin.math.PI
+import kotlin.math.abs
 import kotlin.math.asin
 import kotlin.math.atan2
 import kotlin.math.cos
@@ -97,9 +98,10 @@ internal fun suspensionTricepsExtension() = Motion.rep(Tempo.lowerFirst(), Camer
         val s = body.shoulder(side)
         val top = s + (chest.u * 0.55f + chest.f * 0.3f).unit() * 0.555f
         val bottom = body.head(0.17f, 0.04f, side.sign * 0.07f)
-        lerp(top, bottom, Ease.IN_OUT.apply(p)).withZ(side.sign * 0.12f)
+        lerp(top, bottom, Ease.IN_OUT.apply(p)).withZ(side.sign * 0.15f)
     }
-    for (side in Side.entries) body.arm(side, hands.getValue(side), chest.dir(0.6f, 0.8f, side.sign * 0.2f))
+    // Elbows pointing forward along the line of the straps, shoulder-width, not flaring out.
+    for (side in Side.entries) body.arm(side, hands.getValue(side), chest.dir(0.7f, 0.7f, side.sign * 0.04f))
     straps(hands, v(-0.95f, 2.45f))
 }
 
@@ -146,10 +148,11 @@ internal fun suspensionAtomicPushUp() = Motion.cycle(3.0f, camera = Camera(24f))
     val tuck = ramp(t, 1.4f to 0f, 1.95f to 1f, 2.15f to 1f, 2.7f to 0f)
     val plankPelvis = far + dirXY(angle) * LEGS
     val shoulders = plankPelvis + dirXY(angle) * SPINE
-    // The tuck: the hips rise a little and the knees come in under the chest, the straps swinging forward.
-    val pelvis = lerp(plankPelvis, shoulders + dirXY(198f) * SPINE, tuck)
-    val ankle = lerp(far, v(-0.36f, 0.56f), tuck)
-    cradlePlank(shoulders, pelvis, ankle, lerp(v(0f, -1f, 0f), v(0.6f, -1f, 0f), tuck))
+    // The tuck: the hips pike up above the shoulders and the knees come in under the chest, well
+    // off the floor, the shins level behind them in the cradles; the straps swing forward.
+    val pelvis = lerp(plankPelvis, shoulders + dirXY(165f) * SPINE, tuck)
+    val ankle = lerp(far, v(shoulders.x - 0.66f, 0.42f), tuck)
+    cradlePlank(shoulders, pelvis, ankle, lerp(v(0f, -1f, 0f), v(1f, -0.6f, 0f), tuck))
     val handX = far.x + line * cos(rad(top))
     for (side in Side.entries) body.arm(side, v(handX, BodySize.FIST_RADIUS, side.sign * 0.27f), v(-1f, 0.2f, side.sign * 0.8f))
     footStraps(anchor)
@@ -188,14 +191,27 @@ private fun FrameBuilder.bridgeTrunk(shoulders: V3, angle: Float) {
     for (side in Side.entries) body.arm(side, v(shoulders.x + 0.5f, BodySize.FIST_RADIUS + 0.01f, side.sign * 0.3f), v(0f, 0f, side.sign * 1f))
 }
 
+/**
+ * A leg of a figure in a bridge on its back: the thigh [thigh] degrees above the floor, the knee
+ * bent [knee] degrees (the shin folding down), the heel turned down, toes up.
+ */
+private fun FrameBuilder.curledLeg(side: Side, thigh: Float, knee: Float) {
+    val shin = thigh - knee
+    body.legAngles(side, (dirXY(thigh) + V3.Z * (side.sign * 0.03f)).unit(), knee, fold = dirXY(thigh - 90f), foot = Foot(dirXY(shin + 95f), dirXY(shin + 185f)))
+}
+
 /** TRX hamstring curl: heels in the cradles, hips up in a straight line, the heels pulled in towards the glutes and pushed out. */
 internal fun suspensionHamstringCurl() = Motion.rep(Tempo.liftFirst(), Camera(-24f)) { p ->
     val heel = v(0.8f, 0.36f)
     val shoulders = v(heel.x - sqrt((LEGS + SPINE) * (LEGS + SPINE) - (heel.y - 0.11f) * (heel.y - 0.11f)), 0.11f)
     val straight = deg(asin((heel.y - shoulders.y) / (LEGS + SPINE)))
-    bridgeTrunk(shoulders, lerp(straight, 34f, p))
-    val ankle = lerp(heel, v(0.3f, 0.44f), Ease.IN_OUT.apply(p))
-    for (side in Side.entries) body.leg(side, ankle.withZ(side.sign * 0.1f), v(0.3f, 1f, 0f), Foot(dirXY(80f), dirXY(170f)))
+    // The hips rise as the heels come in, so the thighs stay in line with the trunk (hips up).
+    val e = Ease.IN_OUT.apply(p)
+    val trunk = lerp(straight, 36f, e)
+    bridgeTrunk(shoulders, trunk)
+    val thigh = trunk + 8f * e
+    val knee = lerp(3f, 100f, e)
+    for (side in Side.entries) curledLeg(side, thigh, knee)
     footStraps(v(0.95f, 2.45f))
 }
 
@@ -295,10 +311,16 @@ internal fun swissBallHamstringCurl() = Motion.rep(Tempo.liftFirst(), Camera(-24
     val heel = v(0.86f, 2 * BALL + 0.04f)
     val shoulders = v(heel.x - sqrt((LEGS + SPINE) * (LEGS + SPINE) - (heel.y - 0.11f) * (heel.y - 0.11f)), 0.11f)
     val straight = deg(asin((heel.y - shoulders.y) / (LEGS + SPINE)))
-    bridgeTrunk(shoulders, lerp(straight, 36f, p))
-    val ankle = lerp(heel, v(0.42f, heel.y), Ease.IN_OUT.apply(p))
-    for (side in Side.entries) body.leg(side, ankle.withZ(side.sign * 0.1f), v(0.3f, 1f, 0f), Foot(dirXY(80f), dirXY(170f)))
-    swissBall(v(ankle.x - 0.02f, BALL))
+    // The hips rise as the ball rolls in, the thighs staying nearly in line with the trunk; the
+    // heels stay on top of the ball, which rolls under them towards the glutes.
+    val e = Ease.IN_OUT.apply(p)
+    val trunk = lerp(straight, 44f, e)
+    bridgeTrunk(shoulders, trunk)
+    val thigh = trunk + 12f * e
+    val kneeY = body.hip(Side.NEAR).y + BodySize.THIGH * sin(rad(thigh))
+    val shin = deg(asin(((heel.y - kneeY) / BodySize.SHIN).coerceIn(-1f, 1f)))
+    for (side in Side.entries) curledLeg(side, thigh, (thigh - shin).coerceAtLeast(2f))
+    swissBall(v(body.legOf(Side.NEAR).ankle.x - 0.02f, BALL))
 }
 
 /**
@@ -327,7 +349,8 @@ internal fun swissBallPass() = Motion.cycle(4.8f, camera = Camera(-30f, 10f)) { 
 /** Stir the pot: a plank on the forearms on a Swiss ball, the forearms drawing small circles, the hips still. */
 internal fun stirThePot() = Motion.cycle(3.2f, camera = Camera(30f, 10f)) { phase ->
     val a = phase * TAU
-    val circle = v(0.045f * cos(a), 0f, 0.045f * sin(a))
+    // Circles big enough to read, the hips still.
+    val circle = v(0.09f * cos(a), 0f, 0.09f * sin(a))
     val ball = v(0.36f, BALL) + circle
     val elbowY = 2 * BALL + 0.03f
     val ankle = v(-0.73f, 0.185f)
@@ -357,16 +380,22 @@ internal fun singleLegBalance() = Motion.cycle(4f, camera = Camera(36f, 6f)) { p
  */
 internal fun crowPose() = Motion.rep(Track.rep(go = 1.2f, hold = 1.4f, back = 1.0f, rest = 0.6f), Camera(30f, 6f)) { p ->
     val handX = 0.26f
-    val shoulders = lerp(v(0.2f, 0.63f), v(0.34f, 0.52f), p)
-    val pelvis = shoulders + dirXY(lerp(146f, 156f, p)) * SPINE
+    // From a deep squat with the hands down in front (hips below the shoulders), the body leans
+    // forward onto the arms until the hips are above the shoulders and the feet come up.
+    val shoulders = lerp(v(0.3f, 0.6f), v(0.34f, 0.52f), p)
+    val pelvis = shoulders + dirXY(lerp(205f, 156f, p)) * SPINE
     body.torso(pelvis, Basis.UPRIGHT.pitch(leanOf((shoulders - pelvis).unit())), bend = 14f, nod = -30f)
     for (side in Side.entries) body.arm(side, v(handX, BodySize.FIST_RADIUS, side.sign * 0.18f), v(-1f, 0.1f, side.sign * 0.35f))
+    // The feet leave the floor only once the knees are on the arms.
+    val air = Ease.IN_OUT.apply(((p - 0.35f) / 0.65f).coerceIn(0f, 1f))
     for (side in Side.entries) {
         val elbow = body.armOf(side).elbow
-        val ankle = lerp(v(-0.02f, BodySize.ANKLE, side.sign * 0.1f), v(-0.1f, 0.36f, side.sign * 0.07f), Ease.IN_OUT.apply(p))
+        // The feet start wide (outside the hands), so the shins stay behind the arms.
+        val ankle = lerp(v(-0.02f, BodySize.ANKLE, side.sign * 0.22f), v(-0.1f, 0.36f, side.sign * 0.07f), air)
         val hip = body.hip(side)
-        val pole = (elbow + V3.Y * 0.06f - (hip + ankle) * 0.5f).unit()
-        val air = Ease.IN_OUT.apply(p)
+        // Squatting, the knees open wide outside the arms; then they come onto the backs of the upper arms.
+        val onArms = (elbow + V3.Y * 0.06f - (hip + ankle) * 0.5f).unit()
+        val pole = lerp(v(0.4f, 0.3f, side.sign * 1f), onArms, Ease.IN_OUT.apply(p))
         val foot = Foot(lerp(V3.X, dirXY(-60f), air).unit(), lerp(V3.Y, dirXY(30f), air).unit())
         body.leg(side, footAbove(ankle, foot), pole, foot)
     }
@@ -418,12 +447,33 @@ private fun FrameBuilder.backLeg(side: Side, thigh: Float, knee: Float, spread: 
 /** Pilates single-leg stretch: curled up, one knee hugged to the chest while the other leg stretches out long and low, switching. */
 internal fun pilatesSingleLegStretch() = Motion.cycle(2.4f, camera = Camera(-30f, 10f)) { phase ->
     body.torso(v(0f, 0.115f), Basis.SUPINE, bend = 30f, nod = 18f)
-    val hug = Side.entries.associateWith { side -> 0.5f + 0.5f * sin(phase * TAU + if (side == Side.NEAR) 0f else PI.toFloat()) }
-    for (side in Side.entries) backLeg(side, lerp(28f, 118f, hug.getValue(side)), lerp(3f, 118f, hug.getValue(side)))
-    val nearKnee = body.legOf(Side.NEAR).knee
-    val farKnee = body.legOf(Side.FAR).knee
-    val bent = lerp(farKnee, nearKnee, hug.getValue(Side.NEAR))
-    for (side in Side.entries) body.arm(side, bent + v(-0.04f, -0.02f, side.sign * 0.09f), v(0f, -0.3f, side.sign * 1f))
+    // Each leg holds hugged in or stretched out long and low most of the time, switching quickly;
+    // the leg coming in bends first, the leg going out straightens first, so they never match.
+    val s = sin(phase * TAU)
+    val nearIn = 0.5f + 0.5f * (1.8f * s).coerceIn(-1f, 1f)
+    val coming = cos(phase * TAU) > 0f
+    for (side in Side.entries) {
+        val hug = if (side == Side.NEAR) nearIn else 1f - nearIn
+        val bending = (side == Side.NEAR) == coming
+        val ease = if (bending) kotlin.math.sqrt(hug) else hug * hug
+        backLeg(side, lerp(28f, 118f, if (bending) hug else ease), lerp(3f, 118f, ease))
+    }
+    // On the hugged leg: the outside hand on the shin towards the ankle, the inside hand on the knee.
+    val near = body.legOf(Side.NEAR)
+    val far = body.legOf(Side.FAR)
+    val onShin = { leg: LegPose, side: Side -> lerp(leg.knee, leg.ankle, 0.45f) + v(0f, 0.03f, side.sign * 0.09f) }
+    val onKnee = { leg: LegPose, side: Side -> leg.knee + v(0.02f, 0.08f, -side.sign * 0.03f) }
+    // Switching, the hands lift over the legs on their way from one leg to the other.
+    val over = V3.Y * (0.16f * (1f - abs(2f * nearIn - 1f)))
+    val targets = mapOf(
+        Side.NEAR to lerp(onKnee(far, Side.FAR), onShin(near, Side.NEAR), nearIn) + over,
+        Side.FAR to lerp(onShin(far, Side.FAR), onKnee(near, Side.NEAR), nearIn) + over,
+    )
+    for (side in Side.entries) {
+        val shoulder = body.shoulder(side)
+        val to = targets.getValue(side) - shoulder
+        body.arm(side, shoulder + to.unit() * minOf(to.length, 0.58f), v(0f, -0.3f, side.sign * 1f))
+    }
     mat()
 }
 

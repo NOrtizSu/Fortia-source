@@ -72,7 +72,7 @@ exa_kettlebell_high_pull = sumo high pull, high pull, kettlebell hochziehen, sum
 exa_push_up = liegestütz, liegestützen, push-up, pushups, push ups
 exa_pull_up = klimmzug, pull-up, pullups, pull ups, klimmzugstange
 exa_parallel_bar_dip = dips, dip, barren, barrenstütz
-exa_burpee = burpee, squat thrust, hockstrecksprung, liegestützsprung
+exa_burpee = burpee, liegestützsprung
 exa_mountain_climber = mountain climbers, mountain climber, climbers, kletterer
 exa_plank = plank, planke, brett, front plank
 exa_farmers_carry = farmers walk, farmer walk, bauerngang, tragen, hanteln tragen
@@ -91,7 +91,7 @@ exa_high_knees = high knees, skipping, knie hoch, knieheben laufen, laufen auf d
 exa_butt_kicks = butt kicks, fersen zum po, anfersen laufen, heel flicks
 exa_box_jump = box jump, kastensprung, kastensprünge, plyo box, plyometrie, sprung auf die box
 exa_tuck_jump = hocksprung, tuck jumps, tuck jump, knie zur brust springen
-exa_skater_jump = eisschnellläufer, skater, skaters, seitsprünge, seitliche sprünge
+exa_skater_jump = eisschnellläufer, skater, skaters
 exa_bear_crawl = bear crawl, krabbeln, bärenlauf, vierfüßlergang
 exa_shadow_boxing = shadow boxing, luftboxen, boxen in die luft, schläge, schlagen, jab, gerade, cross, eins-zwei
 exa_step_aerobics = stepbrett, aerobic, stepaerobic, aerobic step
@@ -237,3 +237,61 @@ exa_dumbbell_punches = boxen, schläge, hantelboxen, kurzhantel boxen, punches
 exa_bag_kicks = kickboxen, muay thai, tritte, kicks, roundhouse kick, halbkreistritt
 exa_knee_strikes = muay thai, knie, kniestoß, kniestöße, kickboxen
 exa_sprawl = mma, ringen, wrestling, takedown abwehr, takedown verteidigung
+
+# After 1.11: Core [core]
+exa_ab_wheel_rollout = bauchroller, ab roller, ab wheel, rollout, bauchrad
+exa_plank_shoulder_tap = schulter taps, schulterberührung, liegestützposition, stütz, plank taps
+exa_plank_up_down = up down, unterarmstütz auf und ab, stütz wechsel, plank wechsel, commando
+exa_flutter_kicks = flutter kicks, beinschlag, beinflattern, unterer bauch, wechselschlag
+exa_scissor_kicks = scheren, beinscheren, beinschere, scissors, unterer bauch
+exa_heel_taps = fersen berühren, fersentippen, heel taps, schräge bauchmuskeln, seitlicher bauch
+exa_toe_touch_crunch = zehen berühren, zehenberührung, beine hoch crunch, bauch, toe touch
+exa_decline_sit_up = negativbank, bauchpresse, schrägbank sit up, situp, bauchtraining
+exa_side_plank_hip_dip = hüftsenken, hip dips, seitstütz dynamisch, seitlicher bauch
+exa_hanging_oblique_knee_raise = schräges knieheben, seitlich knieheben hang, schräger bauch, klimmzugstange, bauch
+exa_lying_windshield_wiper = scheibenwischer, beine kreisen seitlich, schräger bauch, rotation
+exa_cable_side_bend = seitneigen, seitbeugen, schräger bauch, kabelzug, rumpfbeuge seitlich
+
+# After 1.11: Glutes, hips and legs [legs]
+exa_clamshell = muschel, muscheln, hüftabduktion, gesäßmuskel, miniband, glutes
+exa_fire_hydrant = hydrant, vierfüßler, seitliches beinheben, hüfte, gesäß
+exa_side_lying_leg_raise = beinheben seitlich, seitlage, abduktion liegend, äußere gesäßmuskeln
+exa_monster_walk = monsterwalk, bandlauf, gummiband gehen, gesäß aktivieren, miniband
+exa_frog_pump = frosch, froschbrücke, beckenheben frosch, gesäß, glutes
+exa_single_leg_hip_thrust = hip thrust einbeinig, beckenheben einbeinig, einbeiniges beckenheben, gesäß
+exa_b_stance_hip_thrust = b stance, versetzter hip thrust, hip thrust versetzt, gesäß, langhantel
+exa_curtsy_lunge = knicks, knicks ausfallschritt, überkreuz ausfallschritt, curtsy, gesäß
+exa_glute_ham_raise = ghr, ghd, beinbeuger, hintere oberschenkel, gesäß
+exa_slider_hamstring_curl = slider, gleitscheiben, handtuch, beinbeuger boden, hintere oberschenkel
+exa_box_squat = box kniebeuge, kniebeuge auf bank, kniebeuge auf box, kniebeugen
+exa_stiff_leg_deadlift = steifbeiniges kreuzheben, gestrecktes kreuzheben, stiff leg, sldl, hintere oberschenkel
+exa_step_down = abstieg, stufe runter, exzentrisch, kniestabilität, treppe
+
+# After 1.11: Upper body [upper]
+exa_spider_curl = spider, bizepscurl bauchlage, schrägbank curl, bizeps
+exa_dumbbell_preacher_curl = scottbank, scottcurl, preacher, einarmig, bizeps
+exa_bayesian_cable_curl = bayesian, bizepscurl kabel hinter dem körper, kabelcurl, bizeps
+exa_drag_curl = drag, langhantelcurl ziehen, curl an den körper, bizeps
+exa_cross_body_hammer_curl = pinwheel, hammer über kreuz, schräger hammercurl, brachialis, bizeps
+exa_tate_press = tate, trizepsdrücken ellbogen außen, trizeps kurzhantel, trizeps
+exa_dumbbell_skull_crusher = french press kurzhantel, trizepsdrücken liegend, stirndrücken, trizeps
+exa_single_arm_cable_pushdown = einarmig trizeps, trizepsdrücken einarmig, kabelzug trizeps, trizeps
+exa_decline_dumbbell_press = negativbank, untere brust, bankdrücken negativ, kurzhanteln, brust
+exa_dumbbell_squeeze_press = squeeze, hex press, crush press, kurzhanteln zusammen, brust
+exa_seal_row = seal, rudern bauchlage, rudern auf der bank, langhantelrudern, rücken
+exa_meadows_row = meadows, landmine rudern, einarmiges rudern langhantel, rücken
+exa_single_arm_lat_pulldown = einarmiger latzug, latzug einarmig, kabelzug oben, rücken
+exa_z_press = z, drücken im sitzen am boden, schulterdrücken sitzend, schulter
+exa_prone_y_t_w_raise = ytw, y t w, rotatorenmanschette, schulterblätter, hintere schulter
+exa_scapular_pull_up = schulterblatt klimmzug, scapula pull up, aktiver hang, klimmzug vorbereitung
+
+# After 1.11: Plyometrics and conditioning [plyo]
+exa_broad_jump = weitsprung, standweitsprung, sprung nach vorn, plyometrie, explosiv
+exa_lateral_bound = seitsprung einbeinig, seitliche sprünge einbeinig, plyometrie, sprungkraft
+exa_depth_jump = tiefsprung, fallsprung, drop jump, plyometrie, box
+exa_star_jump = sternsprung, sternsprünge, star jump, plyometrie, explosiv
+exa_squat_thrust = halber burpee, burpee ohne liegestütz, hockstrecksprung ohne sprung, thrust
+exa_jumping_lunge = sprung ausfallschritt, sprungausfallschritte, wechselsprünge, plyometrie, split jump
+exa_inchworm = raupe, inchworm, handlauf, hände laufen, beweglichkeit
+exa_burpee_pull_up = burpee klimmzug, burpee und klimmzug, crossfit, klimmzugstange
+exa_lateral_shuffle = seitwärts shuffle, seitliche schritte, seitlich schlurfen, agilität, schnelligkeit

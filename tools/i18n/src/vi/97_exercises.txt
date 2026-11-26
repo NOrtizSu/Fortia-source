@@ -410,3 +410,61 @@ ex_dumbbell_punches = Đấm với tạ đơn
 ex_bag_kicks = Đá vòng cầu vào bao cát
 ex_knee_strikes = Lên gối vào bao cát
 ex_sprawl = Sprawl (chống vật)
+
+# After 1.11: Core [core]
+ex_ab_wheel_rollout = Lăn bánh xe tập bụng
+ex_plank_shoulder_tap = Plank chạm vai
+ex_plank_up_down = Plank lên xuống
+ex_flutter_kicks = Đá chân vẫy (flutter kick)
+ex_scissor_kicks = Đá chân kéo (scissor kick)
+ex_heel_taps = Chạm gót chân
+ex_toe_touch_crunch = Gập bụng chạm mũi chân
+ex_decline_sit_up = Gập bụng ngồi dậy trên ghế dốc xuống
+ex_side_plank_hip_dip = Plank nghiêng hạ hông
+ex_hanging_oblique_knee_raise = Treo người nâng gối chéo
+ex_lying_windshield_wiper = Nằm gạt nước (windshield wiper)
+ex_cable_side_bend = Nghiêng người với cáp
+
+# After 1.11: Glutes, hips and legs [legs]
+ex_clamshell = Clamshell với dây kháng lực
+ex_fire_hydrant = Fire hydrant (nâng chân sang ngang)
+ex_side_lying_leg_raise = Nằm nghiêng nâng chân
+ex_monster_walk = Monster walk với dây kháng lực
+ex_frog_pump = Frog pump
+ex_single_leg_hip_thrust = Hip thrust một chân
+ex_b_stance_hip_thrust = Hip thrust B-stance
+ex_curtsy_lunge = Chùng chân chéo (curtsy) với tạ đơn
+ex_glute_ham_raise = Glute-ham raise
+ex_slider_hamstring_curl = Móc đùi sau với đĩa trượt
+ex_box_squat = Squat xuống hộp
+ex_stiff_leg_deadlift = Stiff-leg deadlift
+ex_step_down = Bước xuống bục có kiểm soát
+
+# After 1.11: Upper body [upper]
+ex_spider_curl = Spider curl
+ex_dumbbell_preacher_curl = Preacher curl với tạ đơn
+ex_bayesian_cable_curl = Bayesian curl với cáp
+ex_drag_curl = Drag curl với tạ đòn
+ex_cross_body_hammer_curl = Cuốn tạ kiểu búa chéo người
+ex_tate_press = Tate press
+ex_dumbbell_skull_crusher = Skull crusher với tạ đơn
+ex_single_arm_cable_pushdown = Đẩy cáp tay sau một tay
+ex_decline_dumbbell_press = Đẩy ngực dốc xuống với tạ đơn
+ex_dumbbell_squeeze_press = Squeeze press với tạ đơn
+ex_seal_row = Seal row
+ex_meadows_row = Meadows row
+ex_single_arm_lat_pulldown = Kéo xô một tay
+ex_z_press = Z press
+ex_prone_y_t_w_raise = Nằm sấp nâng tay Y-T-W
+ex_scapular_pull_up = Hít xà bả vai (scapular pull-up)
+
+# After 1.11: Plyometrics and conditioning [plyo]
+ex_broad_jump = Bật xa tại chỗ
+ex_lateral_bound = Bật ngang một chân
+ex_depth_jump = Depth jump (nhảy xuống bật lên)
+ex_star_jump = Squat nhảy sao
+ex_squat_thrust = Squat thrust (burpee không nhảy)
+ex_jumping_lunge = Chùng chân bật nhảy
+ex_inchworm = Inchworm
+ex_burpee_pull_up = Burpee kèm hít xà
+ex_lateral_shuffle = Di chuyển ngang (lateral shuffle)

@@ -73,7 +73,7 @@ exa_kettlebell_high_pull = sumo high pull, high pull
 exa_push_up = pushup, press up
 exa_pull_up = pullup, tarik badan, palang tunggal
 exa_parallel_bar_dip = dips, dip, palang sejajar, paralel
-exa_burpee = burpees, burpi, squat thrust
+exa_burpee = burpees, burpi
 exa_mountain_climber = mountain climbers, climbers, lari di posisi plank
 exa_plank = front plank, forearm plank, plank lengan bawah
 exa_farmers_carry = farmer walk, farmer's walk, jalan petani
@@ -92,7 +92,7 @@ exa_high_knees = lari di tempat, angkat lutut, knee drive
 exa_butt_kicks = heel flicks, tendang bokong, lari di tempat
 exa_box_jump = plyo box, plyometric, pliometrik, lompat kotak
 exa_tuck_jump = knee tuck, lompat lutut ke dada
-exa_skater_jump = skaters, lompat samping, lateral bound, lompat skater
+exa_skater_jump = skaters, lompat skater
 exa_bear_crawl = merangkak, crawl, jalan beruang
 exa_shadow_boxing = tinju, boxing, pukulan, tinju bayangan, jab, straight, cross, satu-dua
 exa_step_aerobics = step, aerobik, senam aerobik, senam step
@@ -235,3 +235,61 @@ exa_dumbbell_punches = tinju, boxing, pukulan, pukulan dumbel
 exa_bag_kicks = kickboxing, muay thai, tendangan, roundhouse kick
 exa_knee_strikes = muay thai, lutut, tendangan lutut
 exa_sprawl = mma, gulat, wrestling, pertahanan takedown
+
+# After 1.11: Core [core]
+exa_ab_wheel_rollout = ab roller, roda perut, ab wheel, rollout, roda abs, perut
+exa_plank_shoulder_tap = shoulder tap, tap bahu, sentuh bahu, plank tap, high plank, perut
+exa_plank_up_down = up down, plank up down, commando plank, plank komando, plank naik turun, plank dinamis
+exa_flutter_kicks = flutter, tendangan kaki, flutter kicks, kaki bergetar, perut bawah, abs bawah
+exa_scissor_kicks = gunting, gerakan gunting, scissor, scissors, kaki silang, perut bawah
+exa_heel_taps = heel touch, sentuh tumit, tap tumit, sentuh pergelangan kaki, oblik, perut samping
+exa_toe_touch_crunch = toe touch, sentuh jari kaki, crunch kaki naik, jangkau kaki, perut, sit-up kaki
+exa_decline_sit_up = sit up decline, bangku decline, bangku miring, sit-up miring, bangku perut, perut
+exa_side_plank_hip_dip = hip dip, side plank dip, turun pinggul, plank samping, oblik, perut samping
+exa_hanging_oblique_knee_raise = knee raise oblik, angkat lutut samping, lutut ke siku, oblik menggantung, gantung, perut samping
+exa_lying_windshield_wiper = windshield wiper, wiper, wipers, wiper lantai, putar kaki, oblik, perut samping
+exa_cable_side_bend = side bend, tekuk samping kabel, oblik kabel, kabel samping, perut samping, oblik
+
+# After 1.11: Glutes, hips and legs [legs]
+exa_clamshell = clamshell, kerang, clam, bokong samping, glute medius, abduksi pinggul, mini band
+exa_fire_hydrant = fire hydrant, hydrant, abduksi pinggul merangkak, glute medius, bokong
+exa_side_lying_leg_raise = angkat kaki samping, angkat kaki berbaring miring, side leg raise, abduksi pinggul, glute medius, bokong
+exa_monster_walk = monster walk, jalan monster, jalan dengan band, aktivasi bokong, mini band, jalan samping
+exa_frog_pump = frog pump, jembatan katak, katak, jembatan kupu-kupu, glute bridge, bokong
+exa_single_leg_hip_thrust = hip thrust satu kaki, hip thrust unilateral, jembatan bokong satu kaki, single leg hip thrust, bokong
+exa_b_stance_hip_thrust = b stance, b-stance, hip thrust bertingkat, hip thrust barbel, hip thrust satu sisi, bokong
+exa_curtsy_lunge = curtsy, curtsy lunge, lunge silang, lunge diagonal, lunge hormat, bokong
+exa_glute_ham_raise = ghr, ghd, glute ham, glute ham raise, paha belakang, hamstring
+exa_slider_hamstring_curl = slider, cakram geser, handuk, hamstring curl lantai, leg curl lantai, paha belakang
+exa_box_squat = box squat, squat kotak, squat bangku, squat ke kotak, jongkok kotak, squat
+exa_stiff_leg_deadlift = sldl, deadlift kaki lurus, stiff leg, stiff-legged deadlift, kaki kaku, paha belakang
+exa_step_down = step down, turun step, turun kotak, step down eksentrik, turun dari kotak, kaki
+
+# After 1.11: Upper body [upper]
+exa_spider_curl = spider curl, curl laba-laba, curl telungkup, curl bangku incline, bisep, lengan
+exa_dumbbell_preacher_curl = preacher curl, scott curl, curl scott, preacher satu lengan, curl dumbel satu tangan, bisep
+exa_bayesian_cable_curl = bayesian curl, bayesian, curl kabel belakang, curl kabel di belakang tubuh, bisep kabel, bisep
+exa_drag_curl = drag curl, curl seret, curl barbel seret, bisep barbel, bisep, lengan
+exa_cross_body_hammer_curl = pinwheel curl, curl silang, hammer silang, cross body curl, hammer ke bahu, bisep
+exa_tate_press = tate press, tate, trisep tate, extension trisep siku keluar, trisep dumbel, trisep
+exa_dumbbell_skull_crusher = skull crusher dumbel, skull crusher, trisep berbaring, extension trisep berbaring, trisep dumbel, trisep
+exa_single_arm_cable_pushdown = pushdown satu lengan, pushdown satu tangan, trisep kabel satu lengan, trisep unilateral, trisep, kabel
+exa_decline_dumbbell_press = decline press, bangku decline, bangku miring ke bawah, dada bawah, press dumbel decline, dada
+exa_dumbbell_squeeze_press = squeeze press, crush press, hex press, press dumbel rapat, press dumbel menempel, dada
+exa_seal_row = seal row, row telungkup, row bangku, row barbel telungkup, punggung, row
+exa_meadows_row = meadows row, meadows, row landmine, row landmine satu lengan, row barbel satu tangan, punggung
+exa_single_arm_lat_pulldown = pulldown satu lengan, pulldown satu tangan, lat satu lengan, lat unilateral, punggung, tarik atas
+exa_z_press = z press, press duduk di lantai, press bahu duduk lantai, overhead press duduk, bahu, press barbel
+exa_prone_y_t_w_raise = ytw, y t w, angkat y, angkat t, angkat w, rotator cuff, tulang belikat
+exa_scapular_pull_up = scap pull up, pull up skapula, tarik tulang belikat, active hang, gantung aktif, tulang belikat
+
+# After 1.11: Plyometrics and conditioning [plyo]
+exa_broad_jump = lompat jauh, lompat jauh tanpa awalan, lompat ke depan, broad jump, plyometrics, pliometrik
+exa_lateral_bound = lateral bound, bound samping, lompat samping satu kaki, lompat ke samping, plyometrics, pliometrik
+exa_depth_jump = depth jump, drop jump, lompat dari kotak, lompat kejut, pliometrik, kotak
+exa_star_jump = star jump, lompat bintang, lompatan bintang, lompat x, plyometrics, pliometrik
+exa_squat_thrust = squat thrust, setengah burpee, half burpee, burpee tanpa push-up, burpee 4 hitungan, kardio
+exa_jumping_lunge = lunge lompat, jumping lunge, split jump, lunge plyometric, ganti kaki di udara, lunge ganti kaki
+exa_inchworm = inchworm, ulat, cacing, jalan tangan, hand walkout, walkout, peregangan
+exa_burpee_pull_up = burpee pull up, burpee chin-up, burpee dengan pull-up, burpee dan pull-up, crossfit
+exa_lateral_shuffle = shuffle, side shuffle, langkah samping, geser samping, gerak lincah, kelincahan, defensive slide

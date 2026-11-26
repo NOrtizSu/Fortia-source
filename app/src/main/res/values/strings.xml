@@ -1355,7 +1355,7 @@
     <string name="exa_push_up">press-up, pushup</string>
     <string name="exa_pull_up">pullup, chin</string>
     <string name="exa_parallel_bar_dip">dips</string>
-    <string name="exa_burpee">squat thrust</string>
+    <string name="exa_burpee">burpees, chest to floor</string>
     <string name="exa_mountain_climber">climbers</string>
     <string name="exa_plank">front plank, forearm plank</string>
     <string name="exa_farmers_carry">farmer\'s walk, farmer walk</string>
@@ -1373,7 +1373,7 @@
     <string name="exa_butt_kicks">heel flicks</string>
     <string name="exa_box_jump">plyo box, plyometrics</string>
     <string name="exa_tuck_jump">knee tuck</string>
-    <string name="exa_skater_jump">skaters, lateral bounds</string>
+    <string name="exa_skater_jump">skaters, speed skaters</string>
     <string name="exa_bear_crawl">crawl, crawling</string>
     <string name="exa_shadow_boxing">boxing, punches, jab, cross, one-two</string>
     <string name="exa_step_aerobics">step class, step-ups</string>
@@ -1510,6 +1510,60 @@
     <string name="exa_bag_kicks">kickboxing, muay thai, kicks</string>
     <string name="exa_knee_strikes">muay thai, knees</string>
     <string name="exa_sprawl">mma, wrestling, takedown defence</string>
+    <!-- After 1.11: Core [core] -->
+    <string name="exa_ab_wheel_rollout">ab roller, ab wheel, rollout, ab rollout</string>
+    <string name="exa_plank_shoulder_tap">shoulder taps, plank taps, high plank taps</string>
+    <string name="exa_plank_up_down">up-downs, commandos, commando plank, walking plank</string>
+    <string name="exa_flutter_kicks">flutters, leg flutters, lower abs</string>
+    <string name="exa_scissor_kicks">scissors, criss-cross, cross kicks, lower abs</string>
+    <string name="exa_heel_taps">heel touches, alternating heel touches, oblique heel taps, ankle taps</string>
+    <string name="exa_toe_touch_crunch">toe touches, toe reach, crunch toe touch</string>
+    <string name="exa_decline_sit_up">decline bench sit-up, decline crunch, ab bench</string>
+    <string name="exa_side_plank_hip_dip">hip dips, side plank dips, oblique dips</string>
+    <string name="exa_hanging_oblique_knee_raise">side knee raise, twisting knee raise, hanging oblique raise</string>
+    <string name="exa_lying_windshield_wiper">windshield wipers, wipers, floor wipers</string>
+    <string name="exa_cable_side_bend">side bend, oblique bend, cable oblique</string>
+    <!-- After 1.11: Glutes, hips and legs [legs] -->
+    <string name="exa_clamshell">clam, clams, clamshells, glute medius, hip abduction, mini band</string>
+    <string name="exa_fire_hydrant">fire hydrants, quadruped hip abduction, glute medius</string>
+    <string name="exa_side_lying_leg_raise">side leg raise, lying hip abduction, leg lift, glute medius</string>
+    <string name="exa_monster_walk">monster walk, band walk, x-walk, glute activation</string>
+    <string name="exa_frog_pump">frog pumps, frog bridge, butterfly bridge</string>
+    <string name="exa_single_leg_hip_thrust">one-leg hip thrust, unilateral hip thrust, single leg bench bridge</string>
+    <string name="exa_b_stance_hip_thrust">b stance, staggered hip thrust, kickstand hip thrust</string>
+    <string name="exa_curtsy_lunge">curtsy, crossover lunge, cross-behind lunge</string>
+    <string name="exa_glute_ham_raise">ghr, ghd, glute ham, hamstring raise</string>
+    <string name="exa_slider_hamstring_curl">sliders, gliding discs, towel hamstring curl, leg curl</string>
+    <string name="exa_box_squat">box squats, bench squat, squat to box</string>
+    <string name="exa_stiff_leg_deadlift">sldl, stiff-legged deadlift, straight-leg deadlift</string>
+    <string name="exa_step_down">step down, eccentric step-down, box step-down</string>
+    <!-- After 1.11: Upper body [upper] -->
+    <string name="exa_spider_curl">spider curls, prone incline curl</string>
+    <string name="exa_dumbbell_preacher_curl">preacher curl, scott curl, one-arm preacher curl</string>
+    <string name="exa_bayesian_cable_curl">bayesian curl, behind-the-body cable curl</string>
+    <string name="exa_drag_curl">drag curls, bar drag curl</string>
+    <string name="exa_cross_body_hammer_curl">pinwheel curl, cross-body curl, crossbody hammer curl</string>
+    <string name="exa_tate_press">elbows-out triceps extension, tate</string>
+    <string name="exa_dumbbell_skull_crusher">dumbbell lying triceps extension, db skull crusher</string>
+    <string name="exa_single_arm_cable_pushdown">one-arm pushdown, single arm triceps pushdown</string>
+    <string name="exa_decline_dumbbell_press">decline press, decline bench, lower chest</string>
+    <string name="exa_dumbbell_squeeze_press">squeeze press, crush press, hex press</string>
+    <string name="exa_seal_row">seal rows, prone row, bench row</string>
+    <string name="exa_meadows_row">meadows, landmine row, one-arm landmine row</string>
+    <string name="exa_single_arm_lat_pulldown">one-arm pulldown, unilateral pulldown</string>
+    <string name="exa_z_press">seated floor press, seated overhead press</string>
+    <string name="exa_prone_y_t_w_raise">ytw, y t w, y raise, t raise, w raise, rotator cuff</string>
+    <string name="exa_scapular_pull_up">scap pull-up, scapula pull-up, shrug pull-up, active hang</string>
+    <!-- After 1.11: Plyometrics and conditioning [plyo] -->
+    <string name="exa_broad_jump">standing long jump, standing broad jump, horizontal jump, plyometrics</string>
+    <string name="exa_lateral_bound">bounds, side bounds, lateral hops, plyometrics</string>
+    <string name="exa_depth_jump">drop jump, shock jump, box drop, plyometrics</string>
+    <string name="exa_star_jump">star jump, star jumps, explosive star jump, x jump</string>
+    <string name="exa_squat_thrust">half burpee, no push-up burpee, 4-count burpee</string>
+    <string name="exa_jumping_lunge">lunge jumps, split jumps, plyo lunges, switch lunges</string>
+    <string name="exa_inchworm">walkout, hand walkout, inchworm walk</string>
+    <string name="exa_burpee_pull_up">burpee chin-up, burpee with pull-up, crossfit</string>
+    <string name="exa_lateral_shuffle">side shuffle, defensive slide, shuffle, agility</string>
     <!-- How to do each built-in exercise: exg_<catalog id>_steps / exg_<catalog id>_tips (training/catalog/ExerciseGuides.kt). -->
     <!-- steps: 3-5 numbered lines ("1. ", "2. "...), tips: 2-3 lines starting with "• ". Keep the numbering, the bullets and the \n line breaks. -->
     <!-- Machines -->
@@ -2295,6 +2349,110 @@
     <string name="exg_knee_strikes_tips">• The hips drive the knee: lean back slightly as it goes in.\n• Point your toes down to strike with the knee, not the thigh.</string>
     <string name="exg_sprawl_steps">1. Stand in a fighting stance, knees bent and hands up.\n2. Drop your hands to the floor and shoot your legs back.\n3. Drop your hips to the floor, chest up and weight on your hips, legs wide.\n4. Bring your feet back under you and jump up to the stance.</string>
     <string name="exg_sprawl_tips">• It\'s the defence against a takedown: make it fast and explosive.\n• Land with your hips, not your knees, and your head up.</string>
+    <!-- After 1.11: Core [core] -->
+    <string name="exg_ab_wheel_rollout_steps">1. Kneel on a mat and hold the ab wheel handles on the floor below your shoulders, arms straight.\n2. Brace your abs and tuck your pelvis slightly so your lower back stays flat.\n3. Roll the wheel forward slowly, lowering your hips and chest towards the floor as your arms reach overhead.\n4. Stop just before your lower back starts to sag, then pull the wheel back to your knees with your abs.</string>
+    <string name="exg_ab_wheel_rollout_tips">• Start with a short range and go further as you get stronger; a wall in front can stop the wheel.\n• Keep your hips moving with your shoulders: don\'t fold at the hips on the way back.</string>
+    <string name="exg_plank_shoulder_tap_steps">1. Start in a high plank: hands under your shoulders, feet a little wider than hip-width, body straight.\n2. Lift one hand and tap the opposite shoulder.\n3. Put the hand back down and tap with the other hand.\n4. Keep alternating without letting your hips rock from side to side.</string>
+    <string name="exg_plank_shoulder_tap_tips">• Wider feet make it easier to keep the hips still.\n• Squeeze your glutes and abs; slow taps are harder than fast ones.</string>
+    <string name="exg_plank_up_down_steps">1. Start in a forearm plank, elbows under your shoulders and body straight.\n2. Place one hand on the floor under its shoulder and push up, then the other, to a high plank.\n3. Lower back down onto one forearm, then the other.\n4. Lead with the other arm on the next rep, keeping your hips level throughout.</string>
+    <string name="exg_plank_up_down_tips">• Spread your feet wider if your hips twist as you change arms.\n• Don\'t hurry: the hips should stay still while the arms work.</string>
+    <string name="exg_flutter_kicks_steps">1. Lie on your back with your legs straight and your hands under your hips or by your sides.\n2. Press your lower back into the floor and lift your heels about 15 cm; lift your head and shoulders too if you like.\n3. Kick your legs up and down in small, quick alternating movements, keeping them straight.\n4. Keep going for your target time, breathing steadily.</string>
+    <string name="exg_flutter_kicks_tips">• If your lower back lifts off the floor, raise your legs higher.\n• Keep the kicks small and your toes pointed.</string>
+    <string name="exg_scissor_kicks_steps">1. Lie on your back with your legs straight and your hands under your hips or by your sides.\n2. Press your lower back into the floor and lift both legs about 20 cm off the floor.\n3. Open your legs a little, then cross them, one over the other.\n4. Open and cross again with the other leg on top, and keep going for your target time.</string>
+    <string name="exg_scissor_kicks_tips">• The movement is sideways: the legs cross, they don\'t kick up and down.\n• Raise your legs higher if your lower back arches.</string>
+    <string name="exg_heel_taps_steps">1. Lie on your back with your knees bent and your feet flat, a little further from your hips than in a crunch.\n2. Curl your head and shoulders off the floor, arms straight by your sides.\n3. Bend sideways to touch one heel with your fingertips, then the other.\n4. Keep your shoulders off the floor as you alternate from side to side.</string>
+    <string name="exg_heel_taps_tips">• The movement is a side bend: don\'t twist.\n• Each touch counts as one rep; keep your neck relaxed, chin off your chest.</string>
+    <string name="exg_toe_touch_crunch_steps">1. Lie on your back and raise your legs straight up, feet over your hips.\n2. Reach your arms up towards your toes.\n3. Curl your head and shoulders off the floor, reaching your fingertips towards your toes.\n4. Lower your shoulders slowly, keeping your legs up, and repeat.</string>
+    <string name="exg_toe_touch_crunch_tips">• Lift with your abs, not by swinging your arms; it\'s fine if your fingers don\'t reach your toes.\n• Bend your knees slightly if your hamstrings are tight.</string>
+    <string name="exg_decline_sit_up_steps">1. Sit on a decline bench and hook your feet under the pads at the high end.\n2. Cross your arms on your chest or put your fingertips by your temples.\n3. Lower your back towards the bench under control.\n4. Curl back up until your chest is close to your thighs, then repeat.</string>
+    <string name="exg_decline_sit_up_tips">• The steeper the bench, the harder it is; start at a small angle.\n• Don\'t pull on your neck; hold a plate on your chest to add load.</string>
+    <string name="exg_side_plank_hip_dip_steps">1. Get into a side plank on your forearm: elbow under your shoulder, feet stacked, body straight.\n2. Lower your hips slowly until they almost touch the floor.\n3. Lift them back up a little past the straight line, squeezing the side of your waist.\n4. Do all your reps, then switch sides.</string>
+    <string name="exg_side_plank_hip_dip_tips">• Keep your hips square: they move up and down, not forwards.\n• Stagger your feet or rest on your bottom knee to make it easier.</string>
+    <string name="exg_hanging_oblique_knee_raise_steps">1. Hang from a pull-up bar with straight arms and your legs together.\n2. Brace your abs and bring your knees up and across towards one side, turning your hips.\n3. Lower your legs slowly to the centre.\n4. Raise them to the other side and keep alternating.</string>
+    <string name="exg_hanging_oblique_knee_raise_tips">• Lead with your hips: the knees reach about hip height at the side.\n• Stop any swing at the bottom before the next rep.</string>
+    <string name="exg_lying_windshield_wiper_steps">1. Lie on your back with your arms out to the sides, palms down.\n2. Raise your legs straight up over your hips (bend your knees at 90 degrees to make it easier).\n3. Keeping your shoulders on the floor, lower both legs slowly to one side.\n4. Stop just before they touch the floor, bring them back up and lower them to the other side.</string>
+    <string name="exg_lying_windshield_wiper_tips">• Press your arms into the floor; your shoulders stay down.\n• Lower only as far as you can control on the way back.</string>
+    <string name="exg_cable_side_bend_steps">1. Set a pulley at its lowest point and stand side-on to it, holding the handle in the near hand.\n2. Stand tall with your feet hip-width apart and your other hand on your hip or behind your head.\n3. Let the cable pull you into a side bend towards the machine.\n4. Bend back up and a little past upright, away from the machine; finish one side, then switch.</string>
+    <string name="exg_cable_side_bend_tips">• Move only sideways: no leaning forwards or twisting.\n• The side away from the machine does the work; use a moderate weight.</string>
+    <!-- After 1.11: Glutes, hips and legs [legs] -->
+    <string name="exg_clamshell_steps">1. Put a mini band around your thighs just above the knees and lie on your side, head resting on your lower arm.\n2. Bend your hips and knees to about 45 and 90 degrees, feet and knees stacked.\n3. Keeping your feet together, open your top knee as far as you can without rolling your hips back.\n4. Lower the knee slowly; switch sides after the set.</string>
+    <string name="exg_clamshell_tips">• Keep your hips stacked: the movement comes from the hip, not from rolling the pelvis.\n• Pause for a second at the top to feel the side of your glute.</string>
+    <string name="exg_fire_hydrant_steps">1. Get on all fours with your hands under your shoulders and your knees under your hips.\n2. Keeping the knee bent at 90 degrees, lift one leg out to the side.\n3. Stop when your thigh is about level with your hips, without tilting your trunk.\n4. Lower the knee without touching the floor; switch legs after the set.</string>
+    <string name="exg_fire_hydrant_tips">• Keep your weight centred and your back flat; don\'t lean onto the other side.\n• Add a mini band above your knees when it gets easy.</string>
+    <string name="exg_side_lying_leg_raise_steps">1. Lie on your side with your legs straight and stacked, your head resting on your lower arm.\n2. Rest your top hand on the floor in front of you for balance.\n3. Raise your top leg to about 45 degrees, toes pointing forward.\n4. Lower it slowly without letting it rest on the other leg; switch sides after the set.</string>
+    <string name="exg_side_lying_leg_raise_tips">• Lead with your heel and keep the leg in line with your body to work the side of your glute.\n• Don\'t roll back or lift higher by bending at the waist.</string>
+    <string name="exg_monster_walk_steps">1. Place a mini band around your legs, just above your knees or around your ankles.\n2. Stand with your feet wider than your hips and sink into a quarter squat, chest up.\n3. Step forward and out at a diagonal with one foot, then with the other, keeping the band tight.\n4. Take your planned number of steps, then walk backwards the same way.</string>
+    <string name="exg_monster_walk_tips">• Keep your knees pushed out against the band; don\'t let them cave in.\n• Stay low and keep your trunk still, without swaying from side to side.</string>
+    <string name="exg_frog_pump_steps">1. Lie on your back and put the soles of your feet together, knees falling out to the sides.\n2. Bring your heels in toward your glutes, arms on the floor by your sides.\n3. Push through the outside of your feet to lift your hips until they are in line with your thighs.\n4. Lower and repeat at a steady pace.</string>
+    <string name="exg_frog_pump_tips">• Squeeze your glutes hard at the top; the range is short, so make every rep count.\n• Usually done for high reps, to finish a session or to warm up the glutes.</string>
+    <string name="exg_single_leg_hip_thrust_steps">1. Sit on the floor with your upper back against the edge of a bench, one foot flat and the other knee pulled up toward your chest.\n2. Rest your arms along the bench.\n3. Push through your heel to lift your hips until your body is straight from shoulders to knee.\n4. Lower slowly; switch legs after the set.</string>
+    <string name="exg_single_leg_hip_thrust_tips">• Keep your hips level and your chin tucked as you rise.\n• Hold a dumbbell on the working hip when it gets easy.</string>
+    <string name="exg_b_stance_hip_thrust_steps">1. Sit with your upper back against a bench and a padded barbell across your hips.\n2. Plant your working foot flat and place the other one a little further forward, resting on its heel.\n3. Drive through the working foot to lift your hips until your body is straight from shoulders to knees.\n4. Lower under control; switch legs after the set.</string>
+    <string name="exg_b_stance_hip_thrust_tips">• The front foot only helps you balance: push with the back one.\n• A step between the two-leg and the single-leg hip thrust, with more load than the latter.</string>
+    <string name="exg_curtsy_lunge_steps">1. Stand tall with a dumbbell in each hand at your sides.\n2. Step one leg back and across behind the other, as if curtsying.\n3. Lower your back knee toward the floor until your front thigh is about parallel.\n4. Push through your front foot to return to standing; alternate legs or switch after the set.</string>
+    <string name="exg_curtsy_lunge_tips">• Keep your hips square to the front and your front knee in line with your toes.\n• Crossing works the side of the glute more than a regular lunge.</string>
+    <string name="exg_glute_ham_raise_steps">1. Set the GHD so your knees rest just behind the pad and your feet are locked against the plate.\n2. Start with your body straight and horizontal, hands across your chest.\n3. Pull with your hamstrings and push your toes into the plate to bring your body up to upright.\n4. Lower slowly back to horizontal, keeping your hips straight.</string>
+    <string name="exg_glute_ham_raise_tips">• Keep a straight line from knees to shoulders; don\'t bend at the hips to get up.\n• Very demanding: help yourself with your hands or a band until you get stronger.</string>
+    <string name="exg_slider_hamstring_curl_steps">1. Lie on your back with your heels on sliders (or a towel on a smooth floor) and your legs straight.\n2. Lift your hips off the floor, arms by your sides.\n3. Pull your heels in toward your glutes while you push your hips higher.\n4. Slide your heels back out slowly until your legs are straight, hips still off the floor.</string>
+    <string name="exg_slider_hamstring_curl_tips">• The slow slide out is the hardest part: control it.\n• Keep your hips up the whole set; if they drop, do fewer reps.</string>
+    <string name="exg_box_squat_steps">1. Set a box or bench behind you at about knee height and hold a barbell on your upper back.\n2. Stand a little wider than for a regular squat, toes slightly out.\n3. Push your hips back and sit down onto the box under control, shins near vertical.\n4. Pause briefly without relaxing, then drive up to standing.</string>
+    <string name="exg_box_squat_tips">• Sit on the box, don\'t drop onto it: your spine takes the hit.\n• Keep your back tight and your weight on your heels during the pause.</string>
+    <string name="exg_stiff_leg_deadlift_steps">1. Stand with your feet hip-width apart, holding a barbell in front of your thighs.\n2. With your knees only slightly bent, push your hips back and lower the bar along your legs.\n3. Go down as far as your hamstrings allow with a flat back, to mid-shin or the floor.\n4. Drive your hips forward to stand up, keeping the bar close.</string>
+    <string name="exg_stiff_leg_deadlift_tips">• Your back stays flat the whole time: stop where it would start to round.\n• Straighter legs and a deeper range than the Romanian deadlift: use less weight.</string>
+    <string name="exg_step_down_steps">1. Stand on one leg on a box or step, the other foot hanging just off the front edge.\n2. Bend your standing knee slowly to lower the free heel toward the floor.\n3. Lightly touch the floor with the heel without putting weight on it.\n4. Straighten your standing leg to come back up; switch legs after the set.</string>
+    <string name="exg_step_down_tips">• Keep your standing knee in line with your toes; don\'t let it cave in.\n• Start with a low step and go higher as your control improves.</string>
+    <!-- After 1.11: Upper body [upper] -->
+    <string name="exg_spider_curl_steps">1. Lie face down on an incline bench with your chest on the pad and your feet on the floor.\n2. Let your arms hang straight down with a dumbbell in each hand, palms forward.\n3. Curl the dumbbells up without moving your upper arms.\n4. Lower slowly until your arms are straight.</string>
+    <string name="exg_spider_curl_tips">• With your arms hanging in front of your body, the biceps work hardest at the top.\n• Keep your chest on the pad; don\'t swing the weight up.</string>
+    <string name="exg_dumbbell_preacher_curl_steps">1. Sit at a preacher bench with the back of one upper arm on the pad and a dumbbell in that hand.\n2. Start with your arm almost straight, palm up.\n3. Curl the dumbbell up toward your shoulder, keeping your upper arm on the pad.\n4. Lower slowly until your arm is almost straight; switch arms after the set.</string>
+    <string name="exg_dumbbell_preacher_curl_tips">• Don\'t let the dumbbell drop at the bottom: keep a slight bend to protect the elbow.\n• Your other hand can steady the pad or help with the last rep.</string>
+    <string name="exg_bayesian_cable_curl_steps">1. Set a pulley low, take the handle in one hand and face away from the machine.\n2. Step forward until your arm is pulled slightly behind your body, palm forward.\n3. Curl the handle up toward your shoulder, keeping your elbow back.\n4. Lower slowly until your arm is straight behind you; switch arms after the set.</string>
+    <string name="exg_bayesian_cable_curl_tips">• The arm behind the body stretches the biceps at the start of every rep.\n• A staggered stance keeps you stable; don\'t lean forward to finish the rep.</string>
+    <string name="exg_drag_curl_steps">1. Stand holding a barbell with an underhand, shoulder-width grip, arms straight.\n2. Pull your elbows back and drag the bar up along your body.\n3. Stop when the bar reaches your lower chest, elbows behind you.\n4. Lower it the same way, close to your body.</string>
+    <string name="exg_drag_curl_tips">• The bar never moves away from your body: the elbows go back, not forward.\n• Use less weight than in a regular curl.</string>
+    <string name="exg_cross_body_hammer_curl_steps">1. Stand tall with a dumbbell in each hand, palms facing your thighs.\n2. Curl one dumbbell up and across your body toward the opposite shoulder, palm facing in.\n3. Squeeze at the top, then lower it slowly to your side.\n4. Repeat with the other arm and keep alternating.</string>
+    <string name="exg_cross_body_hammer_curl_tips">• Keep your elbow close to your side as the forearm crosses.\n• Works the brachialis and the forearm more than a regular curl.</string>
+    <string name="exg_tate_press_steps">1. Lie on a flat bench with a dumbbell in each hand, arms straight above your chest, palms facing your feet.\n2. Keeping your upper arms still, bend your elbows out to the sides to lower the dumbbells toward your chest.\n3. Touch the inner ends of the dumbbells lightly to your chest.\n4. Straighten your arms to press them back up.</string>
+    <string name="exg_tate_press_tips">• Your elbows stay up and out; only the forearms move.\n• Use light dumbbells: it is hard on the elbows if you rush it.</string>
+    <string name="exg_dumbbell_skull_crusher_steps">1. Lie on a flat bench with a dumbbell in each hand above your chest, arms straight and palms facing each other.\n2. Tilt your arms slightly back toward your head and keep your upper arms still.\n3. Bend your elbows to lower the dumbbells beside your head.\n4. Straighten your arms to press them back up.</string>
+    <string name="exg_dumbbell_skull_crusher_tips">• The neutral grip is easier on the wrists and elbows than a bar.\n• Keep your elbows pointing up, not flaring out.</string>
+    <string name="exg_single_arm_cable_pushdown_steps">1. Set a pulley high and take a single handle in one hand, palm down or facing in.\n2. Stand close with your elbow pinned to your side, forearm about level.\n3. Push the handle down until your arm is straight.\n4. Let it rise slowly to the start without moving your elbow; switch arms after the set.</string>
+    <string name="exg_single_arm_cable_pushdown_tips">• One arm at a time evens out a weaker side.\n• Squeeze at the bottom and keep your shoulder down.</string>
+    <string name="exg_decline_dumbbell_press_steps">1. Lie on a decline bench with your legs hooked under the rollers and a dumbbell in each hand.\n2. Press the dumbbells up over your lower chest, arms straight.\n3. Lower them to the sides of your lower chest, elbows at about 45 degrees.\n4. Press them back up, bringing them slightly together at the top.</string>
+    <string name="exg_decline_dumbbell_press_tips">• Rest the dumbbells on your thighs before lying back, or ask someone to hand them to you.\n• The decline shifts the work toward the lower chest.</string>
+    <string name="exg_dumbbell_squeeze_press_steps">1. Lie on a flat bench and hold two dumbbells together over your chest, palms facing each other.\n2. Press the dumbbells hard against each other.\n3. Keeping them pressed together, lower them to your chest.\n4. Press them back up without letting them separate.</string>
+    <string name="exg_dumbbell_squeeze_press_tips">• The squeeze keeps your chest working all the way: don\'t let go of it during the set.\n• Keep your elbows close to your body.</string>
+    <string name="exg_seal_row_steps">1. Lie face down on a high flat bench with your chin just past the end and a barbell below you.\n2. Grip the bar a little wider than your shoulders and let your arms hang straight.\n3. Row the bar up to the underside of the bench, squeezing your shoulder blades together.\n4. Lower it slowly until your arms are straight.</string>
+    <string name="exg_seal_row_tips">• The bench takes your lower back out of it: there is no way to swing the weight.\n• Raise the bench on blocks or plates so the bar doesn\'t touch the floor at the bottom.</string>
+    <string name="exg_meadows_row_steps">1. Stand side-on to a barbell anchored in a landmine, next to its loaded end, in a staggered stance.\n2. Hinge forward, rest your other forearm on your front thigh and grip the thick end of the bar overhand.\n3. Row the bar up and back, driving your elbow high past your trunk.\n4. Lower it slowly until your arm is straight; switch sides after the set.</string>
+    <string name="exg_meadows_row_tips">• Let your shoulder stretch forward at the bottom, then pull it back.\n• Use straps if your grip on the thick sleeve gives out first.</string>
+    <string name="exg_single_arm_lat_pulldown_steps">1. Attach a single handle to the high pulley and sit with your thighs under the pads.\n2. Take the handle in one hand, arm straight overhead.\n3. Pull the handle down to the side of your chest, driving your elbow down toward your hip.\n4. Let it rise slowly until your arm is straight; switch arms after the set.</string>
+    <string name="exg_single_arm_lat_pulldown_tips">• Let your shoulder rise at the top for a full stretch, then pull it down first.\n• Keep your trunk still; don\'t lean to the side to finish the rep.</string>
+    <string name="exg_z_press_steps">1. Sit on the floor with your legs straight out in front and a barbell resting on the front of your shoulders.\n2. Sit tall with your abs braced, without leaning back.\n3. Press the bar straight up until your arms are locked, moving your head back out of its way.\n4. Lower it back to your shoulders under control.</string>
+    <string name="exg_z_press_tips">• With no backrest or legs to help, any lean back shows: stay upright.\n• Take the bar from a rack set low and use less weight than in a standing press.</string>
+    <string name="exg_prone_y_t_w_raise_steps">1. Lie face down on an incline bench with a light dumbbell in each hand, arms hanging down.\n2. Y: raise your arms forward and out in a Y, thumbs up, to the height of your head.\n3. T: lower them and raise them straight out to the sides, level with your shoulders.\n4. W: lower them and pull your elbows back and down, squeezing your shoulder blades into a W.</string>
+    <string name="exg_prone_y_t_w_raise_tips">• Use very light weights, or none: these are small muscles.\n• Move from the shoulder blades and keep your neck relaxed.</string>
+    <string name="exg_scapular_pull_up_steps">1. Hang from a pull-up bar with your hands a little wider than your shoulders, arms straight.\n2. Without bending your elbows, pull your shoulder blades down and back to lift your body a few centimetres.\n3. Hold for a moment with your chest slightly up.\n4. Let your shoulders rise slowly back to a full hang.</string>
+    <string name="exg_scapular_pull_up_tips">• A short movement: your arms stay straight the whole time.\n• A good warm-up and a first step towards your first pull-up.</string>
+    <!-- After 1.11: Plyometrics and conditioning [plyo] -->
+    <string name="exg_broad_jump_steps">1. Stand behind a line with your feet hip-width apart.\n2. Swing your arms back as you bend into a quarter squat.\n3. Jump forwards as far as you can, driving your arms forwards and extending your hips, knees and ankles.\n4. Land on both feet in a squat, hold the landing, then walk back to the line.</string>
+    <string name="exg_broad_jump_tips">• Stick each landing, knees in line with your toes, before the next jump.\n• Quality over numbers: rest enough for every jump to be a maximal one.</string>
+    <string name="exg_lateral_bound_steps">1. Stand on one leg with the knee slightly bent, the other foot off the floor.\n2. Dip, then push off sideways as far as you can, swinging your arms.\n3. Land on the other foot only, sinking into the hip and knee, and hold the landing for a moment.\n4. Bound back to the first foot and keep alternating.</string>
+    <string name="exg_lateral_bound_tips">• Unlike skater jumps, the aim is distance and a stable landing, not rhythm.\n• Keep the landing knee in line with your toes; don\'t let it cave in.</string>
+    <string name="exg_depth_jump_steps">1. Stand on the edge of a box 30 to 45 cm high.\n2. Step off (don\'t jump) and land on both feet.\n3. As soon as your feet touch the floor, jump straight up as high as you can, swinging your arms up.\n4. Land softly, then climb back onto the box for the next rep.</string>
+    <string name="exg_depth_jump_tips">• Spend as little time on the floor as possible: it\'s a quick rebound, not a squat.\n• An advanced drill: master box jumps and jump squats first, and keep the reps low.</string>
+    <string name="exg_star_jump_steps">1. Stand with your feet hip-width apart and squat down, reaching your hands towards the floor.\n2. Jump up explosively, spreading your arms and legs wide into an X in the air.\n3. Bring your legs back together before you land.\n4. Land softly back in the squat and go straight into the next jump.</string>
+    <string name="exg_star_jump_tips">• Land on the balls of your feet with soft knees.\n• Not to be confused with jumping jacks: every rep is a maximal jump from a squat.</string>
+    <string name="exg_squat_thrust_steps">1. Stand with your feet shoulder-width apart, then squat down and put your hands on the floor in front of your feet.\n2. Jump your feet back into a high plank, body straight.\n3. Jump your feet back in towards your hands.\n4. Stand up and go straight into the next rep.</string>
+    <string name="exg_squat_thrust_tips">• It\'s a burpee without the push-up and the jump: keep a steady rhythm.\n• Don\'t let your hips sag when your feet land in the plank.</string>
+    <string name="exg_jumping_lunge_steps">1. Start in a lunge: one foot forward, both knees bent, the back knee just off the floor.\n2. Jump up explosively, swinging your arms.\n3. Switch legs in the air, bringing the back foot forward.\n4. Land softly in a lunge with the other leg in front and jump again straight away.</string>
+    <string name="exg_jumping_lunge_tips">• Land on the whole front foot with the knee over the ankle.\n• Keep your trunk upright; shorten the jumps if you lose your balance.</string>
+    <string name="exg_inchworm_steps">1. Stand tall, then bend forwards at the hips and put your hands on the floor in front of your feet, knees as straight as you can.\n2. Walk your hands forwards until you are in a high plank, hands under your shoulders.\n3. Hold the plank for a moment, then walk your hands back towards your feet.\n4. Roll up to standing and repeat.</string>
+    <string name="exg_inchworm_tips">• Bend your knees a little if you can\'t reach the floor with straight legs.\n• Don\'t let your hips sag in the plank; add a push-up there to make it harder.</string>
+    <string name="exg_burpee_pull_up_steps">1. Stand under a pull-up bar, squat down and put your hands on the floor.\n2. Jump your feet back, lower your chest to the floor and push back up.\n3. Jump your feet in, stand up and jump to grab the bar.\n4. Pull up until your chin is over the bar, lower yourself, drop down with soft knees and go into the next rep.</string>
+    <string name="exg_burpee_pull_up_tips">• Pick a bar you can reach with a small jump, about a hand above your reach.\n• When you get tired, let the jump help the pull-up.</string>
+    <string name="exg_lateral_shuffle_steps">1. Stand in an athletic stance: feet wider than hip-width, knees bent, hips back and chest up.\n2. Push off with the foot away from the direction of travel and step sideways with the other one.\n3. Bring the first foot after it without letting your feet touch or cross.\n4. Shuffle a few steps to one side and back, staying low, for your target time.</string>
+    <string name="exg_lateral_shuffle_tips">• Keep your hips at the same height: don\'t bounce up between steps.\n• Stay on the balls of your feet and keep your knees out.</string>
     <!-- Built-in exercise and machine names: ex_<catalog id> (training/catalog/ExerciseCatalog.kt) -->
     <!-- Machines -->
     <string name="ex_machine_chest_press">Chest press machine</string>
@@ -2697,6 +2855,60 @@
     <string name="ex_bag_kicks">Roundhouse kicks on the bag</string>
     <string name="ex_knee_strikes">Knee strikes on the bag</string>
     <string name="ex_sprawl">Sprawl</string>
+    <!-- After 1.11: Core [core] -->
+    <string name="ex_ab_wheel_rollout">Ab wheel rollout</string>
+    <string name="ex_plank_shoulder_tap">Plank shoulder taps</string>
+    <string name="ex_plank_up_down">Plank up-down</string>
+    <string name="ex_flutter_kicks">Flutter kicks</string>
+    <string name="ex_scissor_kicks">Scissor kicks</string>
+    <string name="ex_heel_taps">Heel taps</string>
+    <string name="ex_toe_touch_crunch">Toe-touch crunch</string>
+    <string name="ex_decline_sit_up">Decline sit-up</string>
+    <string name="ex_side_plank_hip_dip">Side plank hip dips</string>
+    <string name="ex_hanging_oblique_knee_raise">Hanging oblique knee raise</string>
+    <string name="ex_lying_windshield_wiper">Lying windshield wipers</string>
+    <string name="ex_cable_side_bend">Cable side bend</string>
+    <!-- After 1.11: Glutes, hips and legs [legs] -->
+    <string name="ex_clamshell">Banded clamshell</string>
+    <string name="ex_fire_hydrant">Fire hydrant</string>
+    <string name="ex_side_lying_leg_raise">Side-lying leg raise</string>
+    <string name="ex_monster_walk">Banded monster walk</string>
+    <string name="ex_frog_pump">Frog pump</string>
+    <string name="ex_single_leg_hip_thrust">Single-leg hip thrust</string>
+    <string name="ex_b_stance_hip_thrust">B-stance hip thrust</string>
+    <string name="ex_curtsy_lunge">Dumbbell curtsy lunge</string>
+    <string name="ex_glute_ham_raise">Glute-ham raise</string>
+    <string name="ex_slider_hamstring_curl">Slider hamstring curl</string>
+    <string name="ex_box_squat">Box squat</string>
+    <string name="ex_stiff_leg_deadlift">Stiff-leg deadlift</string>
+    <string name="ex_step_down">Step-down</string>
+    <!-- After 1.11: Upper body [upper] -->
+    <string name="ex_spider_curl">Spider curl</string>
+    <string name="ex_dumbbell_preacher_curl">Dumbbell preacher curl</string>
+    <string name="ex_bayesian_cable_curl">Bayesian cable curl</string>
+    <string name="ex_drag_curl">Barbell drag curl</string>
+    <string name="ex_cross_body_hammer_curl">Cross-body hammer curl</string>
+    <string name="ex_tate_press">Tate press</string>
+    <string name="ex_dumbbell_skull_crusher">Dumbbell skull crusher</string>
+    <string name="ex_single_arm_cable_pushdown">Single-arm cable pushdown</string>
+    <string name="ex_decline_dumbbell_press">Decline dumbbell press</string>
+    <string name="ex_dumbbell_squeeze_press">Dumbbell squeeze press</string>
+    <string name="ex_seal_row">Seal row</string>
+    <string name="ex_meadows_row">Meadows row</string>
+    <string name="ex_single_arm_lat_pulldown">Single-arm lat pulldown</string>
+    <string name="ex_z_press">Z press</string>
+    <string name="ex_prone_y_t_w_raise">Prone Y-T-W raise</string>
+    <string name="ex_scapular_pull_up">Scapular pull-up</string>
+    <!-- After 1.11: Plyometrics and conditioning [plyo] -->
+    <string name="ex_broad_jump">Broad jump</string>
+    <string name="ex_lateral_bound">Lateral bounds</string>
+    <string name="ex_depth_jump">Depth jump</string>
+    <string name="ex_star_jump">Squat star jump</string>
+    <string name="ex_squat_thrust">Squat thrust</string>
+    <string name="ex_jumping_lunge">Jumping lunges</string>
+    <string name="ex_inchworm">Inchworm</string>
+    <string name="ex_burpee_pull_up">Burpee pull-up</string>
+    <string name="ex_lateral_shuffle">Lateral shuffle</string>
     <!-- Search words of the catalog foods: fda_<food id> (FoodCatalog.aliases, FoodSearch). Never shown: the food search -->
     <!-- also looks in them, so a food is found by the other words people use for it (regional names, the singular or -->
     <!-- plural, short forms, the generic word for it). Comma-separated, lower case is fine; translate the idea, not word for -->

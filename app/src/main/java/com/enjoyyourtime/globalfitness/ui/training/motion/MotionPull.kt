@@ -21,9 +21,17 @@ internal fun pulldown(close: Boolean) = Motion.rep(Tempo.liftFirst(), Camera(if 
     val lateral = handZ - BodySize.SHOULDER_HALF
     val top = v(shoulders.x + 0.06f, shoulders.y + armReach(abs(lateral), 0.06f))
     val bottom = body.onChest(if (close) 0.2f else 0.17f, if (close) -0.12f else 0.02f)
-    val bar = lerp(top, bottom.withZ(0f), p)
+    val bar = if (close) {
+        // The handle swings down round the shoulders (direction and reach blended), in front of the
+        // face rather than through it, the elbows driving down by the sides.
+        val from = top - shoulders
+        val to = bottom.withZ(0f) - shoulders.withZ(0f)
+        shoulders.withZ(0f) + dirXY(lerp(angleXY(from), angleXY(to), p)) * lerp(from.length, to.length, p)
+    } else {
+        lerp(top, bottom.withZ(0f), p)
+    }
     for (side in Side.entries) {
-        val pole = if (close) v(-0.6f, -1f, side.sign * 0.25f) else v(-0.15f, -1f, side.sign * 1.1f)
+        val pole = if (close) body.chest.dir(0.15f, -1f, side.sign * 0.45f) else v(-0.15f, -1f, side.sign * 1.1f)
         body.arm(side, bar.withZ(side.sign * handZ), pole)
     }
     val attach = if (close) bar + V3.Y * 0.1f else bar + V3.Y * 0.02f
@@ -48,7 +56,8 @@ internal fun pullUp(chin: Boolean, assisted: Boolean) = Motion.rep(Tempo.liftFir
     val barX = 0.02f
     val half = if (chin) 0.17f else 0.38f
     val lateral = abs(half - BodySize.SHOULDER_HALF)
-    val shoulder = v(barX + lerp(-0.03f, -0.1f, p), barY - lerp(armReach(lateral, 0.03f, 0.985f), 0.2f, p))
+    // At the top the chin clears the bar, the head back behind it.
+    val shoulder = v(barX + lerp(-0.03f, if (chin) -0.15f else -0.12f, p), barY - lerp(armReach(lateral, 0.03f, 0.985f), PULL_UP_TOP, p))
     hangFrom(shoulder, lean = lerp(2f, -10f, p), nod = lerp(0f, -12f, p))
     for (side in Side.entries) {
         val pole = if (chin) v(0.8f, -1f, side.sign * 0.25f) else v(-0.1f, -1f, side.sign * 1.2f)
@@ -65,6 +74,9 @@ internal fun pullUp(chin: Boolean, assisted: Boolean) = Motion.rep(Tempo.liftFir
     }
     pullUpBar(barX, barY)
 }
+
+/** How far the shoulder joints are below the bar at the top of a pull-up: the chin clears the bar. */
+internal const val PULL_UP_TOP = 0.085f
 
 /** Places the trunk hanging below the shoulder line at [shoulder], leaning [lean] degrees. */
 internal fun FrameBuilder.hangFrom(shoulder: V3, lean: Float, nod: Float = 0f, shrug: Float = 0f) {
@@ -83,8 +95,9 @@ internal fun FrameBuilder.pullUpBar(x: Float, y: Float) {
 internal fun deadHang() = Motion.cycle(3.2f, camera = Camera(50f)) { phase ->
     val breath = sin(phase * 2 * PI.toFloat())
     val barY = 2.3f
-    val shoulder = v(0f, barY - armReach(0.38f - BodySize.SHOULDER_HALF, 0f, 0.985f) + 0.04f)
-    hangFrom(shoulder, lean = 1.5f * breath, shrug = 0.04f)
+    // Straight arms, the shoulders engaged but not shrugged.
+    val shoulder = v(0f, barY - armReach(0.38f - BodySize.SHOULDER_HALF, 0f, 0.995f))
+    hangFrom(shoulder, lean = 1.5f * breath)
     for (side in Side.entries) body.arm(side, v(0f, barY, side.sign * 0.38f), v(-0.1f, -1f, side.sign * 1f))
     for (side in Side.entries) body.legAngles(side, limbDir(body.hips, side, 4f + 2f * breath, 3f), 12f, fold = -body.hips.f)
     pullUpBar(0f, barY)
@@ -96,10 +109,12 @@ internal fun deadHang() = Motion.cycle(3.2f, camera = Camera(50f)) { phase ->
  */
 internal fun seatedCableRow(single: Boolean) = Motion.rep(Tempo.liftFirst(), Camera(24f)) { p ->
     val seatTop = 0.32f
+    // Feet far enough on the footrests that the knees stay only slightly bent, low under the handle's path.
+    val footX = 0.8f
     body.torso(v(0f, seatTop + SEAT_HIP), Basis.UPRIGHT.pitch(lerp(18f, -4f, p)), nod = lerp(-10f, 0f, p))
-    for (side in Side.entries) body.leg(side, v(0.66f, 0.3f, side.sign * 0.12f), v(0.2f, 1f, 0f), Foot(dirXY(70f), dirXY(160f)))
+    for (side in Side.entries) body.leg(side, v(footX, 0.3f, side.sign * 0.12f), v(0.2f, 1f, 0f), Foot(dirXY(70f), dirXY(160f)))
     pad(v(-0.35f, seatTop - 0.04f), v(0.35f, seatTop - 0.04f), width = 0.3f, bias = -0.15f)
-    add(Block(v(0.78f, 0.3f), Basis.UPRIGHT.pitch(-20f), v(0.03f, 0.2f, 0.22f), Ink.FRAME, bias = -0.2f))
+    add(Block(v(footX + 0.12f, 0.3f), Basis.UPRIGHT.pitch(-20f), v(0.03f, 0.2f, 0.22f), Ink.FRAME, bias = -0.2f))
     val shoulders = body.shoulders()
     val start = v(shoulders.x + armReach(0.1f) * 0.97f, shoulders.y - 0.12f)
     val end = body.onChest(0.2f, -0.3f)
@@ -109,13 +124,13 @@ internal fun seatedCableRow(single: Boolean) = Motion.rep(Tempo.liftFirst(), Cam
         body.arm(Side.FAR, body.legOf(Side.FAR).knee + V3.Y * 0.07f - V3.X * 0.04f, v(-0.3f, -1f, -0.5f))
         val hand = body.handOf(Side.NEAR)
         add(Rod(hand - V3.Y * 0.05f, hand + V3.Y * 0.05f, 0.02f, Ink.METAL))
-        cable(v(0.92f, 0.38f), hand, fit = false)
+        cable(v(footX + 0.26f, 0.38f), hand, fit = false)
     } else {
         for (side in Side.entries) body.arm(side, handle.withZ(side.sign * 0.07f), v(-1f, -0.3f, side.sign * 0.3f))
         add(Rod(handle.withZ(-0.09f), handle.withZ(0.09f), 0.018f, Ink.METAL))
-        cable(v(0.92f, 0.38f), handle, fit = false)
+        cable(v(footX + 0.26f, 0.38f), handle, fit = false)
     }
-    add(Block(v(1.05f, 0.9f), Basis.UPRIGHT, v(0.1f, 0.9f, 0.2f), Ink.FRAME, fit = false, bias = -0.6f))
+    add(Block(v(footX + 0.39f, 0.9f), Basis.UPRIGHT, v(0.1f, 0.9f, 0.2f), Ink.FRAME, fit = false, bias = -0.6f))
 }
 
 /** Chest-supported machine row: seated against the chest pad, handles pulled from arm's length to the ribs. */
@@ -146,13 +161,14 @@ internal enum class Row { BENT_OVER, PENDLAY, T_BAR }
  */
 internal fun barbellRow(kind: Row) = Motion.rep(Tempo.liftFirst(), Camera(24f)) { p ->
     val lean = when (kind) {
-        Row.PENDLAY -> 80f
+        Row.PENDLAY -> 86f
         Row.T_BAR -> 48f
         Row.BENT_OVER -> 52f
     }
     val basis = Basis.UPRIGHT.pitch(lean)
+    // The Pendlay row: trunk about level, hips back so the shins stay near vertical, behind the bar.
     val pelvis = when (kind) {
-        Row.PENDLAY -> v(-0.3f, 0.74f)
+        Row.PENDLAY -> v(-0.33f, 0.755f)
         else -> v(-0.2f, 0.83f)
     }
     body.torso(pelvis, basis, nod = -lean * 0.45f, protract = lerp(0.03f, -0.03f, p))
@@ -161,8 +177,10 @@ internal fun barbellRow(kind: Row) = Motion.rep(Tempo.liftFirst(), Camera(24f)) 
     val half = if (kind == Row.T_BAR) 0.06f else 0.27f
     val lateral = abs(half - BodySize.SHOULDER_HALF)
     val hang = if (kind == Row.PENDLAY) v(shoulders.x + 0.02f, 0.225f) else v(shoulders.x + 0.03f, shoulders.y - armReach(lateral, 0.03f))
-    val chest = body.onChest(0.14f + Kit.BAR_RADIUS, -0.3f)
-    val bar = lerp(hang, v(chest.x, chest.y), p)
+    val chest = body.onChest(0.14f + Kit.BAR_RADIUS, if (kind == Row.PENDLAY) -0.22f else -0.3f)
+    val line = lerp(hang, v(chest.x, chest.y), p)
+    // From the floor the bar rises past the knees before it comes back to the chest.
+    val bar = if (kind == Row.PENDLAY) v(firstClearing(line.x, line.x + 0.3f) { x -> body.legsClearance(v(x, line.y), Kit.BAR_RADIUS, flat = true) }, line.y) else line
     for (side in Side.entries) body.arm(side, bar.withZ(side.sign * half), v(-1f, 0.5f, side.sign * 0.35f))
     if (kind == Row.T_BAR) {
         val pivot = v(-1.15f, 0.05f)

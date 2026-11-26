@@ -54,12 +54,42 @@ internal fun landmineSquat() = Motion.rep(Tempo.lowerFirst(), Camera(26f)) { p -
 
 /**
  * What a front-rack lift holds: a barbell, two dumbbells (palms facing in) or a strongman log, which is
- * thicker (it rests further forward on the chest and the head moves further out of its way).
+ * thicker (it rests further forward on the chest and the head moves further out of its way). In the
+ * rack the fists sit [forward] in front of the shoulder joints and [up] above them (chest axes), the
+ * hands turned back under the load [hand] degrees from pointing forward (180: straight back, 90:
+ * up), so the elbows can sit forward of the chest instead of up by the head.
  */
-internal enum class RackLoad(val forward: Float, val half: Float, val dodge: Float) {
-    BAR(0.14f, 0.24f, 0.06f),
-    DUMBBELLS(0.18f, 0.21f, 0.03f),
-    LOG(0.22f, 0.2f, 0.1f),
+internal enum class RackLoad(val forward: Float, val half: Float, val dodge: Float, val up: Float = 0.06f, val hand: Float = 180f) {
+    BAR(0.08f, 0.24f, 0.1f),
+    DUMBBELLS(0.09f, 0.21f, 0.03f),
+    LOG(0.22f, 0.2f, 0.1f, up = -0.02f, hand = 90f),
+}
+
+/** The middle of a front-rack [load] in the rack, between the hands. */
+private fun Rig.rackPoint(load: RackLoad): V3 = shoulders() + chest.dir(load.forward, load.up, 0f)
+
+/** Where the elbows point in the front rack: forward and a little down and out. */
+private fun Rig.rackPole(side: Side): V3 = chest.dir(1f, -0.6f, side.sign * 0.3f)
+
+/**
+ * One arm of a front-rack lift with the fist at [hand], the elbow towards [pole]. [rack] (1 in the
+ * rack, fading to 0 as the load leaves the shoulders) turns the hand back under the load as [load]
+ * says (the wrist bent back, as the fingers hold the bar), so the elbow can sit forward; at 0 the
+ * wrist is straight.
+ */
+private fun Rig.rackArm(side: Side, hand: V3, pole: V3, rack: Float, load: RackLoad = RackLoad.BAR) {
+    if (rack <= 0f) {
+        arm(side, hand, pole)
+        return
+    }
+    // The way the forearm would point with a straight wrist, blended towards the turned-back hand.
+    val straight = twoBone(shoulder(side), hand, BodySize.UPPER_ARM, BodySize.FOREARM, pole)
+    val fore = (straight.end - straight.mid).unit()
+    val turned = chest.dir(cos(rad(load.hand)), sin(rad(load.hand)), 0f)
+    // Turned by [rack] of the angle between them (never through a zero blend when they are opposite).
+    val axis = (fore cross turned).let { if (it.length < 1e-3f) chest.l else it.unit() }
+    val dir = rotate(fore, axis, kotlin.math.acos((fore dot turned).coerceIn(-1f, 1f)) * rack)
+    armWrist(side, hand - dir * BodySize.HAND, pole, dir)
 }
 
 /**
@@ -71,29 +101,17 @@ private fun FrameBuilder.frontRackPress(depth: Float, press: Float, toes: Float 
     val lean = lerp(4f, 24f, depth)
     val basis = Basis.UPRIGHT.pitch(lean)
     val spine = BodySize.LOWER_SPINE + BodySize.UPPER_SPINE
-    val rack = basis.u * spine + basis.dir(load.forward, -0.07f, 0f)
-    // Balanced as with the bar on the shoulders (a log further forward would put the hips behind the heels).
-    val balance = basis.u * spine + basis.dir(RackLoad.BAR.forward, -0.07f, 0f)
+    // Balanced as with the bar in the rack (a log further forward would put the hips behind the heels).
+    val balance = basis.u * spine + basis.dir(RackLoad.BAR.forward, RackLoad.BAR.up - BodySize.SHOULDER_DROP, 0f)
     val rise = liftedAnkle(0f, 0f, toes).y - BodySize.ANKLE
-    val pelvis = v(MID_FOOT - balance.x - 0.06f * split, lerp(0.915f, 0.47f, depth) + rise - 0.25f * split)
+    val pelvis = v(MID_FOOT - balance.x + 0.016f * split, lerp(0.915f, 0.47f, depth) + rise - SPLIT_DROP * split)
     val dodge = sin(PI.toFloat() * press)
     body.torso(pelvis, basis, nod = -lean * 0.45f - 16f * dodge)
-    // As standOn(0, width 0.34, out 18) while the feet are together; the split moves them apart.
-    for (side in Side.entries) {
-        val front = side == Side.NEAR
-        body.stand(
-            side,
-            if (front) 0.3f * split else -0.55f * split,
-            z = side.sign * lerp(0.17f, 0.14f, split),
-            lift = if (front) toes * (1 - split) else toes + 58f * split,
-            out = lerp(18f, if (front) 10f else 6f, split),
-            pole = v(1f, 0.1f, side.sign * 0.3f),
-        )
-    }
+    splitFeet(split, toes, z = lerp(0.17f, 0.14f, split), out = lerp(18f, 8f, split), pole = 0.3f)
     val shoulders = body.shoulders()
     val half = load.half
     val top = v(shoulders.x - 0.02f, shoulders.y + armReach(half - BodySize.SHOULDER_HALF, -0.02f))
-    val bar = lerp(pelvis + rack, top, Ease.IN_OUT.apply(press)) + V3.X * (load.dodge * dodge)
+    val bar = lerp(body.rackPoint(load), top, Ease.IN_OUT.apply(press)) + V3.X * (load.dodge * dodge)
     when (load) {
         RackLoad.BAR -> barbell(bar)
         RackLoad.DUMBBELLS -> for (side in Side.entries) dumbbell(bar.withZ(side.sign * half), axis = V3.X)
@@ -102,20 +120,45 @@ private fun FrameBuilder.frontRackPress(depth: Float, press: Float, toes: Float 
             for (s in listOf(-1f, 1f)) add(Disc(bar.withZ(s * 0.7f), V3.Z, 0.15f, 0.01f, Ink.PLATE_DARK, hub = 0.1f, bias = -0.03f))
         }
     }
+    val rack = 1f - Ease.IN_OUT.apply(press / 0.35f)
+    for (side in Side.entries) body.rackArm(side, bar.withZ(side.sign * half), pressPole(side, press), rack, load)
+}
+
+/**
+ * Where the elbows point as a load goes from the front rack ([press] 0) to locked out overhead (1):
+ * forward under it in the rack, out to the sides as it passes the face (never through the line from
+ * the shoulder to the hand), and down and out under it at lockout.
+ */
+private fun FrameBuilder.pressPole(side: Side, press: Float): V3 {
+    val rack = body.rackPole(side)
+    val out = v(0.3f, 0.3f, side.sign * 1f)
+    val lockout = v(0.6f, -1f, side.sign * 1f)
+    return when {
+        press < 0.05f -> rack
+        press < 0.35f -> lerp(rack, out, (press - 0.05f) / 0.3f)
+        else -> lerp(out, lockout, (press - 0.35f) / 0.65f)
+    }
+}
+
+/** How far the hips drop in the split catch of a jerk. */
+private const val SPLIT_DROP = 0.17f
+
+/**
+ * The feet of a jerk: together (on the [toes] in the drive) or, as [split] goes to 1, the near foot
+ * stepped forward flat and the far one well back on its toes: the front knee bent about 60°, the
+ * back one about 45°, behind the hip and well clear of the floor.
+ */
+private fun FrameBuilder.splitFeet(split: Float, toes: Float, z: Float, out: Float, pole: Float, x: Float = 0f) {
     for (side in Side.entries) {
-        // The elbows stay high in front (the rack) as the bar leaves the shoulders, swing out to the sides
-        // as it passes the face (never through the line from the shoulder to the hand), and end down and
-        // out under it at lockout.
-        // In the rack the hand is just in front of the shoulder, so the pole points up (across that line).
-        val rack = basis.dir(0.3f, 1f, side.sign * 0.25f)
-        val out = v(0.3f, 0.3f, side.sign * 1f)
-        val lockout = v(0.6f, -1f, side.sign * 1f)
-        val pole = when {
-            press < 0.05f -> rack
-            press < 0.35f -> lerp(rack, out, (press - 0.05f) / 0.3f)
-            else -> lerp(out, lockout, (press - 0.35f) / 0.65f)
-        }
-        body.arm(side, bar.withZ(side.sign * half), pole)
+        val front = side == Side.NEAR
+        body.stand(
+            side,
+            x + if (front) 0.3f * split else -0.65f * split,
+            z = side.sign * z,
+            lift = if (front) toes * (1 - split) else toes + 40f * split,
+            out = out,
+            pole = v(1f, 0.1f, side.sign * pole),
+        )
     }
 }
 
@@ -189,32 +232,70 @@ private class Olympic(val fromFloor: Boolean, val snatch: Boolean, val deep: Boo
         snatch -> 30f
         else -> 24f
     }
-    private val start = if (fromFloor) v(0.12f, 0.225f) else v(0.13f, 0.56f)
-    private val startLean = when {
-        fromFloor && snatch -> 62f
-        fromFloor -> 60f
-        else -> 36f
+    /** The bar over the balls of the feet on the floor, or at mid-thigh in the hang (knees a little bent). */
+    private val start = when {
+        fromFloor -> v(0.12f, 0.225f)
+        snatch -> v(0.07f, 0.66f)
+        else -> v(0.07f, 0.62f)
     }
-    private val power = v(0.12f, if (snatch) 0.76f else 0.68f)
+    private val startLean = when {
+        fromFloor && snatch -> 66f
+        fromFloor -> 62f
+        else -> 50f
+    }
+    private val startAhead = if (fromFloor) 0.06f else 0.05f
+
+    /** The power position: the bar high on the thighs, the trunk nearly upright, the knees bent again under it. */
+    private val power = if (snatch) v(0.09f, 0.84f) else v(0.09f, 0.78f)
+    private val powerLean = if (snatch) 12f else 14f
+    private val powerAhead = -0.02f
 
     /** The bar hanging at arm's length in front of the thighs when standing tall. */
     private val hang = v(0.12f, if (snatch) 0.87f else 0.81f)
 
+    /** Standing tall the shoulders are behind the bar: the arms hang a little forward, the bar clear of the thighs. */
+    private val hangAhead = -0.1f
+
     /** The pelvis standing tall with the bar at [hang] (and with the bar caught, once stood up). */
-    private val standPelvis = hingePelvis(hang, 2f, -0.03f)
+    private val standPelvis = hingePelvis(hang, 2f, hangAhead)
+
+    /**
+     * The pull from the start ([e] 0) to [end] (1), leaning [endLean] with the shoulders [endAhead] of
+     * the bar: from the floor the back angle holds while the bar rises to the knees, so the knees
+     * straighten back out of its way (the bar drifting in towards the shins), then the trunk rises and
+     * the knees come forward again under it; from the hang the trunk simply rises.
+     */
+    private fun FrameBuilder.pullPose(e: Float, end: V3, endLean: Float, endAhead: Float): V3 {
+        val knees = 0.5f
+        val bar: V3
+        val lean: Float
+        if (fromFloor) {
+            val first = Ease.IN_OUT.apply((e / knees).coerceAtMost(1f))
+            val second = Ease.IN_OUT.apply(((e - knees) / (1f - knees)).coerceAtLeast(0f))
+            val x = if (e < knees) lerp(start.x, 0.1f, first) else lerp(0.1f, end.x, second)
+            bar = v(x, lerp(start.y, end.y, e))
+            lean = if (e < knees) startLean else lerp(startLean, endLean, second)
+        } else {
+            bar = lerp(start, end, e)
+            lean = lerp(startLean, endLean, Ease.IN_OUT.apply(e))
+        }
+        // The shoulders move back over the bar with the trunk (not before it rises), so the hips never
+        // end up too far back for the feet.
+        val ahead = if (fromFloor) lerp(startAhead, endAhead, Ease.IN_OUT.apply(((e - knees) / (1f - knees)).coerceAtLeast(0f))) else lerp(startAhead, endAhead, e)
+        hingeTo(bar, lean, ahead = ahead, handZ = half)
+        return bar
+    }
 
     fun frame(b: FrameBuilder, s: Float) = with(b) {
         val stance = { lift: Float -> body.standOn(-0.03f, width = if (snatch) 0.3f else 0.27f, out = 8f, lift = lift, pole = v(1f, 0.1f, 0.15f)) }
         val straight = { side: Side -> v(-0.3f, 0.2f, side.sign * 1f) }
         val highPull = { side: Side -> v(-0.1f, 1f, side.sign * 0.9f) }
-        val rackPole = { side: Side -> body.chest.dir(0.3f, 1f, side.sign * 0.25f) }
+        val rackPole = { side: Side -> body.rackPole(side) }
         val overheadPole = { side: Side -> v(0f, -0.3f, side.sign * 1f) }
         when {
             s <= 1f -> {
                 // First pull: from the start to the power position, arms straight.
-                val e = Ease.IN_OUT.apply(s)
-                val bar = lerp(start, power, e)
-                hingeTo(bar, lerp(startLean, 12f, e), ahead = lerp(0.07f, 0.0f, e), handZ = half)
+                val bar = pullPose(s, power, powerLean, powerAhead)
                 stance(0f)
                 barbell(bar, plateRadius = 0.225f)
                 for (side in Side.entries) body.arm(side, bar.withZ(side.sign * half), straight(side))
@@ -224,12 +305,14 @@ private class Olympic(val fromFloor: Boolean, val snatch: Boolean, val deep: Boo
                 val e = Ease.IN_OUT.apply(s - 1f)
                 val from = powerPelvis()
                 val pelvis = lerp(from, v(0.0f, 0.97f), e)
-                body.torso(pelvis, Basis.UPRIGHT.pitch(lerp(12f, -6f, e)), nod = lerp(-6f, 4f, e), shrug = 0.06f * e)
+                body.torso(pelvis, Basis.UPRIGHT.pitch(lerp(powerLean, -6f, e)), nod = lerp(-6f, 4f, e), shrug = 0.06f * e)
                 stance(26f * e)
                 if (pullOnly) {
-                    // Arms straight: the bar rides up the thighs at arm's length below the shoulders.
+                    // Arms straight: the bar rides up the thighs at arm's length, in front of the hips as
+                    // they drive through (the arms hang a little forward of the shoulders).
                     val lateral = abs(half - BodySize.SHOULDER_HALF)
-                    val rel = lerp(v(0f, -armReach(lateral, 0f, 0.985f)), v(0.02f, -armReach(lateral, 0.02f, 0.985f)), e)
+                    val ahead = lerp(-powerAhead, 0.17f, e)
+                    val rel = v(ahead, -armReach(lateral, ahead, 0.985f))
                     val bar = body.shoulders().withZ(0f) + rel
                     barbell(bar, plateRadius = 0.225f)
                     for (side in Side.entries) body.arm(side, bar.withZ(side.sign * half), straight(side))
@@ -257,10 +340,18 @@ private class Olympic(val fromFloor: Boolean, val snatch: Boolean, val deep: Boo
                     barbell(bar, plateRadius = 0.225f)
                     for (side in Side.entries) body.arm(side, bar.withZ(side.sign * half), lerp(highPull(side), overheadPole(side), catch))
                 } else {
-                    val rack = body.onChest(0.14f, -0.07f)
-                    val bar = lerp(pull, rack, catch)
+                    // The elbows whip round from high and out to forward under the bar as it lands in the
+                    // front rack; the hands turn back under it once the elbows are through.
+                    // The bar comes in an arc a little in front, so the hands never pass right at the shoulders.
+                    val bar = lerp(pull, body.rackPoint(RackLoad.BAR), catch) + V3.X * (0.12f * sin(PI.toFloat() * catch))
                     barbell(bar, plateRadius = 0.225f)
-                    for (side in Side.entries) body.arm(side, bar.withZ(side.sign * 0.24f + side.sign * (half - 0.24f) * (1 - catch)), lerp(highPull(side), rackPole(side), catch))
+                    for (side in Side.entries) {
+                        val hand = bar.withZ(side.sign * 0.24f + side.sign * (half - 0.24f) * (1 - catch))
+                        // From the high pull the elbows go out and then forward under the bar.
+                        val outDown = v(0.2f, -0.6f, side.sign * 1f)
+                        val pole = if (catch < 0.3f) lerp(highPull(side), outDown, Ease.IN_OUT.apply(catch / 0.3f)) else lerp(outDown, rackPole(side), (catch - 0.3f) / 0.7f)
+                        body.rackArm(side, hand, pole, Ease.IN_OUT.apply(((catch - 0.7f) / 0.3f).coerceIn(0f, 1f)))
+                    }
                 }
             }
             s <= 5f -> {
@@ -275,31 +366,26 @@ private class Olympic(val fromFloor: Boolean, val snatch: Boolean, val deep: Boo
                     barbell(bar, plateRadius = 0.225f)
                     for (side in Side.entries) body.arm(side, bar.withZ(side.sign * half), lerp(overheadPole(side), straight(side), e))
                 } else {
-                    // The elbows come down out of the rack round the sides (the bar still on the shoulders),
-                    // then the bar is lowered in front like a reverse curl, the elbows going back as the arms straighten.
-                    val rack = body.onChest(0.14f, -0.07f)
-                    val drop = Ease.IN_OUT.apply(((e - 0.45f) / 0.55f).coerceIn(0f, 1f))
-                    val bar = lerp(rack, hang, drop) + V3.X * (0.06f * sin(PI.toFloat() * drop))
+                    // Out of the rack the bar is lowered in front like a reverse curl: the elbows go from
+                    // forward under it to down and back as the arms straighten, the hands untucking.
+                    val drop = Ease.IN_OUT.apply(((e - 0.15f) / 0.85f).coerceIn(0f, 1f))
+                    val bar = lerp(body.rackPoint(RackLoad.BAR), hang, drop) + V3.X * (0.15f * sin(PI.toFloat() * drop))
                     barbell(bar, plateRadius = 0.225f)
                     for (side in Side.entries) {
-                        val out = v(0.2f, 0.1f, side.sign * 1f)
                         val under = v(0.2f, -1f, side.sign * 0.4f)
                         val behind = v(-0.6f, -0.3f, side.sign * 1f)
                         val pole = when {
-                            e < 0.22f -> lerp(rackPole(side), out, e / 0.22f)
-                            e < 0.45f -> lerp(out, under, (e - 0.22f) / 0.23f)
-                            e < 0.85f -> lerp(under, behind, (e - 0.45f) / 0.4f)
-                            else -> lerp(behind, straight(side), (e - 0.85f) / 0.15f)
+                            drop < 0.35f -> lerp(rackPole(side), under, drop / 0.35f)
+                            drop < 0.8f -> lerp(under, behind, (drop - 0.35f) / 0.45f)
+                            else -> lerp(behind, straight(side), (drop - 0.8f) / 0.2f)
                         }
-                        body.arm(side, bar.withZ(side.sign * lerp(0.24f, half, drop)), pole)
+                        body.rackArm(side, bar.withZ(side.sign * lerp(0.24f, half, drop)), pole, 1f - Ease.IN_OUT.apply(drop / 0.2f))
                     }
                 }
             }
             else -> {
-                // Back to the start, arms straight.
-                val e = Ease.IN_OUT.apply(s - 5f)
-                val bar = lerp(hang, start, e)
-                hingeTo(bar, lerp(2f, startLean, e), ahead = lerp(-0.03f, 0.07f, e), handZ = half)
+                // Back to the start, arms straight: the first pull in reverse, from standing tall.
+                val bar = pullPose(1f - (s - 5f), hang, 2f, hangAhead)
                 stance(0f)
                 barbell(bar, plateRadius = 0.225f)
                 for (side in Side.entries) body.arm(side, bar.withZ(side.sign * half), straight(side))
@@ -315,34 +401,15 @@ private class Olympic(val fromFloor: Boolean, val snatch: Boolean, val deep: Boo
     fun jerk(b: FrameBuilder, depth: Float, press: Float, split: Float, toes: Float, lower: Float) = with(b) {
         val rise = liftedAnkle(0f, 0f, toes).y - BodySize.ANKLE
         val dodge = sin(PI.toFloat() * press) * (1f - lower)
-        body.torso(standPelvis + v(-0.04f * split, rise - 0.445f * depth - 0.25f * split), Basis.UPRIGHT.pitch(2f + 10f * depth), nod = -1f - 16f * dodge)
-        for (side in Side.entries) {
-            val front = side == Side.NEAR
-            body.stand(
-                side,
-                -0.03f + if (front) 0.3f * split else -0.55f * split,
-                z = side.sign * 0.135f,
-                lift = if (front) toes * (1 - split) else toes + 58f * split,
-                out = 8f,
-                pole = v(1f, 0.1f, side.sign * 0.15f),
-            )
-        }
+        body.torso(standPelvis + v(-0.084f * split, rise - 0.445f * depth - SPLIT_DROP * split), Basis.UPRIGHT.pitch(2f + 10f * depth), nod = -1f - 16f * dodge)
+        splitFeet(split, toes, z = 0.135f, out = 8f, pole = 0.15f, x = -0.03f)
         val shoulders = body.shoulders()
         val top = v(shoulders.x - 0.02f, shoulders.y + armReach(0.24f - BodySize.SHOULDER_HALF, -0.02f))
         if (lower <= 0f) {
-            val bar = lerp(body.onChest(0.14f, -0.07f), top, Ease.IN_OUT.apply(press)) + V3.X * (0.06f * dodge)
+            val bar = lerp(body.rackPoint(RackLoad.BAR), top, Ease.IN_OUT.apply(press)) + V3.X * (RackLoad.BAR.dodge * dodge)
             barbell(bar, plateRadius = 0.225f)
-            for (side in Side.entries) {
-                val rack = body.chest.dir(0.3f, 1f, side.sign * 0.25f)
-                val out = v(0.3f, 0.3f, side.sign * 1f)
-                val lockout = v(0.6f, -1f, side.sign * 1f)
-                val pole = when {
-                    press < 0.05f -> rack
-                    press < 0.35f -> lerp(rack, out, (press - 0.05f) / 0.3f)
-                    else -> lerp(out, lockout, (press - 0.35f) / 0.65f)
-                }
-                body.arm(side, bar.withZ(side.sign * 0.24f), pole)
-            }
+            val rack = 1f - Ease.IN_OUT.apply(press / 0.35f)
+            for (side in Side.entries) body.rackArm(side, bar.withZ(side.sign * 0.24f), pressPole(side, press), rack)
         } else {
             // Down in front of the face and the chest to the hang, the grip widening to the clean's.
             val e = Ease.IN_OUT.apply(lower)
@@ -353,7 +420,7 @@ private class Olympic(val fromFloor: Boolean, val snatch: Boolean, val deep: Boo
     }
 
     /** Pelvis of the power position (the end of the first pull). */
-    private fun powerPelvis(): V3 = hingePelvis(power, 12f, 0f)
+    private fun powerPelvis(): V3 = hingePelvis(power, powerLean, powerAhead)
 
     /** Where [hingeTo] puts the pelvis for a bar at [bar] held on straight arms, leaning [lean] with the shoulders [ahead] of it. */
     private fun hingePelvis(bar: V3, lean: Float, ahead: Float): V3 {
@@ -371,9 +438,9 @@ private fun olympicLift(fromFloor: Boolean, snatch: Boolean, deep: Boolean = fal
     val up = if (deep) 0.35f else 0f
     val loop = (if (fromFloor) 5.0f else 4.6f) + up
     val keys = if (fromFloor) {
-        listOf(0f to 0f, 0.4f to 0f, 1.05f to 1f, 1.3f to 2f, 1.58f + up * 0.6f to 3f, 2.15f + up to 4f, 2.6f + up to 4f, 3.75f + up to 5f, 4.7f + up to 6f, loop to 6f)
+        listOf(0f to 0f, 0.4f to 0f, 1.05f to 1f, 1.3f to 2f, 1.68f + up * 0.6f to 3f, 2.2f + up to 4f, 2.6f + up to 4f, 3.75f + up to 5f, 4.7f + up to 6f, loop to 6f)
     } else {
-        listOf(0f to 0f, 0.4f to 0f, 0.85f to 1f, 1.1f to 2f, 1.38f + up * 0.6f to 3f, 1.95f + up to 4f, 2.4f + up to 4f, 3.55f + up to 5f, 4.3f + up to 6f, loop to 6f)
+        listOf(0f to 0f, 0.4f to 0f, 0.85f to 1f, 1.1f to 2f, 1.48f + up * 0.6f to 3f, 2.0f + up to 4f, 2.4f + up to 4f, 3.55f + up to 5f, 4.3f + up to 6f, loop to 6f)
     }
     return Motion.cycle(loop, camera = Camera(24f)) { phase ->
         lift.frame(this, ramp(phase * loop, *keys.toTypedArray()))
@@ -409,7 +476,7 @@ internal fun olympicPull(snatch: Boolean): Motion {
 internal fun cleanAndJerk(): Motion {
     val lift = Olympic(fromFloor = true, snatch = false, deep = true)
     val loop = 5.9f
-    val clean = listOf(0f to 0f, 0.35f to 0f, 0.95f to 1f, 1.2f to 2f, 1.5f to 3f, 2.15f to 4f)
+    val clean = listOf(0f to 0f, 0.35f to 0f, 0.95f to 1f, 1.2f to 2f, 1.6f to 3f, 2.15f to 4f)
     return Motion.cycle(loop, camera = Camera(24f)) { phase ->
         val t = phase * loop
         when {
@@ -458,11 +525,12 @@ internal fun dumbbellSnatch() = Motion.rep(
     Camera(26f),
 ) { p ->
     val hips = body.dumbbellSnatchTorso(p)
-    body.standOn(0f, width = 0.42f, out = 14f, pole = v(1f, 0.1f, 0.35f))
+    body.standOn(0f, width = 0.42f, out = 14f, pole = v(1f, 0.1f, 0.8f))
     val s = body.shoulder(Side.NEAR)
     // At arm's length below the shoulder while the hips drive (off the floor at the start), then a
     // high pull past the chest and a punch up to lockout.
-    val hanging = { at: V3 -> at + v(0.02f, -armReach(0.075f, 0.02f), -0.075f) }
+    // In front of the thighs as the hips open (straight under the shoulder only in the squat).
+    val hanging = { at: V3 -> val ahead = lerp(0.02f, 0.13f, hips); at + v(ahead, -armReach(0.075f, ahead), -0.075f) }
     val pull = Rig().apply { dumbbellSnatchTorso(0.5f) }.shoulder(Side.NEAR)
     val chest = pull + v(0.2f, -0.18f, -0.02f)
     val top = s + v(-0.02f, 0.565f, 0.02f)
@@ -471,8 +539,12 @@ internal fun dumbbellSnatch() = Motion.rep(
         p < 0.78f -> lerp(hanging(pull), chest, Ease.IN_OUT.apply((p - 0.5f) / 0.28f))
         else -> lerp(chest, top, Ease.IN_OUT.apply((p - 0.78f) / 0.22f))
     }
-    body.arm(Side.NEAR, hand, lerp(v(-0.3f, 0.2f, 1f), v(-0.3f, 0.6f, 1f), Ease.IN_OUT.apply(((p - 0.3f) / 0.4f).coerceIn(0f, 1f))))
-    body.armAngles(Side.FAR, limbDir(body.chest, Side.FAR, lerp(25f, 20f, hips), 24f), 14f, fold = body.chest.f)
+    // The elbow stays inside the knee in the squat, then points out as the dumbbell is pulled high.
+    body.arm(Side.NEAR, hand, lerp(v(-1f, 0.1f, 0.15f), v(-0.3f, 0.6f, 1f), Ease.IN_OUT.apply(((p - 0.3f) / 0.4f).coerceIn(0f, 1f))))
+    // The free hand rests on the far knee in the squat and hangs by the side once standing.
+    val free = body.shoulder(Side.FAR) + limbDir(body.chest, Side.FAR, 20f, 24f) * 0.56f
+    val knee = body.legOf(Side.FAR).knee + v(0.03f, BodySize.KNEE_RADIUS + BodySize.FIST_RADIUS, 0.02f)
+    body.arm(Side.FAR, lerp(knee, free, Ease.IN_OUT.apply(hips)), v(-0.4f, 0f, -1f))
     val axis = lerp(V3.X, v(0.2f, 0f, 1f), Ease.IN_OUT.apply(((p - 0.6f) / 0.4f).coerceIn(0f, 1f))).unit()
     dumbbell(hand, axis = axis)
 }
@@ -497,8 +569,10 @@ internal fun kettlebellHighPull() = Motion.rep(Track.rep(go = 0.9f, hold = 0.2f,
     body.torso(v(lerp(-0.08f, 0f, legs), lerp(0.48f, 0.85f, legs)), Basis.UPRIGHT.pitch(lean), nod = -lean * 0.4f)
     body.standOn(0.02f, width = 0.62f, out = 30f, pole = v(1f, 0.1f, 0.9f))
     val shoulders = body.shoulders()
-    val hang = v(shoulders.x + 0.03f, shoulders.y - armReach(BodySize.SHOULDER_HALF - 0.045f, 0.03f))
-    val top = v(shoulders.x + 0.14f, shoulders.y - 0.06f)
+    // At arm's length the bell hangs in front of the hips once standing (under the shoulders in the squat).
+    val ahead = lerp(0.03f, 0.15f, legs)
+    val hang = v(shoulders.x + ahead, shoulders.y - armReach(BodySize.SHOULDER_HALF - 0.045f, ahead))
+    val top = v(shoulders.x + 0.16f, shoulders.y - 0.06f)
     val grip = lerp(hang, top, arms)
     for (side in Side.entries) body.arm(side, grip.withZ(side.sign * 0.045f), lerp(v(-0.3f, 0.2f, side.sign * 1f), v(-0.2f, 1f, side.sign * 1f), arms))
     kettlebell(grip, down = -V3.Y, radius = 0.1f)
@@ -512,9 +586,11 @@ private fun FrameBuilder.medicineBall(center: V3, radius: Float = 0.13f, fit: Bo
     add(Ball(center + v(0.03f, 0.04f, radius * 0.7f), radius * 0.28f, Ink.PLATE_DARK, fit = fit, bias = 0.05f))
 }
 
-/** Both hands on the sides of a ball at [ball] (radius [r]), elbows out and down. */
-private fun Rig.holdBall(ball: V3, r: Float, across: V3 = V3.Z) {
-    for (side in Side.entries) arm(side, ball + across * (side.sign * (r + 0.02f)) - V3.Y * 0.02f, v(0.1f, -1f, side.sign * 0.7f))
+/** Both hands on the sides of a ball at [ball] (radius [r]), elbows down and [out] to the sides (0: back, inside the knees). */
+private fun Rig.holdBall(ball: V3, r: Float, across: V3 = V3.Z, out: Float = 0.7f) {
+    for (side in Side.entries) {
+        arm(side, ball + across * (side.sign * (r + 0.02f)) - V3.Y * 0.02f, lerp(v(0.1f, -1f, side.sign * 0.7f), v(-1f, -0.3f, side.sign * 0.15f), 1f - out / 0.7f))
+    }
 }
 
 /** The channels of [wallBall] over its 2.6 s loop. */
@@ -590,7 +666,7 @@ internal fun medicineBallSlam() = Motion.cycle(Slam.LOOP, camera = Camera(24f)) 
     val lean = Slam.lean(t)
     val toes = Slam.toes(t)
     slamTorso(body, t)
-    body.standOn(0f, width = 0.38f, out = 14f, lift = toes, pole = v(1f, 0.1f, 0.3f))
+    body.standOn(0f, width = 0.38f, out = 16f, lift = toes, pole = v(1f, 0.1f, 0.8f))
     val r = 0.14f
     val shoulders = body.shoulders()
     val chest = body.onChest(0.32f, -0.18f)
@@ -616,7 +692,8 @@ internal fun medicineBallSlam() = Motion.cycle(Slam.LOOP, camera = Camera(24f)) 
     // The hands follow the ball, let go of it at the release and take it again on the floor.
     val free = ramp(t, Slam.RELEASE to 0f, Slam.LAND to 1f, 1.3f to 1f, Slam.PICK to 0f)
     val hands = lerp(ball, lerp(released, ground, 0.6f) + V3.Y * 0.08f, free)
-    body.holdBall(hands, r)
+    // Bent over the ball the elbows tuck in between the knees.
+    body.holdBall(hands, r, out = lerp(0.7f, 0f, ((lean - 30f) / 25f).coerceIn(0f, 1f)))
     medicineBall(ball, r)
 }
 
@@ -654,8 +731,7 @@ internal fun medicineBallRotationalThrow() = Motion.cycle(2.6f, camera = Camera(
 
 /** Sandbag bear-hug carry: walking tall with the bag hugged high against the chest, elbows in. */
 internal fun sandbagCarry() = Motion.cycle(2.2f, cycles = 2, camera = Camera(26f)) { phase ->
-    val bob = cos(phase * TAU * 2)
-    body.torso(v(0f, 0.87f + 0.012f * bob), Basis.UPRIGHT.pitch(-2f), nod = 2f)
+    body.torso(v(0f, gaitPelvis(phase, 0.22f, 0.6f)), Basis.UPRIGHT.pitch(-2f), nod = 2f)
     for (side in Side.entries) gaitLeg(side, (phase + if (side == Side.NEAR) 0f else 0.5f) % 1f, reach = 0.22f, lift = 0.06f, stance = 0.6f)
     val bag = body.onChest(0.22f, -0.2f)
     for (side in Side.entries) body.arm(side, bag + v(0.12f, -0.1f, side.sign * 0.09f), v(-0.3f, -1f, side.sign * 0.7f))
@@ -689,7 +765,9 @@ internal fun toesToBar() = Motion.rep(Track.rep(go = 1.2f, hold = 0.2f, back = 1
 internal fun ghdSitUp() = Motion.rep(Track.rep(go = 1.4f, hold = 0.2f, back = 1.3f, rest = 0.35f), Camera(24f)) { p ->
     val seat = 1.0f
     val lean = lerp(18f, -86f, p)
-    val pelvis = v(lerp(0.02f, -0.04f, p), seat + SEAT_HIP)
+    // The hips slide a little towards the rollers as the trunk goes back, so the knees bend there and
+    // straighten again (pulling the trunk up) on the way back up.
+    val pelvis = v(lerp(-0.045f, -0.01f, p), seat + SEAT_HIP)
     body.torso(pelvis, Basis.UPRIGHT.pitch(lean), nod = lerp(16f, 4f, p))
     val rollers = v(0.78f, 0.9f)
     for (side in Side.entries) body.leg(side, rollers.withZ(side.sign * 0.1f) - V3.Y * 0.03f, v(0.3f, 1f, 0f))

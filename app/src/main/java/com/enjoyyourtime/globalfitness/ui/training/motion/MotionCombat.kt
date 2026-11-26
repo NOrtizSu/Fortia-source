@@ -34,20 +34,25 @@ private fun punch(t: Float, start: Float, out: Float = 0.17f, back: Float = 0.2f
  */
 private fun FrameBuilder.fighter(p: Punches, bounce: Float): Map<Side, V3> {
     val twist = 8f * p.jab - 34f * p.cross + 26f * p.leadHook - 30f * p.rearHook + 14f * p.leadUpper - 22f * p.rearUpper
-    val dip = 0.04f * (sin(PI.toFloat() * p.leadUpper) + sin(PI.toFloat() * p.rearUpper))
+    val dip = 0.06f * (sin(PI.toFloat() * p.leadUpper) + sin(PI.toFloat() * p.rearUpper))
     val turn = 26f - 10f * p.cross + 6f * p.leadHook - 8f * p.rearHook
     body.torso(v(-0.02f, 0.85f + bounce - dip), Basis.UPRIGHT.pitch(8f).turn(turn), twist = twist, nod = 6f)
     body.stand(Side.FAR, 0.2f, z = -0.1f, floor = bounce, lift = 12f + 22f * p.leadHook, out = 20f, pole = v(1f, 0.1f, -0.1f))
     body.stand(Side.NEAR, -0.24f, z = 0.16f, floor = bounce, lift = 18f + 18f * (p.cross + p.rearHook + p.rearUpper), out = 35f, pole = v(1f, 0.1f, 0.2f))
     val chest = body.chest
-    val lead = body.onChest(0.24f, 0.12f, -0.09f) +
-        (body.shoulder(Side.FAR) + v(0.54f, 0.02f, 0.1f) - body.onChest(0.24f, 0.12f, -0.09f)) * p.jab +
-        (body.onChest(0.36f, 0f, 0.06f) - body.onChest(0.24f, 0.12f, -0.09f)) * p.leadHook +
-        (body.onChest(0.3f, 0.1f, -0.02f) - body.onChest(0.24f, 0.12f, -0.09f)) * p.leadUpper - V3.Y * (0.14f * sin(PI.toFloat() * p.leadUpper))
-    val rear = body.onChest(0.2f, 0.13f, 0.1f) +
-        (body.shoulder(Side.NEAR) + v(0.55f, 0.02f, -0.14f) - body.onChest(0.2f, 0.13f, 0.1f)) * p.cross +
-        (body.onChest(0.36f, 0f, -0.06f) - body.onChest(0.2f, 0.13f, 0.1f)) * p.rearHook +
-        (body.onChest(0.3f, 0.1f, 0.02f) - body.onChest(0.2f, 0.13f, 0.1f)) * p.rearUpper - V3.Y * (0.14f * sin(PI.toFloat() * p.rearUpper))
+    // Hooks and uppercuts land in front of the chin, on the line to the opponent (not across at the
+    // other shoulder): hooks swing out to their side on the way, uppercuts scoop down and drive up.
+    val neck = body.neck
+    val leadGuard = body.onChest(0.24f, 0.12f, -0.09f)
+    val rearGuard = body.onChest(0.2f, 0.13f, 0.1f)
+    val lead = leadGuard +
+        (body.shoulder(Side.FAR) + v(0.54f, 0.02f, 0.1f) - leadGuard) * p.jab +
+        (neck + v(0.36f, 0.04f, 0.02f) - leadGuard) * p.leadHook - V3.Z * (0.07f * sin(PI.toFloat() * p.leadHook)) +
+        (neck + v(0.34f, 0.08f, -0.03f) - leadGuard) * p.leadUpper - V3.Y * (0.2f * sin(PI.toFloat() * p.leadUpper))
+    val rear = rearGuard +
+        (body.shoulder(Side.NEAR) + v(0.55f, 0.02f, -0.14f) - rearGuard) * p.cross +
+        (neck + v(0.38f, 0.04f, -0.04f) - rearGuard) * p.rearHook + V3.Z * (0.07f * sin(PI.toFloat() * p.rearHook)) +
+        (neck + v(0.34f, 0.08f, 0.01f) - rearGuard) * p.rearUpper - V3.Y * (0.2f * sin(PI.toFloat() * p.rearUpper))
     val leadPole = lerp(lerp(v(-0.2f, -1f, -0.25f), chest.dir(-0.2f, 0.25f, -1f), p.leadHook), v(0f, -1f, -0.4f), p.leadUpper)
     val rearPole = lerp(lerp(v(-0.2f, -1f, 0.25f), chest.dir(-0.2f, 0.25f, 1f), p.rearHook), v(0f, -1f, 0.4f), p.rearUpper)
     body.arm(Side.FAR, lead, leadPole)
@@ -166,19 +171,37 @@ internal fun dumbbellPunches() = Motion.cycle(1.2f, camera = Camera(34f)) { phas
  * Roundhouse kick on the heavy bag: the rear (near) leg chambers out to the side and swings round
  * to strike the bag with the shin, the support foot pivoting and the trunk leaning away; back to the guard.
  */
-internal fun bagKicks() = Motion.cycle(2.2f, camera = Camera(50f, 6f)) { phase ->
-    val t = phase * 2.2f
-    val k = ramp(t, 0.3f to 0f, 0.64f to 1f, 0.98f to 2f, 1.1f to 2f, 1.4f to 1f, 1.75f to 0f)
+internal fun bagKicks(): Motion {
+    // The bag hangs where the shin lands at full extension, touching its front side.
+    val strike = FrameBuilder().apply { roundhouse(2f) }.body.legOf(Side.NEAR)
+    val along = (strike.ankle - strike.hip).unit()
+    val bag = lerp(strike.knee, strike.ankle, 0.45f) + orthogonal(-V3.Z, along) * (BAG_RADIUS + BodySize.KNEE_RADIUS)
+    return Motion.cycle(2.2f, camera = Camera(50f, 6f)) { phase ->
+        val t = phase * 2.2f
+        roundhouse(ramp(t, 0.3f to 0f, 0.64f to 1f, 0.98f to 2f, 1.1f to 2f, 1.48f to 1f, 1.85f to 0f))
+        gloves(mapOf(Side.FAR to body.handOf(Side.FAR), Side.NEAR to body.handOf(Side.NEAR)))
+        hangingBag(v(bag.x, 2.35f, bag.z), -6f * knock(t, 0.98f, fall = 0.7f))
+    }
+}
+
+/**
+ * The fighter through a rear-leg roundhouse: [k] 0 in the guard, 1 with the knee chambered up and out
+ * (foot tucked behind it), 2 with the leg swung round nearly straight at waist height, the hips turned
+ * over, the support foot pivoted and the trunk leaning away.
+ */
+private fun FrameBuilder.roundhouse(k: Float) {
     val swing = (k - 1f).coerceAtLeast(0f)
     val up = k.coerceAtMost(1f)
     body.torso(v(-0.02f, 0.86f - 0.03f * up), Basis.UPRIGHT.pitch(8f - 20f * k / 2f).turn(26f - 50f * k / 2f), twist = -10f * swing, sideways = -14f * k / 2f, nod = 6f + 8f * swing)
     body.stand(Side.FAR, 0.12f, z = -0.1f, lift = 18f * up, out = 20f + 70f * k / 2f, pole = v(1f, 0.1f, -0.2f))
+    val hip = body.hip(Side.NEAR)
     val planted = v(-0.24f, BodySize.ANKLE, 0.16f)
-    val chamber = v(0.02f, 0.55f, 0.46f)
-    val strike = v(0.4f, 0.92f, 0.2f)
-    val ankle = if (k <= 1f) lerp(planted, chamber, Ease.IN_OUT.apply(up)) + V3.Y * (0.05f * sin(PI.toFloat() * up)) else lerp(chamber, strike, Ease.IN_OUT.apply(swing))
-    val pole = lerp(v(1f, 0.1f, 0.2f), v(0.5f, 0.6f, -0.6f), up)
-    val ik = twoBone(body.hip(Side.NEAR), ankle, BodySize.THIGH, BodySize.SHIN, pole)
+    val chamber = hip + v(0.06f, -0.1f, 0.24f)
+    val strike = hip + v(0.9f, 0.24f, -0.32f).unit() * 0.84f
+    val ankle = if (k <= 1f) lerp(planted, chamber, Ease.IN_OUT.apply(up)) + V3.Y * (0.05f * sin(PI.toFloat() * up)) else lerp(chamber, strike, swing)
+    // The knee points ahead in the chamber, then turns over (knee cap up) as the shin snaps round.
+    val pole = if (k <= 1f) lerp(v(1f, 0.1f, 0.2f), v(0.8f, 0.3f, -0.2f), up) else lerp(v(0.8f, 0.3f, -0.2f), v(0.1f, 1f, -0.3f), swing)
+    val ik = twoBone(hip, ankle, BodySize.THIGH, BodySize.SHIN, pole)
     val shin = (ik.end - ik.mid).unit()
     val air = pointedAlong(shin, ik.apex, 40f)
     val flat = Foot.flat(Side.NEAR, 35f)
@@ -186,10 +209,10 @@ internal fun bagKicks() = Motion.cycle(2.2f, camera = Camera(50f, 6f)) { phase -
     body.leg(Side.NEAR, footAbove(ankle, foot), pole, foot)
     body.arm(Side.FAR, body.onChest(0.26f, 0.12f, -0.1f), v(-0.2f, -1f, -0.3f))
     body.arm(Side.NEAR, within(body.shoulder(Side.NEAR), lerp(body.onChest(0.18f, 0.12f, 0.1f), body.onHips(0.1f, 0f, 0.26f), swing)), v(-0.2f, -1f, 0.4f))
-    gloves(mapOf(Side.FAR to body.handOf(Side.FAR), Side.NEAR to body.handOf(Side.NEAR)))
-    val hit = knock(t, 0.98f, fall = 0.7f)
-    hangingBag(v(0.66f, 2.35f, 0.06f), -6f * hit)
 }
+
+/** Radius of the heavy bag. */
+private const val BAG_RADIUS = 0.17f
 
 /**
  * Knee strikes on the heavy bag: holding the bag with both hands as in a clinch, the near knee drives
@@ -227,7 +250,8 @@ internal fun kneeStrikes() = Motion.cycle(2.0f, camera = Camera(30f, 4f)) { phas
  */
 internal fun sprawl(): Motion {
     val guard = keyHands(v(0.24f, -0.06f, 0.13f))
-    val floor = keyHands(v(0.3f, BodySize.FIST_RADIUS, 0.26f), planted = true)
+    // Hands planted ahead of the feet and wider than the knees, so the arms come down outside the thighs.
+    val floor = keyHands(v(0.44f, BodySize.FIST_RADIUS, 0.3f), planted = true)
     val stance = v(-0.02f, 0.84f)
     val crouch = v(-0.2f, 0.48f)
     val flat = v(0f, BodySize.ANKLE)
@@ -248,6 +272,7 @@ internal fun sprawl(): Motion {
         BodyKey(2.3f, stance, 10f, flat, guard),
     )
     return Motion.cycle(2.3f, camera = Camera(26f, 6f)) { phase ->
-        keyedBody(blendKeys(keys, phase * 2.3f), feet = 0.3f) { side -> v(-1f, -0.3f, side.sign * 0.5f) }
+        // Elbows out to the sides, never back into the thighs in the crouch.
+        keyedBody(blendKeys(keys, phase * 2.3f), feet = 0.3f) { side -> v(-0.3f, -0.3f, side.sign * 1f) }
     }
 }

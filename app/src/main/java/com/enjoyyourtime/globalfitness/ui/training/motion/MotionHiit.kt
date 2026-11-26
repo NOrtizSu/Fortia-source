@@ -139,7 +139,9 @@ internal fun treadmillWalk(incline: Boolean) = Motion.cycle(2.2f, cycles = 2, ca
     val slope = { _: Float -> tilt }
     val reach = 0.25f
     val stance = 0.6f
-    body.torso(v(0f, deck + 0.875f + 0.012f * cos(phase * TAU * 2)), Basis.UPRIGHT.pitch(3f + tilt * 0.7f), nod = -3f - tilt * 0.4f)
+    // On the incline the deck under the hips is higher than at the back: allow a little more height.
+    val pelvis = stridePelvis(phase, stance, footOn(0f, 0f, surface, slope).first, footOn(reach, -10f, surface, slope).first, knee = 12f, top = deck + BodySize.STAND + if (incline) 0.03f else 0f)
+    body.torso(v(0f, pelvis), Basis.UPRIGHT.pitch(3f + tilt * 0.7f), nod = -3f - tilt * 0.4f)
     for (side in Side.entries) {
         surfaceGaitLeg(side, (phase + if (side == Side.NEAR) 0f else 0.5f) % 1f, reach, lift = 0.07f, stance = stance, surface = surface, slope = slope)
         body.walkArm(side, -body.legOf(side).ankle.x / reach)
@@ -165,10 +167,13 @@ internal fun curvedTreadmill() = Motion.cycle(1.44f, cycles = 2, camera = Camera
     val curve = 0.42f
     val surface = { x: Float -> base + curve * x * x }
     val slope = { x: Float -> deg(atan(2 * curve * x)) }
-    val reach = 0.28f
-    val stance = 0.38f
-    val center = 0.06f
-    body.torso(v(-0.02f, base + 0.86f + 0.025f * cos(phase * TAU * 2)), Basis.UPRIGHT.pitch(12f), nod = -9f)
+    val reach = RUN_REACH
+    val stance = RUN_STANCE
+    // Landing on the rising front of the curve, just ahead of the hips.
+    val center = 0.03f
+    val pelvisX = -0.02f
+    val pelvis = stridePelvis(phase, stance, footOn(center, 0f, surface, slope).first, footOn(center + reach, -10f, surface, slope).first, knee = 20f, pelvisX = pelvisX)
+    body.torso(v(pelvisX, pelvis), Basis.UPRIGHT.pitch(12f), nod = -9f)
     for (side in Side.entries) {
         val legPhase = (phase + if (side == Side.NEAR) 0f else 0.5f) % 1f
         surfaceGaitLeg(side, legPhase, reach, lift = 0.1f, stance = stance, surface = surface, slope = slope, center = center, heelKick = 0.22f)
@@ -197,18 +202,20 @@ internal fun jumpRope(double: Boolean = false) = Motion.cycle(if (double) 1.3f e
     val h = (if (double) 0.11f else 0.05f) * hop
     val lift = 25f + 8f * hop
     val ankleY = liftedAnkle(0f, h, lift).y
-    body.torso(v(0f, ankleY + 0.79f), Basis.UPRIGHT.pitch(4f), nod = -4f)
+    // Knees soft on the landing, nearly straight at the top of the bounce.
+    val pelvisY = ankleY + lerp(0.82f, 0.853f, hop)
+    body.torso(v(0f, pelvisY), Basis.UPRIGHT.pitch(4f), nod = -4f)
     for (side in Side.entries) body.onBall(side, 0f, side.sign * 0.1f, floor = h, lift = lift)
     // The rope turns forward: overhead at the start of the jump, under the feet at its top.
     val turn = rad(90f - (if (double) 720f else 360f) * phase)
-    val handY = ankleY + 0.85f
+    val handY = pelvisY + 0.06f
     val hands = Side.entries.associateWith { side -> v(0.12f + 0.03f * cos(turn), handY + 0.03f * sin(turn), side.sign * 0.27f) }
     for (side in Side.entries) body.arm(side, hands.getValue(side), v(-1f, -0.3f, side.sign * 0.4f))
     val near = body.handOf(Side.NEAR)
     val far = body.handOf(Side.FAR)
     val mid = (near + far) * 0.5f
     val center = v(0.1f, handY - 0.13f)
-    val loop = center + v(0.42f * cos(turn), 0.9f * sin(turn))
+    val loop = center + v(0.42f * cos(turn), 0.96f * sin(turn))
     val rope = List(17) { i ->
         val u = i / 16f
         val w = sin(PI.toFloat() * u).coerceAtLeast(0f).let { sqrt(sqrt(it)) }

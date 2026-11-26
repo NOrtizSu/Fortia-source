@@ -72,7 +72,7 @@ exa_kettlebell_high_pull = sumo high pull, high pull, kéo cao
 exa_push_up = chống đẩy, push up, pushup
 exa_pull_up = kéo xà, xà đơn, pull up, pullup
 exa_parallel_bar_dip = dips, xà kép, nhún xà kép
-exa_burpee = burpees, squat thrust, bật nhảy chống đẩy
+exa_burpee = burpees, bật nhảy chống đẩy
 exa_mountain_climber = mountain climber, climbers, chạy leo núi
 exa_plank = plank cẳng tay, plank trước, tấm ván
 exa_farmers_carry = farmer walk, farmer's walk, xách tạ đi
@@ -91,7 +91,7 @@ exa_high_knees = nâng cao đùi, chạy tại chỗ, high knees
 exa_butt_kicks = gót chạm mông, đá gót, butt kicks
 exa_box_jump = plyo box, plyometrics, bật hộp, box jump
 exa_tuck_jump = bật co gối, tuck jump
-exa_skater_jump = skaters, bật ngang, trượt băng
+exa_skater_jump = skaters, trượt băng
 exa_bear_crawl = bò, bò gấu, bear crawl
 exa_shadow_boxing = boxing, quyền anh, đấm, shadow boxing, đấm gió, jab, đấm thẳng, đấm chéo, 1-2
 exa_step_aerobics = step, aerobic, thể dục nhịp điệu, bục step
@@ -227,3 +227,61 @@ exa_dumbbell_punches = boxing, quyền anh, đấm, tạ đơn
 exa_bag_kicks = kickboxing, muay thái, đá, đá vòng cầu
 exa_knee_strikes = muay thái, gối, lên gối
 exa_sprawl = mma, vật, chống vật, takedown
+
+# After 1.11: Core [core]
+exa_ab_wheel_rollout = bánh xe tập bụng, con lăn bụng, lăn bụng, ab wheel, ab roller, rollout
+exa_plank_shoulder_tap = chạm vai, plank chạm vai, shoulder tap, plank tap, plank tay thẳng
+exa_plank_up_down = plank lên xuống, up-down, commando, plank commando, plank chuyển tay
+exa_flutter_kicks = flutter kick, đá chân, vẫy chân, bụng dưới, đá chân luân phiên
+exa_scissor_kicks = kéo chân, scissor, scissor kick, bắt chéo chân, chân kéo, bụng dưới
+exa_heel_taps = chạm gót, chạm gót chân, heel tap, heel touch, bụng chéo, cơ liên sườn
+exa_toe_touch_crunch = chạm mũi chân, gập bụng chân lên, toe touch, bụng trên, chạm ngón chân
+exa_decline_sit_up = ghế dốc xuống, ghế tập bụng, gập bụng dốc xuống, decline sit-up, bụng
+exa_side_plank_hip_dip = hạ hông, hip dip, plank nghiêng hạ hông, bụng chéo, plank nghiêng động
+exa_hanging_oblique_knee_raise = nâng gối chéo, nâng gối nghiêng, treo xà nâng gối, bụng chéo, xà đơn
+exa_lying_windshield_wiper = gạt nước, windshield wiper, xoay chân nằm, bụng chéo, quét chân
+exa_cable_side_bend = nghiêng người, gập bên, cáp bụng chéo, side bend, eo
+
+# After 1.11: Glutes, hips and legs [legs]
+exa_clamshell = clamshell, vỏ sò, mở gối nằm nghiêng, mông bên, cơ mông giữa, dây mini band
+exa_fire_hydrant = fire hydrant, chân chó, nâng chân sang ngang, bốn điểm, mông bên, cơ mông giữa
+exa_side_lying_leg_raise = nâng chân nằm nghiêng, nâng chân sang bên, mở hông nằm, cơ mông giữa, side leg raise
+exa_monster_walk = monster walk, đi kiểu quái vật, bước ngang dây, kích hoạt mông, dây mini band
+exa_frog_pump = frog pump, cầu ếch, cầu bướm, nâng hông chân ếch, mông
+exa_single_leg_hip_thrust = hip thrust một chân, hip thrust đơn, nâng hông một chân ghế, mông, unilateral hip thrust
+exa_b_stance_hip_thrust = b stance, hip thrust lệch chân, hip thrust chân trước, mông, kickstand hip thrust
+exa_curtsy_lunge = curtsy lunge, chùng chân chéo, chùng chân cúi chào, chùng chân bắt chéo, mông
+exa_glute_ham_raise = glute ham raise, ghr, ghd, đùi sau, mông, máy ghd
+exa_slider_hamstring_curl = đĩa trượt, sliders, khăn trượt, móc đùi sau sàn, đùi sau, hamstring
+exa_box_squat = box squat, squat hộp, squat ngồi ghế, ngồi xuống hộp, chân
+exa_stiff_leg_deadlift = stiff leg, deadlift chân thẳng, sldl, deadlift chân cứng, đùi sau
+exa_step_down = step down, bước xuống bục, bước xuống hộp, hạ chân, gối, chân
+
+# After 1.11: Upper body [upper]
+exa_spider_curl = spider curl, cuốn tạ nằm sấp, cuốn tạ ghế dốc nằm sấp, bắp tay trước, tạ đơn
+exa_dumbbell_preacher_curl = preacher curl, cuốn tạ ghế preacher, scott curl, cuốn tạ một tay, bắp tay trước
+exa_bayesian_cable_curl = bayesian curl, cuốn cáp sau lưng, cuốn tạ cáp tay sau người, bắp tay trước, cáp
+exa_drag_curl = drag curl, kéo thanh tạ sát người, cuốn tạ kéo lê, bắp tay trước, tạ đòn
+exa_cross_body_hammer_curl = pinwheel curl, cuốn tạ chéo ngực, cuốn búa chéo, cross body curl, cẳng tay
+exa_tate_press = tate press, duỗi tay sau khuỷu mở, tay sau tạ đơn, tate
+exa_dumbbell_skull_crusher = skull crusher tạ đơn, duỗi tay sau nằm tạ đơn, french press tạ đơn, tay sau
+exa_single_arm_cable_pushdown = đẩy cáp một tay, pushdown một tay, tay sau cáp, tay sau một tay, cáp
+exa_decline_dumbbell_press = đẩy ngực dốc xuống, ghế dốc xuống, ngực dưới, decline press, tạ đơn
+exa_dumbbell_squeeze_press = squeeze press, crush press, hex press, đẩy tạ đơn ép sát, ngực
+exa_seal_row = seal row, kéo tạ nằm sấp, kéo tạ ghế cao, kéo nằm sấp, lưng
+exa_meadows_row = meadows row, kéo landmine, kéo tạ đòn một tay, kéo landmine một tay, lưng
+exa_single_arm_lat_pulldown = kéo xô một tay, kéo xô đơn, lat pulldown một tay, kéo cáp một tay, lưng xô
+exa_z_press = z press, đẩy vai ngồi sàn, đẩy tạ ngồi sàn, đẩy vai ngồi, vai
+exa_prone_y_t_w_raise = ytw, y t w, nâng tay chữ Y, nâng tay chữ T, nâng tay chữ W, cơ chóp xoay, bả vai
+exa_scapular_pull_up = scap pull-up, kéo bả vai xà, treo xà chủ động, hạ bả vai, hít xà bả vai, lưng
+
+# After 1.11: Plyometrics and conditioning [plyo]
+exa_broad_jump = bật xa, nhảy xa, bật xa tại chỗ, broad jump, plyometric
+exa_lateral_bound = bật ngang một chân, lateral bound, bound ngang, nhảy ngang một chân, plyometric
+exa_depth_jump = depth jump, drop jump, nhảy từ hộp xuống, nhảy xuống bật lên, plyometric
+exa_star_jump = star jump, nhảy sao, bật sao, nhảy chữ X, squat star jump, plyometric
+exa_squat_thrust = squat thrust, nửa burpee, burpee không hít đất, burpee 4 nhịp, burpee không nhảy
+exa_jumping_lunge = chùng chân bật nhảy, lunge jump, split jump, đổi chân trên không, plyometric
+exa_inchworm = inchworm, sâu đo, đi tay, walkout, khởi động, đi bằng tay
+exa_burpee_pull_up = burpee hít xà, burpee pull-up, burpee xà đơn, burpee và hít xà, crossfit
+exa_lateral_shuffle = bước ngang, di chuyển ngang, shuffle, side shuffle, trượt phòng thủ, nhanh nhẹn

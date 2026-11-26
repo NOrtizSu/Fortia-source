@@ -91,7 +91,7 @@ exa_high_knees = wysokie kolana, bieg w miejscu, kolana do góry, skip, skipy
 exa_butt_kicks = pięty do pośladków, butt kicks, skip, skipy
 exa_box_jump = skrzynia, skoki na skrzynię, pliometria, plyo box, box jump
 exa_tuck_jump = skok z kolanami, kolana do klatki, tuck jump
-exa_skater_jump = łyżwiarz, łyżwiarze, skoki boczne, skaters
+exa_skater_jump = łyżwiarz, łyżwiarze, skaters
 exa_bear_crawl = niedźwiedź, misiek, chód na czworakach, bear crawl
 exa_shadow_boxing = boks, ciosy, cień, shadow boxing, jab, prosty, raz-dwa
 exa_step_aerobics = step, aerobik, zajęcia step, wchodzenie na step
@@ -236,3 +236,61 @@ exa_dumbbell_punches = boks, ciosy, uderzenia
 exa_bag_kicks = kickboxing, muay thai, kopnięcia, kopnięcie okrężne
 exa_knee_strikes = muay thai, kolano, kolanem
 exa_sprawl = mma, zapasy, obrona przed obaleniem
+
+# After 1.11: Core [core]
+exa_ab_wheel_rollout = kółko do brzucha, kółko, ab wheel, rollout, rollout z kółkiem, brzuch z kółkiem
+exa_plank_shoulder_tap = dotykanie barków, deska wysoka, deska z dotykaniem, shoulder taps, klepanie w ramię
+exa_plank_up_down = deska dynamiczna, z łokci na dłonie, w górę i w dół, commando, up-down, deska góra dół
+exa_flutter_kicks = nożyce, nożyce pionowe, dolny brzuch, dolne partie brzucha, flutter, nogi w powietrzu, kopanie nogami
+exa_scissor_kicks = nożyce, nożyce skrzyżne, skrzyżowane nogi, dolny brzuch, scissor, nożyczki
+exa_heel_taps = dotykanie pięt, dotykanie kostek, skośne brzucha, brzuszki skośne, heel taps, pięty
+exa_toe_touch_crunch = dotykanie stóp, brzuszki z nogami w górze, sięganie do stóp, toe touch, spięcia z nogami w górę
+exa_decline_sit_up = siady na ławce skośnej, ławka ujemna, brzuszki na ławce, brzuszki na skosie, sit-up na ławce
+exa_side_plank_hip_dip = opuszczanie bioder, deska boczna dynamiczna, mięśnie skośne, hip dips, boczna deska z biodrami
+exa_hanging_oblique_knee_raise = kolana na bok, unoszenie kolan bokiem, skośne w zwisie, skośne na drążku, kolana w bok
+exa_lying_windshield_wiper = wycieraczki, wycieraczki na podłodze, skośne leżąc, skręty nóg, nogi na boki
+exa_cable_side_bend = skłony boczne, skłon boczny na wyciągu, skośne na wyciągu, side bend, boczne na wyciągu
+
+# After 1.11: Glutes, hips and legs [legs]
+exa_clamshell = małża, muszla, clamshell, pośladek średni, odwodzenie leżąc, guma, mini band
+exa_fire_hydrant = hydrant, fire hydrant, piesek, kopnięcie w bok, czworaki, pośladek średni
+exa_side_lying_leg_raise = unoszenie nogi bokiem, odwodzenie leżąc, noga w bok, pośladek średni, unoszenie nogi leżąc na boku
+exa_monster_walk = monster walk, chód potwora, chód z gumą, aktywacja pośladków, mini band
+exa_frog_pump = frog pump, mostek żaby, mostek żabka, mostek motyla, pośladki
+exa_single_leg_hip_thrust = hip thrust na jednej nodze, hip thrust jednonóż, hip thrust jednostronny, mostek na ławce na jednej nodze
+exa_b_stance_hip_thrust = b stance, hip thrust b-stance, hip thrust ze stopą z przodu, hip thrust jednostronny ze sztangą
+exa_curtsy_lunge = curtsy, wykroki skrzyżne, wykrok skrzyżny, dygnięcie, ukłon, curtsy lunge, wykrok na ukos
+exa_glute_ham_raise = ghr, ghd, glute ham, glute ham raise, dwugłowe uda, tył uda
+exa_slider_hamstring_curl = ślizgi, ślizgacze, ręcznik, uginanie nóg na podłodze, dwugłowe uda, tył uda, slidery
+exa_box_squat = box squat, przysiad na skrzynię, przysiad na ławkę, przysiad z siadaniem na skrzyni
+exa_stiff_leg_deadlift = stiff, martwy ciąg stiff, martwy ciąg na prostych nogach, stiff legs, martwy ciąg ze sztywnymi nogami
+exa_step_down = step down, zejście ze skrzyni, zejście z podwyższenia, ekscentryczne zejście, schodzenie ze stopnia
+
+# After 1.11: Upper body [upper]
+exa_spider_curl = spider curl, uginanie pająk, uginanie na ławce skośnej przodem, uginanie leżąc przodem
+exa_dumbbell_preacher_curl = modlitewnik, modlitewnik z hantlem, uginanie na modlitewniku, preacher curl, scott curl, jednorącz na modlitewniku
+exa_bayesian_cable_curl = bayesian curl, uginanie bayesowskie, uginanie na wyciągu za ciałem, uginanie tyłem do wyciągu
+exa_drag_curl = drag curl, uginanie drag, uginanie ze sztangą przy ciele, ciągnięcie sztangi wzdłuż ciała
+exa_cross_body_hammer_curl = uginanie młotkowe w poprzek, młotek na przeciwległe ramię, pinwheel curl, młotki w poprzek ciała
+exa_tate_press = tate press, prostowanie ramion z łokciami na boki, triceps leżąc z hantlami, wyciskanie tate
+exa_dumbbell_skull_crusher = wyciskanie francuskie hantlami, francuz z hantlami, łamacz czaszek z hantlami, skull crusher z hantlami, triceps leżąc z hantlami
+exa_single_arm_cable_pushdown = prostowanie ramienia na wyciągu, triceps na wyciągu jednorącz, pushdown jednorącz, jedna ręka triceps wyciąg
+exa_decline_dumbbell_press = wyciskanie hantli głową w dół, ławka ujemna, ławka skośna w dół, dolna część klatki, hantle na ławce ujemnej
+exa_dumbbell_squeeze_press = squeeze press, crush press, hex press, wyciskanie hantli złączonych, hantle dociśnięte do siebie
+exa_seal_row = seal row, wiosłowanie foki, wiosłowanie leżąc, wiosłowanie przodem na ławce, wiosłowanie na wysokiej ławce
+exa_meadows_row = wiosłowanie meadowsa, meadows row, wiosłowanie landmine, wiosłowanie sztangą jednorącz, wiosłowanie z landmine
+exa_single_arm_lat_pulldown = ściąganie jednorącz, ściąganie drążka jednorącz, ściąganie jedną ręką, wyciąg górny jedna ręka
+exa_z_press = z press, wyciskanie siedząc na podłodze, wyciskanie z, wyciskanie żołnierskie siedząc
+exa_prone_y_t_w_raise = ytw, y t w, wznosy y, wznosy y t w, mankiet rotatorów, łopatki, leżąc przodem
+exa_scapular_pull_up = podciąganie łopatkowe, łopatki na drążku, aktywny zwis, depresja łopatek, scap pull up
+
+# After 1.11: Plyometrics and conditioning [plyo]
+exa_broad_jump = skok w dal, skok w dal z miejsca, skok poziomy, broad jump, skok do przodu, pliometria
+exa_lateral_bound = lateral bound, skoki boczne, skoki boczne na jednej nodze, skoki z nogi na nogę w bok, pliometria
+exa_depth_jump = depth jump, zeskok i wyskok, skok z podwyższenia, drop jump, zeskok ze skrzyni, pliometria
+exa_star_jump = skok gwiazda, wyskok w gwiazdę, star jump, skok w x, wybuchowy skok, pliometria
+exa_squat_thrust = squat thrust, pół burpee, burpee bez pompki, burpee bez wyskoku
+exa_jumping_lunge = wykroki z wyskokiem, wykroki skoczne, zmiana nogi w powietrzu, skoki w wykroku, pliometria
+exa_inchworm = inchworm, gąsienica, chodzenie na rękach, marsz rąk, ręce do deski
+exa_burpee_pull_up = burpee z podciąganiem, burpee i podciąganie, burpee pull up, crossfit
+exa_lateral_shuffle = shuffle, kroki dostawne, kroki boczne, ruch boczny, zwinność, side shuffle

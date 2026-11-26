@@ -1,6 +1,7 @@
 package com.enjoyyourtime.globalfitness.ui.training.motion
 
 import kotlin.math.PI
+import kotlin.math.atan2
 import kotlin.math.cos
 import kotlin.math.sin
 
@@ -87,10 +88,20 @@ internal fun worldsGreatestStretch() = Motion.rep(Track.rep(go = 1.6f, hold = 0.
     val hip = knee + dirXY(50f) * BodySize.THIGH
     body.torso(hip.withZ(0f), Basis.UPRIGHT.pitch(68f), twist = lerp(0f, 50f, p), nod = lerp(-30f, -10f, p))
     body.leg(Side.FAR, knee + v(-0.42f, 0.11f, 0f), v(1f, -1.5f, 0f), Foot(dirXY(250f), dirXY(340f)))
-    body.stand(Side.NEAR, 0.5f, z = 0.13f, out = 8f, pole = v(1f, 0.2f, 0.2f))
+    // The front foot wide, so the chest and the near arm drop inside the front knee.
+    body.stand(Side.NEAR, 0.5f, z = 0.26f, out = 10f, pole = v(1f, 0.2f, 0.35f))
     body.arm(Side.FAR, v(0.45f, BodySize.FIST_RADIUS, -0.06f), v(-0.4f, 0.2f, -1f))
-    val sweep = rad(lerp(-55f, 90f, p))
-    body.armAngles(Side.NEAR, v(0.05f, sin(sweep), cos(sweep)), 6f, fold = V3.X)
+    // The near hand starts on the floor inside the front foot (the arm inside the front knee) and
+    // sweeps out and up to the ceiling as the chest opens, never through the floor.
+    val shoulder = body.shoulder(Side.NEAR)
+    val start = v(0.56f, BodySize.FIST_RADIUS, 0.03f) - shoulder
+    // The arm lifts early, so it rises past the front knee rather than through it.
+    val sweep = rad(lerp(deg(atan2(start.y, start.z)), 90f, 1f - (1f - p) * (1f - p)))
+    val ahead = lerp(start.x / start.length, 0.03f, p)
+    val across = kotlin.math.sqrt(1 - ahead * ahead)
+    val dir = v(ahead, sin(sweep) * across, cos(sweep) * across)
+    val hand = shoulder + dir * lerp(minOf(start.length, 0.576f), 0.575f, p)
+    body.arm(Side.NEAR, hand.withY(maxOf(hand.y, BodySize.FIST_RADIUS)), body.chest.dir(-0.5f, -0.5f, -1f))
     mat()
 }
 
@@ -98,7 +109,8 @@ internal fun worldsGreatestStretch() = Motion.rep(Track.rep(go = 1.6f, hold = 0.
 internal fun calfStretch() = Motion.cycle(5f, camera = Camera(26f)) { phase ->
     val angle = lerp(68f, 62f, breath(phase))
     val ankle = v(-0.5f, BodySize.ANKLE, -0.12f)
-    val pelvis = (ankle + dirXY(angle) * 0.835f).withZ(0f)
+    // The back leg straight (knee only just soft), the body one line from the heel, leaning in.
+    val pelvis = (ankle + dirXY(angle) * (BodySize.THIGH + BodySize.SHIN - 0.006f)).withZ(0f)
     body.torso(pelvis, Basis.UPRIGHT.pitch(90f - angle))
     body.stand(Side.FAR, ankle.x, z = ankle.z, out = 4f, pole = v(1f, 0.1f, 0f))
     body.stand(Side.NEAR, 0.12f, z = 0.12f, out = 6f)
@@ -127,8 +139,9 @@ internal fun childsPose() = Motion.cycle(5.5f, camera = Camera(24f)) { phase ->
 internal fun doorwayChestStretch() = Motion.cycle(5f, camera = Camera(40f, 30f)) { phase ->
     val b = breath(phase)
     body.torso(v(lerp(0f, 0.06f, b), BodySize.STAND - 0.02f), Basis.UPRIGHT.pitch(lerp(2f, 7f, b)), twist = lerp(0f, -10f, b))
-    body.stand(Side.FAR, 0.22f, z = -0.12f)
-    body.stand(Side.NEAR, -0.12f, z = 0.13f)
+    // The foot on the side of the arm on the frame steps through.
+    body.stand(Side.NEAR, 0.22f, z = 0.13f)
+    body.stand(Side.FAR, -0.12f, z = -0.12f)
     val s = body.shoulder(Side.NEAR)
     val frame = v(0.02f, BodySize.STAND + 0.45f, 0.47f)
     body.armAngles(Side.NEAR, (frame - s).unit(), 90f, fold = v(0.4f, 1f, 0f))
@@ -149,10 +162,12 @@ internal fun crossBodyShoulderStretch() = Motion.cycle(5f, camera = Camera(64f, 
 /** Overhead triceps stretch: the near elbow up beside the head with the hand behind it, the far hand easing the elbow back. */
 internal fun tricepsStretch() = Motion.cycle(5f, camera = Camera(56f, 8f)) { phase ->
     val b = breath(phase)
-    body.torso(v(0f, BodySize.STAND))
+    body.torso(v(0f, BodySize.STAND), nod = 8f)
     body.standOn(0f, width = 0.3f)
     body.armAngles(Side.NEAR, limbDir(body.chest, Side.NEAR, lerp(166f, 173f, b), 6f), 146f, fold = -V3.X)
-    body.arm(Side.FAR, body.armOf(Side.NEAR).elbow + v(0.02f, 0.03f, -0.03f), v(0.2f, 0.4f, -1f))
+    // The far hand reaches behind the head to hold the elbow from the back, its own elbow out and
+    // back, so the forearm passes behind the head (bowed a little), not through it.
+    body.arm(Side.FAR, body.armOf(Side.NEAR).elbow + v(-0.1f, 0f, -0.02f), v(-1f, 0.3f, -0.6f))
 }
 
 /** Band shoulder dislocates: a wide grip on a band, straight arms sweep from in front of the hips over the head to behind the back and return. */
@@ -172,6 +187,8 @@ internal fun neckStretch() = Motion.cycle(5f, camera = Camera(80f, 4f)) { phase 
     flatBench(-0.6f, 0.3f)
     val head = Basis.UPRIGHT.roll(lerp(26f, 44f, b))
     val center = body.neck + head.u * BodySize.NECK + head.f * 0.015f
-    body.arm(Side.NEAR, center + head.dir(0f, 0.07f, -0.09f), v(0f, 0.6f, 1f))
+    // The hand over the top of the head rests above the far ear, the elbow up and out so the
+    // forearm lies over the head.
+    body.arm(Side.NEAR, center + head.dir(0f, 0.1f, -0.125f), head.dir(0.1f, 1f, 0.7f))
     body.arm(Side.FAR, v(0f, Kit.BENCH_TOP + 0.02f, -0.24f), v(-0.3f, 0f, -1f))
 }

@@ -70,6 +70,31 @@ internal fun FrameBuilder.barbell(center: V3, axis: V3 = V3.Z, length: Float = 1
     }
 }
 
+/**
+ * An EZ curl bar across the body centred at [center]: like [barbell], but the shaft between the
+ * collars zigzags (the camber of its angled grips), offset towards [camber]. The bar runs through
+ * [center] where the hands of a shoulder-width grip hold it.
+ */
+internal fun FrameBuilder.ezBar(center: V3, camber: V3, length: Float = 1.25f, plateRadius: Float = 0.14f, plates: Int = 1, bias: Float = 0f) {
+    val a = V3.Z
+    val c = orthogonal(camber, a)
+    val half = length / 2
+    val inner = half * 0.66f
+    // Distance from the middle along the bar to the camber's offset there (metres), drawn as one
+    // unbroken line from collar to collar.
+    val profile = listOf(inner to 0f, 0.27f to 0f, 0.2f to 0.03f, 0.12f to -0.016f, 0.05f to 0.045f)
+    val shaft = profile.map { (z, o) -> center - a * z + c * o } + profile.reversed().map { (z, o) -> center + a * z + c * o }
+    add(Cord(shaft, Kit.BAR_RADIUS * 2, Ink.METAL, bias = bias - 0.05f))
+    for (s in listOf(-1f, 1f)) {
+        add(Rod(center + a * (s * inner), center + a * (s * half), Kit.BAR_RADIUS * 1.35f, bias = bias, halo = false))
+        add(Disc(center + a * (s * (inner - 0.015f)), a, 0.04f, 0.03f, Ink.METAL, bias = bias))
+        for (i in 0 until plates) {
+            val r = if (i == 0) plateRadius else plateRadius * 0.72f
+            add(Disc(center + a * (s * (inner + 0.03f + i * 0.055f)), a, r, 0.045f, Ink.PLATE, hub = 0.035f, bias = bias))
+        }
+    }
+}
+
 /** A dumbbell centred at [center] (the fist) with its handle along [axis]. */
 internal fun FrameBuilder.dumbbell(center: V3, axis: V3 = V3.Z, headRadius: Float = 0.068f, bias: Float = 0f) {
     val a = axis.unit()

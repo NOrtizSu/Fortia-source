@@ -2,6 +2,7 @@ package com.enjoyyourtime.globalfitness.ui.training.motion
 
 import kotlin.math.PI
 import kotlin.math.abs
+import kotlin.math.cos
 import kotlin.math.sin
 import kotlin.math.sqrt
 
@@ -56,54 +57,153 @@ internal fun squat(load: SquatLoad) = Motion.rep(Tempo.lowerFirst(), Camera(22f)
 }
 
 /**
- * A deadlift from the floor: the bar travels straight up over the middle of the feet, shoulders
- * just in front of it until lockout; [sumo] stands wide with the hands inside the knees.
+ * A deadlift from the floor: the bar travels straight up over the middle of the feet, dragging up the
+ * shins and thighs, shoulders just in front of it until it passes the knees; [sumo] stands wide with the
+ * hands inside the knees. The trunk leans only as much as keeps the bar on the front of the legs (the
+ * knees move back out of its way as it rises), and locks out tall with the bar on the thighs.
  */
-internal fun deadlift(sumo: Boolean) = Motion.rep(Track.rep(go = 1.0f, hold = 0.35f, back = 1.05f, rest = 0.45f), Camera(if (sumo) 42f else 22f)) { p ->
-    val handZ = if (sumo) 0.16f else 0.27f
-    val barX = if (sumo) 0.06f else 0.12f
+internal fun deadlift(sumo: Boolean): Motion {
+    val handZ = if (sumo) 0.19f else 0.27f
     val plate = 0.225f
-    val barY = lerp(plate, if (sumo) 0.74f else 0.8f, Ease.IN_OUT.apply(p))
-    val lean = lerp(if (sumo) 40f else 62f, -2f, p)
-    hingeOverBar(v(barX, barY), lean, ahead = lerp(if (sumo) 0.05f else 0.07f, -0.03f, p), handZ = handZ)
-    body.standOn(if (sumo) 0.03f else -0.03f, width = if (sumo) 0.72f else 0.26f, out = if (sumo) 35f else 6f, pole = v(1f, 0.1f, if (sumo) 0.9f else 0.12f))
-    barbell(v(barX, barY), plateRadius = plate)
-    for (side in Side.entries) body.arm(side, v(barX, barY, side.sign * handZ), v(-0.3f, 0.2f, side.sign * 1f))
-}
-
-/**
- * A Romanian deadlift: knees soft, hips pushed back until the weight reaches mid-shin, back flat.
- * With dumbbells they hang in front of the thighs.
- */
-internal fun romanianDeadlift(grip: Grip) = Motion.rep(Tempo.lowerFirst(), Camera(22f)) { p ->
-    val handZ = if (grip == Grip.DUMBBELLS) 0.2f else 0.25f
-    val barX = 0.13f
-    val barY = lerp(0.8f, 0.38f, p)
-    hingeOverBar(v(barX, barY), lerp(-2f, 72f, p), ahead = lerp(-0.03f, 0.06f, p), handZ = handZ)
-    body.standOn(-0.03f, width = 0.24f, out = 4f, pole = v(1f, 0.1f, 0.1f))
-    if (grip == Grip.DUMBBELLS) {
-        for (side in Side.entries) {
-            val hand = v(barX, barY, side.sign * handZ)
-            body.arm(side, hand, v(-0.3f, 0.2f, side.sign * 1f))
-            dumbbell(hand)
-        }
-    } else {
-        barbell(v(barX, barY))
-        for (side in Side.entries) body.arm(side, v(barX, barY, side.sign * handZ), v(-0.3f, 0.2f, side.sign * 1f))
+    // Sumo: knees pushed well out, so the shins stay near vertical and the trunk more upright.
+    val stance = HingeStance(if (sumo) 0.03f else -0.03f, width = if (sumo) 0.72f else 0.26f, out = if (sumo) 35f else 6f, pole = if (sumo) v(0.6f, 0.1f, 1f) else v(1f, 0.1f, 0.12f))
+    val barX = if (sumo) 0.11f else 0.115f
+    val clear = barClear()
+    val top = hingeTop(barX, handZ, stance, clear)
+    return Motion.rep(Track.rep(go = 1.0f, hold = 0.35f, back = 1.05f, rest = 0.45f), Camera(if (sumo) 42f else 22f)) { p ->
+        val barY = lerp(plate, top.bar.y, Ease.IN_OUT.apply(p))
+        val rise = (barY - plate) / (top.bar.y - plate)
+        val bar = v(barX, barY)
+        // Hips and shoulders rise together off the floor; the hips drive through only near the top.
+        val late = rise * rise * rise * rise
+        pullFromLegs(bar, ahead = lerp(if (sumo) 0.04f else 0.06f, top.ahead, late), handZ, stance, clear, minLean = lerp(if (sumo) 42f else 58f, -2f, late))
+        barbell(bar, plateRadius = plate)
+        for (side in Side.entries) body.arm(side, bar.withZ(side.sign * handZ), v(-0.3f, 0.2f, side.sign * 1f))
     }
 }
 
 /**
- * Places the torso for a hinge holding a weight at [bar] with nearly straight arms: the spine
- * leans [lean] degrees and the shoulders sit [ahead] metres in front of the hands.
+ * A Romanian deadlift: knees soft and nearly still, hips pushed back while the weight slides down the
+ * thighs to just below the knees, back flat. With dumbbells they hang in front of the thighs.
  */
-private fun FrameBuilder.hingeOverBar(bar: V3, lean: Float, ahead: Float, handZ: Float) {
+internal fun romanianDeadlift(grip: Grip) = Motion.rep(Tempo.lowerFirst(), Camera(22f)) { p ->
+    val dumbbells = grip == Grip.DUMBBELLS
+    val handZ = if (dumbbells) 0.2f else 0.25f
+    val bar = hingeWithSoftKnees(RDL_BAR_X, RDL_STANCE, handZ, lean = lerp(-2f, RDL_LEAN, p), legReach = lerp(STANDING_REACH, RDL_REACH, p), clear = barClear(if (dumbbells) 0.068f else Kit.BAR_RADIUS))
+    if (dumbbells) {
+        for (side in Side.entries) {
+            val hand = bar.withZ(side.sign * handZ)
+            body.arm(side, hand, v(-0.3f, 0.2f, side.sign * 1f))
+            dumbbell(hand)
+        }
+    } else {
+        barbell(bar)
+        for (side in Side.entries) body.arm(side, bar.withZ(side.sign * handZ), v(-0.3f, 0.2f, side.sign * 1f))
+    }
+}
+
+/** The feet of a hinge, both flat at ankle position [x], [width] apart, turned out [out] degrees, knees towards [pole]. */
+internal class HingeStance(val x: Float, val width: Float, val out: Float, val pole: V3) {
+    fun place(body: Rig) = body.standOn(x, width, out, pole = pole)
+
+    /** The near ankle. */
+    val ankle: V3 get() = v(x, BodySize.ANKLE, width / 2)
+}
+
+/** Bar over the middle of the feet, stance, depth (trunk lean) and knee bend at the bottom of the Romanian deadlifts. */
+internal const val RDL_BAR_X = 0.09f
+internal val RDL_STANCE = HingeStance(-0.03f, width = 0.24f, out = 4f, pole = v(1f, 0.1f, 0.1f))
+internal const val RDL_LEAN = 80f
+internal const val RDL_REACH = 0.835f
+
+/** Hip joints to ankles of a figure standing tall (knees just soft). */
+internal const val STANDING_REACH = 0.857f
+
+/** Hip joints to the shoulder line, along the spine. */
+private const val HINGE_SPINE = BodySize.LOWER_SPINE + BodySize.UPPER_SPINE - BodySize.SHOULDER_DROP
+
+/** How far what the hands hold stays outside the legs at [bar] (negative: sunk in), on the body as placed. */
+internal typealias BarClearance = Rig.(bar: V3) -> Float
+
+/** A bar (or the heads of dumbbells hanging beside it) of [radius] across the body: it passes the legs at every depth. */
+internal fun barClear(radius: Float = Kit.BAR_RADIUS): BarClearance = { bar -> legsClearance(bar, radius, flat = true) }
+
+/**
+ * How far a ball of [radius] at [p] stays outside the [leg] as drawn (thigh and shin), negative when it
+ * sinks in. [flat] measures in the side plane only, for a bar across the body that passes the legs at
+ * whatever depth they are.
+ */
+internal fun legClearance(p: V3, radius: Float, leg: LegPose, flat: Boolean = false): Float = minOf(
+    capsuleGap(p, leg.hip, BodySize.THIGH_RADIUS, leg.knee, BodySize.KNEE_RADIUS, flat),
+    capsuleGap(p, leg.knee, BodySize.KNEE_RADIUS, leg.ankle, BodySize.ANKLE_RADIUS, flat),
+) - radius
+
+/** [legClearance] against both legs. */
+internal fun Rig.legsClearance(p: V3, radius: Float, flat: Boolean = false): Float =
+    minOf(legClearance(p, radius, legOf(Side.NEAR), flat), legClearance(p, radius, legOf(Side.FAR), flat))
+
+/**
+ * Distance from [p] to the surface of the capsule [a]-[b]. A point behind the capsule (the way from the
+ * capsule to it points mostly backwards, beside its length) counts as inside: what the hands hold stays
+ * in front of the legs, never between them and the body.
+ */
+private fun capsuleGap(p: V3, a: V3, ra: Float, b: V3, rb: Float, flat: Boolean): Float {
+    val q = if (flat) p.withZ(0f) else p
+    val from = if (flat) a.withZ(0f) else a
+    val ab = (if (flat) b.withZ(0f) else b) - from
+    val t = (((q - from) dot ab) / (ab dot ab).coerceAtLeast(1e-6f)).coerceIn(0f, 1f)
+    val c = from + ab * t
+    val r = lerp(ra, rb, t)
+    val d = q.distanceTo(c)
+    val behind = t > 0.02f && t < 0.98f && q.x - c.x < -0.5f * d
+    return if (behind) -d - r else d - r
+}
+
+/** The value from [from] towards [to] at which [gap] stops being negative, or [from] itself when it already clears. */
+internal fun firstClearing(from: Float, to: Float, gap: (Float) -> Float): Float = if (gap(from) >= 0f) from else solve(from, to, gap)
+
+/** [firstClearing] with [gap] measured on a trial frame laid out by [place]; then lays this frame out with the value found. */
+internal fun FrameBuilder.layOutClearing(from: Float, to: Float, place: FrameBuilder.(Float) -> Unit, gap: Rig.(Float) -> Float): Float {
+    val x = firstClearing(from, to) { FrameBuilder().apply { place(it) }.body.gap(it) }
+    place(x)
+    return x
+}
+
+/**
+ * A hinge pulling a bar at [bar] up the legs, the shoulders [ahead] of it: the trunk leans as little as
+ * keeps the bar on the front of the legs (more lean takes the hips back and up and the knees back with
+ * them), never less than [minLean]. Returns the lean.
+ */
+internal fun FrameBuilder.pullFromLegs(bar: V3, ahead: Float, handZ: Float, stance: HingeStance, clear: BarClearance, minLean: Float = -2f): Float =
+    layOutClearing(minLean, 85f, { lean -> hingeTo(bar, lean, ahead, handZ); stance.place(body) }) { _ -> clear(bar) }
+
+/**
+ * A hinge with soft knees (the hip joints [legReach] from the ankles) and the trunk at [lean]: the
+ * weight at [barX] hangs from nearly straight arms touching the front of the legs, the shoulders as
+ * far in front of it as that allows. Lays the frame out and returns where the bar is.
+ */
+internal fun FrameBuilder.hingeWithSoftKnees(barX: Float, stance: HingeStance, handZ: Float, lean: Float, legReach: Float, clear: BarClearance): V3 {
     val basis = Basis.UPRIGHT.pitch(lean)
     val lateral = abs(handZ - BodySize.SHOULDER_HALF)
-    val shoulderY = bar.y + armReach(lateral, ahead, straightness = 0.985f)
-    val toShoulder = basis.u * (BodySize.LOWER_SPINE + BodySize.UPPER_SPINE - BodySize.SHOULDER_DROP)
-    val pelvis = v(bar.x + ahead, shoulderY) - toShoulder
-    body.torso(pelvis.withZ(0f), basis, nod = -lean * 0.5f)
+    val ankle = stance.ankle
+    fun barAt(ahead: Float): V3 {
+        val x = barX + ahead - basis.u.x * HINGE_SPINE
+        val dx = x - ankle.x
+        val dz = ankle.z - BodySize.HIP_HALF
+        val y = ankle.y + sqrt((legReach * legReach - dx * dx - dz * dz).coerceAtLeast(0.01f))
+        return v(barX, y + basis.u.y * HINGE_SPINE - armReach(lateral, ahead, straightness = 0.985f))
+    }
+    val ahead = layOutClearing(0.4f, -0.3f, { a -> hingeTo(barAt(a), lean, a, handZ); stance.place(body) }) { clear(barAt(it)) }
+    return barAt(ahead)
+}
+
+/** The top of a pull: standing tall, the weight on the front of the thighs; where it is and how far the shoulders are in front of it. */
+internal class HingeTop(val bar: V3, val ahead: Float)
+
+internal fun hingeTop(barX: Float, handZ: Float, stance: HingeStance, clear: BarClearance): HingeTop {
+    val frame = FrameBuilder()
+    val bar = frame.hingeWithSoftKnees(barX, stance, handZ, lean = -2f, legReach = STANDING_REACH, clear = clear)
+    return HingeTop(bar, frame.body.shoulders().x - bar.x)
 }
 
 /** A good morning: bar on the upper back, knees soft, hinging until the trunk is near horizontal. */
@@ -131,15 +231,21 @@ internal fun pullThrough() = Motion.rep(Tempo.lowerFirst(), Camera(22f)) { p ->
     val basis = Basis.UPRIGHT.pitch(lean)
     val ankleX = 0f
     val hipX = lerp(0.02f, -0.2f, p)
-    val legReach = lerp(0.85f, 0.78f, p)
+    val legReach = lerp(0.835f, 0.78f, p)
     val dx = hipX - ankleX
     body.torso(v(hipX, BodySize.ANKLE + sqrt(legReach * legReach - dx * dx)), basis, nod = -lean * 0.4f)
-    body.standOn(ankleX, width = 0.42f, out = 15f, pole = v(1f, 0.1f, 0.4f))
-    // Straight arms hang towards the pulley behind, hands together on the rope between the legs.
+    body.standOn(ankleX, width = 0.46f, out = 15f, pole = v(1f, 0.1f, 0.45f))
+    // Nearly straight arms, the hands together on the rope: in front of the groin when standing, drawn
+    // back through the legs (behind the knees, between the thighs) at the bottom of the hinge.
     val pulley = v(-0.95f, 0.2f)
-    val shoulders = body.shoulders()
-    val arms = lerp(-V3.Y, (pulley - shoulders).unit(), lerp(0.25f, 0.45f, p)).unit()
-    for (side in Side.entries) body.armAngles(side, (arms + V3.Z * (-side.sign * 0.12f)).unit(), 6f, fold = V3.Y)
+    val back = rad(lerp(-12f, 26f, p))
+    val inward = BodySize.SHOULDER_HALF - 0.035f
+    val arm = (BodySize.UPPER_ARM + BodySize.FOREARM) * 0.975f
+    val reach = sqrt(arm * arm - inward * inward)
+    for (side in Side.entries) {
+        val s = body.shoulder(side)
+        body.arm(side, (s + v(-sin(back), -cos(back), 0f) * reach).withZ(side.sign * 0.035f), v(-0.2f, 0f, side.sign * 1f))
+    }
     val hands = (body.handOf(Side.NEAR) + body.handOf(Side.FAR)) * 0.5f
     cable(pulley, hands)
     add(Rod(v(-0.95f, 0f), v(-0.95f, 1.9f), 0.05f, Ink.FRAME, fit = false, bias = -0.5f))
@@ -175,6 +281,21 @@ internal enum class Lunge {
 }
 
 /**
+ * A lunge's long step, ankle to ankle; how far the front ankle is ahead of the hips at the bottom (front
+ * shin about vertical) and the hip height there: both knees near 90°, the back knee under the hips.
+ */
+internal const val LONG_LUNGE_STRIDE = 0.91f
+internal const val LONG_LUNGE_SHIN = 0.39f
+internal const val LONG_LUNGE_HIPS = 0.54f
+
+/** The highest the hip joints at x = [x] can be while that leg still reaches [ankle] (on its side). */
+internal fun hipHeightWithin(x: Float, ankle: V3, reach: Float = 0.852f): Float {
+    val dx = x - ankle.x
+    val dz = abs(ankle.z) - BodySize.HIP_HALF
+    return ankle.y + sqrt((reach * reach - dx * dx - dz * dz).coerceAtLeast(0f))
+}
+
+/**
  * Lunges and split squats: the front (near) knee bends to about 90° while the rear knee drops
  * towards the floor, trunk upright. [grip] sets the load: dumbbells at the sides, a bar on the back
  * (SMITH adds the rails), or hands on the hips.
@@ -187,13 +308,19 @@ internal fun lunge(kind: Lunge, grip: Grip) = Motion.rep(
     val pelvis: V3
     when (kind) {
         Lunge.FORWARD -> {
-            val step = Ease.IN_OUT.apply((p / 0.42f).coerceIn(0f, 1f))
-            val sink = Ease.IN_OUT.apply(((p - 0.3f) / 0.7f).coerceIn(0f, 1f))
-            front = lerp(0.02f, 0.64f, step)
-            pelvis = v(lerp(0f, 0.27f, step), lerp(lerp(BodySize.STAND, 0.86f, step), 0.48f, sink))
+            // A long step: at the bottom both knees bend about 90°, the back knee under the hips a
+            // hand's width off the floor. The hips go no higher than both feet can reach.
+            val step = Ease.IN_OUT.apply((p / 0.5f).coerceIn(0f, 1f))
+            val lift = lerp(0f, 55f, Ease.IN_OUT.apply(((p - 0.1f) / 0.8f).coerceIn(0f, 1f)))
+            val floor = 0.08f * sin(PI.toFloat() * step)
+            front = lerp(0.02f, LONG_LUNGE_STRIDE, step)
+            val x = lerp(0f, LONG_LUNGE_STRIDE - LONG_LUNGE_SHIN, Ease.IN_OUT.apply((p / 0.9f).coerceIn(0f, 1f)))
+            val y = lerp(BodySize.STAND, LONG_LUNGE_HIPS, Ease.IN_OUT.apply(((p - 0.1f) / 0.9f).coerceIn(0f, 1f)))
+            val reach = minOf(hipHeightWithin(x, liftedAnkle(0f, 0f, lift).withZ(-0.11f)), hipHeightWithin(x, v(front, BodySize.ANKLE + floor, 0.11f)))
+            pelvis = v(x, minOf(y, reach))
             body.torso(pelvis, Basis.UPRIGHT.pitch(4f))
-            body.stand(Side.NEAR, front, z = 0.11f, floor = 0.08f * sin(PI.toFloat() * step) * (1 - sink))
-            body.stand(Side.FAR, 0f, z = -0.11f, lift = lerp(0f, 52f, Ease.IN_OUT.apply(((p - 0.15f) / 0.85f).coerceIn(0f, 1f))), pole = v(0.4f, -1f, 0f))
+            body.stand(Side.NEAR, front, z = 0.11f, floor = floor)
+            body.stand(Side.FAR, 0f, z = -0.11f, lift = lift, pole = v(0.4f, -1f, 0f))
         }
         Lunge.SPLIT -> {
             front = 0.3f
@@ -254,5 +381,6 @@ internal fun wallSit() = Motion.cycle(3.2f, camera = Camera(24f)) { phase ->
     box(v(-0.48f, 0f, -0.6f), v(-0.36f, 1.9f, 0.6f), Ink.FRAME, fit = false, bias = -0.6f)
     body.torso(v(-0.23f, 0.505f), bend = -1.5f * breath, shrug = 0.006f * breath)
     for (side in Side.entries) body.leg(side, v(0.2f, BodySize.ANKLE, side.sign * 0.13f), v(1f, 0.2f, 0f), Foot.flat(side, 6f))
-    for (side in Side.entries) body.arm(side, body.legOf(side).knee + v(-0.14f, 0.075f, side.sign * 0.03f), v(-0.3f, -1f, side.sign * 0.6f))
+    // Hands off the thighs: the arms hang by the sides, clear of the legs.
+    for (side in Side.entries) body.hang(side, forward = 0f, out = 14f)
 }

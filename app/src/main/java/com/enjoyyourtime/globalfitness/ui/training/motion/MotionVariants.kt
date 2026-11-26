@@ -80,16 +80,22 @@ internal fun tBarRowMachine() = Motion.rep(Tempo.liftFirst(), Camera(28f)) { p -
     add(Rod(v(padStart.x + 0.05f, 0.02f), padStart + basis.u * 0.3f + basis.f * 0.05f, 0.03f, Ink.FRAME, bias = -0.3f))
     val shoulders = body.shoulders()
     val hang = v(shoulders.x + 0.04f, shoulders.y - armReach(0.04f, 0.04f))
-    val top = body.onChest(0.04f, -0.26f)
+    // The handles come up beside the pad and the chest (the hands outside the pad's width).
+    val top = body.onChest(0.12f, -0.26f)
     val handle = lerp(hang, v(top.x, top.y), p)
     for (side in Side.entries) body.arm(side, handle.withZ(side.sign * 0.21f), v(-1f, 1f, side.sign * 0.3f))
-    add(Rod(handle.withZ(-0.24f), handle.withZ(0.24f), 0.02f, Ink.METAL))
-    // The lever pivots in front on the floor; plates on its end beyond the handles.
+    // Each handle hangs from a yoke under the pad; the lever runs from the yoke to its pivot in front on
+    // the floor, the plates on a horn at the yoke, clear of the lifter.
+    val yoke = handle + basis.f * 0.24f
+    for (s in listOf(-1f, 1f)) {
+        add(Rod(handle.withZ(s * 0.21f) - basis.f * 0.05f, handle.withZ(s * 0.21f) + basis.f * 0.05f, 0.02f, Ink.METAL))
+        add(Rod(handle.withZ(s * 0.21f), yoke.withZ(s * 0.21f), 0.016f, Ink.METAL, bias = -0.05f))
+    }
+    add(Rod(yoke.withZ(-0.21f), yoke.withZ(0.21f), 0.02f, Ink.METAL, bias = -0.05f))
     val pivot = v(1.05f, 0.25f)
-    val along = (handle - pivot).unit()
-    add(Rod(pivot, handle - along * 0.06f, 0.03f, Ink.FRAME, bias = -0.2f))
-    add(Disc(handle + along * 0.14f, along, 0.2f, 0.05f, Ink.PLATE, hub = 0.035f, bias = -0.25f))
-    add(Rod(handle, handle + along * 0.2f, 0.02f, Ink.METAL, bias = -0.25f))
+    val along = (pivot - yoke).unit()
+    add(Rod(yoke, pivot, 0.03f, Ink.FRAME, bias = -0.2f))
+    add(Disc(yoke + along * 0.12f, along, 0.2f, 0.05f, Ink.PLATE, hub = 0.035f, bias = -0.25f))
     add(Block(pivot - V3.Y * 0.12f, Basis.UPRIGHT, v(0.08f, 0.12f, 0.1f), Ink.FRAME, bias = -0.3f))
 }
 
@@ -163,7 +169,8 @@ internal fun cableReverseFly() = Motion.rep(Tempo.liftFirst(), Camera(78f, 8f)) 
         body.armAngles(side, dir, 10f, fold = V3.Y)
         val hand = body.handOf(side)
         add(Rod(hand - V3.Y * 0.05f, hand + V3.Y * 0.05f, 0.02f, Ink.METAL))
-        add(Cord(listOf(v(-0.1f, 1.4f, -side.sign * 1.1f), hand), 0.012f, Ink.CABLE, fit = false, bias = -0.1f))
+        // The pulleys stand a step in front, so the crossed cables pass in front of the chest and neck.
+        add(Cord(listOf(v(0.5f, 1.4f, -side.sign * 1.1f), hand), 0.012f, Ink.CABLE, fit = false, bias = -0.1f))
     }
 }
 
@@ -265,15 +272,17 @@ internal fun inclineDumbbellFly() = Motion.rep(Tempo.lowerFirst(), Camera(64f, 2
  * swings through into the next long step; the floor goes by as the body travels.
  */
 internal fun walkingLunge() = Motion.cycle(3.2f, camera = Camera(24f)) { phase ->
-    val front = 0.32f
-    val back = -0.36f
+    // A long step: at the bottom both knees bend about 90°, the back knee under the hips just off the floor.
+    val hipX = 0.06f
+    val front = hipX + LONG_LUNGE_SHIN
+    val back = front - LONG_LUNGE_STRIDE
     val down = 0.35f
     // One lunge per half loop: the near leg leads the first, the far leg the second.
     val half = if (phase < 0.5f) 0 else 1
     val s = phase * 2 - half
     val lead = if (half == 0) Side.NEAR else Side.FAR
-    val pelvisY = ramp(s, 0f to 0.83f, down to 0.48f, 0.68f to 0.88f, 1f to 0.83f)
-    body.torso(v(-0.03f, pelvisY), Basis.UPRIGHT.pitch(4f))
+    val pelvisY = ramp(s, 0f to 0.83f, down to LONG_LUNGE_HIPS, 0.68f to 0.88f, 1f to 0.83f)
+    body.torso(v(hipX, pelvisY), Basis.UPRIGHT.pitch(4f))
     // The leading foot is planted in front, then slides back as the body travels over it.
     for (side in Side.entries) {
         val leading = side == lead
@@ -320,10 +329,13 @@ private fun FrameBuilder.walkMarks(offset: Float, loop: Float) {
  * Archer push-up: hands planted very wide; the body lowers towards one hand, that elbow bending while
  * the other arm stays straight, back up, then to the other side.
  */
-internal fun archerPushUp() = Motion.cycle(4.4f, camera = Camera(56f, 22f)) { phase ->
+internal fun archerPushUp() = Motion.cycle(4.4f, camera = Camera(56f)) { phase ->
+    // A level camera: the floor stays one line under hands and feet (a pitched view drew the near
+    // arm under it), and the wide hands and the sideways shift still show from the front quarter.
     val t = phase * 4.4f
     val shift = ramp(t, 0.4f to 0f, 1.3f to 0.15f, 1.5f to 0.15f, 2.2f to 0f, 2.6f to 0f, 3.5f to -0.15f, 3.7f to -0.15f, 4.4f to 0f)
-    val top = 12.5f
+    // High enough at the top that both arms lock out.
+    val top = 13.8f
     val bottom = 4f
     val angle = ramp(t, 0.4f to top, 1.3f to bottom, 1.5f to bottom, 2.2f to top, 2.6f to top, 3.5f to bottom, 3.7f to bottom, 4.4f to top)
     val ankle = v(-0.85f, 0.185f)
@@ -343,6 +355,12 @@ internal fun archerPushUp() = Motion.cycle(4.4f, camera = Camera(56f, 22f)) { ph
 private const val SPINE_LINE = BodySize.LOWER_SPINE + BodySize.UPPER_SPINE - BodySize.SHOULDER_DROP
 
 /**
+ * Shoulder joints relative to the hands at the bottom of a ring dip: ahead of them and just above, so
+ * the upper arms are about level with the floor and the forearms near vertical under the elbows.
+ */
+internal val RING_DIP_BOTTOM = v(0.17f, 0.27f)
+
+/**
  * Ring dip: supported on two gymnastic rings hanging from straps, the body lowers until the upper
  * arms are about level and presses back up, the rings kept close to the body.
  */
@@ -351,8 +369,10 @@ internal fun ringDip() = Motion.rep(Tempo.lowerFirst(), Camera(24f)) { p ->
     val handX = 0.04f
     val handZ = 0.26f
     val lateral = handZ - BodySize.SHOULDER_HALF
-    val lean = lerp(6f, 24f, p)
-    val shoulder = v(handX + lerp(-0.02f, -0.1f, p), ringY + lerp(armReach(lateral, 0.02f), 0.09f, p))
+    val lean = lerp(6f, 28f, p)
+    // At the bottom the upper arms are about level with the floor, the elbows back over the rings and the
+    // chest leaning forward past the hands (not sunk between them with the forearms flat).
+    val shoulder = v(handX + lerp(-0.02f, RING_DIP_BOTTOM.x, p), ringY + lerp(armReach(lateral, 0.02f), RING_DIP_BOTTOM.y, p))
     val basis = Basis.UPRIGHT.pitch(lean)
     body.torso(shoulder - basis.u * SPINE_LINE, basis, nod = -lean * 0.4f)
     for (side in Side.entries) body.legAngles(side, limbDir(body.hips, side, 18f, 3f), 78f, fold = -body.hips.f)
@@ -370,7 +390,8 @@ internal fun neutralGripPullUp() = Motion.rep(Tempo.liftFirst(), Camera(36f)) { 
     val barX = 0.02f
     val half = 0.24f
     val lateral = abs(half - BodySize.SHOULDER_HALF)
-    val shoulder = v(barX + lerp(-0.03f, -0.1f, p), barY - lerp(armReach(lateral, 0.03f, 0.985f), 0.2f, p))
+    // At the top the chin clears the handles, the head back behind them.
+    val shoulder = v(barX + lerp(-0.03f, -0.14f, p), barY - lerp(armReach(lateral, 0.03f, 0.985f), PULL_UP_TOP, p))
     hangFrom(shoulder, lean = lerp(2f, -10f, p), nod = lerp(0f, -12f, p))
     for (side in Side.entries) {
         body.arm(side, v(barX, barY, side.sign * half), v(0.6f, -1f, side.sign * 0.5f))

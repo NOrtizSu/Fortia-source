@@ -21,7 +21,8 @@ class LatestCatalogTest {
 
     @Test
     fun theCatalogHasTheNumbersOfTheStoreListing() {
-        assertEquals(384, all.count { it.equipment != Equipment.SPORT })
+        // 384 in 1.8–1.11, plus the 50 added after 1.11 (NextCorePlyoCatalogTest, NextLegsUpperCatalogTest).
+        assertEquals(434, all.count { it.equipment != Equipment.SPORT })
         assertEquals(34, SportsCatalog.all.size)
         assertEquals(89, GROUPS.values.sumOf { it.size })
         assertEquals(12, NEW_SPORTS.size)

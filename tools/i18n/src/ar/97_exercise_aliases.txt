@@ -91,7 +91,7 @@ exa_high_knees = رفع الركب, جري في المكان, هاي نيز, ر�
 exa_butt_kicks = بت كيكس, ركل المؤخرة, الكعب للأرداف, كعب
 exa_box_jump = بوكس جمب, صندوق, قفز على الصندوق, بلايومتريك
 exa_tuck_jump = تك جمب, قفز مع ضم الركب, قفزة الركبتين
-exa_skater_jump = متزلج, سكيتر, قفز جانبي, قفزات جانبية
+exa_skater_jump = متزلج, سكيتر
 exa_bear_crawl = زحف, مشية الدب, دب, bear crawl
 exa_shadow_boxing = ملاكمة, بوكس, لكمات, شادو بوكسينغ, ملاكمة وهمية, جاب, كروس, ون تو
 exa_step_aerobics = ستيب, ايروبيك, ايروبكس, صعود ونزول
@@ -227,3 +227,61 @@ exa_dumbbell_punches = ملاكمة, بوكس, لكمات, دمبل
 exa_bag_kicks = كيك بوكسينغ, مواي تاي, ركلات, ركلة دائرية, كيس
 exa_knee_strikes = مواي تاي, ركبة, ضربات الركبة, كيس
 exa_sprawl = إم إم إيه, مصارعة, دفاع ضد الإسقاط, mma
+
+# After 1.11: Core [core]
+exa_ab_wheel_rollout = عجلة البطن, عجلة أبس, أب رول, رولاوت, ab wheel, rollout
+exa_plank_shoulder_tap = لمس الكتف, بلانك لمس الكتف, بلانك عالي, shoulder taps, plank taps
+exa_plank_up_down = صعود ونزول, بلانك صعود ونزول, بلانك متحرك, كوماندوز, up down plank
+exa_flutter_kicks = فلاتر, ركلات, رفرفة الساقين, بطن سفلي, flutter kicks
+exa_scissor_kicks = مقص, مقص الساقين, سيزور, تقاطع الساقين, بطن سفلي, scissors
+exa_heel_taps = لمس الكعب, لمس الكاحل, بطن جانبي, عضلات مائلة, heel touches
+exa_toe_touch_crunch = لمس القدمين, لمس أصابع القدم, كرنش بالساقين, بطن علوي, toe touch
+exa_decline_sit_up = مقعد منحدر, مقعد البطن, بطن منحدر, جلوس منحدر, decline sit up
+exa_side_plank_hip_dip = خفض الورك, بلانك جانبي متحرك, ميل الورك, عضلات مائلة, hip dips
+exa_hanging_oblique_knee_raise = رفع الركبتين مائل, رفع ركبة جانبي, عضلات مائلة, معلق, عارضة
+exa_lying_windshield_wiper = ماسحات الزجاج, مساحات, لف الساقين, عضلات مائلة, windshield wipers
+exa_cable_side_bend = ميل جانبي, انحناء جانبي, عضلات مائلة بالكابل, خصر, side bend
+
+# After 1.11: Glutes, hips and legs [legs]
+exa_clamshell = المحارة, كلام شل, أرداف جانبية, الألية الوسطى, شريط صغير, clamshell
+exa_fire_hydrant = فاير هيدرانت, رفع الساق جانبا, على أربع, الألية الوسطى, أرداف, fire hydrant
+exa_side_lying_leg_raise = رفع الساق, تبعيد الورك مستلقيا, رفع جانبي, الألية الوسطى, side leg raise
+exa_monster_walk = مشية الوحش, مونستر ووك, مشي بالشريط, تنشيط الأرداف, شريط صغير
+exa_frog_pump = جسر الضفدع, فروغ بمب, جسر الفراشة, أرداف, frog pump
+exa_single_leg_hip_thrust = دفع الورك بساق, هيب ثرست بساق واحدة, جسر الأرداف على المقعد, أرداف, unilateral hip thrust
+exa_b_stance_hip_thrust = وضعية B, بي ستانس, هيب ثرست بي ستانس, دفع الورك بقدم متقدمة, أرداف
+exa_curtsy_lunge = كورتسي, طعن متقاطع, طعن التحية, طعن قطري, curtsy lunge
+exa_glute_ham_raise = جلوت هام ريز, ghr, ghd, الفخذ الخلفي, أرداف, تمدد الفخذ
+exa_slider_hamstring_curl = أقراص الانزلاق, سلايدرز, منشفة, ثني الفخذ الخلفي على الأرض, عضلات خلفية
+exa_box_squat = سكوات الصندوق, سكوات على المقعد, جلوس على الصندوق, box squat, ساقين
+exa_stiff_leg_deadlift = رفعة ميتة بساقين مستقيمتين, ستيف ليغ, الرفعة الميتة المستقيمة, فخذ خلفي, sldl
+exa_step_down = ستيب داون, النزول من الدرجة, نزول بتحكم, نزول من الصندوق, ركبة, ساقين
+
+# After 1.11: Upper body [upper]
+exa_spider_curl = سبايدر كيرل, ثني العنكبوت, ثني بايسبس على مقعد مائل, بايسبس, دمبل
+exa_dumbbell_preacher_curl = بريتشر كيرل, بريتشر بالدمبل, ثني سكوت, ثني على مقعد, بايسبس
+exa_bayesian_cable_curl = بايزيان, ثني بايزيان, ثني بالكابل خلف الجسم, بايسبس بالكابل, bayesian curl
+exa_drag_curl = دراغ كيرل, ثني السحب, ثني بالبار, جر البار, بايسبس
+exa_cross_body_hammer_curl = ثني المطرقة المتقاطع, ثني مطرقة عبر الصدر, ثني مطرقة متقاطع, كروس بودي, بايسبس, ساعد
+exa_tate_press = ضغط تيت, تيت برس, ترايسبس مرفقين للخارج, ترايسبس بالدمبل, tate press
+exa_dumbbell_skull_crusher = سكل كرشر بالدمبل, ضغط فرنسي بالدمبل, ترايسبس مستلقي, تمديد ترايسبس مستلقيا, دمبل
+exa_single_arm_cable_pushdown = دفع بذراع واحدة, ترايسبس بالكابل, بوش داون بذراع, ترايسبس أحادي, كابل
+exa_decline_dumbbell_press = ضغط منحدر, مقعد منحدر, أسفل الصدر, ضغط الصدر المنحدر بالدمبل, صدر
+exa_dumbbell_squeeze_press = سكويز برس, كراش برس, هكس برس, ضغط دمبل ملتصق, صدر
+exa_seal_row = سيل رو, تجديف الفقمة, تجديف منبطح, تجديف على مقعد مرتفع, ظهر
+exa_meadows_row = ميدوز, ميدوز رو, تجديف لاندماين, تجديف بالبار بذراع واحدة, ظهر
+exa_single_arm_lat_pulldown = سحب بذراع واحدة, سحب علوي أحادي, لات بذراع واحدة, ظهر, كابل
+exa_z_press = زد برس, ضغط جالس على الأرض, ضغط كتف جالس, كتف, z press
+exa_prone_y_t_w_raise = واي تي دبليو, ytw, رفع Y, رفع T, الكفة المدورة, لوحي الكتف
+exa_scapular_pull_up = عقلة الكتف, سكاب بول أب, تعلق نشط, خفض لوحي الكتف, ظهر
+
+# After 1.11: Plyometrics and conditioning [plyo]
+exa_broad_jump = القفز الطويل, قفز بعيد, قفز أفقي, بليومتري, broad jump
+exa_lateral_bound = قفز جانبي بساق, لاتيرال باوند, قفز جانبي بعيد, بليومتري, قفزات جانبية
+exa_depth_jump = ديبث جامب, قفز من الصندوق, قفز الارتداد, درووب جامب, بليومتري
+exa_star_jump = قفزة النجمة, ستار جامب, قفز النجمة, قفز X, بليومتري
+exa_squat_thrust = سكوات ثراست, نصف بيربي, بيربي بدون ضغط, بيربي بدون قفز
+exa_jumping_lunge = طعن قفز, طعن بليومتري, تبديل الساق في الهواء, سبليت جامب, jumping lunges
+exa_inchworm = الدودة, إنشورم, مشي اليدين, ووك أوت, تسخين, inchworm
+exa_burpee_pull_up = بيربي عقلة, بيربي وعقلة, بيربي مع بول أب, كروس فيت, burpee pull up
+exa_lateral_shuffle = خطو جانبي, انزلاق جانبي, شافل, رشاقة, خطوات جانبية, side shuffle

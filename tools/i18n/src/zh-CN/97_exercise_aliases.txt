@@ -91,7 +91,7 @@ exa_high_knees = 原地跑, 高抬腿跑, 原地高抬腿, 提膝跑
 exa_butt_kicks = 踢臀, 原地踢臀, 后踢跑, 脚跟踢臀
 exa_box_jump = 跳箱子, 箱跳, 跳台, 增强式训练, plyo
 exa_tuck_jump = 抱膝跳, 团身跳, 提膝跳
-exa_skater_jump = 滑冰跳, 速滑跳, 侧向跳, 左右跳
+exa_skater_jump = 滑冰跳, 速滑跳, 左右跳
 exa_bear_crawl = 爬行, 熊走, 四足爬行
 exa_shadow_boxing = 打拳, 出拳, 空拳, 影子拳, 刺拳, 直拳, 一二拳
 exa_step_aerobics = 踏板, 踏板操, 台阶操, 健身操, step
@@ -227,3 +227,61 @@ exa_dumbbell_punches = 拳击, 出拳, 空击
 exa_bag_kicks = 踢拳, 泰拳, 踢腿, 鞭腿
 exa_knee_strikes = 泰拳, 膝撞, 顶膝
 exa_sprawl = mma, 综合格斗, 摔跤, 防摔
+
+# After 1.11: Core [core]
+exa_ab_wheel_rollout = 健腹轮, 腹肌轮, 腹轮, 滚轮, 推轮, 卷腹轮
+exa_plank_shoulder_tap = 拍肩, 平板拍肩, 平板撑拍肩, 撑体拍肩, 高位平板, 俯卧撑拍肩
+exa_plank_up_down = 平板起落, 平板撑起落, 肘撑转手撑, 撑起落, 俯卧撑起落, 动态平板
+exa_flutter_kicks = 打腿, 仰卧打腿, 交替踢腿, 小腿拍水, 下腹, 下腹部
+exa_scissor_kicks = 剪刀, 剪刀脚, 仰卧剪刀腿, 交叉腿, 下腹, 下腹部
+exa_heel_taps = 触脚跟, 摸脚跟, 摸脚踝, 侧屈卷腹, 腹斜肌, 侧腹
+exa_toe_touch_crunch = 触脚尖, 摸脚尖, 举腿卷腹, 摸脚, 腹肌
+exa_decline_sit_up = 下斜卷腹, 斜板仰卧起坐, 腹肌板, 腹肌凳, 斜凳仰卧起坐, 腹肌
+exa_side_plank_hip_dip = 髋部起落, 侧平板髋下沉, 侧撑髋下沉, 侧平板动态, 腹斜肌, 侧腹
+exa_hanging_oblique_knee_raise = 悬垂侧举膝, 悬垂转体举膝, 单杠侧举腿, 吊杠举膝侧, 腹斜肌, 侧腹
+exa_lying_windshield_wiper = 雨刷, 雨刮器, 雨刷式, 仰卧雨刮, 摆腿, 腹斜肌, 躺着转腿
+exa_cable_side_bend = 侧屈, 侧弯腰, 绳索侧弯, 绳索腹斜肌, 腹斜肌, 侧腹
+
+# After 1.11: Glutes, hips and legs [legs]
+exa_clamshell = 蚌式开合, 蚌式, 蚌式运动, 蛤蜊式, 臀中肌, 髋外展, 迷你弹力带
+exa_fire_hydrant = 消防栓, 狗撒尿式, 小狗式, 四足髋外展, 跪姿抬腿, 臀中肌
+exa_side_lying_leg_raise = 侧抬腿, 侧卧腿外展, 侧躺抬腿, 侧卧髋外展, 臀中肌, 抬腿
+exa_monster_walk = 怪兽步, 怪物步, 弹力带行走, 横向走, 迷你弹力带, 臀部激活, 臀中肌
+exa_frog_pump = 蛙式臀推, 青蛙臀桥, 蛙泵, 蝴蝶臀桥, 蛙式, 臀部
+exa_single_leg_hip_thrust = 单腿臀推, 单脚臀推, 单侧臀推, 一条腿臀推, 臀部
+exa_b_stance_hip_thrust = B 式站姿, B stance, 错位站姿臀推, 单脚辅助臀推, 杠铃臀推 单侧, 臀部
+exa_curtsy_lunge = 交叉箭步蹲, 屈膝礼箭步蹲, 后交叉弓步, 行礼弓步, 交叉弓步, 臀部
+exa_glute_ham_raise = GHR, GHD, 罗马椅腿弯举, 臀腿屈伸, 腘绳肌, 大腿后侧
+exa_slider_hamstring_curl = 滑盘, 滑行盘, 毛巾腿弯举, 地面腿弯举, 腘绳肌, 大腿后侧
+exa_box_squat = 箱式蹲, 坐箱深蹲, 凳子深蹲, 箱子深蹲, 深蹲, 腿部
+exa_stiff_leg_deadlift = 直腿硬拉, 直腿拉, 僵硬腿硬拉, SLDL, 大腿后侧
+exa_step_down = 下台阶, 离心下台阶, 台阶下蹲, 箱子下台阶, 单腿下蹲, 膝盖
+
+# After 1.11: Upper body [upper]
+exa_spider_curl = 蜘蛛弯举, 蜘蛛卷, 俯卧弯举, 俯身上斜弯举, 二头肌, 肱二头肌
+exa_dumbbell_preacher_curl = 牧师凳弯举, 牧师椅弯举, 斯科特弯举, 单臂牧师凳弯举, 二头肌, 肱二头肌
+exa_bayesian_cable_curl = 贝叶斯弯举, 贝叶斯, 身后绳索弯举, 单臂绳索弯举, 二头肌, 肱二头肌
+exa_drag_curl = 拖拽弯举, 拖曳弯举, 杠铃拖弯举, 贴身弯举, 二头肌, 肱二头肌
+exa_cross_body_hammer_curl = 交叉弯举, 斜向锤式弯举, 风车弯举, 胸前锤式弯举, 肱肌, 前臂
+exa_tate_press = 泰特推举, 泰特, 哑铃肘外展臂屈伸, 肘外开臂屈伸, 三头肌, 肱三头肌
+exa_dumbbell_skull_crusher = 哑铃碎颅者, 哑铃碎颅式, 哑铃卧姿臂屈伸, 哑铃法式推举, 三头肌, 肱三头肌
+exa_single_arm_cable_pushdown = 单手下压, 单臂下压, 单手三头下压, 单臂三头肌下压, 三头肌, 肱三头肌
+exa_decline_dumbbell_press = 下斜推举, 下斜凳, 下胸, 胸部下缘, 哑铃推胸, 胸部
+exa_dumbbell_squeeze_press = 挤压卧推, 对挤卧推, 夹哑铃卧推, 哑铃合并推, 六角推举, 胸部
+exa_seal_row = 海豹式划船, 俯卧划船, 凳上划船, 趴姿划船, 杠铃俯卧划船, 背部
+exa_meadows_row = 梅多斯划船, 梅多斯, Meadows 划船, 地雷划船, 单臂地雷划船, 背部, 背阔肌
+exa_single_arm_lat_pulldown = 单手下拉, 单臂下拉, 单边高位下拉, 单手高拉, 背部, 背阔肌
+exa_z_press = Z 推举, Z press, 坐姿地面推举, 地面坐姿推举, 坐地推肩, 肩部
+exa_prone_y_t_w_raise = YTW, Y T W, YTW 上举, Y 字上举, T 字上举, W 字上举, 肩胛骨, 肩袖
+exa_scapular_pull_up = 肩胛上提引体, 肩胛引体向上, 肩胛下沉, 悬垂, 主动悬挂
+
+# After 1.11: Plyometrics and conditioning [plyo]
+exa_broad_jump = 立定跳远, 原地跳远, 跳远, 远跳, 水平跳, 增强式训练
+exa_lateral_bound = 侧向跨跳, 侧跳, 单腿侧跳, 侧向跳跃, 侧向跳远, 增强式训练
+exa_depth_jump = 跳深, 落地跳, 下跳反弹, 跳箱下落跳, 冲击跳, 增强式训练
+exa_star_jump = 星形跳, 星跳, 大字跳, X 形跳, 深蹲星跳, 增强式训练
+exa_squat_thrust = 半程波比, 无俯卧撑波比, 四拍波比, 简易波比, 深蹲撑腿
+exa_jumping_lunge = 弓步跳, 跳跃弓步, 箭步跳, 交换腿跳, 分腿跳, 增强式箭步蹲, 增强式训练
+exa_inchworm = 尺蠖, 毛毛虫爬, 手走, 手爬行, 手部前行, 手走出
+exa_burpee_pull_up = 波比加引体, 波比引体向上, 立卧撑引体, 波比单杠, 综合训练, CrossFit
+exa_lateral_shuffle = 侧滑步, 侧向滑步, 横向滑步, 防守滑步, 侧步, 灵敏性

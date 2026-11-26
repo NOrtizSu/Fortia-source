@@ -435,3 +435,61 @@ ex_dumbbell_punches = Ciosy z hantlami
 ex_bag_kicks = Kopnięcia okrężne w worek
 ex_knee_strikes = Kolana w worek
 ex_sprawl = Sprawl
+
+# After 1.11: Core [core]
+ex_ab_wheel_rollout = Rollout z kółkiem (ab wheel)
+ex_plank_shoulder_tap = Deska z dotykaniem barków
+ex_plank_up_down = Deska z przejściem z łokci na dłonie
+ex_flutter_kicks = Nożyce pionowe (flutter kicks)
+ex_scissor_kicks = Nożyce skrzyżne (scissor kicks)
+ex_heel_taps = Dotykanie pięt
+ex_toe_touch_crunch = Brzuszki z dotykaniem stóp
+ex_decline_sit_up = Siady z leżenia na ławce skośnej w dół
+ex_side_plank_hip_dip = Deska bokiem z opuszczaniem bioder
+ex_hanging_oblique_knee_raise = Unoszenie kolan bokiem w zwisie
+ex_lying_windshield_wiper = Wycieraczki leżąc
+ex_cable_side_bend = Skłony boczne na wyciągu
+
+# After 1.11: Glutes, hips and legs [legs]
+ex_clamshell = Clamshell z gumą
+ex_fire_hydrant = Hydrant na czworakach (fire hydrant)
+ex_side_lying_leg_raise = Unoszenie nogi leżąc na boku
+ex_monster_walk = Monster walk z gumą
+ex_frog_pump = Frog pump
+ex_single_leg_hip_thrust = Hip thrust na jednej nodze
+ex_b_stance_hip_thrust = Hip thrust B-stance
+ex_curtsy_lunge = Wykroki skrzyżne z hantlami (curtsy)
+ex_glute_ham_raise = Glute-ham raise na GHD
+ex_slider_hamstring_curl = Uginanie nóg na ślizgach
+ex_box_squat = Przysiad na skrzynię (box squat)
+ex_stiff_leg_deadlift = Martwy ciąg na prostych nogach
+ex_step_down = Zejścia ze skrzyni (step-down)
+
+# After 1.11: Upper body [upper]
+ex_spider_curl = Uginanie spider curl
+ex_dumbbell_preacher_curl = Modlitewnik z hantlem
+ex_bayesian_cable_curl = Uginanie bayesowskie na wyciągu
+ex_drag_curl = Uginanie drag curl ze sztangą
+ex_cross_body_hammer_curl = Uginanie młotkowe w poprzek ciała
+ex_tate_press = Tate press
+ex_dumbbell_skull_crusher = Wyciskanie francuskie hantlami leżąc
+ex_single_arm_cable_pushdown = Prostowanie ramienia na wyciągu jednorącz
+ex_decline_dumbbell_press = Wyciskanie hantli głową w dół
+ex_dumbbell_squeeze_press = Squeeze press z hantlami
+ex_seal_row = Seal row
+ex_meadows_row = Wiosłowanie Meadowsa
+ex_single_arm_lat_pulldown = Ściąganie drążka jednorącz
+ex_z_press = Z press
+ex_prone_y_t_w_raise = Wznosy Y-T-W leżąc przodem
+ex_scapular_pull_up = Podciąganie łopatkowe
+
+# After 1.11: Plyometrics and conditioning [plyo]
+ex_broad_jump = Skok w dal z miejsca
+ex_lateral_bound = Skoki boczne na jednej nodze
+ex_depth_jump = Zeskok i wyskok (depth jump)
+ex_star_jump = Wyskok w gwiazdę
+ex_squat_thrust = Squat thrust (burpee bez wyskoku)
+ex_jumping_lunge = Wykroki z wyskokiem
+ex_inchworm = Inchworm (gąsienica)
+ex_burpee_pull_up = Burpee z podciąganiem
+ex_lateral_shuffle = Kroki dostawne w bok (shuffle)

@@ -407,3 +407,61 @@ ex_dumbbell_punches = 哑铃出拳
 ex_bag_kicks = 沙袋扫踢
 ex_knee_strikes = 沙袋膝击
 ex_sprawl = 防摔下压（Sprawl）
+
+# After 1.11: Core [core]
+ex_ab_wheel_rollout = 健腹轮
+ex_plank_shoulder_tap = 平板支撑拍肩
+ex_plank_up_down = 平板支撑起落
+ex_flutter_kicks = 交替打腿
+ex_scissor_kicks = 剪刀腿
+ex_heel_taps = 触脚跟
+ex_toe_touch_crunch = 触脚尖卷腹
+ex_decline_sit_up = 下斜仰卧起坐
+ex_side_plank_hip_dip = 侧平板支撑髋部起落
+ex_hanging_oblique_knee_raise = 悬垂斜向举膝
+ex_lying_windshield_wiper = 仰卧雨刷式
+ex_cable_side_bend = 绳索侧屈
+
+# After 1.11: Glutes, hips and legs [legs]
+ex_clamshell = 弹力带蚌式开合
+ex_fire_hydrant = 消防栓式
+ex_side_lying_leg_raise = 侧卧抬腿
+ex_monster_walk = 弹力带怪兽步
+ex_frog_pump = 蛙式臀桥
+ex_single_leg_hip_thrust = 单腿臀推
+ex_b_stance_hip_thrust = B 式站姿臀推
+ex_curtsy_lunge = 哑铃交叉屈膝礼箭步蹲
+ex_glute_ham_raise = 臀腿屈伸
+ex_slider_hamstring_curl = 滑盘腿弯举
+ex_box_squat = 箱式深蹲
+ex_stiff_leg_deadlift = 直腿硬拉
+ex_step_down = 下台阶
+
+# After 1.11: Upper body [upper]
+ex_spider_curl = 蜘蛛式弯举
+ex_dumbbell_preacher_curl = 哑铃牧师凳弯举
+ex_bayesian_cable_curl = 贝叶斯绳索弯举
+ex_drag_curl = 杠铃拖拽弯举
+ex_cross_body_hammer_curl = 交叉锤式弯举
+ex_tate_press = 泰特推举
+ex_dumbbell_skull_crusher = 哑铃仰卧臂屈伸
+ex_single_arm_cable_pushdown = 单臂绳索下压
+ex_decline_dumbbell_press = 下斜哑铃卧推
+ex_dumbbell_squeeze_press = 哑铃挤压卧推
+ex_seal_row = 海豹划船
+ex_meadows_row = 梅多斯划船
+ex_single_arm_lat_pulldown = 单臂高位下拉
+ex_z_press = Z 式推举
+ex_prone_y_t_w_raise = 俯卧 Y-T-W 上举
+ex_scapular_pull_up = 肩胛引体
+
+# After 1.11: Plyometrics and conditioning [plyo]
+ex_broad_jump = 立定跳远
+ex_lateral_bound = 侧向单腿跨跳
+ex_depth_jump = 深度跳
+ex_star_jump = 深蹲星形跳
+ex_squat_thrust = 深蹲撑腿
+ex_jumping_lunge = 跳跃箭步蹲
+ex_inchworm = 尺蠖爬行
+ex_burpee_pull_up = 波比引体
+ex_lateral_shuffle = 侧向滑步

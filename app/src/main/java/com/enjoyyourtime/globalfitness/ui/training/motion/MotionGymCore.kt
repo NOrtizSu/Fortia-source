@@ -22,7 +22,7 @@ private const val ALL_FOURS_HIP = BodySize.KNEE_RADIUS + 0.004f + BodySize.THIGH
  * rounds up) and [twist]s; the lower spine tilts [tilt] degrees. The [free] arm is left for the
  * pattern to place. Returns where the hands are planted; patterns that move a leg place it again.
  */
-internal fun FrameBuilder.allFours(bend: Float = 0f, twist: Float = 0f, tilt: Float = 0f, nod: Float = 0f, reach: Float = 0.55f, free: Side? = null): Map<Side, V3> {
+internal fun FrameBuilder.allFours(bend: Float = 0f, twist: Float = 0f, tilt: Float = 0f, nod: Float = 0f, reach: Float = 0.55f, free: Side? = null, handX: Float? = null): Map<Side, V3> {
     val spine = BodySize.LOWER_SPINE + BodySize.UPPER_SPINE - BodySize.SHOULDER_DROP
     val rise = deg(asin((BodySize.FIST_RADIUS + reach - ALL_FOURS_HIP) / spine))
     val pelvis = v(0f, ALL_FOURS_HIP)
@@ -31,7 +31,8 @@ internal fun FrameBuilder.allFours(bend: Float = 0f, twist: Float = 0f, tilt: Fl
         val knee = v(0f, BodySize.KNEE_RADIUS + 0.004f, side.sign * BodySize.HIP_HALF)
         body.leg(side, knee + v(-0.42f, 0.11f, 0f), v(1f, -1.5f, 0f), Foot(dirXY(250f), dirXY(340f)))
     }
-    val shoulderX = spine * cos(rad(rise))
+    // The hands under the shoulders, unless the pattern keeps them planted at [handX].
+    val shoulderX = handX ?: (spine * cos(rad(rise)))
     val hands = Side.entries.associateWith { v(shoulderX, BodySize.FIST_RADIUS, it.sign * 0.18f) }
     for (side in Side.entries) if (side != free) body.arm(side, hands.getValue(side), v(-1f, 0.2f, side.sign * 0.5f))
     mat()
@@ -70,11 +71,26 @@ internal fun catCow() = Motion.cycle(5.2f, camera = Camera(24f)) { phase ->
     allFours(bend = 26f * s, tilt = -10f * s, nod = 24f * s)
 }
 
-/** Thoracic rotation on all fours: the near hand behind the head, the upper back turns the elbow down and then up to the ceiling. */
-internal fun thoracicRotation() = Motion.rep(Track.rep(go = 1.6f, hold = 0.6f, back = 1.4f, rest = 0.4f), Camera(40f, 18f)) { p ->
-    allFours(twist = lerp(-10f, 42f, p), nod = lerp(10f, -6f, p), reach = 0.52f, free = Side.NEAR)
-    body.arm(Side.NEAR, body.head(-0.07f, 0.02f, 0.07f), body.chest.dir(-0.2f, 0.3f, 1f))
+/**
+ * Thoracic rotation on all fours: the near hand behind the head, the upper back turns the elbow down
+ * towards the far wrist, then up to the ceiling, and back (driver 0: elbow down, 1: up; it starts
+ * and ends level, at [THORACIC_LEVEL]).
+ */
+internal fun thoracicRotation() = Motion.rep(
+    Track.keys(0f to THORACIC_LEVEL, 0.4f to THORACIC_LEVEL, 1.6f to 0f, 2.1f to 0f, 3.8f to 1f, 4.4f to 1f, 5.5f to THORACIC_LEVEL),
+    Camera(40f, 18f),
+) { p ->
+    val twist = lerp(-40f, 46f, p)
+    // The planted far hand keeps its arm long: the chest sinks as the far shoulder turns up and
+    // rises as it turns down.
+    val reach = 0.52f + 0.1f * sin(rad(max(0f, twist))) - 0.175f * sin(rad(max(0f, -twist)))
+    allFours(twist = twist, nod = lerp(16f, -8f, p), reach = reach, free = Side.NEAR, handX = 0.459f)
+    // The hand behind the head (not in it), the elbow out to the side.
+    body.arm(Side.NEAR, body.head(-0.13f, 0.03f, 0.06f), body.chest.dir(-0.2f, 0.3f, 1f))
 }
+
+/** The driver of [thoracicRotation] with the elbow level, out to the side. */
+private const val THORACIC_LEVEL = 0.35f
 
 /** Superman: lying face down, arms overhead, lifting the chest, arms and legs off the floor. */
 internal fun superman() = Motion.rep(Track.rep(go = 0.9f, hold = 0.6f, back = 1.0f, rest = 0.5f), Camera(24f)) { p ->
@@ -121,12 +137,14 @@ internal fun FrameBuilder.handsBehindHead() {
 /** Bicycle crunch: shoulders curled up, hands behind the head; each elbow turns towards the opposite knee as that knee comes in. */
 internal fun bicycleCrunch() = Motion.cycle(2.8f, camera = Camera(-34f, 14f)) { phase ->
     val s = sin(phase * TAU)
-    body.torso(v(0f, 0.115f), Basis.SUPINE, bend = 32f, twist = 28f * s, nod = 14f)
+    // A full turn of the shoulders: the far elbow comes up and across to meet the near knee.
+    body.torso(v(0f, 0.115f), Basis.SUPINE, bend = 38f, twist = 50f * s, nod = 16f)
     handsBehindHead()
     for (side in Side.entries) {
         val drive = (side.sign * s + 1f) / 2f
-        val thigh = lerp(32f, 112f, drive)
-        body.legAngles(side, v(cos(rad(thigh)), sin(rad(thigh)), side.sign * 0.04f), lerp(10f, 104f, drive), fold = dirXY(thigh - 90f))
+        // The driving knee comes in past vertical towards the chest and in towards the midline.
+        val thigh = lerp(32f, 124f, drive)
+        body.legAngles(side, v(cos(rad(thigh)), sin(rad(thigh)), side.sign * lerp(0.04f, -0.1f, drive)), lerp(10f, 108f, drive), fold = dirXY(thigh - 90f))
     }
     mat()
 }
@@ -198,8 +216,9 @@ internal fun lyingNeck(kind: LyingNeck) = Motion.rep(Tempo.liftFirst(), if (kind
             body.torso(v(-0.05f, top + 0.18f), basis, tilt = lerp(-28f, 32f, p))
             flatBench(-0.95f, 0.42f)
             for (side in Side.entries) body.legAngles(side, v(-1f, 0f, 0.04f), 5f, fold = -V3.Z)
-            // The bottom arm reaches forward along the bench; the top hand rests on the hip, elbow back.
-            body.arm(Side.FAR, v(0.45f, top + 0.03f, 0.57f), v(0f, -1f, 0f))
+            // The bottom arm reaches down in front of the bench, the hand on the floor for balance;
+            // the top hand rests on the hip, elbow back.
+            body.arm(Side.FAR, v(0.36f, BodySize.FIST_RADIUS, 0.4f), v(-0.3f, 0f, 1f))
             body.arm(Side.NEAR, body.onHips(0.06f, 0.06f, 0.14f), v(0f, 0.6f, -1f))
         }
     }
@@ -250,8 +269,7 @@ internal fun lSit() = Motion.cycle(3.6f, camera = Camera(30f)) { phase ->
 
 /** Suitcase carry: walking tall with one heavy dumbbell in the near hand, the trunk upright, not leaning. */
 internal fun suitcaseCarry() = Motion.cycle(2.2f, cycles = 2, camera = Camera(26f)) { phase ->
-    val bob = cos(phase * TAU * 2)
-    body.torso(v(0f, 0.875f + 0.012f * bob), Basis.UPRIGHT.pitch(2f), shrug = 0.01f)
+    body.torso(v(0f, gaitPelvis(phase, 0.25f, 0.6f)), Basis.UPRIGHT.pitch(2f), shrug = 0.01f)
     for (side in Side.entries) {
         val offset = if (side == Side.NEAR) 0f else 0.5f
         gaitLeg(side, (phase + offset) % 1f, reach = 0.25f, lift = 0.07f, stance = 0.6f)
@@ -290,11 +308,17 @@ internal fun reverseWoodchop() = Motion.rep(Tempo.liftFirst(), Camera(70f)) { p 
  */
 internal fun kettlebellWindmill() = Motion.rep(Track.rep(go = 1.6f, hold = 0.3f, back = 1.4f, rest = 0.4f), Camera(76f, 8f)) { p ->
     val fold = lerp(0f, 1f, p)
-    body.torso(v(-0.03f * fold, lerp(0.9f, 0.86f, fold), 0.1f * fold), Basis.UPRIGHT.pitch(18f * fold).roll(-30f * fold), sideways = -30f * fold, nod = 0f)
+    // A deep fold: the hips go out to the bell's side and the trunk tips down until the free hand
+    // reaches below the far knee.
+    body.torso(v(-0.04f * fold, lerp(0.9f, 0.82f, fold), 0.14f * fold), Basis.UPRIGHT.pitch(35f * fold).roll(-45f * fold), sideways = -45f * fold, nod = 0f)
     body.standOn(0f, width = 0.5f, out = 18f, pole = v(1f, 0.1f, 0.35f))
-    val top = body.shoulder(Side.NEAR) + V3.Y * 0.565f
+    // The bell arm locked out straight up.
+    val top = body.shoulder(Side.NEAR) + V3.Y * 0.584f
     body.arm(Side.NEAR, top, v(0.3f, 0f, 1f))
     kettlebell(top, down = v(-0.3f, -0.5f, 0.15f), radius = 0.1f)
+    // The free hand slides down the front of the far leg, from the thigh to just below the knee.
     val leg = body.legOf(Side.FAR)
-    body.arm(Side.FAR, lerp(leg.hip, leg.knee, 0.15f + 0.45f * fold) + v(0.12f, 0f, 0.02f), v(0f, -0.4f, -1f))
+    val along = 0.15f + 0.95f * fold
+    val onLeg = if (along <= 1f) lerp(leg.hip, leg.knee, along) else lerp(leg.knee, leg.ankle, along - 1f)
+    body.reachArm(Side.FAR, onLeg + v(0.2f, 0f, 0f), body.chest.dir(-0.5f, 0f, 1f))
 }

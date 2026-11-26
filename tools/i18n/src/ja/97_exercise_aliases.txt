@@ -72,7 +72,7 @@ exa_kettlebell_high_pull = スモウハイプル, ハイプル
 exa_push_up = プッシュアップ, 腕立て, うでたて, うでたてふせ, pushup
 exa_pull_up = チンニング, プルアップ, けんすい, pullup, 鉄棒
 exa_parallel_bar_dip = ディップ, 平行棒, ディップスバー, dips
-exa_burpee = バーピージャンプ, バーピーズ, スクワットスラスト
+exa_burpee = バーピージャンプ, バーピーズ
 exa_mountain_climber = クライマー, マウンテンクライマーズ
 exa_plank = フロントプランク, 肘つきプランク, エルボープランク, フロントブリッジ
 exa_farmers_carry = ファーマーズキャリー, ファーマーウォーク, ファーマーズ
@@ -91,7 +91,7 @@ exa_high_knees = ハイニー, ハイニーズ, その場ダッシュ, その場
 exa_butt_kicks = お尻キック, かかとをお尻に, ヒールキック, バットキックス
 exa_box_jump = ボックス, プライオボックス, プライオメトリクス, 跳び乗り
 exa_tuck_jump = 膝抱えジャンプ, ニータックジャンプ, 抱え込み跳び
-exa_skater_jump = スケーター, スケータージャンプス, 横跳び, サイドジャンプ
+exa_skater_jump = スケーター, スケータージャンプス, サイドジャンプ
 exa_bear_crawl = クマ歩き, 熊歩き, 四つ這い歩き, ハイハイ
 exa_shadow_boxing = シャドー, シャドウボクシング, パンチ, ボクササイズ, ジャブ, ストレート, ワンツー
 exa_step_aerobics = ステップ台, ステップエアロ, ステップ運動, 踏み台, エアロビクス
@@ -227,3 +227,61 @@ exa_dumbbell_punches = ボクシング, パンチ, シャドー
 exa_bag_kicks = キックボクシング, ムエタイ, キック, ミドルキック, ハイキック
 exa_knee_strikes = ムエタイ, ニー, 膝, 首相撲
 exa_sprawl = mma, 総合格闘技, レスリング, タックル切り
+
+# After 1.11: Core [core]
+exa_ab_wheel_rollout = 腹筋ローラー, アブローラー, アブホイール, 腹筋ホイール, ローラー
+exa_plank_shoulder_tap = ショルダータップ, 肩タッチ, プランクタップ, 腕立て姿勢 肩タッチ, ハイプランク
+exa_plank_up_down = アップダウンプランク, プランクアップダウン, 肘から手, コマンドー, 動的プランク
+exa_flutter_kicks = フラッター, バタ足, バタ足 腹筋, 下腹, 下腹部, レッグレイズ バタ足
+exa_scissor_kicks = シザース, シザーズ, はさみ, 脚交差, 下腹, 下腹部
+exa_heel_taps = ヒールタッチ, かかとタッチ, 足首タッチ, 腹斜筋, 脇腹, 横腹
+exa_toe_touch_crunch = トゥタッチ, つま先タッチ, 足タッチ, 脚上げクランチ, 腹筋
+exa_decline_sit_up = 傾斜腹筋, 腹筋台, 斜め腹筋, デクライン腹筋, デクラインクランチ, 腹筋ベンチ
+exa_side_plank_hip_dip = ヒップディップ, サイドプランク 腰上下, 腰落とし, 腹斜筋, 脇腹, 横腹
+exa_hanging_oblique_knee_raise = ぶら下がり 斜め, ハンギングニーレイズ 横, 懸垂バー 腹斜筋, ねじり膝上げ, 脇腹, 横腹
+exa_lying_windshield_wiper = ワイパー, ウィンドシールドワイパー, 車のワイパー, 脚ひねり, 腹斜筋, 寝て脚倒し
+exa_cable_side_bend = サイドベンド, 側屈, ケーブル側屈, 腹斜筋, 脇腹, 横腹
+
+# After 1.11: Glutes, hips and legs [legs]
+exa_clamshell = クラムシェル, クラム, 貝殻, 中臀筋, 股関節外転, ミニバンド, お尻横
+exa_fire_hydrant = ファイヤーハイドラント, 犬のおしっこ, 犬のポーズ, 四つん這い 脚上げ, 中臀筋, お尻横
+exa_side_lying_leg_raise = 横向き脚上げ, 横寝 脚上げ, サイドレッグレイズ, 寝て脚上げ, 中臀筋, 股関節外転
+exa_monster_walk = モンスターウォーク, バンドウォーク, 横歩き, ミニバンド, お尻活性化, 中臀筋
+exa_frog_pump = フロッグポンプ, カエル, カエル足, ヒップリフト カエル, お尻, 臀筋
+exa_single_leg_hip_thrust = 片足ヒップスラスト, 片脚ヒップスラスト, 片足ヒップリフト, ワンレッグ, お尻, 臀筋
+exa_b_stance_hip_thrust = Bスタンス, ビースタンス, 片足寄りヒップスラスト, キックスタンド, バーベル ヒップスラスト, お尻
+exa_curtsy_lunge = カーテシーランジ, クロスランジ, 交差ランジ, お辞儀ランジ, お尻
+exa_glute_ham_raise = GHR, GHD, ハムレイズ, グルートハム, ハムストリングス, もも裏
+exa_slider_hamstring_curl = スライダー, スライディングディスク, タオルレッグカール, ハムストリング, もも裏, レッグカール 床
+exa_box_squat = ボックススクワット, ベンチスクワット, 箱スクワット, 座ってスクワット, スクワット, 脚
+exa_stiff_leg_deadlift = スティッフレッグ, 直立デッドリフト, 膝伸ばしデッドリフト, スティッフレッグド, もも裏
+exa_step_down = ステップダウン, 段おろし, 降りる, ボックスステップダウン, 片足スクワット, 膝
+
+# After 1.11: Upper body [upper]
+exa_spider_curl = スパイダーカール, うつ伏せカール, インクラインカール うつ伏せ, 二頭筋, 力こぶ
+exa_dumbbell_preacher_curl = プリーチャーカール, スコットカール, ワンハンドプリーチャー, 片手カール, 二頭筋, 力こぶ
+exa_bayesian_cable_curl = ベイジアンカール, ベイジアン, ケーブルカール 後ろ, 片手ケーブルカール, 二頭筋, 力こぶ
+exa_drag_curl = ドラッグカール, バーベル ドラッグ, 引きずりカール, 二頭筋, 力こぶ
+exa_cross_body_hammer_curl = クロスボディカール, ピンホイールカール, 斜めハンマーカール, 上腕筋, 前腕
+exa_tate_press = テイトプレス, ダンベルエクステンション 肘外, 肘開き エクステンション, 三頭筋, 二の腕
+exa_dumbbell_skull_crusher = スカルクラッシャー ダンベル, ダンベルライイングエクステンション, ライイングトライセプス, 三頭筋, 二の腕
+exa_single_arm_cable_pushdown = 片手プッシュダウン, ワンハンドプッシュダウン, 片腕プッシュダウン, 三頭筋, 二の腕
+exa_decline_dumbbell_press = デクラインプレス, デクラインベンチ, 下部大胸筋, 胸下部, ダンベルプレス, 胸
+exa_dumbbell_squeeze_press = スクイーズプレス, クラッシュプレス, ヘックスプレス, ダンベルくっつけ, 胸, 大胸筋
+exa_seal_row = シールロー, うつ伏せロー, ベンチロー, 伏せロー, プローンロー, 背中
+exa_meadows_row = ミドウズロー, ランドマインロー, 片手ランドマイン, 片手バーベルロー, 背中, 広背筋
+exa_single_arm_lat_pulldown = 片手ラットプルダウン, 片腕ラットプルダウン, ワンハンドプルダウン, 片手プルダウン, 背中, 広背筋
+exa_z_press = Zプレス, 床座りプレス, 座ってオーバーヘッドプレス, 床ショルダープレス, バーベルプレス, 肩
+exa_prone_y_t_w_raise = YTW, Y T W, ワイティーダブリュー, Yレイズ, Tレイズ, Wレイズ, 肩甲骨, ローテーターカフ
+exa_scapular_pull_up = スカプラプルアップ, 肩甲骨懸垂, 肩甲骨プルアップ, ぶら下がり, ハング, 肩甲骨下制
+
+# After 1.11: Plyometrics and conditioning [plyo]
+exa_broad_jump = 立ち幅跳び, 立幅跳び, 幅跳び, ブロードジャンプ, 前方ジャンプ, プライオメトリクス
+exa_lateral_bound = 横バウンド, サイドバウンド, 横ジャンプ 片足, ラテラルホップ, 左右バウンディング, プライオメトリクス
+exa_depth_jump = ドロップジャンプ, 台から降りてジャンプ, 反発ジャンプ, ボックスドロップ, プライオメトリクス
+exa_star_jump = スタージャンプ, 星形ジャンプ, エックスジャンプ, スクワットジャンプ 大の字, 大の字ジャンプ, プライオメトリクス
+exa_squat_thrust = ハーフバーピー, 腕立てなしバーピー, 4カウントバーピー, 簡単バーピー, スクワットスラスト
+exa_jumping_lunge = ジャンプランジ, ランジジャンプ, スプリットジャンプ, 交互ジャンプランジ, プライオランジ, プライオメトリクス
+exa_inchworm = インチワーム, 尺取り虫, イモムシ, ハンドウォークアウト, ウォークアウト, 手歩き
+exa_burpee_pull_up = バーピー懸垂, バーピーチンニング, バーピー プルアップ, バーピーと懸垂, クロスフィット
+exa_lateral_shuffle = サイドシャッフル, 反復横跳び, 横移動, ディフェンスステップ, スライドステップ, アジリティ

@@ -206,10 +206,17 @@ internal fun uprightRow() = Motion.rep(Tempo.liftFirst(), Camera(36f)) { p ->
 internal fun shrug(grip: Grip) = Motion.rep(Tempo.short(), Camera(38f)) { p ->
     body.torso(v(0f, BodySize.STAND), shrug = lerp(0f, 0.075f, p))
     body.standOn(0f, width = 0.28f)
+    // A bar hangs in front of the thighs, the arms angled forward just enough; dumbbells hang at the sides.
+    val ahead = if (grip == Grip.DUMBBELLS) {
+        0.05f
+    } else {
+        val s = body.shoulder(Side.NEAR)
+        firstClearing(0.05f, 0.3f) { a -> body.legsClearance(s + v(a, -armReach(0.08f, a, 0.99f), 0f), Kit.BAR_RADIUS, flat = true) }
+    }
     for (side in Side.entries) {
         val s = body.shoulder(side)
         val out = if (grip == Grip.DUMBBELLS) 0.06f else 0.08f
-        val hand = s + v(0.05f, -armReach(out, 0.05f, 0.99f), side.sign * out)
+        val hand = s + v(ahead, -armReach(out, ahead, 0.99f), side.sign * out)
         body.arm(side, hand, v(-1f, 0f, side.sign * 0.4f))
         if (grip == Grip.DUMBBELLS) dumbbell(hand, axis = V3.X)
     }

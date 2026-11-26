@@ -73,7 +73,7 @@ exa_kettlebell_high_pull = sumo high pull, high pull
 exa_push_up = şınav çekmek, push up, pushup
 exa_pull_up = pull up, pullup, barfiks çekmek, kendini çekme
 exa_parallel_bar_dip = dips, dip, paralel
-exa_burpee = squat thrust, burpi
+exa_burpee = burpi
 exa_mountain_climber = climbers, dağcı
 exa_plank = ön plank, dirsek plank, plank tutma
 exa_farmers_carry = farmer's walk, farmer walk, çiftçi taşıma
@@ -92,7 +92,7 @@ exa_high_knees = diz çekme, yüksek diz, yerinde koşu, high knee
 exa_butt_kicks = topuk kalçaya, topuk vuruşu, butt kick
 exa_box_jump = plyo box, pliometrik, kutu, kutuya atlama
 exa_tuck_jump = diz çekerek zıplama, tuck
-exa_skater_jump = skaters, patenci, yana sıçrama
+exa_skater_jump = skaters, patenci, skater
 exa_bear_crawl = bear crawl, crawl, emekleme
 exa_shadow_boxing = boks, yumruk, shadow boxing, jab, direkt, bir-iki
 exa_step_aerobics = step, step dersi, aerobik
@@ -235,3 +235,61 @@ exa_dumbbell_punches = boks, yumruk, dambıllı yumruk
 exa_bag_kicks = kick boks, muay thai, tekme, roundhouse, raundhaus
 exa_knee_strikes = muay thai, diz, diz darbesi
 exa_sprawl = mma, güreş, takedown savunması
+
+# After 1.11: Core [core]
+exa_ab_wheel_rollout = ab roller, karın tekerleği, tekerlekli karın aleti, rollout, karın tekerleği hareketi, karın
+exa_plank_shoulder_tap = omuz dokunuşu, plank omuz, shoulder tap, yüksek plank, plank tap, karın
+exa_plank_up_down = up down, plank up down, komando plank, yürüyen plank, plank geçiş, dirsekten ele
+exa_flutter_kicks = flutter, bacak çırpma, dikey makas, bacak çırpma hareketi, alt karın, flutter kicks
+exa_scissor_kicks = makas, yatay makas, makas hareketi, çapraz bacak, alt karın, scissors
+exa_heel_taps = topuğa dokunma, ayak bileği dokunuşu, topuk dokunma, yan karın, oblik, yatarak yan crunch
+exa_toe_touch_crunch = toe touch, ayak parmağına dokunma, bacak havada crunch, karın, ayak ucu, mekik
+exa_decline_sit_up = decline bank, eğimli bank mekik, eğimli mekik, decline sit up, karın bankı, karın
+exa_side_plank_hip_dip = hip dip, yan plank dip, kalça düşürme, yan plank hareketli, yan karın, oblik
+exa_hanging_oblique_knee_raise = asılı oblik, yana diz kaldırma, dirseğe diz, barda yan karın, asılı yan karın, oblik
+exa_lying_windshield_wiper = silecek, yerde silecek, windshield wiper, wipers, bacak çevirme, yan karın, oblik
+exa_cable_side_bend = kablo yan eğilme, kabloda oblik, side bend, yan karın, makara yan eğilme, oblik
+
+# After 1.11: Glutes, hips and legs [legs]
+exa_clamshell = clamshell, midye, midye hareketi, orta kalça kası, kalça abduksiyonu, mini bant
+exa_fire_hydrant = fire hydrant, köpek, dört ayak yan bacak kaldırma, kalça abduksiyonu, orta kalça kası, kalça
+exa_side_lying_leg_raise = yan yatarak bacak kaldırma, yanda bacak kaldırma, kalça abduksiyonu, orta kalça kası, bacak kaldırma, side leg raise
+exa_monster_walk = monster walk, canavar yürüyüşü, bantla yürüyüş, kalça aktivasyonu, mini bant, yan yürüyüş
+exa_frog_pump = frog pump, kurbağa köprüsü, kurbağa, kelebek köprüsü, kalça köprüsü, kalça
+exa_single_leg_hip_thrust = tek bacak hip thrust, tek bacak kalça köprüsü, tek taraflı hip thrust, bankta köprü, kalça
+exa_b_stance_hip_thrust = b stance, b-stance, kaydırılmış hip thrust, kalça, halterle hip thrust, tek taraflı
+exa_curtsy_lunge = curtsy, curtsy lunge, reverans lunge, çapraz lunge, kalça
+exa_glute_ham_raise = ghr, ghd, glute ham, glute ham raise, arka bacak, hamstring
+exa_slider_hamstring_curl = slider, kaydırıcı, havlu, havluyla hamstring, yerde bacak curl, arka bacak, hamstring
+exa_box_squat = box squat, kutuya çömelme, bankta squat, kutulu squat, kutuya oturma, squat
+exa_stiff_leg_deadlift = sldl, düz bacak deadlift, stiff leg, stiff deadlift, düz bacak, arka bacak
+exa_step_down = step down, basamaktan inme, kutudan inme, eksantrik step down, negatif, bacak
+
+# After 1.11: Upper body [upper]
+exa_spider_curl = spider curl, örümcek curl, yüzüstü curl, eğimli bankta curl, biceps, kol
+exa_dumbbell_preacher_curl = preacher curl, scott curl, scott bankı, tek kol preacher, biceps
+exa_bayesian_cable_curl = bayesian curl, bayesian, kablo curl, arkadan kablo curl, kabloda biceps, biceps
+exa_drag_curl = drag curl, sürüklemeli curl, halterle biceps, biceps, kol
+exa_cross_body_hammer_curl = pinwheel curl, çapraz curl, çapraz hammer, omuza hammer, biceps
+exa_tate_press = tate press, tate, triceps tate, dirsek dışa triceps, dambıl triceps, triceps
+exa_dumbbell_skull_crusher = dambıl skull crusher, skull crusher, yatarak triceps, dambılla triceps, triceps, kol
+exa_single_arm_cable_pushdown = tek kol pushdown, tek kol triceps, kablo pushdown, tek taraflı triceps, makara
+exa_decline_dumbbell_press = decline press, decline bank, eğimli bankta dambıl press, alt göğüs, göğüs
+exa_dumbbell_squeeze_press = squeeze press, crush press, hex press, birleşik dambıl press, göğüs
+exa_seal_row = seal row, fok row, yüzüstü kürek, bankta kürek, halterle kürek, sırt
+exa_meadows_row = meadows row, meadows, landmine row, tek kol landmine, tek kol halter kürek, sırt
+exa_single_arm_lat_pulldown = tek kol pulldown, tek taraflı lat, tek kol kanat çekme, kanat, sırt
+exa_z_press = z press, zet press, yerde oturarak press, oturarak omuz press, halter omuz, omuz
+exa_prone_y_t_w_raise = ytw, y t w, y kaldırış, t kaldırış, w kaldırış, rotator manşet, kürek kemiği
+exa_scapular_pull_up = scap pull up, skapular çekiş, aktif asılma, kürek kemiği barfiks, barda asılma, kürek kemiği
+
+# After 1.11: Plyometrics and conditioning [plyo]
+exa_broad_jump = yerinden uzun atlama, durarak uzun atlama, uzun atlama, ileri sıçrama, broad jump, pliometrik
+exa_lateral_bound = lateral bound, yana sıçrama, yan sıçrama, tek ayak yan atlama, pliometrik, bound
+exa_depth_jump = depth jump, drop jump, kutudan atlama, şok sıçrama, pliometrik, kutu
+exa_star_jump = star jump, yıldız sıçrama, yıldız atlama, patlayıcı sıçrama, x sıçrama, pliometrik
+exa_squat_thrust = squat thrust, yarım burpee, şınavsız burpee, 4 sayımlı burpee, çömel uzan, kardiyo
+exa_jumping_lunge = zıplamalı lunge, split jump, pliometrik lunge, switch lunge, havada bacak değiştirme, atlamalı hamle
+exa_inchworm = inchworm, tırtıl, solucan, ellerle yürüme, walkout, el yürüyüşü, esneme
+exa_burpee_pull_up = burpee pull up, burpee barfiks, barfiksli burpee, crossfit, burpee chin-up
+exa_lateral_shuffle = shuffle, yan adım, yana kayma, savunma kayması, çeviklik, yan koşu

@@ -424,3 +424,61 @@ ex_dumbbell_punches = Coups de poing aux haltères
 ex_bag_kicks = Coups de pied circulaires au sac
 ex_knee_strikes = Coups de genou au sac
 ex_sprawl = Sprawl
+
+# After 1.11: Core [core]
+ex_ab_wheel_rollout = Roue abdominale
+ex_plank_shoulder_tap = Planche avec touches d'épaule
+ex_plank_up_down = Planche coudes-mains
+ex_flutter_kicks = Flutter kicks
+ex_scissor_kicks = Ciseaux croisés
+ex_heel_taps = Touches de talon
+ex_toe_touch_crunch = Crunch touche-orteils
+ex_decline_sit_up = Relevé de buste sur banc décliné
+ex_side_plank_hip_dip = Planche latérale avec descentes de hanche
+ex_hanging_oblique_knee_raise = Relevé de genoux oblique suspendu
+ex_lying_windshield_wiper = Essuie-glaces allongé
+ex_cable_side_bend = Flexion latérale à la poulie
+
+# After 1.11: Glutes, hips and legs [legs]
+ex_clamshell = Clamshell à l'élastique
+ex_fire_hydrant = Fire hydrant
+ex_side_lying_leg_raise = Relevé de jambe latéral allongé
+ex_monster_walk = Monster walk à l'élastique
+ex_frog_pump = Frog pump
+ex_single_leg_hip_thrust = Hip thrust unilatéral
+ex_b_stance_hip_thrust = Hip thrust B-stance
+ex_curtsy_lunge = Fente croisée aux haltères
+ex_glute_ham_raise = Glute-ham raise
+ex_slider_hamstring_curl = Leg curl avec sliders
+ex_box_squat = Box squat
+ex_stiff_leg_deadlift = Soulevé de terre jambes tendues
+ex_step_down = Step-down
+
+# After 1.11: Upper body [upper]
+ex_spider_curl = Spider curl
+ex_dumbbell_preacher_curl = Curl pupitre à l'haltère
+ex_bayesian_cable_curl = Bayesian curl à la poulie
+ex_drag_curl = Drag curl à la barre
+ex_cross_body_hammer_curl = Curl marteau croisé
+ex_tate_press = Tate press
+ex_dumbbell_skull_crusher = Barre au front aux haltères
+ex_single_arm_cable_pushdown = Extension triceps à la poulie à une main
+ex_decline_dumbbell_press = Développé décliné aux haltères
+ex_dumbbell_squeeze_press = Squeeze press aux haltères
+ex_seal_row = Seal row
+ex_meadows_row = Meadows row
+ex_single_arm_lat_pulldown = Tirage vertical à une main
+ex_z_press = Z press
+ex_prone_y_t_w_raise = Élévations Y-T-W à plat ventre
+ex_scapular_pull_up = Traction scapulaire
+
+# After 1.11: Plyometrics and conditioning [plyo]
+ex_broad_jump = Saut en longueur sans élan
+ex_lateral_bound = Bonds latéraux
+ex_depth_jump = Depth jump
+ex_star_jump = Saut en étoile depuis le squat
+ex_squat_thrust = Squat thrust
+ex_jumping_lunge = Fentes sautées
+ex_inchworm = Inchworm
+ex_burpee_pull_up = Burpee avec traction
+ex_lateral_shuffle = Déplacements latéraux

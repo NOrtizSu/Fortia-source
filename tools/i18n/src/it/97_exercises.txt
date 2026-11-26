@@ -424,3 +424,61 @@ ex_dumbbell_punches = Pugni con manubri
 ex_bag_kicks = Calci circolari al sacco
 ex_knee_strikes = Ginocchiate al sacco
 ex_sprawl = Sprawl
+
+# After 1.11: Core [core]
+ex_ab_wheel_rollout = Ruota addominale
+ex_plank_shoulder_tap = Plank con tocco della spalla
+ex_plank_up_down = Plank da avambracci a mani
+ex_flutter_kicks = Flutter kick
+ex_scissor_kicks = Forbici incrociate
+ex_heel_taps = Tocco dei talloni
+ex_toe_touch_crunch = Crunch con tocco dei piedi
+ex_decline_sit_up = Sit-up su panca declinata
+ex_side_plank_hip_dip = Plank laterale con discese del bacino
+ex_hanging_oblique_knee_raise = Knee raise obliquo alla sbarra
+ex_lying_windshield_wiper = Tergicristallo a terra
+ex_cable_side_bend = Inclinazioni laterali ai cavi
+
+# After 1.11: Glutes, hips and legs [legs]
+ex_clamshell = Clamshell con elastico
+ex_fire_hydrant = Fire hydrant
+ex_side_lying_leg_raise = Leg raise laterale sdraiati
+ex_monster_walk = Monster walk con elastico
+ex_frog_pump = Frog pump
+ex_single_leg_hip_thrust = Hip thrust a una gamba
+ex_b_stance_hip_thrust = Hip thrust B-stance
+ex_curtsy_lunge = Affondo incrociato con manubri
+ex_glute_ham_raise = Glute-ham raise
+ex_slider_hamstring_curl = Leg curl con slider
+ex_box_squat = Box squat
+ex_stiff_leg_deadlift = Stacco a gambe tese
+ex_step_down = Step-down
+
+# After 1.11: Upper body [upper]
+ex_spider_curl = Spider curl
+ex_dumbbell_preacher_curl = Curl Scott con manubrio
+ex_bayesian_cable_curl = Bayesian curl ai cavi
+ex_drag_curl = Drag curl con bilanciere
+ex_cross_body_hammer_curl = Curl a martello incrociato
+ex_tate_press = Tate press
+ex_dumbbell_skull_crusher = French press con manubri
+ex_single_arm_cable_pushdown = Pushdown tricipiti a un braccio
+ex_decline_dumbbell_press = Panca declinata con manubri
+ex_dumbbell_squeeze_press = Squeeze press con manubri
+ex_seal_row = Seal row
+ex_meadows_row = Meadows row
+ex_single_arm_lat_pulldown = Lat machine a un braccio
+ex_z_press = Z press
+ex_prone_y_t_w_raise = Alzate Y-T-W da proni
+ex_scapular_pull_up = Trazione scapolare
+
+# After 1.11: Plyometrics and conditioning [plyo]
+ex_broad_jump = Salto in lungo da fermo
+ex_lateral_bound = Lateral bound
+ex_depth_jump = Depth jump
+ex_star_jump = Salto a stella
+ex_squat_thrust = Squat thrust
+ex_jumping_lunge = Affondi con salto
+ex_inchworm = Inchworm
+ex_burpee_pull_up = Burpee con trazione
+ex_lateral_shuffle = Shuffle laterale

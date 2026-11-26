@@ -72,7 +72,7 @@ exa_kettlebell_high_pull = सूमो हाई पुल, हाई पुल
 exa_push_up = पुशअप, प्रेस-अप, push up, pushup
 exa_pull_up = पुलअप, चिन, pull up
 exa_parallel_bar_dip = डिप्स, पैरलल बार, dips
-exa_burpee = बर्पीज़, स्क्वाट थ्रस्ट, burpee
+exa_burpee = बर्पीज़, burpee
 exa_mountain_climber = क्लाइंबर्स, माउंटेन क्लाइंबर्स, mountain climber
 exa_plank = फ़्रंट प्लैंक, फ़ोरआर्म प्लैंक, plank
 exa_farmers_carry = फ़ार्मर्स वॉक, फ़ार्मर वॉक, farmer walk
@@ -91,7 +91,7 @@ exa_high_knees = एक जगह दौड़ना, नी ड्राइव,
 exa_butt_kicks = हील फ़्लिक्स, बट किक, butt kicks
 exa_box_jump = प्लायो बॉक्स, प्लायोमेट्रिक्स, box jump
 exa_tuck_jump = नी टक, tuck jump
-exa_skater_jump = स्केटर्स, लेटरल बाउंड, skater
+exa_skater_jump = स्केटर्स, skater
 exa_bear_crawl = क्रॉल, रेंगना, bear crawl
 exa_shadow_boxing = बॉक्सिंग, पंच, मुक्के, shadow boxing, जैब, क्रॉस, वन-टू
 exa_step_aerobics = स्टेप क्लास, स्टेप-अप, एरोबिक्स, step
@@ -227,3 +227,61 @@ exa_dumbbell_punches = बॉक्सिंग, पंच, मुक्के
 exa_bag_kicks = किकबॉक्सिंग, मुए थाई, किक
 exa_knee_strikes = मुए थाई, घुटना, नी स्ट्राइक
 exa_sprawl = mma, एमएमए, कुश्ती, टेकडाउन डिफ़ेंस
+
+# After 1.11: Core [core]
+exa_ab_wheel_rollout = एब रोलर, एब व्हील, रोलआउट, एब रोलआउट, पहिया
+exa_plank_shoulder_tap = शोल्डर टैप, प्लैंक टैप, हाई प्लैंक टैप, कंधा छूना, shoulder taps
+exa_plank_up_down = अप-डाउन, कमांडो, कमांडो प्लैंक, वॉकिंग प्लैंक, up down plank
+exa_flutter_kicks = फ़्लटर, लेग फ़्लटर, लेग किक, निचले एब्स, पैर चलाना, flutter kicks
+exa_scissor_kicks = सिज़र, कैंची, सिज़र्स, क्रिस-क्रॉस, निचले एब्स, scissor kicks
+exa_heel_taps = हील टच, एड़ी छूना, टखना छूना, ऑब्लिक्स, heel touches
+exa_toe_touch_crunch = टो टच, पंजे छूना, टो रीच, क्रंच पैर ऊपर, ऊपरी एब्स, toe touches
+exa_decline_sit_up = डिक्लाइन बेंच, एब बेंच, डिक्लाइन क्रंच, ढलवां बेंच सिट-अप, decline sit up
+exa_side_plank_hip_dip = हिप डिप, साइड प्लैंक डिप, ऑब्लिक डिप, कूल्हे नीचे, hip dips
+exa_hanging_oblique_knee_raise = साइड नी रेज़, ट्विस्टिंग नी रेज़, ऑब्लिक रेज़, लटककर घुटने, hanging oblique raise
+exa_lying_windshield_wiper = विंडशील्ड वाइपर, वाइपर, फ़्लोर वाइपर, टांगें घुमाना, ऑब्लिक्स, windshield wipers
+exa_cable_side_bend = साइड बेंड, ऑब्लिक बेंड, केबल ऑब्लिक, कमर, बगल झुकना, side bend
+
+# After 1.11: Glutes, hips and legs [legs]
+exa_clamshell = क्लैमशेल, क्लैम, सीपी, ग्लूट मेडियस, हिप एब्डक्शन, मिनी बैंड
+exa_fire_hydrant = फ़ायर हाइड्रेंट, कुत्ता किक, साइड किक, चौपाया, ग्लूट मेडियस, fire hydrant
+exa_side_lying_leg_raise = साइड लेग रेज़, लेटकर हिप एब्डक्शन, लेग लिफ़्ट, टांग उठाना, ग्लूट मेडियस
+exa_monster_walk = मॉन्स्टर वॉक, बैंड वॉक, एक्स-वॉक, ग्लूट एक्टिवेशन, मिनी बैंड, monster walk
+exa_frog_pump = फ़्रॉग पंप, मेंढक ब्रिज, बटरफ़्लाई ब्रिज, ग्लूट्स, ग्लूट ब्रिज, frog pump
+exa_single_leg_hip_thrust = वन-लेग हिप थ्रस्ट, यूनिलेटरल हिप थ्रस्ट, एक टांग ग्लूट ब्रिज, ग्लूट्स, hip thrust
+exa_b_stance_hip_thrust = बी स्टैंस, स्टैगर्ड हिप थ्रस्ट, किकस्टैंड हिप थ्रस्ट, ग्लूट्स, b stance
+exa_curtsy_lunge = कर्ट्सी, कर्ट्सी लंज, क्रॉसओवर लंज, तिरछा लंज, curtsy lunge
+exa_glute_ham_raise = ग्लूट हैम रेज़, GHR, GHD, हैमस्ट्रिंग रेज़, जांघ का पिछला हिस्सा
+exa_slider_hamstring_curl = स्लाइडर्स, ग्लाइडिंग डिस्क, तौलिया कर्ल, ज़मीन पर लेग कर्ल, हैमस्ट्रिंग्स
+exa_box_squat = बॉक्स स्क्वाट, बेंच स्क्वाट, बॉक्स पर बैठना, स्क्वाट टू बॉक्स, टांगें
+exa_stiff_leg_deadlift = स्टिफ़ लेग, सीधी टांग डेडलिफ़्ट, स्टिफ़-लेग्ड डेडलिफ़्ट, SLDL, हैमस्ट्रिंग्स
+exa_step_down = स्टेप डाउन, एक्सेंट्रिक स्टेप-डाउन, बॉक्स स्टेप-डाउन, सीढ़ी उतरना, घुटना, टांगें
+
+# After 1.11: Upper body [upper]
+exa_spider_curl = स्पाइडर कर्ल, मकड़ी कर्ल, इनक्लाइन बेंच पर उल्टा कर्ल, बाइसेप्स, डंबल
+exa_dumbbell_preacher_curl = प्रीचर कर्ल, स्कॉट कर्ल, वन-आर्म प्रीचर कर्ल, बाइसेप्स, डंबल कर्ल
+exa_bayesian_cable_curl = बेज़ियन कर्ल, बेज़ियन केबल कर्ल, शरीर के पीछे केबल कर्ल, केबल बाइसेप्स, bayesian curl
+exa_drag_curl = ड्रैग कर्ल, बार ड्रैग कर्ल, बार घसीटना, बाइसेप्स
+exa_cross_body_hammer_curl = पिनव्हील कर्ल, क्रॉस बॉडी कर्ल, क्रॉसबॉडी कर्ल, तिरछा हैमर कर्ल, अग्रबांह
+exa_tate_press = टेट प्रेस, कोहनी बाहर ट्राइसेप्स एक्सटेंशन, टेट, ट्राइसेप्स, डंबल
+exa_dumbbell_skull_crusher = डंबल स्कल क्रशर, लाइंग ट्राइसेप्स एक्सटेंशन डंबल, फ़्रेंच प्रेस डंबल, ट्राइसेप्स, skull crusher
+exa_single_arm_cable_pushdown = वन-आर्म पुशडाउन, सिंगल आर्म ट्राइसेप्स पुशडाउन, एक हाथ ट्राइसेप्स, केबल, ट्राइसेप्स
+exa_decline_dumbbell_press = डिक्लाइन प्रेस, डिक्लाइन बेंच, निचली छाती, डिक्लाइन डंबल बेंच प्रेस, छाती
+exa_dumbbell_squeeze_press = स्क्वीज़ प्रेस, क्रश प्रेस, हेक्स प्रेस, जुड़े डंबल प्रेस, छाती
+exa_seal_row = सील रो, प्रोन रो, बेंच रो, ऊंची बेंच रो, पीठ
+exa_meadows_row = मीडोज़, मीडोज़ रो, लैंडमाइन रो, वन-आर्म लैंडमाइन रो, पीठ
+exa_single_arm_lat_pulldown = वन-आर्म पुलडाउन, एक हाथ लैट पुलडाउन, यूनिलेटरल पुलडाउन, पीठ, केबल
+exa_z_press = ज़ेड प्रेस, ज़मीन पर बैठकर प्रेस, सीटेड ओवरहेड प्रेस, कंधे, z press
+exa_prone_y_t_w_raise = YTW, वाई टी डब्ल्यू, Y रेज़, T रेज़, W रेज़, रोटेटर कफ़
+exa_scapular_pull_up = स्कैप पुल-अप, स्कैपुला पुल-अप, श्रग पुल-अप, एक्टिव हैंग, कंधे के ब्लेड
+
+# After 1.11: Plyometrics and conditioning [plyo]
+exa_broad_jump = स्टैंडिंग लॉन्ग जंप, ब्रॉड जंप, लंबी कूद, सीधी कूद, प्लायोमेट्रिक्स
+exa_lateral_bound = लेटरल बाउंड्स, साइड बाउंड, बगल की कूद, एक पैर साइड जंप, प्लायोमेट्रिक्स
+exa_depth_jump = ड्रॉप जंप, शॉक जंप, बॉक्स ड्रॉप, डेप्थ जंप, प्लायोमेट्रिक्स
+exa_star_jump = स्टार जंप, स्टार जंप्स, तारा कूद, X जंप, प्लायोमेट्रिक्स
+exa_squat_thrust = आधा बर्पी, बिना पुश-अप बर्पी, 4-काउंट बर्पी, squat thrust
+exa_jumping_lunge = लंज जंप, स्प्लिट जंप, प्लायो लंज, स्विच लंज, कूदकर लंज
+exa_inchworm = इंचवर्म, वॉकआउट, हैंड वॉकआउट, इंचवर्म वॉक, हाथों से चलना, वार्म-अप
+exa_burpee_pull_up = बर्पी चिन-अप, बर्पी विद पुल-अप, क्रॉसफ़िट, बर्पी और पुल-अप, burpee pull up
+exa_lateral_shuffle = साइड शफ़ल, डिफ़ेंसिव स्लाइड, शफ़ल, बगल में कदम, फुर्ती, लेटरल शफ़ल

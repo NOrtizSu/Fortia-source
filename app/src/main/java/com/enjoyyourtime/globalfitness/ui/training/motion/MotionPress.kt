@@ -1,5 +1,6 @@
 package com.enjoyyourtime.globalfitness.ui.training.motion
 
+import kotlin.math.acos
 import kotlin.math.asin
 import kotlin.math.cos
 import kotlin.math.sin
@@ -149,15 +150,25 @@ internal fun FrameBuilder.plankBody(ankle: V3, angle: Float, nod: Float = 0f, le
 internal fun onToes(angle: Float): Foot = Foot(dirXY(angle - 85f), dirXY(angle + 5f))
 
 /**
+ * Where the shoulder joints are at the bottom of a dip, relative to the hands: [DIP_BOTTOM_AHEAD] in
+ * front of them and [DIP_BOTTOM_UP] above, so the upper arms are about level and the forearms nearly
+ * upright over the hands (the elbows pointing back), not the shoulders sunk to the bars; the trunk
+ * leans about 28° forward there. The ring dip (MotionVariants) ends the same way.
+ */
+internal const val DIP_BOTTOM_AHEAD = 0.17f
+internal const val DIP_BOTTOM_UP = 0.27f
+
+/**
  * Dips: hands on two parallel bars, the body lowering until the upper arms are about level, leaning
- * forward a little; knees bent, feet behind. [assisted] kneels on the machine's pad instead.
+ * forward so the shoulders travel in front of the hands; knees bent, feet behind. [assisted] kneels
+ * on the machine's pad instead.
  */
 internal fun dip(assisted: Boolean) = Motion.rep(Tempo.lowerFirst(), Camera(24f)) { p ->
     val barY = if (assisted) 1.2f else 1.25f
     val handX = 0.05f
     val lateral = 0.28f - BodySize.SHOULDER_HALF
-    val lean = lerp(6f, 22f, p)
-    val shoulder = v(handX + lerp(-0.02f, -0.1f, p), barY + lerp(armReach(lateral, 0.02f), 0.09f, p))
+    val lean = lerp(6f, 28f, p)
+    val shoulder = v(handX + lerp(-0.02f, DIP_BOTTOM_AHEAD, p), barY + lerp(armReach(lateral, 0.02f), DIP_BOTTOM_UP, p))
     val basis = Basis.UPRIGHT.pitch(lean)
     val toShoulder = basis.u * (BodySize.LOWER_SPINE + BodySize.UPPER_SPINE - BodySize.SHOULDER_DROP)
     body.torso(shoulder - toShoulder, basis, nod = -lean * 0.4f)
@@ -172,21 +183,25 @@ internal fun dip(assisted: Boolean) = Motion.rep(Tempo.lowerFirst(), Camera(24f)
     }
     for (side in Side.entries) {
         val hand = v(handX, barY, side.sign * 0.28f)
-        body.arm(side, hand, v(-1f, 0f, side.sign * 0.25f))
+        body.arm(side, hand, v(-1f, 0f, side.sign * 0.3f))
         add(Rod(v(handX - 0.32f, barY, side.sign * 0.28f), v(handX + 0.28f, barY, side.sign * 0.28f), 0.022f, Ink.METAL, bias = -0.05f))
     }
     for (s in listOf(-1f, 1f)) post(handX + 0.22f, barY, z = s * 0.28f, fit = false)
 }
 
-/** Seated dip machine: handles beside the chest pushed down until the arms are straight by the hips. */
+/**
+ * Seated dip machine: handles beside the lower ribs (elbows bent about 100°, pointing back) pushed
+ * down until the arms are straight beside the hips.
+ */
 internal fun seatedDipMachine() = Motion.rep(Tempo.liftFirst(), Camera(26f)) { p ->
     val seatTop = 0.5f
     seated(seatTop = seatTop, recline = 6f, footX = 0.42f, width = 0.3f, drawSeat = false)
     machineSeat(0f, seatTop)
     backRest(v(-0.13f, seatTop), 6f, length = 0.7f)
     for (side in Side.entries) {
-        val start = body.onChest(-0.02f, -0.2f, side.sign * 0.29f)
-        val end = body.onHips(0.02f, 0.06f, side.sign * 0.3f)
+        val s = body.shoulder(side)
+        val start = s + v(0.1f, -0.33f, side.sign * 0.1f)
+        val end = s + v(0.05f, -armReach(0.11f, 0.05f, 0.99f), side.sign * 0.11f)
         val hand = lerp(start, end, p)
         body.arm(side, hand, v(-1f, 0.1f, side.sign * 0.3f))
         machineHandle(hand, pivot = v(0.4f, 0.5f, side.sign * 0.34f), grip = V3.X)
@@ -195,18 +210,22 @@ internal fun seatedDipMachine() = Motion.rep(Tempo.liftFirst(), Camera(26f)) { p
 }
 
 /**
- * Bench dip: hands on the edge of a bench behind, heels on the floor in front; the hips sink in
- * front of the bench by bending the elbows straight back.
+ * Bench dip: hands on the edge of a bench behind, heels on the floor in front; the hips sink just in
+ * front of the bench (clear of its legs) by bending the elbows straight back until the upper arms
+ * are about level.
  */
 internal fun benchDip() = Motion.rep(Tempo.lowerFirst(), Camera(24f)) { p ->
-    val hand = v(-0.3f, Kit.BENCH_TOP + 0.03f)
+    val edge = -0.25f
+    val hand = v(edge - 0.04f, Kit.BENCH_TOP + 0.03f)
     val lateral = 0.22f - BodySize.SHOULDER_HALF
-    val shoulder = v(hand.x + 0.06f, hand.y + lerp(armReach(lateral, 0.06f), 0.2f, p))
-    val basis = Basis.UPRIGHT.pitch(lerp(2f, 10f, p))
+    // The shoulders drop in front of the hands: at the bottom the forearms lean back to the elbows
+    // and the upper arms come forward level to the shoulders, the trunk upright beside the bench.
+    val shoulder = v(hand.x + lerp(0.06f, 0.12f, p), hand.y + lerp(armReach(lateral, 0.06f), 0.24f, p))
+    val basis = Basis.UPRIGHT.pitch(lerp(2f, 3f, p))
     body.torso(shoulder - basis.u * (BodySize.LOWER_SPINE + BodySize.UPPER_SPINE - BodySize.SHOULDER_DROP), basis)
-    body.standOn(0.38f, width = 0.24f, out = 4f)
+    body.standOn(0.4f, width = 0.24f, out = 4f)
     for (side in Side.entries) body.arm(side, hand.withZ(side.sign * 0.22f), v(-1f, 0f, side.sign * 0.2f))
-    flatBench(-1.2f, -0.25f)
+    flatBench(-1.2f, edge)
 }
 
 /**
@@ -233,29 +252,39 @@ internal enum class Pulley(val y: Float, val start: Float, val end: Float) {
     /** High pulleys: hands sweep down and together in front of the hips. */
     HIGH(2.0f, 22f, -38f),
 
-    /** Low pulleys: hands sweep up to meet at chest height. */
-    LOW(0.25f, -40f, 12f),
+    /** Low pulleys: hands sweep up to meet in front of the upper chest. */
+    LOW(0.25f, -40f, 2f),
 
     /** Pulleys at chest height: a horizontal fly. */
     MID(1.35f, 4f, -6f),
 }
 
+/** Shoulder to hand in the flyes: the elbows softly bent (about 30°). */
+private const val FLY_REACH = 0.565f
+
+/** How far from the midline the hands end when a fly brings them together (the fists just touch). */
+private const val FLY_MEET = 0.055f
+
 /**
- * Standing cable fly between two towers: arms sweep from out to the sides to meet in front, at an
- * angle set by the [pulley] height. Seen from the front.
+ * Standing cable fly between two towers: arms sweep from out to the sides until the hands meet in
+ * front, at an angle set by the [pulley] height. Seen from the front.
  */
 internal fun cableFly(pulley: Pulley) = Motion.rep(Tempo.liftFirst(), Camera(76f)) { p ->
     val basis = Basis.UPRIGHT.pitch(12f)
     body.torso(v(-0.04f, BodySize.STAND - 0.015f), basis)
     body.stand(Side.NEAR, 0.16f, z = 0.13f, out = 6f)
     body.stand(Side.FAR, -0.16f, z = -0.13f, out = 6f)
-    val sweep = lerp(8f, 84f, p)
+    // The sweep at which the hands reach the midline (past straight ahead of each shoulder).
+    val meet = deg(acos(((FLY_MEET - BodySize.SHOULDER_HALF) / (FLY_REACH * cos(rad(pulley.end)))).coerceIn(-1f, 1f)))
+    val sweep = lerp(8f, meet, p)
     val rise = lerp(pulley.start, pulley.end, p)
     for (side in Side.entries) {
         val s = body.shoulder(side)
         val dir = v(cos(rad(rise)) * sin(rad(sweep)), sin(rad(rise)), side.sign * cos(rad(rise)) * cos(rad(sweep)))
-        val hand = s + dir * 0.54f
-        body.arm(side, hand, v(-1f, 0.4f, side.sign * 0.5f))
+        val hand = s + dir * FLY_REACH
+        // The elbows point back while the arms are open and out to the sides as the hands meet, so the
+        // forearms fold in towards each other (the hug of a fly), never down.
+        body.arm(side, hand, lerp(v(-1f, 0.4f, side.sign * 0.5f), v(-0.4f, -0.2f, side.sign * 1f), p))
         add(Rod(hand - V3.Y * 0.06f, hand + V3.Y * 0.06f, 0.02f, Ink.METAL))
         add(Cord(listOf(v(-0.1f, pulley.y, side.sign * 1.1f), hand), 0.012f, Ink.CABLE, fit = false, bias = -0.1f))
     }
@@ -264,15 +293,16 @@ internal fun cableFly(pulley: Pulley) = Motion.rep(Tempo.liftFirst(), Camera(76f
 /**
  * Pec deck (butterfly): seated, arms out to the sides at shoulder height with the elbows soft,
  * hands on the machine's handles (its lever arms are left out: they would cross the face); the
- * arms sweep together in front of the chest. Seen from the front and a little above, so the sweep
- * reads.
+ * arms sweep together until the handles meet in front of the chest. Seen from the front and a
+ * little above, so the sweep reads.
  */
 internal fun pecDeck() = Motion.rep(Tempo.liftFirst(), Camera(84f, 18f)) { p ->
     val seatTop = 0.5f
     seated(seatTop = seatTop, recline = 4f, footX = 0.36f, width = 0.32f, drawSeat = false)
     machineSeat(0f, seatTop)
     backRest(v(-0.13f, seatTop), 4f, length = 0.75f)
-    val sweep = lerp(-6f, 74f, p)
+    // At 91° the upper arms point straight ahead and the bent forearms bring the hands together.
+    val sweep = lerp(-6f, 91f, p)
     for (side in Side.entries) {
         val upper = v(sin(rad(sweep)), -0.06f, side.sign * cos(rad(sweep)))
         body.armAngles(side, upper, 22f, fold = v(cos(rad(sweep)), 0f, -side.sign * sin(rad(sweep))))

@@ -417,3 +417,61 @@ ex_dumbbell_punches = Dumbbell punches ||| Golpes con mancuernas
 ex_bag_kicks = Roundhouse kicks on the bag ||| Patadas circulares al saco
 ex_knee_strikes = Knee strikes on the bag ||| Rodillazos al saco
 ex_sprawl = Sprawl ||| Sprawl
+
+# After 1.11: Core [core]
+ex_ab_wheel_rollout = Ab wheel rollout ||| Rueda abdominal
+ex_plank_shoulder_tap = Plank shoulder taps ||| Plancha con toques de hombro
+ex_plank_up_down = Plank up-down ||| Plancha de codos a manos
+ex_flutter_kicks = Flutter kicks ||| Tijeras verticales (flutter kicks)
+ex_scissor_kicks = Scissor kicks ||| Tijeras cruzadas (scissor kicks)
+ex_heel_taps = Heel taps ||| Toques de talón
+ex_toe_touch_crunch = Toe-touch crunch ||| Crunch tocando los pies
+ex_decline_sit_up = Decline sit-up ||| Abdominales en banco declinado
+ex_side_plank_hip_dip = Side plank hip dips ||| Plancha lateral con bajadas de cadera
+ex_hanging_oblique_knee_raise = Hanging oblique knee raise ||| Elevación de rodillas oblicua colgado
+ex_lying_windshield_wiper = Lying windshield wipers ||| Limpiaparabrisas tumbado
+ex_cable_side_bend = Cable side bend ||| Flexión lateral en polea
+
+# After 1.11: Glutes, hips and legs [legs]
+ex_clamshell = Banded clamshell ||| Almeja con banda
+ex_fire_hydrant = Fire hydrant ||| Abducción de cadera en cuadrupedia
+ex_side_lying_leg_raise = Side-lying leg raise ||| Elevación lateral de pierna tumbado
+ex_monster_walk = Banded monster walk ||| Monster walk con banda
+ex_frog_pump = Frog pump ||| Puente de glúteo en rana
+ex_single_leg_hip_thrust = Single-leg hip thrust ||| Hip thrust a una pierna
+ex_b_stance_hip_thrust = B-stance hip thrust ||| Hip thrust en B-stance
+ex_curtsy_lunge = Dumbbell curtsy lunge ||| Zancada cruzada con mancuernas
+ex_glute_ham_raise = Glute-ham raise ||| Curl glúteo-femoral en GHD
+ex_slider_hamstring_curl = Slider hamstring curl ||| Curl femoral con deslizadores
+ex_box_squat = Box squat ||| Sentadilla al cajón
+ex_stiff_leg_deadlift = Stiff-leg deadlift ||| Peso muerto con piernas rígidas
+ex_step_down = Step-down ||| Bajada controlada del cajón
+
+# After 1.11: Upper body [upper]
+ex_spider_curl = Spider curl ||| Curl araña
+ex_dumbbell_preacher_curl = Dumbbell preacher curl ||| Curl Scott con mancuerna
+ex_bayesian_cable_curl = Bayesian cable curl ||| Curl bayesiano en polea
+ex_drag_curl = Barbell drag curl ||| Drag curl con barra
+ex_cross_body_hammer_curl = Cross-body hammer curl ||| Curl martillo cruzado
+ex_tate_press = Tate press ||| Press Tate
+ex_dumbbell_skull_crusher = Dumbbell skull crusher ||| Press francés con mancuernas
+ex_single_arm_cable_pushdown = Single-arm cable pushdown ||| Extensión de tríceps en polea a una mano
+ex_decline_dumbbell_press = Decline dumbbell press ||| Press declinado con mancuernas
+ex_dumbbell_squeeze_press = Dumbbell squeeze press ||| Squeeze press con mancuernas
+ex_seal_row = Seal row ||| Remo foca
+ex_meadows_row = Meadows row ||| Remo Meadows
+ex_single_arm_lat_pulldown = Single-arm lat pulldown ||| Jalón a una mano
+ex_z_press = Z press ||| Press Z
+ex_prone_y_t_w_raise = Prone Y-T-W raise ||| Elevaciones Y-T-W boca abajo
+ex_scapular_pull_up = Scapular pull-up ||| Dominada escapular
+
+# After 1.11: Plyometrics and conditioning [plyo]
+ex_broad_jump = Broad jump ||| Salto horizontal
+ex_lateral_bound = Lateral bounds ||| Saltos laterales a una pierna
+ex_depth_jump = Depth jump ||| Salto en profundidad
+ex_star_jump = Squat star jump ||| Salto de estrella
+ex_squat_thrust = Squat thrust ||| Squat thrust (burpee sin salto)
+ex_jumping_lunge = Jumping lunges ||| Zancadas con salto
+ex_inchworm = Inchworm ||| Gusano (inchworm)
+ex_burpee_pull_up = Burpee pull-up ||| Burpee con dominada
+ex_lateral_shuffle = Lateral shuffle ||| Desplazamiento lateral

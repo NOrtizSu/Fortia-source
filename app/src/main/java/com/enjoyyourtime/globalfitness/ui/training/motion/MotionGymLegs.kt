@@ -52,7 +52,13 @@ internal fun sumoSquat() = Motion.rep(Tempo.lowerFirst(), Camera(40f)) { p ->
     body.torso(v(lerp(0f, -0.06f, p), lerp(0.86f, 0.52f, p)), basis, nod = -lean * 0.4f)
     body.standOn(0.02f, width = 0.7f, out = 32f, pole = v(1f, 0.1f, 0.9f))
     val s = body.shoulders()
-    val hands = v(s.x + 0.02f, s.y - armReach(BodySize.SHOULDER_HALF - 0.05f, 0.02f), 0f)
+    // The long arms angle forward just enough that hands and dumbbell stay in front of the groin and thighs.
+    fun handsAt(ahead: Float) = v(s.x + ahead, s.y - armReach(BodySize.SHOULDER_HALF - 0.05f, ahead), 0f)
+    val ahead = firstClearing(0.02f, 0.3f) { a ->
+        val h = handsAt(a)
+        minOf(body.legsClearance(h.withZ(0.05f), BodySize.FIST_RADIUS), body.legsClearance(h - V3.Y * 0.01f, 0.075f), body.legsClearance(h - V3.Y * 0.21f, 0.075f))
+    }
+    val hands = handsAt(ahead)
     for (side in Side.entries) body.arm(side, hands.withZ(side.sign * 0.05f), v(-0.3f, 0f, side.sign * 1f))
     dumbbell(hands - V3.Y * 0.11f, axis = V3.Y, headRadius = 0.075f)
 }
@@ -180,7 +186,9 @@ internal fun reverseLunge() = Motion.rep(Track.rep(go = 1.3f, hold = 0.2f, back 
 internal fun singleLegRomanianDeadlift() = Motion.rep(Tempo.lowerFirst(), Camera(26f)) { p ->
     val lean = lerp(2f, 78f, p)
     val basis = Basis.UPRIGHT.pitch(lean)
-    body.torso(v(lerp(0f, -0.1f, p), lerp(0.9f, 0.84f, p), 0.06f), basis, nod = -lean * 0.5f)
+    // The standing knee stays soft (about 20°): the hips only move back, as high as the leg allows.
+    val x = lerp(0f, -0.12f, p)
+    body.torso(v(x, hipHeightWithin(x, v(0f, BodySize.ANKLE, 0.12f), reach = lerp(0.855f, 0.845f, p)), 0.06f), basis, nod = -lean * 0.5f)
     body.stand(Side.NEAR, 0f, z = 0.12f, out = 6f, pole = v(1f, 0.1f, 0.1f))
     body.legAngles(Side.FAR, limbDir(Basis.UPRIGHT, Side.FAR, -lerp(16f, lean + 2f, p), 2f), lerp(42f, 6f, p * p), fold = -V3.X)
     for (side in Side.entries) {
@@ -191,30 +199,51 @@ internal fun singleLegRomanianDeadlift() = Motion.rep(Tempo.lowerFirst(), Camera
     dumbbell(body.handOf(Side.FAR))
 }
 
-/** Rack pull: a deadlift from the safety pins of a rack, the bar starting just above the knees. */
-internal fun rackPull() = Motion.rep(Track.rep(go = 0.9f, hold = 0.35f, back = 1.0f, rest = 0.45f), Camera(22f)) { p ->
+/**
+ * Rack pull: a deadlift from the safety pins of a rack, the bar starting just above the knees and
+ * sliding up the thighs to standing tall.
+ */
+internal fun rackPull(): Motion {
     val handZ = 0.27f
-    val barX = 0.12f
+    val barX = 0.09f
     val pins = 0.55f
-    val barY = lerp(pins, 0.8f, Ease.IN_OUT.apply(p))
-    hingeTo(v(barX, barY), lerp(38f, -2f, p), ahead = lerp(0.05f, -0.03f, p), handZ = handZ)
-    body.standOn(-0.03f, width = 0.26f, out = 6f, pole = v(1f, 0.1f, 0.12f))
-    barbell(v(barX, barY), plateRadius = 0.225f)
-    for (side in Side.entries) body.arm(side, v(barX, barY, side.sign * handZ), v(-0.3f, 0.2f, side.sign * 1f))
-    for (s in listOf(-1f, 1f)) {
-        post(barX - 0.3f, 2.0f, z = s * 0.62f)
-        post(barX + 0.3f, 2.0f, z = s * 0.62f)
-        add(Rod(v(barX - 0.3f, pins - 0.04f, s * 0.62f), v(barX + 0.3f, pins - 0.04f, s * 0.62f), 0.022f, Ink.FRAME, fit = false, bias = BEHIND))
+    val stance = HingeStance(-0.03f, width = 0.26f, out = 6f, pole = v(1f, 0.1f, 0.12f))
+    val clear = barClear()
+    val top = hingeTop(barX, handZ, stance, clear)
+    return Motion.rep(Track.rep(go = 0.9f, hold = 0.35f, back = 1.0f, rest = 0.45f), Camera(22f)) { p ->
+        val barY = lerp(pins, top.bar.y, Ease.IN_OUT.apply(p))
+        val bar = v(barX, barY)
+        val rise = (barY - pins) / (top.bar.y - pins)
+        val late = rise * rise * rise
+        pullFromLegs(bar, ahead = lerp(0.05f, top.ahead, late), handZ, stance, clear, minLean = lerp(45f, -2f, late))
+        barbell(bar, plateRadius = 0.225f)
+        for (side in Side.entries) body.arm(side, bar.withZ(side.sign * handZ), v(-0.3f, 0.2f, side.sign * 1f))
+        for (s in listOf(-1f, 1f)) {
+            post(barX - 0.3f, 2.0f, z = s * 0.62f)
+            post(barX + 0.3f, 2.0f, z = s * 0.62f)
+            add(Rod(v(barX - 0.3f, pins - 0.04f, s * 0.62f), v(barX + 0.3f, pins - 0.04f, s * 0.62f), 0.022f, Ink.FRAME, fit = false, bias = BEHIND))
+        }
     }
 }
 
-/** Kettlebell deadlift: the bell between the feet, both hands on the handle; hinge down and stand tall. */
-internal fun kettlebellDeadlift() = Motion.rep(Track.rep(go = 1.0f, hold = 0.3f, back = 1.05f, rest = 0.45f), Camera(30f)) { p ->
-    val grip = v(0.06f, lerp(0.29f, 0.75f, Ease.IN_OUT.apply(p)))
-    hingeTo(grip, lerp(50f, -2f, p), ahead = lerp(0.06f, -0.03f, p), handZ = 0.05f)
-    body.standOn(0f, width = 0.42f, out = 14f, pole = v(1f, 0.1f, 0.35f))
-    for (side in Side.entries) body.arm(side, grip.withZ(side.sign * 0.045f), v(-0.3f, 0.2f, side.sign * 1f))
-    kettlebell(grip, down = -V3.Y, radius = 0.1f)
+/**
+ * Kettlebell deadlift: the bell between the feet, both hands on the handle; hinge down and stand tall,
+ * the bell ending in front of the hips (hands and bell never inside the thighs).
+ */
+internal fun kettlebellDeadlift(): Motion {
+    val stance = HingeStance(0f, width = 0.44f, out = 14f, pole = v(1f, 0.1f, 0.4f))
+    // Hands and bell pass between the knees; at the top the bell hangs between the thighs, the hands in front.
+    val clear: BarClearance = { grip -> minOf(legsClearance(grip.withZ(0.045f), BodySize.FIST_RADIUS), legsClearance(grip - V3.Y * 0.17f, 0.1f)) }
+    val bottom = 0.29f
+    val top = hingeTop(0.07f, 0.05f, stance, clear)
+    return Motion.rep(Track.rep(go = 1.0f, hold = 0.3f, back = 1.05f, rest = 0.45f), Camera(30f)) { p ->
+        val grip = v(top.bar.x, lerp(bottom, top.bar.y, Ease.IN_OUT.apply(p)))
+        val rise = (grip.y - bottom) / (top.bar.y - bottom)
+        val late = rise * rise * rise
+        pullFromLegs(grip, ahead = lerp(0.06f, top.ahead, late), handZ = 0.05f, stance, clear, minLean = lerp(50f, -2f, late))
+        for (side in Side.entries) body.arm(side, grip.withZ(side.sign * 0.045f), v(-0.3f, 0.2f, side.sign * 1f))
+        kettlebell(grip, down = -V3.Y, radius = 0.1f)
+    }
 }
 
 /** Seated good morning: sitting on a bench with the bar on the upper back, the trunk hinges forward from the hips and back up. */
@@ -244,15 +273,12 @@ internal fun bandGoodMorning() = Motion.rep(Tempo.lowerFirst(), Camera(24f)) { p
     }
 }
 
-/** Smith machine Romanian deadlift: the bar runs straight down the rails to mid-shin as the hips push back. */
+/** Smith machine Romanian deadlift: the bar runs straight down the rails along the thighs as the hips push back, knees soft. */
 internal fun smithRomanianDeadlift() = Motion.rep(Tempo.lowerFirst(), Camera(22f)) { p ->
-    val barX = 0.13f
-    val barY = lerp(0.8f, 0.38f, p)
-    hingeTo(v(barX, barY), lerp(-2f, 72f, p), ahead = lerp(-0.03f, 0.06f, p), handZ = 0.25f)
-    body.standOn(-0.03f, width = 0.24f, out = 4f, pole = v(1f, 0.1f, 0.1f))
-    barbell(v(barX, barY))
-    for (side in Side.entries) body.arm(side, v(barX, barY, side.sign * 0.25f), v(-0.3f, 0.2f, side.sign * 1f))
-    smithRails(barX, 1.9f)
+    val bar = hingeWithSoftKnees(RDL_BAR_X, RDL_STANCE, 0.25f, lean = lerp(-2f, RDL_LEAN, p), legReach = lerp(STANDING_REACH, RDL_REACH, p), clear = barClear())
+    barbell(bar)
+    for (side in Side.entries) body.arm(side, bar.withZ(side.sign * 0.25f), v(-0.3f, 0.2f, side.sign * 1f))
+    smithRails(bar.x, 1.9f)
 }
 
 /** Calf raise set-ups added with the larger catalog. */
@@ -326,9 +352,10 @@ internal fun cableHip(adduct: Boolean) = Motion.rep(Tempo.liftFirst(), Camera(80
     body.stand(Side.FAR, 0f, z = -0.14f, out = 6f)
     val out = if (adduct) lerp(30f, -10f, p) else lerp(-6f, 34f, p)
     body.legAngles(Side.NEAR, limbDir(Basis.UPRIGHT, Side.NEAR, 10f, out), 10f, fold = -V3.X, foot = Foot.flat(Side.NEAR, 4f))
-    val towerZ = if (adduct) 0.72f else -0.72f
+    val towerZ = if (adduct) 0.66f else -0.66f
     val holdSide = if (adduct) Side.NEAR else Side.FAR
-    body.arm(holdSide, v(0.04f, 1.15f, towerZ - holdSide.sign * 0.14f), v(-0.3f, -1f, holdSide.sign * 0.6f))
+    // The hand holds the tower's edge.
+    body.arm(holdSide, v(0.04f, 1.15f, towerZ - holdSide.sign * 0.04f), v(-0.3f, -1f, holdSide.sign * 0.6f))
     body.arm(holdSide.other, body.onHips(0.02f, 0.12f, holdSide.other.sign * 0.2f), v(-0.6f, 0f, holdSide.other.sign * 1f))
     val ankle = body.legOf(Side.NEAR).ankle
     add(Rod(ankle - V3.X * 0.06f, ankle + V3.X * 0.06f, 0.03f, Ink.PAD, bias = 0.05f))

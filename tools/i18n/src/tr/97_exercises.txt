@@ -417,3 +417,61 @@ ex_dumbbell_punches = Dambılla yumruk
 ex_bag_kicks = Torbaya yan tekme (roundhouse)
 ex_knee_strikes = Torbaya diz vuruşu
 ex_sprawl = Sprawl
+
+# After 1.11: Core [core]
+ex_ab_wheel_rollout = Ab wheel rollout
+ex_plank_shoulder_tap = Plank omuz dokunuşu
+ex_plank_up_down = Plank up-down
+ex_flutter_kicks = Flutter kick
+ex_scissor_kicks = Scissor kick
+ex_heel_taps = Topuk dokunuşu
+ex_toe_touch_crunch = Ayak ucuna dokunma crunch
+ex_decline_sit_up = Eğimli bankta mekik
+ex_side_plank_hip_dip = Yan plank hip dip
+ex_hanging_oblique_knee_raise = Asılı yan diz kaldırma
+ex_lying_windshield_wiper = Yerde silecek (windshield wiper)
+ex_cable_side_bend = Kabloda yan eğilme
+
+# After 1.11: Glutes, hips and legs [legs]
+ex_clamshell = Bantla clamshell
+ex_fire_hydrant = Fire hydrant
+ex_side_lying_leg_raise = Yan yatarak bacak kaldırma
+ex_monster_walk = Bantla monster walk
+ex_frog_pump = Frog pump
+ex_single_leg_hip_thrust = Tek bacak hip thrust
+ex_b_stance_hip_thrust = B-stance hip thrust
+ex_curtsy_lunge = Dambıl curtsy lunge
+ex_glute_ham_raise = Glute-ham raise
+ex_slider_hamstring_curl = Slider hamstring curl
+ex_box_squat = Box squat
+ex_stiff_leg_deadlift = Stiff-leg deadlift
+ex_step_down = Step-down
+
+# After 1.11: Upper body [upper]
+ex_spider_curl = Spider curl
+ex_dumbbell_preacher_curl = Dambıl preacher curl
+ex_bayesian_cable_curl = Kabloda bayesian curl
+ex_drag_curl = Halter drag curl
+ex_cross_body_hammer_curl = Çapraz hammer curl
+ex_tate_press = Tate press
+ex_dumbbell_skull_crusher = Dambıl skull crusher
+ex_single_arm_cable_pushdown = Kabloda tek kol triceps pushdown
+ex_decline_dumbbell_press = Dambıl decline press
+ex_dumbbell_squeeze_press = Dambıl squeeze press
+ex_seal_row = Seal row
+ex_meadows_row = Meadows row
+ex_single_arm_lat_pulldown = Tek kol lat pulldown
+ex_z_press = Z press
+ex_prone_y_t_w_raise = Yüzüstü Y-T-W kaldırış
+ex_scapular_pull_up = Skapular barfiks
+
+# After 1.11: Plyometrics and conditioning [plyo]
+ex_broad_jump = Broad jump
+ex_lateral_bound = Lateral bound
+ex_depth_jump = Depth jump
+ex_star_jump = Star jump
+ex_squat_thrust = Squat thrust
+ex_jumping_lunge = Jumping lunge
+ex_inchworm = Inchworm
+ex_burpee_pull_up = Burpee pull-up
+ex_lateral_shuffle = Lateral shuffle

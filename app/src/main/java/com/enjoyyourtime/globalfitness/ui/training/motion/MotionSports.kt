@@ -102,7 +102,9 @@ private fun FrameBuilder.gameBall(center: V3, radius: Float, fit: Boolean = true
 private fun walk(hiking: Boolean) = Motion.cycle(if (hiking) 2.6f else 2.2f, cycles = 2, camera = Camera(if (hiking) 26f else 24f)) { phase ->
     val reach = if (hiking) 0.24f else 0.25f
     val stance = if (hiking) 0.62f else 0.6f
-    body.torso(v(0f, (if (hiking) 0.865f else 0.875f) + 0.012f * cos(phase * TAU * 2)), Basis.UPRIGHT.pitch(if (hiking) 11f else 3f), nod = if (hiking) -8f else -3f)
+    // Tall over the stance foot, dipping as each heel lands.
+    val pelvis = gaitPelvis(phase, reach, stance, knee = if (hiking) 16f else 12f)
+    body.torso(v(0f, pelvis), Basis.UPRIGHT.pitch(if (hiking) 11f else 3f), nod = if (hiking) -8f else -3f)
     for (side in Side.entries) {
         gaitLeg(side, (phase + if (side == Side.NEAR) 0f else 0.5f) % 1f, reach = reach, lift = if (hiking) 0.09f else 0.07f, stance = stance)
         // Each arm swings against its own leg: forward while the foot is behind.
@@ -126,7 +128,7 @@ private fun walk(hiking: Boolean) = Motion.cycle(if (hiking) 2.6f else 2.2f, cyc
 private fun nordicWalk() = Motion.cycle(2.2f, cycles = 2, camera = Camera(24f)) { phase ->
     val reach = 0.28f
     val stance = 0.6f
-    body.torso(v(0f, 0.865f + 0.012f * cos(phase * TAU * 2)), Basis.UPRIGHT.pitch(7f), nod = -4f)
+    body.torso(v(0f, gaitPelvis(phase, reach, stance, knee = 14f)), Basis.UPRIGHT.pitch(7f), nod = -4f)
     for (side in Side.entries) {
         gaitLeg(side, (phase + if (side == Side.NEAR) 0f else 0.5f) % 1f, reach = reach, lift = 0.07f, stance = stance)
         val swing = -body.legOf(side).ankle.x / reach
@@ -170,14 +172,14 @@ private fun stairClimbing() = Motion.cycle(1.8f, camera = Camera(24f)) { phase -
 
 /** Running outdoors: two strides per loop with a flight phase, arms bent and swinging, the ground going by. */
 private fun outdoorRun() = Motion.cycle(1.44f, cycles = 2, camera = Camera(22f)) { phase ->
-    body.torso(v(0f, 0.85f + 0.025f * cos(phase * TAU * 2)), Basis.UPRIGHT.pitch(9f), nod = -8f)
+    body.torso(v(0f, runPelvis(phase, RUN_REACH, RUN_STANCE, center = RUN_CENTER)), Basis.UPRIGHT.pitch(9f), nod = -8f)
     for (side in Side.entries) {
         val legPhase = (phase + if (side == Side.NEAR) 0f else 0.5f) % 1f
-        gaitLeg(side, legPhase, reach = 0.3f, lift = 0.1f, stance = 0.38f, heelKick = 0.22f)
+        gaitLeg(side, legPhase, reach = RUN_REACH, lift = 0.1f, stance = RUN_STANCE, heelKick = 0.22f, center = RUN_CENTER)
         val swing = 34f * sin((legPhase + 0.5f) * TAU + 0.6f)
         body.armAngles(side, limbDir(body.chest, side, swing, 6f), 92f, fold = body.chest.f + body.chest.u * 0.2f)
     }
-    groundMarks(phase, 2 * 0.3f / 0.38f)
+    groundMarks(phase, 2 * RUN_REACH / RUN_STANCE)
 }
 
 /** Road cycling: hands on the hoods, trunk forward, pedalling; the wheels turn and the road passes by. */
@@ -229,9 +231,10 @@ private fun frontCrawl(openWater: Boolean = false) = Motion.cycle(2.2f, camera =
     val sight = if (openWater) ramp(phase, 0.05f to 0f, 0.18f to 1f, 0.3f to 0f) else 0f
     body.torso(v(-0.45f, 1.6f), Basis.PRONE.turn(26f * sin(phase * TAU)), nod = -14f - 28f * sight)
     if (openWater) {
-        val float = v(-1.75f, water + 0.04f + 0.02f * sin(phase * TAU), 0.1f)
+        // The tow float trails just behind the feet, inside the fitted view.
+        val float = v(-1.5f, water + 0.04f + 0.02f * sin(phase * TAU), 0.1f)
         add(Cord(listOf(body.onHips(0f, 0f, 0.1f), float), 0.008f, Ink.CABLE, fit = false, bias = -0.1f))
-        add(Ball(float, 0.13f, Ink.BAND, fit = false, bias = -0.05f))
+        add(Ball(float, 0.13f, Ink.BAND, bias = -0.05f))
     }
     for (side in Side.entries) {
         val p = (phase + if (side == Side.NEAR) 0f else 0.5f) % 1f
@@ -276,7 +279,8 @@ private fun frontCrawl(openWater: Boolean = false) = Motion.cycle(2.2f, camera =
 private fun dribble(futsal: Boolean) = Motion.cycle(if (futsal) 1.4f else 1.6f, cycles = 2, camera = Camera(26f)) { phase ->
     val reach = if (futsal) 0.22f else 0.27f
     val stance = 0.45f
-    body.torso(v(0f, 0.86f + 0.015f * cos(phase * TAU * 2)), Basis.UPRIGHT.pitch(12f), nod = 10f)
+    // A little lower than a plain run: the touches keep the knees softer.
+    body.torso(v(0f, runPelvis(phase, reach, stance) - 0.03f), Basis.UPRIGHT.pitch(12f), nod = 10f)
     for (side in Side.entries) {
         val legPhase = (phase + if (side == Side.NEAR) 0f else 0.5f) % 1f
         gaitLeg(side, legPhase, reach = reach, lift = 0.08f, stance = stance, heelKick = 0.1f)

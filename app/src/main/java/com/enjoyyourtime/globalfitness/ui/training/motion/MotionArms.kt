@@ -1,22 +1,28 @@
 package com.enjoyyourtime.globalfitness.ui.training.motion
 
+import kotlin.math.cos
+import kotlin.math.sin
+
 // Arm patterns: curls, triceps extensions and wrist curls.
 
 /**
  * A standing curl: upper arms by the sides, elbows flexing from nearly straight to fully bent
- * (drifting slightly forward at the top). [hammer] holds the dumbbells with a neutral grip.
+ * (drifting slightly forward at the top). [hammer] holds the dumbbells with a neutral grip; the EZ
+ * bar is drawn with its camber. [overhand] (the reverse curl) holds the bar palms down: it sits on
+ * the back of the fists instead of in the palms, and the elbows bend a little less at the top.
  */
-internal fun standingCurl(grip: Grip, hammer: Boolean = false) = Motion.rep(Tempo.liftFirst(), Camera(34f)) { p ->
+internal fun standingCurl(grip: Grip, hammer: Boolean = false, overhand: Boolean = false) = Motion.rep(Tempo.liftFirst(), Camera(34f)) { p ->
     body.torso(v(0f, BodySize.STAND), nod = 4f)
     body.standOn(0f, width = 0.26f)
-    val elbow = lerp(12f, 138f, p)
+    val elbow = lerp(12f, if (overhand) 128f else 138f, p)
     for (side in Side.entries) {
         body.armAngles(side, limbDir(body.chest, side, lerp(2f, 12f, p), 7f), elbow, fold = body.chest.f)
     }
     val near = body.handOf(Side.NEAR)
     val far = body.handOf(Side.FAR)
     when (grip) {
-        Grip.BARBELL, Grip.EZ_BAR -> barbell((near + far) * 0.5f, length = if (grip == Grip.EZ_BAR) 1.25f else 1.5f, plateRadius = 0.15f, plates = 1)
+        Grip.EZ_BAR -> ezBar((near + far) * 0.5f, camber = foreArms(body), plateRadius = 0.15f)
+        Grip.BARBELL -> barbell((near + far) * 0.5f + palmSide(body) * (if (overhand) -PALM else PALM), length = 1.5f, plateRadius = 0.15f, plates = 1)
         Grip.CABLE -> {
             val handle = (near + far) * 0.5f
             handleBar(handle, 0.5f)
@@ -29,6 +35,49 @@ internal fun standingCurl(grip: Grip, hammer: Boolean = false) = Motion.rep(Temp
 
 /** The axis of a dumbbell held in a neutral grip: across the fist, in the plane the forearm bends in. */
 private fun curlHandle(arm: ArmPose): V3 = orthogonal(arm.apex, (arm.hand - arm.elbow).unit())
+
+/** How far a bar or handle sits from the centre of the fist, towards the palm (it lies in the fingers). */
+private const val PALM = 0.026f
+
+/** The palm side of a fist held with the palm turned the way the elbow bends (an underhand curl grip). */
+private fun palmOf(arm: ArmPose): V3 = orthogonal(-arm.apex, (arm.hand - arm.elbow).unit())
+
+/** [palmOf] averaged over both arms: where a two-handed bar sits relative to the fists' centres. */
+private fun palmSide(rig: Rig): V3 = (palmOf(rig.armOf(Side.NEAR)) + palmOf(rig.armOf(Side.FAR))).unit()
+
+/** From the hands towards the elbows, averaged over both arms: the plane an EZ bar's camber is drawn in. */
+private fun foreArms(rig: Rig): V3 =
+    orthogonal((rig.armOf(Side.NEAR).elbow - rig.handOf(Side.NEAR)) + (rig.armOf(Side.FAR).elbow - rig.handOf(Side.FAR)), V3.Z)
+
+/**
+ * Zottman curl: curled up palms up, the dumbbells turned over at the top (the forearms rotate, so
+ * the handles swing through a neutral grip), lowered palms down, and turned back at the bottom.
+ * The dumbbell sits on the palm side of each fist, in front of it on the way up and behind it on
+ * the way down.
+ */
+internal fun zottmanCurl(): Motion {
+    val loop = 3.0f
+    return Motion.cycle(loop, camera = Camera(34f)) { phase ->
+        val t = phase * loop
+        val p = ramp(t, 0.45f to 0f, 1.35f to 1f, 1.8f to 1f, 2.9f to 0f)
+        // 0 palms up, 180 palms down: turned over during the pause at the top, back during the one at the bottom.
+        val turn = if (t < 1.0f) ramp(t, 0.08f to 180f, 0.42f to 360f) else ramp(t, 1.38f to 0f, 1.77f to 180f)
+        body.torso(v(0f, BodySize.STAND), nod = 4f)
+        body.standOn(0f, width = 0.26f)
+        val elbow = lerp(12f, 134f, p)
+        for (side in Side.entries) {
+            body.armAngles(side, limbDir(body.chest, side, lerp(2f, 12f, p), 7f), elbow, fold = body.chest.f)
+            val arm = body.armOf(side)
+            val fore = (arm.hand - arm.elbow).unit()
+            val front = palmOf(arm)
+            val across = orthogonal(V3.Z, fore)
+            val a = rad(turn) * side.sign
+            val axis = across * cos(a) + front * sin(a)
+            val palm = front * cos(a) - across * sin(a)
+            dumbbell(arm.hand + palm * PALM, axis = axis)
+        }
+    }
+}
 
 /**
  * A preacher curl: seated with the upper arms resting on the sloped pad in front, elbows flexing
@@ -50,7 +99,7 @@ internal fun preacherCurl(grip: Grip) = Motion.rep(Tempo.liftFirst(), Camera(30f
         handleBar(hands, 0.42f)
         add(Rod(hands + V3.Z * 0.21f, top + V3.Z * 0.22f + armDir * 0.28f, 0.025f, Ink.FRAME, bias = -0.25f))
     } else {
-        barbell(hands, length = 1.25f, plateRadius = 0.14f, plates = 1)
+        ezBar(hands, camber = foreArms(body), plateRadius = 0.14f)
     }
 }
 
@@ -157,23 +206,54 @@ internal fun machineTricepsExtension() = Motion.rep(Tempo.liftFirst(), Camera(30
 }
 
 /**
- * Barbell wrist curl: seated, forearms along the thighs with the wrists past the knees; only the
- * hands move, curling the bar up and lowering it. [reverse] holds it palms down (the bar rises
- * higher with the knuckles).
+ * Barbell wrist curl: seated, forearms resting along the thighs with the wrists just past the knees;
+ * only the hands move, curling the bar up and lowering it. [reverse] holds it palms down: the bar
+ * hangs under the fists and the knuckles rise through a shorter range.
  */
-internal fun wristCurl(reverse: Boolean) = Motion.rep(Tempo.short(), Camera(34f)) { p ->
+internal fun wristCurl(reverse: Boolean) = Motion.rep(Tempo.short(), Camera(48f)) { p ->
+    val hands = forearmsOnThighs(if (reverse) lerp(-25f, 50f, p) else lerp(-55f, 62f, p), reverse)
+    barbell(hands, length = 1.3f, plateRadius = 0.1f, plates = 1)
+}
+
+/**
+ * The seated wrist-curl position shared by the barbell and dumbbell versions: on the end of a bench,
+ * each forearm lying along the top of its thigh (the elbow on the thigh, the wrist just past the
+ * knee), the trunk leaning forward just enough for the upper arms to reach; the hands bend [bend]
+ * degrees up (negative: down). Returns the centre of the load held in the fingers, between the hands:
+ * on top of the fists palms up, under them palms down ([palmsDown]).
+ */
+internal fun FrameBuilder.forearmsOnThighs(bend: Float, palmsDown: Boolean = false): V3 {
     val seatTop = Kit.BENCH_TOP
-    body.torso(v(-0.15f, seatTop + SEAT_HIP), Basis.UPRIGHT.pitch(38f), nod = 18f)
+    val pelvis = v(-0.15f, seatTop + SEAT_HIP)
+    body.torso(pelvis, Basis.UPRIGHT.pitch(38f), nod = 18f)
     body.standOn(0.33f, width = 0.32f, out = 6f)
     flatBench(-0.6f, 0.05f, seatTop)
-    val bend = if (reverse) lerp(-25f, 50f, p) else lerp(-55f, 62f, p)
-    for (side in Side.entries) {
+    // Where each forearm rests: on top of the thigh, the wrist a little past the knee cap.
+    val elbows = Side.entries.associateWith { side ->
         val leg = body.legOf(side)
-        val wrist = leg.knee + (leg.knee - leg.hip).unit() * 0.06f + V3.Y * 0.075f
-        val fore = (leg.knee - leg.hip).unit()
-        body.armWrist(side, wrist.withZ(side.sign * 0.13f), v(-0.3f, -1f, side.sign * 0.5f), dirXY(angleXY(fore) + bend))
+        val along = (leg.knee - leg.hip).unit()
+        val top = orthogonal(V3.Y, along)
+        val wrist = leg.knee + along * 0.05f + top * (BodySize.THIGH_RADIUS + BodySize.WRIST_RADIUS - 0.01f)
+        wrist to wrist - along * BodySize.WRIST
     }
-    barbell((body.handOf(Side.NEAR) + body.handOf(Side.FAR)) * 0.5f, length = 1.3f, plateRadius = 0.1f, plates = 1)
+    // The lean at which the upper arm reaches the elbow on the thigh exactly.
+    val elbow = elbows.getValue(Side.NEAR).second
+    val lean = solve(10f, 70f) { a ->
+        body.torso(pelvis, Basis.UPRIGHT.pitch(a), nod = 18f)
+        body.shoulder(Side.NEAR).distanceTo(elbow) - BodySize.UPPER_ARM
+    }
+    body.torso(pelvis, Basis.UPRIGHT.pitch(lean), nod = 18f)
+    for (side in Side.entries) {
+        val (wrist, e) = elbows.getValue(side)
+        val along = (wrist - e).unit()
+        val s = body.shoulder(side)
+        body.armWrist(side, wrist, e - s, rotate(along, V3.Z, rad(bend)))
+    }
+    val near = body.armOf(Side.NEAR)
+    val far = body.armOf(Side.FAR)
+    // The palm faces up (or down) square to the bent hand.
+    val palm = (orthogonal(V3.Y, (near.hand - near.wrist).unit()) + orthogonal(V3.Y, (far.hand - far.wrist).unit())).unit()
+    return (near.hand + far.hand) * 0.5f + palm * (if (palmsDown) -0.03f else 0.03f)
 }
 
 /**

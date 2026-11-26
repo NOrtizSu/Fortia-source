@@ -220,18 +220,24 @@ internal fun backLever(tuck: Boolean) = Motion.cycle(4f, camera = Camera(24f)) {
 internal fun planche(straddle: Boolean) = Motion.cycle(4f, camera = Camera(if (straddle) 30f else 26f, 6f)) { phase ->
     val sway = sin(phase * TAU)
     val handZ = 0.22f
-    val reach = armReach(handZ - BodySize.SHOULDER_HALF, 0f, 0.985f)
-    val tilt = rad(32f + 1.5f * sway)
+    val reach = armReach(handZ - BodySize.SHOULDER_HALF, 0f, if (straddle) 0.985f else 0.995f)
+    // The tuck leans less (the folded legs weigh less behind the hands) with the back rounded:
+    // hips a little above the shoulders, the head just below them, the knees tight to the chest
+    // between the straight arms.
+    val tilt = rad((if (straddle) 32f else 25f) + 1.5f * sway)
     val shoulder = v(sin(tilt) * reach, BodySize.FIST_RADIUS + cos(tilt) * reach)
-    val basis = Basis.UPRIGHT.pitch(if (straddle) 90f else 112f)
-    body.torso(shoulder - basis.u * SPINE, basis, bend = if (straddle) 0f else 14f, nod = -18f)
+    val basis = Basis.UPRIGHT.pitch(if (straddle) 90f else 80f)
+    val bend = if (straddle) 0f else 30f
+    // The shoulder line exactly over its target, the spine bent or not, so the arms stay locked.
+    val upper = basis.pitch(bend)
+    body.torso(shoulder - basis.u * BodySize.LOWER_SPINE - upper.u * (BodySize.UPPER_SPINE - BodySize.SHOULDER_DROP), basis, bend = bend, nod = if (straddle) -18f else -10f)
     for (side in Side.entries) body.arm(side, v(0f, BodySize.FIST_RADIUS, side.sign * handZ), v(-1f, 0f, side.sign * 0.4f))
     for (side in Side.entries) {
         if (straddle) {
             val dir = limbDir(body.hips, side, -3f, 28f)
             body.legAngles(side, dir, 3f, fold = -body.hips.f, foot = pointedAlong(dir, body.hips.f))
         } else {
-            bentLeg(side, 140f, 145f, out = 8f)
+            bentLeg(side, 142f, 145f, out = 2f)
         }
     }
 }
@@ -393,14 +399,16 @@ internal fun ringPushUp() = Motion.rep(Tempo.lowerFirst(), Camera(22f)) { p ->
     val ring = 0.16f
     val ankle = v(-0.85f, 0.185f)
     val line = LEGS + SPINE
-    val top = asin((0.66f - ankle.y) / line)
+    // Locked out at the top: the shoulders an arm's length above the rings.
+    val top = asin((ring + 0.57f - ankle.y) / line)
     val bottom = asin((0.34f - ankle.y) / line)
     val angle = deg(lerp(top, bottom, p))
     plankBody(ankle, angle, nod = 8f)
     val handX = ankle.x + line * cos(top)
     for (side in Side.entries) {
-        val hand = v(handX, ring, side.sign * lerp(0.25f, 0.22f, p))
-        body.arm(side, hand, v(-1f, 0.2f, side.sign * 0.8f))
+        val hand = v(handX, ring, side.sign * lerp(0.22f, 0.21f, p))
+        // Elbows back along the ribs, not flared.
+        body.arm(side, hand, v(-1f, 0.3f, side.sign * 0.22f))
         gymRing(hand, top = 2.6f)
     }
 }
@@ -471,12 +479,13 @@ internal fun clapPushUp() = Motion.cycle(2.2f, camera = Camera(30f, 6f)) { phase
  * hips, the hips turn to sweep the legs down to one side and across to the other.
  */
 internal fun hangingWindshieldWiper() = Motion.cycle(3.4f, camera = Camera(64f, 12f)) { phase ->
-    val turn = 55f * sin(phase * TAU)
+    val turn = 62f * sin(phase * TAU)
     val half = 0.3f
     val shoulder = v(-0.02f, BAR - armReach(half - BodySize.SHOULDER_HALF, 0.02f, 0.985f))
-    val basis = Basis.UPRIGHT.pitch(-14f).turn(turn)
-    body.torso(shoulder - basis.u * SPINE, basis, twist = -turn, nod = 8f)
+    // Leaning back under the bar with the straight legs raised high, pointing up towards it.
+    val basis = Basis.UPRIGHT.pitch(-28f).turn(turn)
+    body.torso(shoulder - basis.u * SPINE, basis, twist = -turn, nod = 12f)
     for (side in Side.entries) body.arm(side, v(0f, BAR, side.sign * half), v(-0.1f, -1f, side.sign * 1f))
-    for (side in Side.entries) bentLeg(side, 128f, 6f)
+    for (side in Side.entries) bentLeg(side, 136f, 6f)
     pullUpBar(0f, BAR)
 }

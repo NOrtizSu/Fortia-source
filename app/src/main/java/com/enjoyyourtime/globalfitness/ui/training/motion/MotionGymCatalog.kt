@@ -27,11 +27,11 @@ internal val gymMotions: Map<String, () -> Motion> = mapOf(
     "zercher_squat" to { zercherSquat() },
     "rack_pull" to { rackPull() },
     "seated_good_morning" to { seatedGoodMorning() },
-    "barbell_reverse_curl" to { standingCurl(Grip.BARBELL) },
+    "barbell_reverse_curl" to { standingCurl(Grip.BARBELL, overhand = true) },
     "landmine_rotation" to { landmineRotation() },
     // Dumbbells
     "chest_supported_dumbbell_row" to { chestSupportedRow() },
-    "zottman_curl" to { standingCurl(Grip.DUMBBELLS) },
+    "zottman_curl" to { zottmanCurl() },
     "dumbbell_wrist_curl" to { dumbbellWristCurl(reverse = false) },
     "dumbbell_reverse_wrist_curl" to { dumbbellWristCurl(reverse = true) },
     "dumbbell_sumo_squat" to { sumoSquat() },

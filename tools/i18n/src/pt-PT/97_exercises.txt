@@ -436,3 +436,61 @@ ex_dumbbell_punches = Socos com halteres
 ex_bag_kicks = Pontapés circulares no saco
 ex_knee_strikes = Joelhadas no saco
 ex_sprawl = Sprawl
+
+# After 1.11: Core [core]
+ex_ab_wheel_rollout = Roda abdominal (ab wheel)
+ex_plank_shoulder_tap = Prancha com toques no ombro
+ex_plank_up_down = Prancha sobe e desce
+ex_flutter_kicks = Flutter kicks (pernas alternadas)
+ex_scissor_kicks = Tesouras cruzadas (scissor kicks)
+ex_heel_taps = Toques no calcanhar
+ex_toe_touch_crunch = Crunch a tocar nos pés
+ex_decline_sit_up = Sit-up no banco declinado
+ex_side_plank_hip_dip = Prancha lateral com descida da anca
+ex_hanging_oblique_knee_raise = Elevação oblíqua de joelhos suspenso
+ex_lying_windshield_wiper = Limpa para-brisas deitado
+ex_cable_side_bend = Flexão lateral na polia
+
+# After 1.11: Glutes, hips and legs [legs]
+ex_clamshell = Clamshell com minibanda
+ex_fire_hydrant = Fire hydrant (hidrante)
+ex_side_lying_leg_raise = Elevação lateral da perna deitado de lado
+ex_monster_walk = Monster walk com banda
+ex_frog_pump = Frog pump
+ex_single_leg_hip_thrust = Hip thrust a uma perna
+ex_b_stance_hip_thrust = Hip thrust em B-stance
+ex_curtsy_lunge = Afundos cruzados com halteres
+ex_glute_ham_raise = Glute-ham raise na GHD
+ex_slider_hamstring_curl = Curl femoral com sliders
+ex_box_squat = Agachamento à caixa (box squat)
+ex_stiff_leg_deadlift = Peso morto com pernas direitas (stiff)
+ex_step_down = Descida controlada do degrau (step-down)
+
+# After 1.11: Upper body [upper]
+ex_spider_curl = Curl aranha (spider curl)
+ex_dumbbell_preacher_curl = Curl Scott com halter
+ex_bayesian_cable_curl = Curl bayesiano na polia
+ex_drag_curl = Curl drag com barra
+ex_cross_body_hammer_curl = Curl martelo cruzado
+ex_tate_press = Tate press
+ex_dumbbell_skull_crusher = Extensão de tríceps deitado com halteres
+ex_single_arm_cable_pushdown = Extensão de tríceps na polia a uma mão
+ex_decline_dumbbell_press = Supino declinado com halteres
+ex_dumbbell_squeeze_press = Squeeze press com halteres
+ex_seal_row = Seal row
+ex_meadows_row = Remada Meadows
+ex_single_arm_lat_pulldown = Puxada à frente a uma mão
+ex_z_press = Z press
+ex_prone_y_t_w_raise = Elevações Y-T-W de bruços
+ex_scapular_pull_up = Elevações escapulares
+
+# After 1.11: Plyometrics and conditioning [plyo]
+ex_broad_jump = Salto horizontal sem corrida
+ex_lateral_bound = Saltos laterais a uma perna (lateral bounds)
+ex_depth_jump = Salto em profundidade (depth jump)
+ex_star_jump = Salto estrela
+ex_squat_thrust = Squat thrust (burpee sem salto)
+ex_jumping_lunge = Afundos com salto
+ex_inchworm = Inchworm (lagarta)
+ex_burpee_pull_up = Burpee com elevação na barra
+ex_lateral_shuffle = Deslocamento lateral (shuffle)

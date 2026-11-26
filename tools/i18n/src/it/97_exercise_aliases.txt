@@ -72,7 +72,7 @@ exa_kettlebell_high_pull = sumo high pull, tirata alta, kb
 exa_push_up = piegamenti, piegamenti sulle braccia, push up, pushup
 exa_pull_up = trazioni, pull up, sbarra, trazioni prone
 exa_parallel_bar_dip = dip, dips, parallele
-exa_burpee = burpees, squat thrust
+exa_burpee = burpees
 exa_mountain_climber = climbers, scalatore
 exa_plank = plank frontale, plank sugli avambracci, tenuta addominale
 exa_farmers_carry = farmer walk, camminata del contadino, trasporto manubri
@@ -91,7 +91,7 @@ exa_high_knees = skip, ginocchia alte, corsa sul posto
 exa_butt_kicks = calciata, calciata dietro, talloni ai glutei
 exa_box_jump = box, salto sul box, pliometria, salto sul cassone
 exa_tuck_jump = tuck jump, salto raccolto, ginocchia al petto
-exa_skater_jump = pattinatore, skater, balzi laterali, salti laterali
+exa_skater_jump = pattinatore, skater
 exa_bear_crawl = orso, camminata dell'orso, quadrupedia, gattonare
 exa_shadow_boxing = boxe, boxe a vuoto, pugni, shadow, jab, diretto, cross, uno-due
 exa_step_aerobics = step, aerobica, step class
@@ -237,3 +237,61 @@ exa_dumbbell_punches = boxe, pugni, pugni con i pesi, punches
 exa_bag_kicks = kickboxing, muay thai, calci, calcio circolare, roundhouse
 exa_knee_strikes = muay thai, ginocchio, ginocchiate, kickboxing
 exa_sprawl = mma, lotta, wrestling, difesa dal takedown, difesa dalle prese
+
+# After 1.11: Core [core]
+exa_ab_wheel_rollout = ruota addominale, rotella addominali, ab wheel, ab roller, rollout
+exa_plank_shoulder_tap = tocco spalla, shoulder tap, plank alto, tocchi di spalla, core
+exa_plank_up_down = up down, plank dinamico, commando, plank salita e discesa, da gomiti a mani
+exa_flutter_kicks = flutter kicks, battiti di gambe, forbici verticali, addominali bassi, battiti
+exa_scissor_kicks = forbici, forbici orizzontali, scissor kicks, gambe incrociate, addominali bassi
+exa_heel_taps = toccare i talloni, heel taps, tocchi tallone, obliqui, addominali laterali
+exa_toe_touch_crunch = toccare le punte, toe touch, crunch gambe in alto, addominali, tocco piedi
+exa_decline_sit_up = panca declinata, sit up declinato, addominali panca inclinata, crunch declinato, addominali
+exa_side_plank_hip_dip = discese del bacino, hip dips, plank laterale dinamico, obliqui
+exa_hanging_oblique_knee_raise = obliqui alla sbarra, ginocchia di lato, knee raise obliquo, sbarra, addominali
+exa_lying_windshield_wiper = tergicristalli, tergicristallo, obliqui a terra, rotazione gambe
+exa_cable_side_bend = inclinazione laterale, flessione laterale, obliqui ai cavi, side bend, cavo
+
+# After 1.11: Glutes, hips and legs [legs]
+exa_clamshell = conchiglia, clamshell, gluteo medio, abduzione, mini band, elastico
+exa_fire_hydrant = fire hydrant, cagnolino, abduzione a quattro zampe, quadrupedia, gluteo medio
+exa_side_lying_leg_raise = sollevamento laterale gamba, abduzione sdraiato, alzata laterale della gamba, gluteo medio
+exa_monster_walk = monster walk, camminata del mostro, camminata con elastico, attivazione glutei, mini band
+exa_frog_pump = rana, ponte rana, ponte a farfalla, glutei, frog pump
+exa_single_leg_hip_thrust = hip thrust monopodalico, hip thrust una gamba, ponte glutei una gamba, glutei
+exa_b_stance_hip_thrust = b stance, hip thrust sfalsato, hip thrust con bilanciere sfalsato, glutei, bilanciere
+exa_curtsy_lunge = riverenza, affondo riverenza, affondo incrociato, curtsy, glutei
+exa_glute_ham_raise = ghr, ghd, femorali, glutei, panca ghd
+exa_slider_hamstring_curl = slider, dischi scorrevoli, asciugamano, curl femorale a terra, femorali
+exa_box_squat = box squat, squat sulla panca, squat al box, squat seduto, squat
+exa_stiff_leg_deadlift = stacco gambe rigide, gambe tese, stiff leg, sldl, femorali
+exa_step_down = discesa dal gradino, step down, discesa eccentrica, ginocchio, gradino
+
+# After 1.11: Upper body [upper]
+exa_spider_curl = spider, curl panca inclinata prono, curl a pancia in giù, bicipiti
+exa_dumbbell_preacher_curl = curl scott, panca scott, preacher curl, curl a un braccio, bicipiti
+exa_bayesian_cable_curl = bayesian, curl ai cavi dietro il corpo, curl cavo basso, bicipiti
+exa_drag_curl = drag, curl trascinando il bilanciere, curl vicino al corpo, bicipiti
+exa_cross_body_hammer_curl = pinwheel, curl a martello trasversale, curl martello verso la spalla, brachiale, bicipiti
+exa_tate_press = tate, estensione tricipiti gomiti larghi, tricipiti manubri, tricipiti
+exa_dumbbell_skull_crusher = french press manubri, estensioni tricipiti sdraiato, skull crusher manubri, tricipiti
+exa_single_arm_cable_pushdown = tricipiti a un braccio, pushdown a una mano, estensione al cavo unilaterale, tricipiti
+exa_decline_dumbbell_press = panca declinata, petto basso, distensioni declinate, manubri, pettorali
+exa_dumbbell_squeeze_press = squeeze, hex press, crush press, manubri uniti, pettorali
+exa_seal_row = seal, rematore prono, rematore su panca, rematore bilanciere, schiena
+exa_meadows_row = meadows, rematore landmine, rematore con bilanciere a un braccio, schiena
+exa_single_arm_lat_pulldown = lat machine un braccio, trazione unilaterale, cavo alto a una mano, schiena
+exa_z_press = z, lento avanti seduto a terra, spalle seduto, spalle
+exa_prone_y_t_w_raise = ytw, y t w, cuffia dei rotatori, scapole, deltoide posteriore
+exa_scapular_pull_up = trazione scapolare, scap pull up, sospensione attiva, depressione scapolare
+
+# After 1.11: Plyometrics and conditioning [plyo]
+exa_broad_jump = salto in lungo, salto orizzontale, salto a piedi uniti, pliometria, esplosività
+exa_lateral_bound = balzo laterale, balzi laterali a una gamba, pliometria, salti di lato
+exa_depth_jump = salto in profondità, drop jump, salto da cassone, pliometria, box
+exa_star_jump = salto a stella, salto stella, star jump, pliometria, esplosivo
+exa_squat_thrust = mezzo burpee, burpee senza flessione, burpee senza salto, thrust
+exa_jumping_lunge = affondi saltati, affondi pliometrici, split jump, affondi alternati con salto, pliometria
+exa_inchworm = verme, bruco, camminata con le mani, inchworm, mobilità
+exa_burpee_pull_up = burpee trazione, burpee e trazione, crossfit, sbarra
+exa_lateral_shuffle = passi laterali, spostamenti laterali, shuffle, agilità, side shuffle

@@ -424,3 +424,61 @@ ex_dumbbell_punches = Schläge mit Kurzhanteln
 ex_bag_kicks = Roundhouse Kicks am Boxsack
 ex_knee_strikes = Kniestöße am Boxsack
 ex_sprawl = Sprawl
+
+# After 1.11: Core [core]
+ex_ab_wheel_rollout = Ab-Wheel-Rollout
+ex_plank_shoulder_tap = Stütz mit Schulter-Taps
+ex_plank_up_down = Plank Up-Down
+ex_flutter_kicks = Flutter Kicks
+ex_scissor_kicks = Scissor Kicks
+ex_heel_taps = Fersen-Taps
+ex_toe_touch_crunch = Crunch mit Zehenberührung
+ex_decline_sit_up = Sit-up an der Negativbank
+ex_side_plank_hip_dip = Seitstütz mit Hüftsenken
+ex_hanging_oblique_knee_raise = Hängendes seitliches Knieheben
+ex_lying_windshield_wiper = Scheibenwischer liegend
+ex_cable_side_bend = Seitneigen am Kabel
+
+# After 1.11: Glutes, hips and legs [legs]
+ex_clamshell = Clamshell mit Band
+ex_fire_hydrant = Fire Hydrant
+ex_side_lying_leg_raise = Seitliches Beinheben in Seitlage
+ex_monster_walk = Monster Walk mit Band
+ex_frog_pump = Frog Pump
+ex_single_leg_hip_thrust = Einbeiniger Hip Thrust
+ex_b_stance_hip_thrust = B-Stance Hip Thrust
+ex_curtsy_lunge = Überkreuz-Ausfallschritt mit Kurzhanteln
+ex_glute_ham_raise = Glute-Ham-Raise
+ex_slider_hamstring_curl = Beinbeuger mit Sliders
+ex_box_squat = Box Squat
+ex_stiff_leg_deadlift = Kreuzheben mit gestreckten Beinen
+ex_step_down = Step-down
+
+# After 1.11: Upper body [upper]
+ex_spider_curl = Spider Curl
+ex_dumbbell_preacher_curl = Scottcurl mit Kurzhantel
+ex_bayesian_cable_curl = Bayesian Curl am Kabel
+ex_drag_curl = Drag Curl mit Langhantel
+ex_cross_body_hammer_curl = Hammercurl über Kreuz
+ex_tate_press = Tate Press
+ex_dumbbell_skull_crusher = Kurzhantel-Stirndrücken
+ex_single_arm_cable_pushdown = Einarmiges Trizepsdrücken am Kabel
+ex_decline_dumbbell_press = Kurzhantel-Negativbankdrücken
+ex_dumbbell_squeeze_press = Squeeze Press mit Kurzhanteln
+ex_seal_row = Seal Row
+ex_meadows_row = Meadows Row
+ex_single_arm_lat_pulldown = Einarmiger Latzug
+ex_z_press = Z Press
+ex_prone_y_t_w_raise = Y-T-W-Heben in Bauchlage
+ex_scapular_pull_up = Scapular Pull-up
+
+# After 1.11: Plyometrics and conditioning [plyo]
+ex_broad_jump = Standweitsprung
+ex_lateral_bound = Lateral Bounds
+ex_depth_jump = Tiefsprung
+ex_star_jump = Sternsprung aus der Hocke
+ex_squat_thrust = Squat Thrust
+ex_jumping_lunge = Sprung-Ausfallschritte
+ex_inchworm = Inchworm
+ex_burpee_pull_up = Burpee mit Klimmzug
+ex_lateral_shuffle = Lateral Shuffle

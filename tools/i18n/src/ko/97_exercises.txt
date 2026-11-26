@@ -407,3 +407,61 @@ ex_dumbbell_punches = 덤벨 펀치
 ex_bag_kicks = 샌드백 돌려차기
 ex_knee_strikes = 샌드백 니킥
 ex_sprawl = 스프롤
+
+# After 1.11: Core [core]
+ex_ab_wheel_rollout = 앱 휠 롤아웃
+ex_plank_shoulder_tap = 플랭크 숄더 탭
+ex_plank_up_down = 플랭크 업다운
+ex_flutter_kicks = 플러터 킥
+ex_scissor_kicks = 시저 킥
+ex_heel_taps = 힐 탭
+ex_toe_touch_crunch = 토 터치 크런치
+ex_decline_sit_up = 디클라인 싯업
+ex_side_plank_hip_dip = 사이드 플랭크 힙 딥
+ex_hanging_oblique_knee_raise = 행잉 오블리크 니 레이즈
+ex_lying_windshield_wiper = 라잉 와이퍼
+ex_cable_side_bend = 케이블 사이드 벤드
+
+# After 1.11: Glutes, hips and legs [legs]
+ex_clamshell = 밴드 클램쉘
+ex_fire_hydrant = 파이어 하이드란트
+ex_side_lying_leg_raise = 사이드 라잉 레그 레이즈
+ex_monster_walk = 밴드 몬스터 워크
+ex_frog_pump = 프로그 펌프
+ex_single_leg_hip_thrust = 싱글 레그 힙 쓰러스트
+ex_b_stance_hip_thrust = B 스탠스 힙 쓰러스트
+ex_curtsy_lunge = 덤벨 커트시 런지
+ex_glute_ham_raise = 글루트 햄 레이즈
+ex_slider_hamstring_curl = 슬라이더 햄스트링 컬
+ex_box_squat = 박스 스쿼트
+ex_stiff_leg_deadlift = 스티프 레그 데드리프트
+ex_step_down = 스텝 다운
+
+# After 1.11: Upper body [upper]
+ex_spider_curl = 스파이더 컬
+ex_dumbbell_preacher_curl = 덤벨 프리처 컬
+ex_bayesian_cable_curl = 베이지안 케이블 컬
+ex_drag_curl = 바벨 드래그 컬
+ex_cross_body_hammer_curl = 크로스 바디 해머 컬
+ex_tate_press = 테이트 프레스
+ex_dumbbell_skull_crusher = 덤벨 스컬 크러셔
+ex_single_arm_cable_pushdown = 원암 케이블 푸시다운
+ex_decline_dumbbell_press = 디클라인 덤벨 프레스
+ex_dumbbell_squeeze_press = 덤벨 스퀴즈 프레스
+ex_seal_row = 씰 로우
+ex_meadows_row = 메도우즈 로우
+ex_single_arm_lat_pulldown = 원암 랫 풀다운
+ex_z_press = Z 프레스
+ex_prone_y_t_w_raise = 프론 Y-T-W 레이즈
+ex_scapular_pull_up = 스캐퓰라 풀업
+
+# After 1.11: Plyometrics and conditioning [plyo]
+ex_broad_jump = 브로드 점프
+ex_lateral_bound = 래터럴 바운드
+ex_depth_jump = 뎁스 점프
+ex_star_jump = 스쿼트 스타 점프
+ex_squat_thrust = 스쿼트 쓰러스트
+ex_jumping_lunge = 점핑 런지
+ex_inchworm = 인치웜
+ex_burpee_pull_up = 버피 풀업
+ex_lateral_shuffle = 래터럴 셔플

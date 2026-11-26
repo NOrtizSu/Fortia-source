@@ -412,3 +412,61 @@ ex_dumbbell_punches = لكمات بالدمبل
 ex_bag_kicks = ركلات دائرية على الكيس
 ex_knee_strikes = ضربات الركبة على الكيس
 ex_sprawl = سبرول
+
+# After 1.11: Core [core]
+ex_ab_wheel_rollout = عجلة البطن
+ex_plank_shoulder_tap = البلانك مع لمس الكتف
+ex_plank_up_down = البلانك صعودًا ونزولًا
+ex_flutter_kicks = ركلات الرفرفة (فلاتر)
+ex_scissor_kicks = ركلات المقص (سيزور)
+ex_heel_taps = لمس الكعبين
+ex_toe_touch_crunch = كرنش لمس القدمين
+ex_decline_sit_up = الجلوس من الاستلقاء على مقعد منحدر
+ex_side_plank_hip_dip = البلانك الجانبي مع خفض الورك
+ex_hanging_oblique_knee_raise = رفع الركبتين معلقًا بشكل مائل
+ex_lying_windshield_wiper = ماسحات الزجاج مستلقيًا
+ex_cable_side_bend = ميل جانبي بالكابل
+
+# After 1.11: Glutes, hips and legs [legs]
+ex_clamshell = المحارة بشريط مقاومة
+ex_fire_hydrant = رفع الساق جانبًا على أربع (فاير هيدرانت)
+ex_side_lying_leg_raise = رفع الساق جانبيًا مستلقيًا
+ex_monster_walk = مشية الوحش بشريط مقاومة
+ex_frog_pump = جسر الضفدع (فروغ بمب)
+ex_single_leg_hip_thrust = دفع الورك بساق واحدة
+ex_b_stance_hip_thrust = دفع الورك بوضعية B
+ex_curtsy_lunge = طعن كورتسي بالدمبل
+ex_glute_ham_raise = جلوت هام ريز (GHD)
+ex_slider_hamstring_curl = ثني الفخذ الخلفي بأقراص الانزلاق
+ex_box_squat = سكوات على الصندوق
+ex_stiff_leg_deadlift = الرفعة الميتة بساقين مستقيمتين
+ex_step_down = النزول من الصندوق بتحكم
+
+# After 1.11: Upper body [upper]
+ex_spider_curl = ثني العنكبوت (سبايدر كيرل)
+ex_dumbbell_preacher_curl = بريتشر كيرل بالدمبل
+ex_bayesian_cable_curl = ثني بايزيان بالكابل
+ex_drag_curl = ثني السحب بالبار (دراغ كيرل)
+ex_cross_body_hammer_curl = ثني المطرقة عبر الجسم
+ex_tate_press = ضغط تيت
+ex_dumbbell_skull_crusher = الضغط الفرنسي بالدمبل
+ex_single_arm_cable_pushdown = دفع الترايسبس بالكابل بذراع واحدة
+ex_decline_dumbbell_press = ضغط منحدر بالدمبل
+ex_dumbbell_squeeze_press = ضغط العصر بالدمبل (سكويز)
+ex_seal_row = تجديف الفقمة (سيل رو)
+ex_meadows_row = تجديف ميدوز
+ex_single_arm_lat_pulldown = السحب العلوي بذراع واحدة
+ex_z_press = ضغط Z
+ex_prone_y_t_w_raise = رفع Y-T-W منبطحًا
+ex_scapular_pull_up = العقلة الكتفية
+
+# After 1.11: Plyometrics and conditioning [plyo]
+ex_broad_jump = القفز الطويل من الثبات
+ex_lateral_bound = القفز الجانبي بساق واحدة
+ex_depth_jump = القفز العمقي (ديبث جامب)
+ex_star_jump = قفزة النجمة من السكوات
+ex_squat_thrust = سكوات ثراست (بيربي بلا قفز)
+ex_jumping_lunge = الطعن بالقفز
+ex_inchworm = الدودة (إنشورم)
+ex_burpee_pull_up = بيربي مع العقلة
+ex_lateral_shuffle = الخطو الجانبي السريع
