@@ -19,6 +19,7 @@ import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
@@ -54,6 +55,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -145,6 +147,7 @@ private fun FilterBar(
     equipment: Equipment?,
     onEquipment: (Equipment?) -> Unit,
 ) {
+    val focusManager = LocalFocusManager.current
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
         OutlinedTextField(
             value = query,
@@ -158,6 +161,8 @@ private fun FilterBar(
             },
             singleLine = true,
             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+            // The list already shows the results as they are typed: the search key only puts the keyboard away.
+            keyboardActions = KeyboardActions(onSearch = { focusManager.clearFocus() }),
             modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
         )
         LazyRow(contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -274,6 +279,7 @@ fun ExercisePickerScreen(
         mutableStateListOf<String>()
     }
     val filter = BrowseFilter(query, muscle, equipment)
+    val focusManager = LocalFocusManager.current
     LaunchedEffect(createdExerciseId) {
         if (createdExerciseId != null) {
             if (createdExerciseId !in selected) selected.add(createdExerciseId)
@@ -320,7 +326,15 @@ fun ExercisePickerScreen(
                     return@LazyColumn
                 }
                 item(key = "create") { CreateRow(onCreate) }
-                val toggle: (String) -> Unit = { id -> if (id in selected) selected.remove(id) else selected.add(id) }
+                // A tick puts the keyboard away (the exercise is found), uncovering the "add" button under it; unticking leaves it.
+                val toggle: (String) -> Unit = { id ->
+                    if (id in selected) {
+                        selected.remove(id)
+                    } else {
+                        selected.add(id)
+                        focusManager.clearFocus()
+                    }
+                }
                 if (filter.active) {
                     val found = items.filter(filter::accepts)
                     if (found.isEmpty()) item(key = "none") { EmptyText(stringResource(R.string.training_no_results)) }

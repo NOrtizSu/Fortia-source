@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Clear
@@ -44,6 +45,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
@@ -71,6 +73,7 @@ fun FoodSearchScreen(onOpen: (String) -> Unit, onBack: () -> Unit) {
     val query by vm.query.collectAsStateWithLifecycle()
     val results by vm.results.collectAsStateWithLifecycle()
     val focus = remember { FocusRequester() }
+    val focusManager = LocalFocusManager.current
     // The food whose deletion is being confirmed, saved by its reference across a rotation.
     var deletingRef by rememberSaveable { mutableStateOf<String?>(null) }
     // Choosing the food of one item of a plate: a food of the list, nothing typed by hand.
@@ -100,6 +103,8 @@ fun FoodSearchScreen(onOpen: (String) -> Unit, onBack: () -> Unit) {
                     }
                 },
                 keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences, imeAction = ImeAction.Search),
+                // The list already shows the results as they are typed: the search key only puts the keyboard away.
+                keyboardActions = KeyboardActions(onSearch = { focusManager.clearFocus() }),
                 modifier = Modifier.pageContentWidth().fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp).focusRequester(focus),
             )
             // At most PageMaxWidth wide and centred on a wide window; the list still scrolls from the edges.

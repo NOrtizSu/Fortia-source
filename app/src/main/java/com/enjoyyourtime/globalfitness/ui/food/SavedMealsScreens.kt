@@ -44,6 +44,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
@@ -282,6 +283,7 @@ fun SavedMealPickScreen(onBack: () -> Unit) {
     val vm = repeatMealsViewModel()
     val query by food.query.collectAsStateWithLifecycle()
     val results by food.results.collectAsStateWithLifecycle()
+    val focusManager = LocalFocusManager.current
     LaunchedEffect(Unit) {
         food.ensureCatalog()
         food.setQuery("")
@@ -300,6 +302,8 @@ fun SavedMealPickScreen(onBack: () -> Unit) {
                     }
                 },
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+                // The list already shows the results as they are typed: the search key only puts the keyboard away.
+                keyboardActions = KeyboardActions(onSearch = { focusManager.clearFocus() }),
                 modifier = Modifier.pageContentWidth().fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
             )
             PageWidth(Modifier.weight(1f), min = 0.dp) { margin ->
