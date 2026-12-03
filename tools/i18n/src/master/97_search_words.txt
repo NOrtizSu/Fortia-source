@@ -1,0 +1,41 @@
+# Search words of muscles and equipment (ui/training/TrainingLabels.kt). Never shown: the exercise search also looks
+# in them, like the exa_ words of 97_exercise_aliases.txt, so "espalda" finds the back exercises and "smith" the
+# Multipower ones. musa_<muscle>: the other names people type for that body part (it is added to the exercises whose
+# main muscle it is); eqa_<equipment>: the other names of the equipment. Comma-separated, lower case is fine; write
+# what people type in your language, not a word-for-word translation, and leave out any word that is also the name
+# of a different muscle or equipment (no "biceps" for the hamstrings). Every word of a phrase is searched on its own and
+# inside longer words, so leave out a phrase with a general word in it: "cable machine" made "machine" list every cable
+# exercise, "piernas" made "de pie" list every leg exercise, and "legs" made "leg raise" list the calf raises.
+# Such a phrase stays only when people type it and nothing else would find it: without "máquina smith" and
+# "barra guiada" those searches find nothing in Spanish, where the equipment is called Multipower.
+musa_chest = pecs, pectorals ||| pectoral, pectorales, pecs
+musa_shoulders = delts, deltoids ||| deltoides, delts
+musa_biceps = arms ||| brazos
+musa_triceps = arms ||| brazos
+musa_forearms = grip, wrists, arms ||| agarre, muñecas, brazos
+musa_abs = abdominals, abdomen, core, six pack, stomach, belly ||| abdomen, abs, core, six pack, tableta, vientre
+musa_obliques = core, waist ||| cintura, core
+musa_traps = trapezius, back ||| espalda
+musa_lats = latissimus, back ||| espalda
+musa_lower_back = erectors, spinal erectors ||| espalda baja, erectores espinales, zona lumbar
+musa_glutes = butt, booty, bum ||| culo, trasero, nalgas, pompis, cola
+musa_quads = quadriceps ||| muslos
+musa_hamstrings = hams ||| femorales, isquiosurales
+musa_adductors = inner thigh, groin ||| interior del muslo, ingle
+musa_calves = calf, soleus ||| pantorrillas, sóleo
+musa_neck = cervical ||| cervicales
+eqa_barbell = olympic bar, free weights ||| barra olímpica, peso libre
+eqa_dumbbell = db, free weights ||| pesas, peso libre
+eqa_kettlebell = kb, free weights ||| pesa rusa, pesas rusas, kb, peso libre
+eqa_machine = weight machine, selectorized ||| aparatos
+eqa_cable = pulley ||| cable, cables
+eqa_smith = multipower ||| smith, máquina smith, barra guiada, multi power
+eqa_bodyweight = no equipment, at home ||| sin material, sin equipo, en casa, peso propio
+eqa_band = elastic band, rubber band, loop band, mini band, tubing ||| gomas, goma elástica, ligas, banda de resistencia, elástico, elásticos
+
+# Words the exercise search leaves out of what the user types: the articles, prepositions and conjunctions that go
+# between the words of an exercise name ("press DE banca CON barra"), so a name is found whichever of them is typed.
+# Comma-separated. A language that does not write such words apart keeps the English list (people type English names too).
+# Not a word that exercise names use to tell exercises apart: "one" and "without" in Spanish ("a UNA pierna", "SIN
+# peso"). German keeps "ein/einem" here because its names say "einarmig", which "mit einem Arm" then finds.
+search_connectors = a, an, the, of, with, on, in, at, to, and, for ||| a, al, con, de, del, el, en, la, las, los, para, por, y, o

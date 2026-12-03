@@ -21,8 +21,9 @@ class LatestCatalogTest {
 
     @Test
     fun theCatalogHasTheNumbersOfTheStoreListing() {
-        // 384 in 1.8–1.11, plus the 50 added after 1.11 (NextCorePlyoCatalogTest, NextLegsUpperCatalogTest).
-        assertEquals(434, all.count { it.equipment != Equipment.SPORT })
+        // 384 in 1.8–1.11, the 50 added after 1.11 (NextCorePlyoCatalogTest, NextLegsUpperCatalogTest) and the 35
+        // everyday gym exercises added after 1.13 (GymUpperCatalogTest, GymLowerCatalogTest).
+        assertEquals(469, all.count { it.equipment != Equipment.SPORT })
         assertEquals(34, SportsCatalog.all.size)
         assertEquals(89, GROUPS.values.sumOf { it.size })
         assertEquals(12, NEW_SPORTS.size)

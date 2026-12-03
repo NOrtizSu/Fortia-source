@@ -1310,8 +1310,8 @@
     <string name="exa_stair_climber">stairmaster, stepmill, stair machine, stairs</string>
     <string name="exa_ski_erg">skierg, ski</string>
     <!-- Machines and cables -->
-    <string name="exa_pec_deck">butterfly, fly machine, chest fly</string>
-    <string name="exa_reverse_pec_deck">rear delt machine, reverse fly</string>
+    <string name="exa_pec_deck">butterfly, fly machine, chest fly, pec fly, peck deck, machine fly</string>
+    <string name="exa_reverse_pec_deck">rear delt machine, reverse fly, reverse butterfly, reverse peck deck, rear delt fly, reverse machine fly</string>
     <string name="exa_leg_press_machine">leg sled, 45 degree press</string>
     <string name="exa_hip_abductor_machine">outer thigh, abduction</string>
     <string name="exa_hip_adductor_machine">inner thigh, adduction</string>
@@ -1319,21 +1319,21 @@
     <string name="exa_high_row_machine">hammer strength high row</string>
     <string name="exa_t_bar_row_machine">t-bar machine</string>
     <string name="exa_standing_leg_curl_machine">hamstring curl</string>
-    <string name="exa_lat_pulldown_machine">pulldown, lat pull</string>
+    <string name="exa_lat_pulldown_machine">pulldown, lat pull, wide-grip pulldown, front pulldown, pull down</string>
     <string name="exa_seated_cable_row">low row, cable row</string>
-    <string name="exa_cable_crossover">crossover, cable fly</string>
-    <string name="exa_face_pull">rope pull to face</string>
+    <string name="exa_cable_crossover">crossover, cable fly, high-to-low cable fly</string>
+    <string name="exa_face_pull">rope pull to face, rear delt pull</string>
     <string name="exa_reverse_grip_lat_pulldown">underhand pulldown, supinated pulldown</string>
     <string name="exa_cable_chest_press">standing chest press</string>
     <string name="exa_cable_reverse_fly">rear delt cable fly, reverse crossover</string>
     <string name="exa_cable_y_raise">y raise</string>
     <string name="exa_cable_upright_row">upright row</string>
     <!-- Free weights -->
-    <string name="exa_barbell_bench_press">bench, bench press, chest press</string>
-    <string name="exa_barbell_back_squat">squat, back squat</string>
+    <string name="exa_barbell_bench_press">bench, bench press, chest press, flat bench</string>
+    <string name="exa_barbell_back_squat">squat, back squat, squats, high bar, low bar</string>
     <string name="exa_barbell_deadlift">conventional deadlift</string>
-    <string name="exa_barbell_overhead_press">military press, ohp, shoulder press</string>
-    <string name="exa_skull_crusher">lying triceps extension</string>
+    <string name="exa_barbell_overhead_press">military press, ohp, shoulder press, strict press, standing press</string>
+    <string name="exa_skull_crusher">lying triceps extension, ez-bar skull crusher</string>
     <string name="exa_barbell_hip_thrust">glute bridge</string>
     <string name="exa_bulgarian_split_squat">split squat, rear-foot elevated</string>
     <string name="exa_kettlebell_swing">kb swing</string>
@@ -1352,9 +1352,9 @@
     <string name="exa_kettlebell_snatch">kb snatch, one-arm snatch</string>
     <string name="exa_kettlebell_high_pull">sumo high pull</string>
     <!-- Bodyweight and calisthenics -->
-    <string name="exa_push_up">press-up, pushup</string>
-    <string name="exa_pull_up">pullup, chin</string>
-    <string name="exa_parallel_bar_dip">dips</string>
+    <string name="exa_push_up">press-up, pushup, push ups</string>
+    <string name="exa_pull_up">pullup, chin, pull ups, overhand pull-up</string>
+    <string name="exa_parallel_bar_dip">dips, chest dips, triceps dips</string>
     <string name="exa_burpee">burpees, chest to floor</string>
     <string name="exa_mountain_climber">climbers</string>
     <string name="exa_plank">front plank, forearm plank</string>
@@ -1510,6 +1510,146 @@
     <string name="exa_bag_kicks">kickboxing, muay thai, kicks</string>
     <string name="exa_knee_strikes">muay thai, knees</string>
     <string name="exa_sprawl">mma, wrestling, takedown defence</string>
+    <!-- Everyday gym names of the first exercises (after 1.13) [names] -->
+    <!-- Machines -->
+    <string name="exa_machine_chest_press">seated chest press, machine bench press, vertical chest press</string>
+    <string name="exa_machine_incline_chest_press">incline machine press, upper chest machine</string>
+    <string name="exa_machine_shoulder_press">seated shoulder press, overhead press machine, machine military press</string>
+    <string name="exa_machine_lateral_raise">side raise machine, lateral machine, delt machine</string>
+    <string name="exa_machine_row">seated row, row machine, back row machine, low row</string>
+    <string name="exa_pullover_machine">lat pullover, nautilus pullover</string>
+    <string name="exa_horizontal_leg_press">seated leg press, leg press machine</string>
+    <string name="exa_hack_squat_machine">hack machine, hack squat machine</string>
+    <string name="exa_pendulum_squat_machine">pendulum</string>
+    <string name="exa_belt_squat_machine">hip belt squat</string>
+    <string name="exa_leg_extension_machine">leg extensions, quad extension, knee extension</string>
+    <string name="exa_lying_leg_curl_machine">prone leg curl, hamstring curl, leg curl</string>
+    <string name="exa_seated_leg_curl_machine">seated hamstring curl, hamstring curl, leg curl</string>
+    <string name="exa_standing_calf_raise_machine">calf machine, calf raises, standing calves</string>
+    <string name="exa_seated_calf_raise_machine">seated calves, soleus raise</string>
+    <string name="exa_leg_press_calf_raise">calf press, leg press calves</string>
+    <string name="exa_donkey_calf_raise">donkey calves</string>
+    <string name="exa_glute_kickback_machine">glute machine, butt blaster, rear kick machine</string>
+    <string name="exa_hip_thrust_machine">glute drive, glute bridge machine</string>
+    <string name="exa_back_extension_machine">lower back machine, lumbar extension</string>
+    <string name="exa_reverse_hyperextension">reverse hyper</string>
+    <string name="exa_ab_crunch_machine">ab machine, abdominal machine, crunch machine</string>
+    <string name="exa_rotary_torso_machine">torso rotation, twist machine, oblique machine</string>
+    <string name="exa_machine_biceps_curl">preacher curl machine, machine curl, arm curl machine</string>
+    <string name="exa_machine_triceps_extension">triceps machine, machine extension</string>
+    <string name="exa_seated_dip_machine">dip machine, triceps press machine, machine dips</string>
+    <string name="exa_assisted_pull_up_machine">gravitron, assisted pull-ups, pull-up assist</string>
+    <string name="exa_assisted_chin_up_machine">gravitron, assisted chin-ups</string>
+    <string name="exa_assisted_dip_machine">gravitron, assisted dips</string>
+    <!-- Cables -->
+    <string name="exa_close_grip_lat_pulldown">v-bar pulldown, narrow pulldown, neutral-grip pulldown, triangle pulldown</string>
+    <string name="exa_single_arm_cable_row">one-arm cable row, unilateral cable row</string>
+    <string name="exa_straight_arm_pulldown">cable pullover, straight-arm pushdown, lat prayer</string>
+    <string name="exa_low_cable_crossover">low-to-high cable fly, upper chest cable fly</string>
+    <string name="exa_cable_fly">cable chest fly, standing cable fly, mid cable fly</string>
+    <string name="exa_cable_lateral_raise">cable side raise, single-arm cable lateral</string>
+    <string name="exa_cable_triceps_pushdown">pushdown, triceps pressdown, bar pushdown, v-bar pushdown</string>
+    <string name="exa_rope_triceps_pushdown">rope pushdown, rope pressdown, triceps rope</string>
+    <string name="exa_cable_overhead_triceps_extension">overhead rope extension, cable french press, overhead cable extension</string>
+    <string name="exa_cable_curl">cable biceps curl, bar cable curl, low pulley curl</string>
+    <string name="exa_cable_rope_hammer_curl">rope curl, cable hammer curl</string>
+    <string name="exa_cable_crunch">kneeling cable crunch, rope crunch</string>
+    <string name="exa_cable_woodchop">wood chop, high-to-low chop, cable chop</string>
+    <string name="exa_cable_reverse_woodchop">reverse wood chop, low-to-high chop, cable lift</string>
+    <string name="exa_pallof_press">anti-rotation press, pallof</string>
+    <string name="exa_cable_pull_through">pull through, glute pull-through</string>
+    <string name="exa_cable_glute_kickback">cable kickback, glute kickback</string>
+    <string name="exa_cable_hip_adduction">cable adduction, inner thigh cable</string>
+    <string name="exa_cable_hip_abduction">cable abduction, outer thigh cable</string>
+    <!-- Barbell -->
+    <string name="exa_barbell_incline_bench_press">incline bench, incline press, incline barbell press</string>
+    <string name="exa_barbell_decline_bench_press">decline bench, decline press</string>
+    <string name="exa_close_grip_bench_press">close grip bench, narrow bench press, cgbp</string>
+    <string name="exa_landmine_press">landmine shoulder press, angled barbell press</string>
+    <string name="exa_barbell_front_squat">front squats</string>
+    <string name="exa_rack_pull">block pull, partial deadlift</string>
+    <string name="exa_barbell_romanian_deadlift">rdl, romanian</string>
+    <string name="exa_good_morning">good mornings</string>
+    <string name="exa_barbell_lunge">lunges, barbell lunges</string>
+    <string name="exa_barbell_row">bent-over row, barbell bent over row</string>
+    <string name="exa_pendlay_row">dead-stop row</string>
+    <string name="exa_t_bar_row">landmine row, t bar</string>
+    <string name="exa_barbell_upright_row">upright rows, barbell upright row</string>
+    <string name="exa_barbell_shrug">shrugs, trap shrug</string>
+    <string name="exa_barbell_curl">biceps curl, straight bar curl, standing barbell curl</string>
+    <string name="exa_ez_bar_curl">ez curl, curl bar, easy bar curl</string>
+    <string name="exa_ez_bar_preacher_curl">preacher curl, scott curl, preacher bench</string>
+    <string name="exa_barbell_reverse_curl">reverse curl, overhand curl, pronated curl</string>
+    <string name="exa_barbell_wrist_curl">forearm curl, wrist curls</string>
+    <string name="exa_barbell_reverse_wrist_curl">wrist extension, reverse forearm curl</string>
+    <string name="exa_landmine_rotation">landmine twist, landmine 180</string>
+    <!-- Dumbbells and kettlebells -->
+    <string name="exa_dumbbell_bench_press">db bench, dumbbell press, flat dumbbell press</string>
+    <string name="exa_dumbbell_incline_bench_press">incline db press, incline dumbbell bench</string>
+    <string name="exa_dumbbell_fly">chest fly, flyes, db fly, flat fly</string>
+    <string name="exa_dumbbell_pullover">pullover, db pullover</string>
+    <string name="exa_dumbbell_shoulder_press">db shoulder press, seated dumbbell press, overhead dumbbell press</string>
+    <string name="exa_dumbbell_lateral_raise">side raise, lateral raises, side lateral, db lateral</string>
+    <string name="exa_dumbbell_front_raise">front raises, front delt raise</string>
+    <string name="exa_dumbbell_rear_delt_fly">reverse fly, bent-over fly, rear fly, bent-over lateral raise</string>
+    <string name="exa_dumbbell_row">single-arm row, one arm row, db row</string>
+    <string name="exa_chest_supported_dumbbell_row">incline bench row, chest supported row</string>
+    <string name="exa_dumbbell_shrug">shrugs, db shrug</string>
+    <string name="exa_dumbbell_curl">biceps curl, db curl, alternating curl, standing dumbbell curl</string>
+    <string name="exa_hammer_curl">hammer curls, neutral grip curl</string>
+    <string name="exa_incline_dumbbell_curl">incline curl, incline bench curl</string>
+    <string name="exa_concentration_curl">seated concentration curl</string>
+    <string name="exa_dumbbell_wrist_curl">forearm curl, db wrist curl</string>
+    <string name="exa_dumbbell_reverse_wrist_curl">wrist extension, db reverse wrist curl</string>
+    <string name="exa_dumbbell_overhead_extension">overhead triceps extension, db french press, seated triceps extension</string>
+    <string name="exa_dumbbell_triceps_kickback">kickbacks, db kickback</string>
+    <string name="exa_dumbbell_goblet_squat">goblet</string>
+    <string name="exa_kettlebell_goblet_squat">goblet, kb goblet</string>
+    <string name="exa_dumbbell_sumo_squat">plie squat, sumo squat</string>
+    <string name="exa_dumbbell_lunge">lunges, db lunges, forward lunge</string>
+    <string name="exa_dumbbell_reverse_lunge">reverse lunges, back lunge</string>
+    <string name="exa_dumbbell_lateral_lunge">side lunge</string>
+    <string name="exa_dumbbell_step_up">step-ups, box step-up, bench step-up</string>
+    <string name="exa_dumbbell_romanian_deadlift">db rdl, dumbbell rdl</string>
+    <string name="exa_single_leg_romanian_deadlift">single-leg rdl, one-leg deadlift</string>
+    <string name="exa_dumbbell_calf_raise">calf raises, standing calf raise</string>
+    <string name="exa_dumbbell_side_bend">side bends, oblique bend</string>
+    <string name="exa_turkish_get_up">tgu, get up</string>
+    <!-- Bodyweight -->
+    <string name="exa_knee_push_up">kneeling push-up, modified push-up</string>
+    <string name="exa_incline_push_up">elevated push-up, hands-elevated push-up</string>
+    <string name="exa_decline_push_up">feet-elevated push-up</string>
+    <string name="exa_diamond_push_up">close-grip push-up, triangle push-up, narrow push-up</string>
+    <string name="exa_pike_push_up">shoulder push-up</string>
+    <string name="exa_bench_dip">triceps dips, chair dips</string>
+    <string name="exa_chin_up">chinup, underhand pull-up, supinated pull-up</string>
+    <string name="exa_inverted_row">australian pull-up, body row, bar row</string>
+    <string name="exa_bodyweight_squat">air squat, squats, free squat</string>
+    <string name="exa_bodyweight_lunge">lunges, forward lunge, bodyweight lunge</string>
+    <string name="exa_pistol_squat">single-leg squat, one-leg squat, pistols</string>
+    <string name="exa_jump_squat">squat jump</string>
+    <string name="exa_single_leg_calf_raise">one-leg calf raise</string>
+    <string name="exa_glute_bridge">hip bridge, bridge, hip raise</string>
+    <string name="exa_single_leg_glute_bridge">one-leg bridge</string>
+    <string name="exa_donkey_kick">glute kickback, quadruped kickback, kickbacks</string>
+    <string name="exa_back_extension">hyperextension, 45 degree back extension, roman chair</string>
+    <string name="exa_superman">supermans, prone back extension</string>
+    <string name="exa_bird_dog">bird-dog, quadruped arm and leg raise</string>
+    <string name="exa_nordic_curl">nordics, nordic ham curl</string>
+    <string name="exa_crunch">crunches, ab crunch</string>
+    <string name="exa_sit_up">situp, sit ups, full sit-up</string>
+    <string name="exa_hanging_leg_raise">hanging raises, leg raises</string>
+    <string name="exa_hanging_knee_raise">knee raises, hanging knee tuck</string>
+    <string name="exa_lying_leg_raise">leg raises, leg lifts, floor leg raise</string>
+    <string name="exa_reverse_crunch">reverse crunches, lower abs</string>
+    <string name="exa_bicycle_crunch">bicycles, bicycle kicks</string>
+    <string name="exa_dead_bug">deadbug</string>
+    <string name="exa_russian_twist">russian twists, seated twist</string>
+    <string name="exa_side_plank">side bridge</string>
+    <string name="exa_wall_sit">wall squat, wall chair</string>
+    <string name="exa_dead_hang">bar hang, passive hang</string>
+    <string name="exa_hollow_hold">hollow, banana hold</string>
+    <string name="exa_band_pull_apart">pull apart, pull-aparts</string>
     <!-- After 1.11: Core [core] -->
     <string name="exa_ab_wheel_rollout">ab roller, ab wheel, rollout, ab rollout</string>
     <string name="exa_plank_shoulder_tap">shoulder taps, plank taps, high plank taps</string>
@@ -1564,6 +1704,43 @@
     <string name="exa_inchworm">walkout, hand walkout, inchworm walk</string>
     <string name="exa_burpee_pull_up">burpee chin-up, burpee with pull-up, crossfit</string>
     <string name="exa_lateral_shuffle">side shuffle, defensive slide, shuffle, agility</string>
+    <!-- After 1.13: Chest, back, shoulders and arms [gym-upper] -->
+    <string name="exa_machine_decline_chest_press">decline press machine, decline machine press, lower chest press, hammer strength decline press</string>
+    <string name="exa_wide_push_up">wide grip push-up, wide pushup, wide-arm push-up</string>
+    <string name="exa_behind_neck_lat_pulldown">behind the neck pulldown, pulldown behind head, rear lat pulldown</string>
+    <string name="exa_wide_grip_seated_cable_row">wide cable row, wide grip low row, wide row, long bar row</string>
+    <string name="exa_dumbbell_bent_over_row">two-arm dumbbell row, double dumbbell row, bent over row with dumbbells</string>
+    <string name="exa_reverse_grip_barbell_row">yates row, reverse-grip barbell row, supinated barbell row, underhand row</string>
+    <string name="exa_wide_grip_pull_up">wide pull-up, wide pullup, wide grip pullup</string>
+    <string name="exa_iso_lateral_row">hammer strength row, plate-loaded row, iso row, unilateral machine row</string>
+    <string name="exa_iso_lateral_lat_pulldown">hammer strength pulldown, plate-loaded pulldown, iso pulldown, front pulldown machine</string>
+    <string name="exa_behind_neck_press">behind the neck press, press behind head, back press, behind neck military press</string>
+    <string name="exa_barbell_front_raise">front raise with bar, bar front raise, front barbell raise</string>
+    <string name="exa_plate_front_raise">plate raise, front plate raise, weight plate front raise</string>
+    <string name="exa_cable_front_raise">single-arm cable front raise, one-arm cable front raise, low pulley front raise</string>
+    <string name="exa_dumbbell_upright_row">db upright row, upright row with dumbbells</string>
+    <string name="exa_cable_external_rotation">rotator cuff cable, cable shoulder external rotation, cuff rotation</string>
+    <string name="exa_side_lying_external_rotation">side lying rotator cuff, lying external rotation, dumbbell external rotation, cuff rotation</string>
+    <string name="exa_high_cable_curl">double biceps curl, overhead cable curl, high pulley curl, double cable curl</string>
+    <string name="exa_reverse_grip_triceps_pushdown">underhand pushdown, supinated pushdown, reverse pushdown, underhand triceps pushdown</string>
+    <string name="exa_ez_bar_overhead_triceps_extension">french press, seated french press, standing french press, overhead ez bar extension</string>
+    <string name="exa_cable_triceps_kickback">triceps cable kickback, one-arm cable kickback, cable tricep kickback</string>
+    <!-- After 1.13: Legs, glutes, core and grip [gym-lower] -->
+    <string name="exa_single_leg_press">single leg press, one-leg leg press, unilateral leg press</string>
+    <string name="exa_v_squat_machine">v squat, vsquat, lever squat, plate-loaded squat machine</string>
+    <string name="exa_dumbbell_squat">db squat, squat with dumbbells, dumbbell squats</string>
+    <string name="exa_dumbbell_split_squat">split squat, static lunge, stationary lunge, db split squat</string>
+    <string name="exa_barbell_reverse_lunge">reverse lunge, back lunge, step-back lunge, rear lunge</string>
+    <string name="exa_dumbbell_deadlift">db deadlift, dumbbell conventional deadlift</string>
+    <string name="exa_dumbbell_hip_thrust">db hip thrust, glute thrust, hip thrust with dumbbell</string>
+    <string name="exa_captains_chair_leg_raise">captain\'s chair, power tower, vertical knee raise, vkr, knee raise station</string>
+    <string name="exa_bench_knee_tuck">seated knee-up, bench knee-ups, seated knee raise, knee tucks, seated crunch</string>
+    <string name="exa_oblique_crunch">side crunch, lateral crunch, oblique crunches</string>
+    <string name="exa_roman_chair_side_bend">hyperextension side bend, 45 degree side bend, lateral hyperextension, side hyper</string>
+    <string name="exa_reverse_plank">back plank, supine plank, inverted plank</string>
+    <string name="exa_stomach_vacuum">vacuum, ab vacuum, belly vacuum, hypopressive, transverse abdominis</string>
+    <string name="exa_wrist_roller">forearm roller, rope roller, wrist roller</string>
+    <string name="exa_hand_gripper">hand grip, gripper, grip trainer, grip strengthener</string>
     <!-- How to do each built-in exercise: exg_<catalog id>_steps / exg_<catalog id>_tips (training/catalog/ExerciseGuides.kt). -->
     <!-- steps: 3-5 numbered lines ("1. ", "2. "...), tips: 2-3 lines starting with "• ". Keep the numbering, the bullets and the \n line breaks. -->
     <!-- Machines -->
@@ -2453,6 +2630,78 @@
     <string name="exg_burpee_pull_up_tips">• Pick a bar you can reach with a small jump, about a hand above your reach.\n• When you get tired, let the jump help the pull-up.</string>
     <string name="exg_lateral_shuffle_steps">1. Stand in an athletic stance: feet wider than hip-width, knees bent, hips back and chest up.\n2. Push off with the foot away from the direction of travel and step sideways with the other one.\n3. Bring the first foot after it without letting your feet touch or cross.\n4. Shuffle a few steps to one side and back, staying low, for your target time.</string>
     <string name="exg_lateral_shuffle_tips">• Keep your hips at the same height: don\'t bounce up between steps.\n• Stay on the balls of your feet and keep your knees out.</string>
+    <!-- After 1.13: Chest, back, shoulders and arms [gym-upper] -->
+    <string name="exg_machine_decline_chest_press_steps">1. Set the seat so the handles sit level with your lower chest.\n2. Sit with your back against the pad, feet flat, and grip the handles.\n3. Press the handles forward and down until your arms are almost straight.\n4. Bring them back slowly until your hands are beside your lower chest.</string>
+    <string name="exg_machine_decline_chest_press_tips">• The downward path works the lower part of the chest; keep your elbows a little below your shoulders.\n• Keep your back and shoulder blades against the pad, and don\'t lock your elbows hard.</string>
+    <string name="exg_wide_push_up_steps">1. Get into a push-up position with your hands well outside your shoulders, fingers pointing forward.\n2. Brace your core so your body is straight from head to heels.\n3. Bend your elbows out to the sides and lower your chest until it is just above the floor.\n4. Push back up until your arms are straight.</string>
+    <string name="exg_wide_push_up_tips">• The wide hands put more of the work on the chest and less on the triceps; don\'t go so wide that your shoulders hurt.\n• Don\'t let your hips sag or stick up.</string>
+    <string name="exg_behind_neck_lat_pulldown_steps">1. Set the thigh pad so your legs fit snugly under it and grip the bar wide, palms facing away.\n2. Sit down under the pulley with your trunk upright.\n3. Pull the bar down behind your head to about ear height, driving your elbows down and out to the sides.\n4. Let the bar rise slowly until your arms are straight.</string>
+    <string name="exg_behind_neck_lat_pulldown_tips">• It needs good shoulder mobility: if your shoulders pinch or you can\'t keep your trunk upright, pull to the front of your chest instead.\n• Stop at ear or neck height and don\'t crane your head forward to make room for the bar.</string>
+    <string name="exg_wide_grip_seated_cable_row_steps">1. Attach a long straight bar to the low pulley and sit with your feet on the platform, knees slightly bent.\n2. Grip the bar wide, palms down, and sit tall with your arms straight.\n3. Pull the bar to your lower chest with your elbows out to the sides.\n4. Squeeze your shoulder blades together, then let your arms straighten slowly.</string>
+    <string name="exg_wide_grip_seated_cable_row_tips">• The wide grip and the elbows out shift the work to the upper back and the back of the shoulders.\n• Keep your trunk still; don\'t lean back to move the weight.</string>
+    <string name="exg_dumbbell_bent_over_row_steps">1. Stand with a dumbbell in each hand, feet hip-width apart.\n2. Hinge at the hips, knees slightly bent, until your torso is at about 45 degrees or lower, back flat and arms hanging.\n3. Row both dumbbells up to the sides of your waist, driving your elbows back.\n4. Lower them under control until your arms are straight, keeping your torso still.</string>
+    <string name="exg_dumbbell_bent_over_row_tips">• Palms facing each other keep the elbows close; palms back let them flare and work the upper back more.\n• Keep your back flat and your torso angle fixed; don\'t stand up to move the weight.</string>
+    <string name="exg_reverse_grip_barbell_row_steps">1. Hold the bar with an underhand grip, palms facing forward, hands about shoulder-width apart.\n2. Hinge at the hips with your knees slightly bent until your torso is at about 30 to 45 degrees, back flat.\n3. Pull the bar to your lower stomach, driving your elbows back close to your body.\n4. Lower it under control until your arms are straight.</string>
+    <string name="exg_reverse_grip_barbell_row_tips">• The underhand grip brings in more biceps and lets you stay a little more upright (the Yates row); don\'t turn it into a curl.\n• Keep your back flat; don\'t jerk the bar up with your hips.</string>
+    <string name="exg_wide_grip_pull_up_steps">1. Grip the bar about one and a half times your shoulder width, palms facing away, and hang with your arms straight.\n2. Pull your shoulders down and brace your core, legs still.\n3. Pull yourself up until your chin is above the bar, driving your elbows down and out to the sides.\n4. Lower slowly until your arms are straight again.</string>
+    <string name="exg_wide_grip_pull_up_tips">• The wide grip leaves more of the work to the lats and less to the arms, so it is harder than a normal pull-up; don\'t go wider than your shoulders allow.\n• Don\'t swing or kick to get up.</string>
+    <string name="exg_iso_lateral_row_steps">1. Load the same plates on each side and set the seat so your arms are straight at about chest height when you hold the handles.\n2. Sit with your chest against the pad, feet flat, and grip the handles.\n3. Pull the handles back to your ribs, driving your elbows back and squeezing your shoulder blades.\n4. Let your arms straighten slowly; each arm moves its own lever, so pull evenly or one arm at a time.</string>
+    <string name="exg_iso_lateral_row_tips">• Keep your chest on the pad: leaning back takes the work off your back.\n• Working one arm at a time shows and evens out a weaker side.</string>
+    <string name="exg_iso_lateral_lat_pulldown_steps">1. Load the same plates on each side and set the seat so your thighs fit snugly under the pad.\n2. Reach up and grip the handles with your arms straight, chest up.\n3. Pull the handles down to the sides of your upper chest, driving your elbows down.\n4. Let them rise slowly until your arms are straight; each arm moves its own lever, so pull evenly or one arm at a time.</string>
+    <string name="exg_iso_lateral_lat_pulldown_tips">• The levers come down in an arc in front of you: let them guide your hands and don\'t lean back.\n• Working one arm at a time shows and evens out a weaker side.</string>
+    <string name="exg_behind_neck_press_steps">1. Set a bar in a rack at shoulder height, sit on an upright bench under it and take it on your upper back, hands wider than your shoulders.\n2. Sit tall with your abs braced and your head in line with your trunk.\n3. Press the bar straight up until your arms are straight above your head.\n4. Lower it slowly behind your head to about ear height.</string>
+    <string name="exg_behind_neck_press_tips">• It needs good shoulder mobility: if your shoulders pinch or you have to lean forward, press in front of your head instead.\n• Stop at ear or neck height, use less weight than in a front press and don\'t push your head forward to make room for the bar.</string>
+    <string name="exg_barbell_front_raise_steps">1. Stand tall holding a barbell in front of your thighs with an overhand grip, hands shoulder-width apart.\n2. Keep your elbows slightly bent and your abs braced.\n3. Raise the bar straight in front of you to shoulder height.\n4. Lower it slowly to your thighs.</string>
+    <string name="exg_barbell_front_raise_tips">• Use a light bar or an EZ bar: the weight works far from your body.\n• Don\'t swing or lean back to lift it.</string>
+    <string name="exg_plate_front_raise_steps">1. Stand tall holding a weight plate in front of your thighs with both hands, at 3 and 9 o\'clock.\n2. Keep your elbows slightly bent and your abs braced.\n3. Raise the plate straight in front of you to shoulder or eye height.\n4. Lower it slowly to your thighs.</string>
+    <string name="exg_plate_front_raise_tips">• Squeeze the plate hard: your grip works too.\n• Don\'t swing or lean back; take a lighter plate if you need to.</string>
+    <string name="exg_cable_front_raise_steps">1. Set a pulley at the bottom, attach a single handle and stand with your back to the machine, the cable between your legs.\n2. Hold the handle in one hand in front of your hips, palm facing you, elbow slightly bent.\n3. Raise your arm straight in front of you to shoulder height.\n4. Lower it slowly to your hips; switch arms after the set.</string>
+    <string name="exg_cable_front_raise_tips">• The cable keeps the tension at the bottom, where a dumbbell goes light.\n• Keep your trunk still; don\'t lean back to lift the handle.</string>
+    <string name="exg_dumbbell_upright_row_steps">1. Stand tall with a dumbbell in each hand in front of your thighs, palms facing you.\n2. Pull the dumbbells up close to your body towards your chest, elbows leading up and out.\n3. Stop when your elbows reach shoulder height.\n4. Lower them slowly until your arms are straight.</string>
+    <string name="exg_dumbbell_upright_row_tips">• Dumbbells let your hands move freely, which is easier on the wrists and shoulders than a bar.\n• If your shoulders feel pinched, stop a little lower.</string>
+    <string name="exg_cable_external_rotation_steps">1. Set a pulley at elbow height, attach a single handle and stand side-on to the machine.\n2. Hold the handle in the hand farthest from the pulley, elbow against your side and bent at 90 degrees, forearm across your belly.\n3. Rotate your forearm outward, away from your body, keeping the elbow in place.\n4. Return slowly; switch sides after the set.</string>
+    <string name="exg_cable_external_rotation_tips">• A rolled towel between your elbow and your side helps keep it in.\n• Use a light weight: this works the small rotator cuff muscles.</string>
+    <string name="exg_side_lying_external_rotation_steps">1. Lie on your side on a mat or bench, head resting on your lower arm, a light dumbbell in your top hand.\n2. Rest your top elbow on your waist, bent at 90 degrees, forearm across your belly.\n3. Rotate your forearm up as far as you can, keeping the elbow on your waist.\n4. Lower it slowly; switch sides after the set.</string>
+    <string name="exg_side_lying_external_rotation_tips">• A rolled towel between your elbow and your waist helps keep the arm in place.\n• Use a light dumbbell and move slowly: this works the small rotator cuff muscles.</string>
+    <string name="exg_high_cable_curl_steps">1. Set both pulleys of a cable crossover high, attach a single handle to each and stand in the middle.\n2. Hold a handle in each hand, palms up, arms straight out to the sides at about shoulder height.\n3. Curl the handles towards your ears, keeping your upper arms still.\n4. Straighten your arms slowly without letting the cables pull them back.</string>
+    <string name="exg_high_cable_curl_tips">• Keep your upper arms level and still; only your forearms move.\n• Squeeze your biceps at the top, like a double-biceps pose.</string>
+    <string name="exg_reverse_grip_triceps_pushdown_steps">1. Attach a straight or EZ bar to the high pulley and stand facing it, feet hip-width apart.\n2. Grip the bar palms up, hands about shoulder-width apart, and bring your elbows to your sides, forearms about parallel to the floor.\n3. Push the bar down until your arms are fully straight.\n4. Let it rise slowly until your forearms are just above parallel.</string>
+    <string name="exg_reverse_grip_triceps_pushdown_tips">• The underhand grip is weaker: use less weight than in the usual pushdown and keep your wrists straight.\n• Keep your elbows pinned to your sides; only your forearms move.</string>
+    <string name="exg_ez_bar_overhead_triceps_extension_steps">1. Sit on a bench with back support (or stand) holding an EZ bar overhead, hands on the inner angled grips, arms straight.\n2. Keep your upper arms close to your head and pointing up.\n3. Bend your elbows to lower the bar behind your head until you feel a stretch in your triceps.\n4. Straighten your arms to raise it back overhead.</string>
+    <string name="exg_ez_bar_overhead_triceps_extension_tips">• Keep your elbows pointing up and close to your head; only your forearms move.\n• Lower slowly: the bar passes close to the back of your head. Brace your core so your lower back doesn\'t arch.</string>
+    <string name="exg_cable_triceps_kickback_steps">1. Set a pulley at the bottom, attach a single handle (or hold the cable itself) and face the machine.\n2. Hinge forward with your back flat, holding the handle in one hand, upper arm along your trunk and elbow bent at 90 degrees.\n3. Straighten your arm back until it is fully extended.\n4. Bend your elbow slowly to return; switch arms after the set.</string>
+    <string name="exg_cable_triceps_kickback_tips">• The cable keeps the tension from the start of the movement, where a dumbbell goes light.\n• Keep your upper arm fixed; only your forearm moves.</string>
+    <!-- After 1.13: Legs, glutes, core and grip [gym-lower] -->
+    <string name="exg_single_leg_press_steps">1. Sit in the leg press with your back and hips flat on the pad and put one foot in the middle of the platform; rest the other foot on the floor or the frame.\n2. Push the platform up slightly and release the safety handles.\n3. Lower the platform by bending your knee towards your chest, until it is at about 90 degrees.\n4. Press back up through your whole foot, stopping just short of locking your knee.\n5. Finish your reps, engage the safety handles and switch legs.</string>
+    <string name="exg_single_leg_press_tips">• Use much less weight than with both legs: about a third to start.\n• Keep your knee in line with your toes and your hips level on the seat.</string>
+    <string name="exg_v_squat_machine_steps">1. Stand on the angled platform with your feet shoulder-width apart and the shoulder pads resting on your shoulders.\n2. Hold the handles, stand up to lift the lever and release the safety.\n3. Bend your knees and sit down between your feet, the lever swinging down in its arc, until your thighs are about parallel to the platform.\n4. Push through your whole foot to stand back up, stopping just short of locking your knees.</string>
+    <string name="exg_v_squat_machine_tips">• Keep your chest up and your shoulders under the pads; let the machine guide the path.\n• Feet higher on the platform work the glutes more, lower ones the quads.</string>
+    <string name="exg_dumbbell_squat_steps">1. Stand with your feet shoulder-width apart, a dumbbell in each hand hanging at your sides, palms facing in.\n2. Brace your abs and push your hips back as you bend your knees.\n3. Squat down, chest up and arms long, until your thighs are about parallel to the floor.\n4. Push through your whole foot to stand back up.</string>
+    <string name="exg_dumbbell_squat_tips">• Let the dumbbells hang straight down beside your legs; don\'t swing or curl them.\n• Keep your heels on the floor and your knees in line with your toes.</string>
+    <string name="exg_dumbbell_split_squat_steps">1. Hold a dumbbell in each hand at your sides and take a long step forward, back heel raised.\n2. With your trunk upright, bend both knees and lower straight down until your back knee nearly touches the floor.\n3. Stop when your front thigh is about parallel, front knee over your foot.\n4. Push through your front foot to rise, keeping your feet where they are.\n5. Finish your reps and switch legs.</string>
+    <string name="exg_dumbbell_split_squat_tips">• Your feet don\'t move: the body goes straight down and up between them.\n• Keep your feet hip-width apart, not in one line, to keep your balance.</string>
+    <string name="exg_barbell_reverse_lunge_steps">1. Stand tall with the bar on your upper back, feet hip-width apart, hands gripping it outside your shoulders.\n2. Take a long step back and lower your back knee towards the floor.\n3. Stop when your front thigh is about parallel, front knee over your foot.\n4. Push through your front foot to bring your back leg forward to standing.\n5. Alternate legs or do all your reps on one side, then the other.</string>
+    <string name="exg_barbell_reverse_lunge_tips">• Stepping back keeps the weight over your front foot and is easier on the knees than a forward lunge.\n• Keep your trunk upright and the bar level; start light, balance is the hard part.</string>
+    <string name="exg_dumbbell_deadlift_steps">1. Stand with your feet hip-width apart and the dumbbells on the floor beside your feet, handles in line with your mid-foot.\n2. Push your hips back, bend your knees and grip the dumbbells with your back flat and your chest up.\n3. Push the floor away and stand up tall, the dumbbells close to your legs, hips and shoulders rising together.\n4. Lower them back to the floor (or to mid-shin) by pushing your hips back and bending your knees.</string>
+    <string name="exg_dumbbell_deadlift_tips">• Unlike the Romanian deadlift, your knees bend and the dumbbells go all the way down.\n• Keep your back neutral; never round it to reach the floor.</string>
+    <string name="exg_dumbbell_hip_thrust_steps">1. Sit on the floor with your upper back against a bench and hold one dumbbell across your hips with both hands.\n2. Place your feet flat, hip-width apart, so your shins are vertical at the top.\n3. Drive through your heels to lift your hips until your knees, hips and shoulders are in line.\n4. Squeeze your glutes at the top, then lower under control.</string>
+    <string name="exg_dumbbell_hip_thrust_tips">• Hold the dumbbell firmly so it doesn\'t roll; a towel under it is more comfortable.\n• Keep your chin tucked and ribs down; don\'t arch your lower back to get higher.</string>
+    <string name="exg_captains_chair_leg_raise_steps">1. Step up into the station with your forearms on the pads, hands on the grips and back against the back pad.\n2. Let your legs hang straight below you and stop any swinging.\n3. Bring your knees up towards your chest (or raise your legs straight to hip height), curling your hips up at the top.\n4. Lower your legs slowly to the start.</string>
+    <string name="exg_captains_chair_leg_raise_tips">• Keep your lower back pressed against the pad; don\'t swing your legs up.\n• Bent knees are easier; straight legs are harder.</string>
+    <string name="exg_bench_knee_tuck_steps">1. Sit on the edge of a bench and hold its sides just behind your hips.\n2. Lean your trunk back a little and lift your feet off the floor.\n3. Extend your legs out in front of you while leaning back a bit more.\n4. Pull your knees in to your chest as you bring your trunk up to meet them, then extend again.</string>
+    <string name="exg_bench_knee_tuck_tips">• Keep your feet off the floor for the whole set.\n• Move slowly and keep your abs tight; don\'t fall back onto your hands.</string>
+    <string name="exg_oblique_crunch_steps">1. Lie on your back with your knees bent and let both knees drop to one side, your shoulders flat on the floor.\n2. Put your fingertips behind your head, elbows wide.\n3. Curl your shoulders up off the floor towards the ceiling, feeling the side of your waist work.\n4. Lower slowly, finish your reps and drop your knees to the other side.</string>
+    <string name="exg_oblique_crunch_tips">• Lift with your trunk, not by pulling your head with your hands.\n• A small movement is enough: your lower back stays on the floor.</string>
+    <string name="exg_roman_chair_side_bend_steps">1. Lie sideways on the back extension bench with your hip on the pad and your feet stacked under the rollers.\n2. Cross your arms on your chest or put your hands behind your head, body in a straight line.\n3. Bend sideways at the waist and lower your trunk towards the floor.\n4. Raise it back up to the side until your body is straight again, or a little above.\n5. Finish your reps and switch sides.</string>
+    <string name="exg_roman_chair_side_bend_tips">• Bend purely to the side; don\'t twist or fold forward.\n• Set the pad low enough that your waist can bend freely over it.</string>
+    <string name="exg_reverse_plank_steps">1. Sit on the floor with your legs straight and your hands on the floor under your shoulders, fingers pointing to your feet.\n2. Push through your hands and heels to lift your hips until your body is straight from shoulders to heels.\n3. Squeeze your glutes and keep your chest open, looking up.\n4. Hold the position for your target time, then sit back down to rest.</string>
+    <string name="exg_reverse_plank_tips">• Don\'t let your hips sag: they stay in line with your shoulders and heels.\n• On your forearms it is easier on the wrists.</string>
+    <string name="exg_stomach_vacuum_steps">1. Stand with your feet hip-width apart, knees soft, leaning forward with your hands on your thighs.\n2. Breathe out slowly until your lungs are empty.\n3. Draw your navel in and up towards your spine, as if hollowing your belly under your ribs.\n4. Hold the belly drawn in for your target time, breathing shallowly through your chest.\n5. Release, take a few normal breaths and repeat.</string>
+    <string name="exg_stomach_vacuum_tips">• Start with short holds of 10 to 20 seconds and build up.\n• Do it on an empty stomach and stop if you feel dizzy.</string>
+    <string name="exg_wrist_roller_steps">1. Stand holding the roller with both hands, palms down, arms straight in front of you at shoulder height, the weight hanging from the cord.\n2. Turn the roller with your wrists, one hand after the other, to wind the cord up until the weight reaches the bar.\n3. Unwind it slowly the same way until the weight is back down.\n4. That is one repetition; switch to palms up on another set.</string>
+    <string name="exg_wrist_roller_tips">• Only your wrists turn: keep your arms straight and still.\n• Lower the weight as slowly as you raise it; don\'t let it drop.</string>
+    <string name="exg_hand_gripper_steps">1. Hold the gripper in one hand, one handle in your palm and the other across your fingers.\n2. Squeeze until the handles touch.\n3. Hold the squeeze for a moment.\n4. Open your hand slowly under control, finish your reps and switch hands.</string>
+    <string name="exg_hand_gripper_tips">• Pick a gripper you can close fully for at least 8 reps.\n• Write its resistance in the notes to track your progress.</string>
     <!-- Built-in exercise and machine names: ex_<catalog id> (training/catalog/ExerciseCatalog.kt) -->
     <!-- Machines -->
     <string name="ex_machine_chest_press">Chest press machine</string>
@@ -2909,6 +3158,43 @@
     <string name="ex_inchworm">Inchworm</string>
     <string name="ex_burpee_pull_up">Burpee pull-up</string>
     <string name="ex_lateral_shuffle">Lateral shuffle</string>
+    <!-- After 1.13: Chest, back, shoulders and arms [gym-upper] -->
+    <string name="ex_machine_decline_chest_press">Decline chest press machine</string>
+    <string name="ex_wide_push_up">Wide push-up</string>
+    <string name="ex_behind_neck_lat_pulldown">Behind-the-neck lat pulldown</string>
+    <string name="ex_wide_grip_seated_cable_row">Wide-grip seated cable row</string>
+    <string name="ex_dumbbell_bent_over_row">Bent-over dumbbell row</string>
+    <string name="ex_reverse_grip_barbell_row">Underhand barbell row</string>
+    <string name="ex_wide_grip_pull_up">Wide-grip pull-up</string>
+    <string name="ex_iso_lateral_row">Iso-lateral row (plate-loaded)</string>
+    <string name="ex_iso_lateral_lat_pulldown">Iso-lateral front pulldown (plate-loaded)</string>
+    <string name="ex_behind_neck_press">Behind-the-neck press</string>
+    <string name="ex_barbell_front_raise">Barbell front raise</string>
+    <string name="ex_plate_front_raise">Plate front raise</string>
+    <string name="ex_cable_front_raise">Cable front raise</string>
+    <string name="ex_dumbbell_upright_row">Dumbbell upright row</string>
+    <string name="ex_cable_external_rotation">Cable external rotation</string>
+    <string name="ex_side_lying_external_rotation">Side-lying dumbbell external rotation</string>
+    <string name="ex_high_cable_curl">High cable curl (double biceps)</string>
+    <string name="ex_reverse_grip_triceps_pushdown">Reverse-grip triceps pushdown</string>
+    <string name="ex_ez_bar_overhead_triceps_extension">EZ-bar overhead triceps extension</string>
+    <string name="ex_cable_triceps_kickback">Cable triceps kickback</string>
+    <!-- After 1.13: Legs, glutes, core and grip [gym-lower] -->
+    <string name="ex_single_leg_press">Single-leg leg press</string>
+    <string name="ex_v_squat_machine">V-squat machine</string>
+    <string name="ex_dumbbell_squat">Dumbbell squat</string>
+    <string name="ex_dumbbell_split_squat">Dumbbell split squat</string>
+    <string name="ex_barbell_reverse_lunge">Barbell reverse lunge</string>
+    <string name="ex_dumbbell_deadlift">Dumbbell deadlift</string>
+    <string name="ex_dumbbell_hip_thrust">Dumbbell hip thrust</string>
+    <string name="ex_captains_chair_leg_raise">Captain\'s chair leg raise</string>
+    <string name="ex_bench_knee_tuck">Seated knee tuck</string>
+    <string name="ex_oblique_crunch">Oblique crunch</string>
+    <string name="ex_roman_chair_side_bend">Roman chair side bend</string>
+    <string name="ex_reverse_plank">Reverse plank</string>
+    <string name="ex_stomach_vacuum">Stomach vacuum</string>
+    <string name="ex_wrist_roller">Wrist roller</string>
+    <string name="ex_hand_gripper">Hand gripper</string>
     <!-- Search words of the catalog foods: fda_<food id> (FoodCatalog.aliases, FoodSearch). Never shown: the food search -->
     <!-- also looks in them, so a food is found by the other words people use for it (regional names, the singular or -->
     <!-- plural, short forms, the generic word for it). Comma-separated, lower case is fine; translate the idea, not word for -->
@@ -4872,6 +5158,46 @@
     <string name="routine_cardio_mix">Cardio machines</string>
     <string name="routine_kettlebell">Kettlebell full body</string>
     <string name="routine_calisthenics">Calisthenics skills</string>
+    <!-- Search words of muscles and equipment (ui/training/TrainingLabels.kt). Never shown: the exercise search also looks -->
+    <!-- in them, like the exa_ words of 97_exercise_aliases.txt, so "espalda" finds the back exercises and "smith" the -->
+    <!-- Multipower ones. musa_<muscle>: the other names people type for that body part (it is added to the exercises whose -->
+    <!-- main muscle it is); eqa_<equipment>: the other names of the equipment. Comma-separated, lower case is fine; write -->
+    <!-- what people type in your language, not a word-for-word translation, and leave out any word that is also the name -->
+    <!-- of a different muscle or equipment (no "biceps" for the hamstrings). Every word of a phrase is searched on its own and -->
+    <!-- inside longer words, so leave out a phrase with a general word in it: "cable machine" made "machine" list every cable -->
+    <!-- exercise, "piernas" made "de pie" list every leg exercise, and "legs" made "leg raise" list the calf raises. -->
+    <!-- Such a phrase stays only when people type it and nothing else would find it: without "máquina smith" and -->
+    <!-- "barra guiada" those searches find nothing in Spanish, where the equipment is called Multipower. -->
+    <string name="musa_chest">pecs, pectorals</string>
+    <string name="musa_shoulders">delts, deltoids</string>
+    <string name="musa_biceps">arms</string>
+    <string name="musa_triceps">arms</string>
+    <string name="musa_forearms">grip, wrists, arms</string>
+    <string name="musa_abs">abdominals, abdomen, core, six pack, stomach, belly</string>
+    <string name="musa_obliques">core, waist</string>
+    <string name="musa_traps">trapezius, back</string>
+    <string name="musa_lats">latissimus, back</string>
+    <string name="musa_lower_back">erectors, spinal erectors</string>
+    <string name="musa_glutes">butt, booty, bum</string>
+    <string name="musa_quads">quadriceps</string>
+    <string name="musa_hamstrings">hams</string>
+    <string name="musa_adductors">inner thigh, groin</string>
+    <string name="musa_calves">calf, soleus</string>
+    <string name="musa_neck">cervical</string>
+    <string name="eqa_barbell">olympic bar, free weights</string>
+    <string name="eqa_dumbbell">db, free weights</string>
+    <string name="eqa_kettlebell">kb, free weights</string>
+    <string name="eqa_machine">weight machine, selectorized</string>
+    <string name="eqa_cable">pulley</string>
+    <string name="eqa_smith">multipower</string>
+    <string name="eqa_bodyweight">no equipment, at home</string>
+    <string name="eqa_band">elastic band, rubber band, loop band, mini band, tubing</string>
+    <!-- Words the exercise search leaves out of what the user types: the articles, prepositions and conjunctions that go -->
+    <!-- between the words of an exercise name ("press DE banca CON barra"), so a name is found whichever of them is typed. -->
+    <!-- Comma-separated. A language that does not write such words apart keeps the English list (people type English names too). -->
+    <!-- Not a word that exercise names use to tell exercises apart: "one" and "without" in Spanish ("a UNA pierna", "SIN -->
+    <!-- peso"). German keeps "ein/einem" here because its names say "einarmig", which "mit einem Arm" then finds. -->
+    <string name="search_connectors">a, an, the, of, with, on, in, at, to, and, for</string>
     <!-- How to do each sport and activity: exg_<catalog id>_steps / exg_<catalog id>_tips (training/catalog/SportsCatalog.kt). -->
     <!-- steps: 3-5 numbered lines ("1. ", "2. "...), tips: 2-3 lines starting with "• ". Keep the numbering, the bullets and the \n line breaks. -->
     <!-- The last step says how the activity is logged: the time typed as on the set's time field (1:30:00), the distance in km. -->

@@ -2084,6 +2084,180 @@ object ExerciseCatalog {
             primary = setOf(GLUTES, QUADS), secondary = setOf(ADDUCTORS, CALVES),
         ),
 
+        // After 1.13: Chest, back, shoulders and arms [gym-upper]
+        CatalogExercise(
+            "machine_decline_chest_press", R.string.ex_machine_decline_chest_press, WEIGHT_REPS, MACHINE,
+            primary = setOf(CHEST), secondary = setOf(TRICEPS, SHOULDERS),
+            hcSegment = ExerciseSegment.EXERCISE_SEGMENT_TYPE_BENCH_PRESS,
+        ),
+        CatalogExercise(
+            "wide_push_up", R.string.ex_wide_push_up, BODYWEIGHT_REPS, BODYWEIGHT,
+            primary = setOf(CHEST), secondary = setOf(SHOULDERS, TRICEPS),
+            bodyweightFactor = 0.65,
+        ),
+        CatalogExercise(
+            "behind_neck_lat_pulldown", R.string.ex_behind_neck_lat_pulldown, WEIGHT_REPS, CABLE,
+            primary = setOf(LATS), secondary = setOf(BICEPS, FOREARMS, TRAPS),
+            hcSegment = ExerciseSegment.EXERCISE_SEGMENT_TYPE_LAT_PULL_DOWN,
+        ),
+        CatalogExercise(
+            "wide_grip_seated_cable_row", R.string.ex_wide_grip_seated_cable_row, WEIGHT_REPS, CABLE,
+            primary = setOf(LATS, TRAPS), secondary = setOf(SHOULDERS, BICEPS),
+        ),
+        CatalogExercise(
+            "dumbbell_bent_over_row", R.string.ex_dumbbell_bent_over_row, WEIGHT_REPS, DUMBBELL,
+            primary = setOf(LATS, TRAPS), secondary = setOf(BICEPS, SHOULDERS, LOWER_BACK),
+            hcSegment = ExerciseSegment.EXERCISE_SEGMENT_TYPE_DUMBBELL_ROW,
+        ),
+        CatalogExercise(
+            "reverse_grip_barbell_row", R.string.ex_reverse_grip_barbell_row, WEIGHT_REPS, BARBELL,
+            primary = setOf(LATS, TRAPS), secondary = setOf(BICEPS, SHOULDERS, LOWER_BACK),
+        ),
+        CatalogExercise(
+            "wide_grip_pull_up", R.string.ex_wide_grip_pull_up, BODYWEIGHT_REPS, BODYWEIGHT,
+            primary = setOf(LATS), secondary = setOf(BICEPS, FOREARMS),
+            hcSegment = ExerciseSegment.EXERCISE_SEGMENT_TYPE_PULL_UP,
+            bodyweightFactor = 1.0,
+        ),
+        CatalogExercise(
+            "iso_lateral_row", R.string.ex_iso_lateral_row, WEIGHT_REPS, MACHINE,
+            primary = setOf(LATS, TRAPS), secondary = setOf(BICEPS, SHOULDERS),
+        ),
+        CatalogExercise(
+            "iso_lateral_lat_pulldown", R.string.ex_iso_lateral_lat_pulldown, WEIGHT_REPS, MACHINE,
+            primary = setOf(LATS), secondary = setOf(BICEPS, FOREARMS, TRAPS),
+            hcSegment = ExerciseSegment.EXERCISE_SEGMENT_TYPE_LAT_PULL_DOWN,
+        ),
+        CatalogExercise(
+            "behind_neck_press", R.string.ex_behind_neck_press, WEIGHT_REPS, BARBELL,
+            primary = setOf(SHOULDERS), secondary = setOf(TRICEPS, TRAPS),
+            hcSegment = ExerciseSegment.EXERCISE_SEGMENT_TYPE_BARBELL_SHOULDER_PRESS,
+        ),
+        CatalogExercise(
+            "barbell_front_raise", R.string.ex_barbell_front_raise, WEIGHT_REPS, BARBELL,
+            primary = setOf(SHOULDERS),
+            hcSegment = ExerciseSegment.EXERCISE_SEGMENT_TYPE_FRONT_RAISE,
+        ),
+        // A weight plate held in the hands, like the other odd objects (sandbag, medicine ball): OTHER.
+        CatalogExercise(
+            "plate_front_raise", R.string.ex_plate_front_raise, WEIGHT_REPS, OTHER,
+            primary = setOf(SHOULDERS),
+            hcSegment = ExerciseSegment.EXERCISE_SEGMENT_TYPE_FRONT_RAISE,
+        ),
+        CatalogExercise(
+            "cable_front_raise", R.string.ex_cable_front_raise, WEIGHT_REPS, CABLE,
+            primary = setOf(SHOULDERS),
+            hcSegment = ExerciseSegment.EXERCISE_SEGMENT_TYPE_FRONT_RAISE,
+        ),
+        CatalogExercise(
+            "dumbbell_upright_row", R.string.ex_dumbbell_upright_row, WEIGHT_REPS, DUMBBELL,
+            primary = setOf(SHOULDERS, TRAPS), secondary = setOf(BICEPS),
+        ),
+        CatalogExercise(
+            "cable_external_rotation", R.string.ex_cable_external_rotation, WEIGHT_REPS, CABLE,
+            primary = setOf(SHOULDERS),
+        ),
+        CatalogExercise(
+            "side_lying_external_rotation", R.string.ex_side_lying_external_rotation, WEIGHT_REPS, DUMBBELL,
+            primary = setOf(SHOULDERS),
+        ),
+        CatalogExercise(
+            "high_cable_curl", R.string.ex_high_cable_curl, WEIGHT_REPS, CABLE,
+            primary = setOf(BICEPS), secondary = setOf(FOREARMS),
+            hcSegment = ExerciseSegment.EXERCISE_SEGMENT_TYPE_ARM_CURL,
+        ),
+        CatalogExercise(
+            "reverse_grip_triceps_pushdown", R.string.ex_reverse_grip_triceps_pushdown, WEIGHT_REPS, CABLE,
+            primary = setOf(TRICEPS),
+            hcSegment = ExerciseSegment.EXERCISE_SEGMENT_TYPE_DOUBLE_ARM_TRICEPS_EXTENSION,
+        ),
+        CatalogExercise(
+            "ez_bar_overhead_triceps_extension", R.string.ex_ez_bar_overhead_triceps_extension, WEIGHT_REPS, BARBELL,
+            primary = setOf(TRICEPS),
+            hcSegment = ExerciseSegment.EXERCISE_SEGMENT_TYPE_DOUBLE_ARM_TRICEPS_EXTENSION,
+        ),
+        CatalogExercise(
+            "cable_triceps_kickback", R.string.ex_cable_triceps_kickback, WEIGHT_REPS, CABLE,
+            primary = setOf(TRICEPS),
+            hcSegment = ExerciseSegment.EXERCISE_SEGMENT_TYPE_SINGLE_ARM_TRICEPS_EXTENSION,
+        ),
+
+        // After 1.13: Legs, glutes, core and grip [gym-lower]
+        CatalogExercise(
+            "single_leg_press", R.string.ex_single_leg_press, WEIGHT_REPS, MACHINE,
+            primary = setOf(QUADS), secondary = setOf(GLUTES, ADDUCTORS),
+            hcSegment = ExerciseSegment.EXERCISE_SEGMENT_TYPE_LEG_PRESS,
+        ),
+        CatalogExercise(
+            "v_squat_machine", R.string.ex_v_squat_machine, WEIGHT_REPS, MACHINE,
+            primary = setOf(QUADS), secondary = setOf(GLUTES, ADDUCTORS),
+            hcSegment = ExerciseSegment.EXERCISE_SEGMENT_TYPE_SQUAT,
+        ),
+        CatalogExercise(
+            "dumbbell_squat", R.string.ex_dumbbell_squat, WEIGHT_REPS, DUMBBELL,
+            primary = setOf(QUADS, GLUTES), secondary = setOf(ADDUCTORS),
+            hcSegment = ExerciseSegment.EXERCISE_SEGMENT_TYPE_SQUAT,
+        ),
+        CatalogExercise(
+            "dumbbell_split_squat", R.string.ex_dumbbell_split_squat, WEIGHT_REPS, DUMBBELL,
+            primary = setOf(QUADS, GLUTES), secondary = setOf(ADDUCTORS, HAMSTRINGS),
+            hcSegment = ExerciseSegment.EXERCISE_SEGMENT_TYPE_LUNGE,
+        ),
+        CatalogExercise(
+            "barbell_reverse_lunge", R.string.ex_barbell_reverse_lunge, WEIGHT_REPS, BARBELL,
+            primary = setOf(QUADS, GLUTES), secondary = setOf(ADDUCTORS, HAMSTRINGS),
+            hcSegment = ExerciseSegment.EXERCISE_SEGMENT_TYPE_LUNGE,
+        ),
+        CatalogExercise(
+            "dumbbell_deadlift", R.string.ex_dumbbell_deadlift, WEIGHT_REPS, DUMBBELL,
+            primary = setOf(GLUTES, HAMSTRINGS, LOWER_BACK), secondary = setOf(QUADS, TRAPS, FOREARMS, ADDUCTORS),
+            hcSegment = ExerciseSegment.EXERCISE_SEGMENT_TYPE_DEADLIFT,
+        ),
+        CatalogExercise(
+            "dumbbell_hip_thrust", R.string.ex_dumbbell_hip_thrust, WEIGHT_REPS, DUMBBELL,
+            primary = setOf(GLUTES), secondary = setOf(HAMSTRINGS),
+            hcSegment = ExerciseSegment.EXERCISE_SEGMENT_TYPE_HIP_THRUST,
+        ),
+        // Supported on the forearm pads (not hanging), so the grip does no real work.
+        CatalogExercise(
+            "captains_chair_leg_raise", R.string.ex_captains_chair_leg_raise, BODYWEIGHT_REPS, BODYWEIGHT,
+            primary = setOf(ABS), secondary = setOf(OBLIQUES),
+            hcSegment = ExerciseSegment.EXERCISE_SEGMENT_TYPE_LEG_RAISE,
+        ),
+        CatalogExercise(
+            "bench_knee_tuck", R.string.ex_bench_knee_tuck, BODYWEIGHT_REPS, BODYWEIGHT,
+            primary = setOf(ABS), secondary = setOf(OBLIQUES),
+            hcSegment = ExerciseSegment.EXERCISE_SEGMENT_TYPE_CRUNCH,
+        ),
+        CatalogExercise(
+            "oblique_crunch", R.string.ex_oblique_crunch, BODYWEIGHT_REPS, BODYWEIGHT,
+            primary = setOf(OBLIQUES), secondary = setOf(ABS),
+            hcSegment = ExerciseSegment.EXERCISE_SEGMENT_TYPE_CRUNCH,
+        ),
+        CatalogExercise(
+            "roman_chair_side_bend", R.string.ex_roman_chair_side_bend, BODYWEIGHT_REPS, BODYWEIGHT,
+            primary = setOf(OBLIQUES), secondary = setOf(LOWER_BACK),
+        ),
+        CatalogExercise(
+            "reverse_plank", R.string.ex_reverse_plank, DURATION, BODYWEIGHT,
+            primary = setOf(GLUTES, LOWER_BACK), secondary = setOf(HAMSTRINGS, SHOULDERS),
+            hcSegment = ExerciseSegment.EXERCISE_SEGMENT_TYPE_PLANK,
+        ),
+        CatalogExercise(
+            "stomach_vacuum", R.string.ex_stomach_vacuum, DURATION, BODYWEIGHT,
+            primary = setOf(ABS),
+        ),
+        // The plate hanging from the cord is the load; one repetition rolls it all the way up and down.
+        CatalogExercise(
+            "wrist_roller", R.string.ex_wrist_roller, WEIGHT_REPS, OTHER,
+            primary = setOf(FOREARMS),
+        ),
+        // A spring gripper, like a band, cannot be weighed: it logs repetitions ("other" equipment, like the ab wheel).
+        CatalogExercise(
+            "hand_gripper", R.string.ex_hand_gripper, BODYWEIGHT_REPS, OTHER,
+            primary = setOf(FOREARMS),
+        ),
+
     ) + SportsCatalog.all
 
     private val byId: Map<String, CatalogExercise> = all.associateBy { it.id }

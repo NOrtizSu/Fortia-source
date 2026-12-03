@@ -1,0 +1,35 @@
+# Search words of muscles and equipment (ui/training/TrainingLabels.kt). Never shown: the exercise search also looks
+# in them, like the exa_ words of 97_exercise_aliases.txt, so "espalda" finds the back exercises and "smith" the
+# Multipower ones. musa_<muscle>: the other names people type for that body part (it is added to the exercises whose
+# main muscle it is); eqa_<equipment>: the other names of the equipment. Comma-separated, lower case is fine; write
+# what people type in your language, not a word-for-word translation, and leave out any word that is also the name
+# of a different muscle or equipment (no "biceps" for the hamstrings).
+musa_chest = 大胸筋, ペック, チェスト, 胸トレ, pecs, chest
+musa_shoulders = 三角筋, デルト, 肩トレ, 肩周り, ショルダー, delts, shoulder
+musa_biceps = 力こぶ, 腕トレ, 上腕, バイセップス, バイセプス, 腕の前側, arms, biceps
+musa_triceps = 三頭筋, 二の腕, 腕トレ, 上腕, トライセプス, トライセップス, 腕の裏, arms, triceps
+musa_forearms = 腕トレ, 握力, 前腕筋, フォアアーム, arms, grip, wrists, forearm
+musa_abs = お腹, 腹筋群, シックスパック, 体幹, コア, アブ, 下腹, 上腹, 腹直筋, abs, core, six pack, abdominals
+musa_obliques = 脇腹, 横腹, ウエスト, くびれ, 体幹, コア, 側腹, 外腹斜筋, obliques, core, waist
+musa_traps = トラップ, 背中上部, traps, trapezius, back
+musa_lats = ラット, 背中トレ, 逆三角形, 背中の広がり, 広背, lats, latissimus, back
+musa_lower_back = 腰部, 脊柱起立筋, 背筋, 下背部, 腰痛予防, 腰トレ, ロワーバック, lower back, erectors
+musa_glutes = お尻, ヒップ, 大臀筋, 桃尻, 尻トレ, ケツトレ, glutes, butt, booty, hip
+musa_quads = 脚トレ, 下半身, 太もも, 前もも, 大腿前面, クアッド, クアッズ, 四頭筋, quads, quadriceps
+musa_hamstrings = 脚トレ, 下半身, ハムストリング, 裏もも, 太もも裏, 大腿裏, hamstrings
+musa_adductors = 脚トレ, 下半身, 内もも, 太もも内側, 股関節内側, inner thigh, groin
+musa_calves = 脚トレ, ヒラメ筋, カーフ, 下腿, calves, calf
+musa_neck = 頸, 頚部, ネック, 首トレ, 首回り, 首筋, neck, cervical
+eqa_barbell = シャフト, オリンピックバー, フリーウェイト, 棒, free weights, bb
+eqa_dumbbell = 鉄アレイ, フリーウェイト, db, free weights
+eqa_kettlebell = ヤカン, フリーウェイト, kb, free weights, kettle bell
+eqa_machine = トレーニングマシーン, ウェイトマシン, ジムマシン, 筋トレマシン, ウエイトマシン, weight machine, selectorized
+eqa_cable = プーリーマシン, ケーブルマシン, ケーブルマシーン, ワイヤーマシン, pulley
+eqa_smith = スミスマシーン, マルチパワー, ガイド付きバーベル, ガイドバー, smith machine, multipower
+eqa_bodyweight = 器具なし, 道具なし, 器具不要, 自宅, 家トレ, 宅トレ, ボディウェイト, 自体重, 自重トレーニング, no equipment, at home, bodyweight
+eqa_band = ゴムバンド, トレーニングバンド, レジスタンスバンド, ゴムチューブ, ミニバンド, ループバンド, エクササイズバンド, チューブトレ, elastic band, resistance band, rubber band, loop band, mini band, tubing
+
+# Words the exercise search leaves out of what the user types: the articles, prepositions and conjunctions that go
+# between the words of an exercise name ("press DE banca CON barra"), so a name is found whichever of them is typed.
+# Comma-separated. A language that does not write such words apart keeps the English list (people type English names too).
+search_connectors = a, an, the, of, with, on, in, at, to, and, for

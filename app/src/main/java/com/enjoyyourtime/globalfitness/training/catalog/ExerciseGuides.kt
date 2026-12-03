@@ -473,6 +473,45 @@ object ExerciseGuides {
         "burpee_pull_up" to ExerciseGuide(R.string.exg_burpee_pull_up_steps, R.string.exg_burpee_pull_up_tips),
         "lateral_shuffle" to ExerciseGuide(R.string.exg_lateral_shuffle_steps, R.string.exg_lateral_shuffle_tips),
 
+        // After 1.13: Chest, back, shoulders and arms [gym-upper]
+        "machine_decline_chest_press" to ExerciseGuide(R.string.exg_machine_decline_chest_press_steps, R.string.exg_machine_decline_chest_press_tips),
+        "wide_push_up" to ExerciseGuide(R.string.exg_wide_push_up_steps, R.string.exg_wide_push_up_tips),
+        "behind_neck_lat_pulldown" to ExerciseGuide(R.string.exg_behind_neck_lat_pulldown_steps, R.string.exg_behind_neck_lat_pulldown_tips),
+        "wide_grip_seated_cable_row" to ExerciseGuide(R.string.exg_wide_grip_seated_cable_row_steps, R.string.exg_wide_grip_seated_cable_row_tips),
+        "dumbbell_bent_over_row" to ExerciseGuide(R.string.exg_dumbbell_bent_over_row_steps, R.string.exg_dumbbell_bent_over_row_tips),
+        "reverse_grip_barbell_row" to ExerciseGuide(R.string.exg_reverse_grip_barbell_row_steps, R.string.exg_reverse_grip_barbell_row_tips),
+        "wide_grip_pull_up" to ExerciseGuide(R.string.exg_wide_grip_pull_up_steps, R.string.exg_wide_grip_pull_up_tips),
+        "iso_lateral_row" to ExerciseGuide(R.string.exg_iso_lateral_row_steps, R.string.exg_iso_lateral_row_tips),
+        "iso_lateral_lat_pulldown" to ExerciseGuide(R.string.exg_iso_lateral_lat_pulldown_steps, R.string.exg_iso_lateral_lat_pulldown_tips),
+        "behind_neck_press" to ExerciseGuide(R.string.exg_behind_neck_press_steps, R.string.exg_behind_neck_press_tips),
+        "barbell_front_raise" to ExerciseGuide(R.string.exg_barbell_front_raise_steps, R.string.exg_barbell_front_raise_tips),
+        "plate_front_raise" to ExerciseGuide(R.string.exg_plate_front_raise_steps, R.string.exg_plate_front_raise_tips),
+        "cable_front_raise" to ExerciseGuide(R.string.exg_cable_front_raise_steps, R.string.exg_cable_front_raise_tips),
+        "dumbbell_upright_row" to ExerciseGuide(R.string.exg_dumbbell_upright_row_steps, R.string.exg_dumbbell_upright_row_tips),
+        "cable_external_rotation" to ExerciseGuide(R.string.exg_cable_external_rotation_steps, R.string.exg_cable_external_rotation_tips),
+        "side_lying_external_rotation" to ExerciseGuide(R.string.exg_side_lying_external_rotation_steps, R.string.exg_side_lying_external_rotation_tips),
+        "high_cable_curl" to ExerciseGuide(R.string.exg_high_cable_curl_steps, R.string.exg_high_cable_curl_tips),
+        "reverse_grip_triceps_pushdown" to ExerciseGuide(R.string.exg_reverse_grip_triceps_pushdown_steps, R.string.exg_reverse_grip_triceps_pushdown_tips),
+        "ez_bar_overhead_triceps_extension" to ExerciseGuide(R.string.exg_ez_bar_overhead_triceps_extension_steps, R.string.exg_ez_bar_overhead_triceps_extension_tips),
+        "cable_triceps_kickback" to ExerciseGuide(R.string.exg_cable_triceps_kickback_steps, R.string.exg_cable_triceps_kickback_tips),
+
+        // After 1.13: Legs, glutes, core and grip [gym-lower]
+        "single_leg_press" to ExerciseGuide(R.string.exg_single_leg_press_steps, R.string.exg_single_leg_press_tips),
+        "v_squat_machine" to ExerciseGuide(R.string.exg_v_squat_machine_steps, R.string.exg_v_squat_machine_tips),
+        "dumbbell_squat" to ExerciseGuide(R.string.exg_dumbbell_squat_steps, R.string.exg_dumbbell_squat_tips),
+        "dumbbell_split_squat" to ExerciseGuide(R.string.exg_dumbbell_split_squat_steps, R.string.exg_dumbbell_split_squat_tips),
+        "barbell_reverse_lunge" to ExerciseGuide(R.string.exg_barbell_reverse_lunge_steps, R.string.exg_barbell_reverse_lunge_tips),
+        "dumbbell_deadlift" to ExerciseGuide(R.string.exg_dumbbell_deadlift_steps, R.string.exg_dumbbell_deadlift_tips),
+        "dumbbell_hip_thrust" to ExerciseGuide(R.string.exg_dumbbell_hip_thrust_steps, R.string.exg_dumbbell_hip_thrust_tips),
+        "captains_chair_leg_raise" to ExerciseGuide(R.string.exg_captains_chair_leg_raise_steps, R.string.exg_captains_chair_leg_raise_tips),
+        "bench_knee_tuck" to ExerciseGuide(R.string.exg_bench_knee_tuck_steps, R.string.exg_bench_knee_tuck_tips),
+        "oblique_crunch" to ExerciseGuide(R.string.exg_oblique_crunch_steps, R.string.exg_oblique_crunch_tips),
+        "roman_chair_side_bend" to ExerciseGuide(R.string.exg_roman_chair_side_bend_steps, R.string.exg_roman_chair_side_bend_tips),
+        "reverse_plank" to ExerciseGuide(R.string.exg_reverse_plank_steps, R.string.exg_reverse_plank_tips),
+        "stomach_vacuum" to ExerciseGuide(R.string.exg_stomach_vacuum_steps, R.string.exg_stomach_vacuum_tips),
+        "wrist_roller" to ExerciseGuide(R.string.exg_wrist_roller_steps, R.string.exg_wrist_roller_tips),
+        "hand_gripper" to ExerciseGuide(R.string.exg_hand_gripper_steps, R.string.exg_hand_gripper_tips),
+
     ) + SportsCatalog.guides
 
     /** The guide of a built-in exercise; null for custom exercises (and any id without one). */

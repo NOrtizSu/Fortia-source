@@ -482,3 +482,42 @@ ex_jumping_lunge = Sprung-Ausfallschritte
 ex_inchworm = Inchworm
 ex_burpee_pull_up = Burpee mit Klimmzug
 ex_lateral_shuffle = Lateral Shuffle
+
+# After 1.13: Chest, back, shoulders and arms [gym-upper]
+ex_machine_decline_chest_press = Negative Brustpresse
+ex_wide_push_up = Weite Liegestütze
+ex_behind_neck_lat_pulldown = Latzug im Nacken
+ex_wide_grip_seated_cable_row = Sitzendes Kabelrudern weiter Griff
+ex_dumbbell_bent_over_row = Vorgebeugtes Kurzhantelrudern
+ex_reverse_grip_barbell_row = Langhantelrudern im Untergriff
+ex_wide_grip_pull_up = Klimmzüge weiter Griff
+ex_iso_lateral_row = Iso-Lateral-Rudern (Scheiben)
+ex_iso_lateral_lat_pulldown = Iso-Lateral-Latzug (Scheiben)
+ex_behind_neck_press = Nackendrücken
+ex_barbell_front_raise = Frontheben mit Langhantel
+ex_plate_front_raise = Frontheben mit Hantelscheibe
+ex_cable_front_raise = Frontheben am Kabel
+ex_dumbbell_upright_row = Aufrechtes Rudern mit Kurzhanteln
+ex_cable_external_rotation = Außenrotation am Kabel
+ex_side_lying_external_rotation = Außenrotation im Seitliegen mit Kurzhantel
+ex_high_cable_curl = Bizepscurl am hohen Kabel (Double Biceps)
+ex_reverse_grip_triceps_pushdown = Trizepsdrücken im Untergriff
+ex_ez_bar_overhead_triceps_extension = Überkopfstrecken mit SZ-Stange
+ex_cable_triceps_kickback = Trizeps-Kickback am Kabel
+
+# After 1.13: Legs, glutes, core and grip [gym-lower]
+ex_single_leg_press = Einbeinige Beinpresse
+ex_v_squat_machine = V-Squat-Maschine
+ex_dumbbell_squat = Kniebeuge mit Kurzhanteln
+ex_dumbbell_split_squat = Split Squat mit Kurzhanteln
+ex_barbell_reverse_lunge = Langhantel-Ausfallschritte rückwärts
+ex_dumbbell_deadlift = Kurzhantel-Kreuzheben
+ex_dumbbell_hip_thrust = Hip Thrust mit Kurzhantel
+ex_captains_chair_leg_raise = Beinheben am Captain's Chair
+ex_bench_knee_tuck = Knieheben auf der Bank
+ex_oblique_crunch = Schräger Crunch
+ex_roman_chair_side_bend = Seitbeugen an der Rückenstrecker-Bank
+ex_reverse_plank = Umgekehrter Unterarmstütz
+ex_stomach_vacuum = Stomach Vacuum
+ex_wrist_roller = Wrist Roller
+ex_hand_gripper = Handtrainer

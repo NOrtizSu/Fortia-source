@@ -482,3 +482,42 @@ ex_jumping_lunge = Affondi con salto
 ex_inchworm = Inchworm
 ex_burpee_pull_up = Burpee con trazione
 ex_lateral_shuffle = Shuffle laterale
+
+# After 1.13: Chest, back, shoulders and arms [gym-upper]
+ex_machine_decline_chest_press = Chest press declinata
+ex_wide_push_up = Flessioni presa larga
+ex_behind_neck_lat_pulldown = Lat machine dietro la nuca
+ex_wide_grip_seated_cable_row = Pulley basso presa larga
+ex_dumbbell_bent_over_row = Rematore con manubri a busto flesso
+ex_reverse_grip_barbell_row = Rematore con bilanciere presa supina
+ex_wide_grip_pull_up = Trazioni presa larga
+ex_iso_lateral_row = Rematore iso-laterale (dischi)
+ex_iso_lateral_lat_pulldown = Lat machine iso-laterale (dischi)
+ex_behind_neck_press = Lento dietro la nuca
+ex_barbell_front_raise = Alzate frontali con bilanciere
+ex_plate_front_raise = Alzate frontali con disco
+ex_cable_front_raise = Alzate frontali ai cavi
+ex_dumbbell_upright_row = Tirate al mento con manubri
+ex_cable_external_rotation = Rotazione esterna ai cavi
+ex_side_lying_external_rotation = Rotazione esterna su un fianco con manubrio
+ex_high_cable_curl = Curl ai cavi alti (doppio bicipite)
+ex_reverse_grip_triceps_pushdown = Pushdown tricipiti presa supina
+ex_ez_bar_overhead_triceps_extension = Estensioni overhead con bilanciere EZ
+ex_cable_triceps_kickback = Kickback tricipiti ai cavi
+
+# After 1.13: Legs, glutes, core and grip [gym-lower]
+ex_single_leg_press = Leg press a una gamba
+ex_v_squat_machine = V-squat alla macchina
+ex_dumbbell_squat = Squat con manubri
+ex_dumbbell_split_squat = Split squat con manubri
+ex_barbell_reverse_lunge = Affondi indietro con bilanciere
+ex_dumbbell_deadlift = Stacco con manubri
+ex_dumbbell_hip_thrust = Hip thrust con manubrio
+ex_captains_chair_leg_raise = Leg raise alla sedia del capitano
+ex_bench_knee_tuck = Knee tuck da seduti su panca
+ex_oblique_crunch = Crunch obliquo
+ex_roman_chair_side_bend = Flessioni laterali alla panca romana
+ex_reverse_plank = Plank inverso
+ex_stomach_vacuum = Stomach vacuum
+ex_wrist_roller = Wrist roller
+ex_hand_gripper = Hand gripper

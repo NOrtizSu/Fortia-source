@@ -1,0 +1,35 @@
+# Search words of muscles and equipment (ui/training/TrainingLabels.kt). Never shown: the exercise search also looks
+# in them, like the exa_ words of 97_exercise_aliases.txt, so "espalda" finds the back exercises and "smith" the
+# Multipower ones. musa_<muscle>: the other names people type for that body part (it is added to the exercises whose
+# main muscle it is); eqa_<equipment>: the other names of the equipment. Comma-separated, lower case is fine; write
+# what people type in your language, not a word-for-word translation, and leave out any word that is also the name
+# of a different muscle or equipment (no "biceps" for the hamstrings).
+musa_chest = peitoral, peitorais, peitoral maior, pecs
+musa_shoulders = deltoide, deltoides, delts
+musa_biceps = bicípite, bicípites, braço, braços, bíceps braquial
+musa_triceps = tricípite, tricípites, braço, braços
+musa_forearms = antebraço, pegada, pulsos, braços, grip
+musa_abs = abdómen, tablete, core, six pack, reto abdominal, abdominal
+musa_obliques = cintura, core, oblíquo, flancos
+musa_traps = trapézio, costas, trap
+musa_lats = dorsal, grande dorsal, latíssimo, latíssimo do dorso, costas
+musa_lower_back = lombar, zona lombar, região lombar, parte baixa das costas, eretores da espinha, eretores
+musa_glutes = glúteo, nádegas, rabo, traseiro, bumbum, glúteo máximo, glutes
+musa_quads = quadricípite, quadricípites, quads
+musa_hamstrings = femorais, isquios
+musa_adductors = adutor, virilha
+musa_calves = gémeo, panturrilha, panturrilhas, solear, sóleo
+musa_neck = cervical, cervicais, nuca
+eqa_barbell = barra olímpica, barra livre, barra reta
+eqa_dumbbell = dumbbell, dumbbells
+eqa_kettlebell = kb, kettlebells, pesa russa
+eqa_machine = aparelho, aparelhos, máquinas, musculação, guiado, selectorizado
+eqa_cable = cabo, cabos, cable, torre de polias, polias, pulley
+eqa_smith = smith, multipower, multi power
+eqa_bodyweight = peso do corpo, sem equipamento, sem material, em casa
+eqa_band = banda, bandas, elástico, elásticos, faixa elástica, mini band, miniband, tubing, borracha, theraband
+
+# Words the exercise search leaves out of what the user types: the articles, prepositions and conjunctions that go
+# between the words of an exercise name ("press DE banca CON barra"), so a name is found whichever of them is typed.
+# Comma-separated. A language that does not write such words apart keeps the English list (people type English names too).
+search_connectors = de, do, da, dos, das, com, no, na, nos, nas, em, o, a, os, as, ao, aos, à, às, e, para, por, pelo, pela, ou, entre

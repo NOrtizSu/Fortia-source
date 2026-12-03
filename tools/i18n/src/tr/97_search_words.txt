@@ -1,0 +1,35 @@
+# Search words of muscles and equipment (ui/training/TrainingLabels.kt). Never shown: the exercise search also looks
+# in them, like the exa_ words of 97_exercise_aliases.txt, so "espalda" finds the back exercises and "smith" the
+# Multipower ones. musa_<muscle>: the other names people type for that body part (it is added to the exercises whose
+# main muscle it is); eqa_<equipment>: the other names of the equipment. Comma-separated, lower case is fine; write
+# what people type in your language, not a word-for-word translation, and leave out any word that is also the name
+# of a different muscle or equipment (no "biceps" for the hamstrings).
+musa_chest = göğüs kası, göğüs kasları, pektoral, pektoral kas, pecs, pec, chest
+musa_shoulders = omuzlar, omuz kasları, deltoid, deltalar, delt, delts, deltoids, shoulders
+musa_biceps = bisep, biseps, bicep, pazı, pazu, arms, çift başlı kol
+musa_triceps = arka kol, tricep, trisep, triseps, arms
+musa_forearms = önkol, ön kollar, bilek, bilekler, el bileği, kavrama, kavrama gücü, grip, forearms, wrists, arms
+musa_abs = karın kasları, karın kası, göbek, göbek eritme, abs, abdominal, abdomen, six pack, sixpack, 6 pack, core
+musa_obliques = yan karın kasları, oblik, obliques, oblique, yan göbek, waist, core
+musa_traps = trapezius, trapez kası, traps, trap, sırt, back
+musa_lats = kanat kası, kanatlar, latissimus, latissimus dorsi, lat, lats, latlar, sırt, sırt kasları, back, dorsi
+musa_lower_back = bel kasları, bel kası, bel bölgesi, alt sırt, alt sırt kasları, lomber, lower back, erector, erektör, sırt dikleştirici, omurga kasları, omurga dikleştirici
+musa_glutes = kalçalar, kalça kasları, popo, popo kasları, kıç, kıç kasları, butt, booty, glute, glutes, gluteus, glut
+musa_quads = bacak, bacaklar, ön bacak kasları, ön uyluk, uyluk, uyluk kasları, quad, quads, quadriceps, kuadriseps, kuadrisep, dört başlı, dört başlı uyluk
+musa_hamstrings = bacak, bacaklar, arka uyluk, arka uyluk kasları, hamstring, hamstrings, hams, arka bacak kasları
+musa_adductors = bacak, bacaklar, iç uyluk, iç uyluk kasları, adduktor, adductor, addüktör, adduktörler, kasık, kasık kasları, inner thigh, groin
+musa_calves = baldırlar, baldır kasları, kalf, kalfs, calf, calves, soleus, gastroknemius, gastrocnemius, bacak, bacaklar
+musa_neck = boyun kasları, boyun kası, servikal, cervical, neck, ense, ense kasları
+eqa_barbell = halterler, olimpik halter, uzun halter, serbest ağırlık, serbest ağırlıklar, free weights, olimpik
+eqa_dumbbell = dambıllar, dumbbell, dumbbells, dumbell, dambel, dambıllı, dambılla, el ağırlığı, serbest ağırlık, free weights, db
+eqa_kettlebell = kettlebells, kettle bell, kettlebel, kb, girya, gireva, serbest ağırlık, free weights, rus ağırlığı
+eqa_machine = makinesi, makinede, makineler, makina, makinası, makinada, aletler, alet, alette, aygıt, cihaz, cihazlar, cihazda, machine, machines, weight machine, selectorized, pin loaded
+eqa_cable = kabloda, kablolar, kablolu, kabloyla, cable, cables, makara, makarada, makaralı, pulley
+eqa_smith = smith machine, smith makinası, smith makinesinde, smitte, multipower, multi power, multi-power, sabit halter, kılavuzlu halter, yönlendirmeli halter, raylı halter, raylı makine
+eqa_bodyweight = vücut ağırlığıyla, kendi ağırlığı, kendi ağırlığıyla, kendi vücut ağırlığı, ekipmansız, malzemesiz, evde, ev egzersizi, ev antrenmanı, evde antrenman, evde egzersiz, bodyweight, no equipment, at home, home workout
+eqa_band = bant, bantlar, bantla, direnç lastiği, lastik, lastikler, lastikle, egzersiz lastiği, egzersiz bandı, elastik bant, elastik band, elastik, mini bant, mini band, mini loop, loop band, loop bant, halka lastik, halka bant, resistance band, elastic band, rubber band, tubing, tüp lastik, tüp bant
+
+# Words the exercise search leaves out of what the user types: the articles, prepositions and conjunctions that go
+# between the words of an exercise name ("press DE banca CON barra"), so a name is found whichever of them is typed.
+# Comma-separated. A language that does not write such words apart keeps the English list (people type English names too).
+search_connectors = ile, ve, için, veya, ya, da, de, bir, bu, gibi, a, an, the, of, with, on, in, at, to, and, for

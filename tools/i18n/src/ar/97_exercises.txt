@@ -470,3 +470,42 @@ ex_jumping_lunge = الطعن بالقفز
 ex_inchworm = الدودة (إنشورم)
 ex_burpee_pull_up = بيربي مع العقلة
 ex_lateral_shuffle = الخطو الجانبي السريع
+
+# After 1.13: Chest, back, shoulders and arms [gym-upper]
+ex_machine_decline_chest_press = ضغط الصدر المنحدر على الجهاز
+ex_wide_push_up = الضغط بيدين متباعدتين
+ex_behind_neck_lat_pulldown = السحب العلوي خلف الرقبة
+ex_wide_grip_seated_cable_row = تجديف بالكابل جالسًا بقبضة واسعة
+ex_dumbbell_bent_over_row = تجديف بالدمبل بانحناء
+ex_reverse_grip_barbell_row = تجديف بالبار بقبضة معكوسة
+ex_wide_grip_pull_up = العقلة بقبضة واسعة
+ex_iso_lateral_row = تجديف أيزو لاتيرال (بالأقراص)
+ex_iso_lateral_lat_pulldown = سحب أمامي أيزو لاتيرال (بالأقراص)
+ex_behind_neck_press = الضغط خلف الرقبة
+ex_barbell_front_raise = رفرفة أمامية بالبار
+ex_plate_front_raise = رفرفة أمامية بالقرص
+ex_cable_front_raise = رفرفة أمامية بالكابل
+ex_dumbbell_upright_row = سحب الدمبل للذقن
+ex_cable_external_rotation = دوران خارجي بالكابل
+ex_side_lying_external_rotation = دوران خارجي بالدمبل مستلقيًا على الجانب
+ex_high_cable_curl = ثني البايسبس بالكابل العلوي (دبل بايسبس)
+ex_reverse_grip_triceps_pushdown = دفع الترايسبس للأسفل بقبضة معكوسة
+ex_ez_bar_overhead_triceps_extension = تمديد فوق الرأس ببار EZ
+ex_cable_triceps_kickback = ركلة الترايسبس بالكابل
+
+# After 1.13: Legs, glutes, core and grip [gym-lower]
+ex_single_leg_press = ضغط الأرجل بساق واحدة
+ex_v_squat_machine = سكوات على جهاز V (في سكوات)
+ex_dumbbell_squat = سكوات بالدمبل
+ex_dumbbell_split_squat = سبليت سكوات بالدمبل
+ex_barbell_reverse_lunge = طعن خلفي بالبار
+ex_dumbbell_deadlift = الرفعة الميتة بالدمبل
+ex_dumbbell_hip_thrust = دفع الورك بالدمبل
+ex_captains_chair_leg_raise = رفع الساقين على كرسي الكابتن
+ex_bench_knee_tuck = ضم الركبتين جالسًا على المقعد
+ex_oblique_crunch = كرنش الخواصر
+ex_roman_chair_side_bend = ميل جانبي على الكرسي الروماني
+ex_reverse_plank = البلانك المعكوس
+ex_stomach_vacuum = تفريغ البطن (ستومك فاكيوم)
+ex_wrist_roller = بكرة الرسغ (ريست رولر)
+ex_hand_gripper = مقوّي القبضة (هاند جريبر)

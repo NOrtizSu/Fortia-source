@@ -465,3 +465,42 @@ ex_jumping_lunge = 跳跃箭步蹲
 ex_inchworm = 尺蠖爬行
 ex_burpee_pull_up = 波比引体
 ex_lateral_shuffle = 侧向滑步
+
+# After 1.13: Chest, back, shoulders and arms [gym-upper]
+ex_machine_decline_chest_press = 器械下斜推胸
+ex_wide_push_up = 宽距俯卧撑
+ex_behind_neck_lat_pulldown = 颈后高位下拉
+ex_wide_grip_seated_cable_row = 宽握坐姿绳索划船
+ex_dumbbell_bent_over_row = 哑铃俯身划船
+ex_reverse_grip_barbell_row = 反握杠铃划船
+ex_wide_grip_pull_up = 宽握引体向上
+ex_iso_lateral_row = 分动式划船（挂片）
+ex_iso_lateral_lat_pulldown = 分动式下拉（挂片）
+ex_behind_neck_press = 颈后推举
+ex_barbell_front_raise = 杠铃前平举
+ex_plate_front_raise = 杠铃片前平举
+ex_cable_front_raise = 绳索前平举
+ex_dumbbell_upright_row = 哑铃直立划船
+ex_cable_external_rotation = 绳索外旋
+ex_side_lying_external_rotation = 侧卧哑铃外旋
+ex_high_cable_curl = 高位绳索弯举（双二头）
+ex_reverse_grip_triceps_pushdown = 反握三头肌下压
+ex_ez_bar_overhead_triceps_extension = 曲杆过顶臂屈伸
+ex_cable_triceps_kickback = 绳索俯身臂屈伸
+
+# After 1.13: Legs, glutes, core and grip [gym-lower]
+ex_single_leg_press = 单腿腿举
+ex_v_squat_machine = V 型深蹲机
+ex_dumbbell_squat = 哑铃深蹲
+ex_dumbbell_split_squat = 哑铃分腿蹲
+ex_barbell_reverse_lunge = 杠铃反向箭步蹲
+ex_dumbbell_deadlift = 哑铃硬拉
+ex_dumbbell_hip_thrust = 哑铃臀推
+ex_captains_chair_leg_raise = 支撑式举腿（健身椅）
+ex_bench_knee_tuck = 坐姿凳上屈膝收腹
+ex_oblique_crunch = 斜向卷腹
+ex_roman_chair_side_bend = 罗马椅侧屈
+ex_reverse_plank = 反向平板支撑
+ex_stomach_vacuum = 腹部真空
+ex_wrist_roller = 卷腕器
+ex_hand_gripper = 握力器

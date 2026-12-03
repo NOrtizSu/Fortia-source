@@ -1,0 +1,35 @@
+# Search words of muscles and equipment (ui/training/TrainingLabels.kt). Never shown: the exercise search also looks
+# in them, like the exa_ words of 97_exercise_aliases.txt, so "espalda" finds the back exercises and "smith" the
+# Multipower ones. musa_<muscle>: the other names people type for that body part (it is added to the exercises whose
+# main muscle it is); eqa_<equipment>: the other names of the equipment. Comma-separated, lower case is fine; write
+# what people type in your language, not a word-for-word translation, and leave out any word that is also the name
+# of a different muscle or equipment (no "biceps" for the hamstrings).
+musa_chest = pecs, pectoralis, brustmuskeln, brustmuskulatur, brustmuskel, großer brustmuskel
+musa_shoulders = deltas, delts, deltamuskel, deltoid, deltoideus, schultermuskulatur, schultermuskeln
+musa_biceps = arme, oberarm, oberarme, armbeuger, biceps, bizepse
+musa_triceps = arme, oberarm, oberarme, armstrecker, triceps, trizepse
+musa_forearms = griffkraft, greifkraft, handgelenke, handgelenk, griff, unterarmmuskulatur
+musa_abs = bauchmuskeln, bauchmuskulatur, bauchmuskel, sixpack, six pack, abs, core, rectus
+musa_obliques = schräge bauchmuskulatur, taille, hüftspeck, love handles, seitenbauch, seitlicher bauch, obliques, core
+musa_traps = trapezius, trapezmuskel, kapuzenmuskel, oberer rücken, rücken, rückenmuskeln, schultergürtel
+musa_lats = rücken, lats, latissimus dorsi, rückenmuskeln, rückenmuskulatur, großer rückenmuskel
+musa_lower_back = lendenwirbelsäule, lendenbereich, lendenmuskulatur, lenden, rückenstrecker, erector spinae, lws, lendenstrecker, lendenwirbel
+musa_glutes = po, hintern, gesäßmuskeln, gesäßmuskulatur, gluteus, gluteus maximus, glutes, glute
+musa_quads = beine, oberschenkel, oberschenkelvorderseite, quads, quadriceps, schenkel
+musa_hamstrings = beine, hinterer oberschenkel, hintere oberschenkel, hamstrings, hams, beinrückseite, ischiocrurale muskulatur
+musa_adductors = beine, oberschenkelinnenseite, innenschenkel, innenseite oberschenkel, adductors, schenkelinnenseite
+musa_calves = beine, wadenmuskel, wadenmuskeln, wadenmuskulatur, unterschenkel, soleus, gastrocnemius, calves, calf, schollenmuskel, zwillingswadenmuskel
+musa_neck = hals, halswirbelsäule, nackenmuskulatur, nackenmuskeln, nackenmuskel, genick, hws, nackentraining
+eqa_barbell = stange, freihantel, freie gewichte, lh, scheibenhantel
+eqa_dumbbell = kurzhanteln, hanteln, handhantel, freihanteln, freie gewichte, kh
+eqa_kettlebell = kugelhantel, kugelhanteln, kettlebells, kb, freie gewichte
+eqa_machine = maschinen, kraftmaschine, kraftmaschinen, gewichtsmaschine, gewichtsmaschinen, trainingsmaschine, fitnessmaschine
+eqa_cable = kabelzüge, seilzug, seilzüge, kabelturm, kabelstation, cable, cables, rollenzug, zugturm
+eqa_smith = smith, smith machine, smithmachine, smith press, geführte stange, hantelführung, schienenführung
+eqa_bodyweight = eigengewicht, ohne gewicht, ohne equipment, ohne zubehör, ohne material, zuhause, zu hause, daheim, bodyweight, homeworkout, home workout
+eqa_band = widerstandsbänder, fitnessband, fitnessbänder, gymnastikband, gummiband, gummibänder, theraband, thera band, mini band, miniband, loop band, loopband, powerband, power band, tubing, expander, resistance band, resistance bands, elastisches band, übungsband, trainingsband
+
+# Words the exercise search leaves out of what the user types: the articles, prepositions and conjunctions that go
+# between the words of an exercise name ("press DE banca CON barra"), so a name is found whichever of them is typed.
+# Comma-separated. A language that does not write such words apart keeps the English list (people type English names too).
+search_connectors = mit, am, an, der, die, das, den, dem, des, im, in, auf, und, zum, zur, vom, von, bei, beim, ein, eine, einer, einem, einen, aus, für, zu, ans, ins

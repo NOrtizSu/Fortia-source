@@ -465,3 +465,42 @@ ex_jumping_lunge = ジャンピングランジ
 ex_inchworm = インチワーム
 ex_burpee_pull_up = バーピープルアップ
 ex_lateral_shuffle = ラテラルシャッフル
+
+# After 1.13: Chest, back, shoulders and arms [gym-upper]
+ex_machine_decline_chest_press = マシンデクラインチェストプレス
+ex_wide_push_up = ワイド腕立て伏せ
+ex_behind_neck_lat_pulldown = ビハインドネックラットプルダウン
+ex_wide_grip_seated_cable_row = ワイドグリップシーテッドケーブルロー
+ex_dumbbell_bent_over_row = ベントオーバーダンベルロー
+ex_reverse_grip_barbell_row = リバースグリップバーベルロー
+ex_wide_grip_pull_up = ワイドグリップ懸垂
+ex_iso_lateral_row = アイソラテラルロー（プレートローデッド）
+ex_iso_lateral_lat_pulldown = アイソラテラルフロントプルダウン（プレートローデッド）
+ex_behind_neck_press = ビハインドネックプレス
+ex_barbell_front_raise = バーベルフロントレイズ
+ex_plate_front_raise = プレートフロントレイズ
+ex_cable_front_raise = ケーブルフロントレイズ
+ex_dumbbell_upright_row = ダンベルアップライトロー
+ex_cable_external_rotation = ケーブルエクスターナルローテーション
+ex_side_lying_external_rotation = サイドライイングエクスターナルローテーション
+ex_high_cable_curl = ハイケーブルカール（ダブルバイセップス）
+ex_reverse_grip_triceps_pushdown = リバースグリップトライセプスプッシュダウン
+ex_ez_bar_overhead_triceps_extension = EZバーオーバーヘッドトライセプスエクステンション
+ex_cable_triceps_kickback = ケーブルトライセプスキックバック
+
+# After 1.13: Legs, glutes, core and grip [gym-lower]
+ex_single_leg_press = 片足レッグプレス
+ex_v_squat_machine = Vスクワットマシン
+ex_dumbbell_squat = ダンベルスクワット
+ex_dumbbell_split_squat = ダンベルスプリットスクワット
+ex_barbell_reverse_lunge = バーベルリバースランジ
+ex_dumbbell_deadlift = ダンベルデッドリフト
+ex_dumbbell_hip_thrust = ダンベルヒップスラスト
+ex_captains_chair_leg_raise = キャプテンズチェアレッグレイズ
+ex_bench_knee_tuck = シーテッドニータック
+ex_oblique_crunch = オブリーククランチ
+ex_roman_chair_side_bend = ローマンチェアサイドベンド
+ex_reverse_plank = リバースプランク
+ex_stomach_vacuum = ストマックバキューム
+ex_wrist_roller = リストローラー
+ex_hand_gripper = ハンドグリッパー

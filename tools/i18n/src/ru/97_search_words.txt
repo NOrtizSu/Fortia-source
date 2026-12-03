@@ -1,0 +1,35 @@
+# Search words of muscles and equipment (ui/training/TrainingLabels.kt). Never shown: the exercise search also looks
+# in them, like the exa_ words of 97_exercise_aliases.txt, so "espalda" finds the back exercises and "smith" the
+# Multipower ones. musa_<muscle>: the other names people type for that body part (it is added to the exercises whose
+# main muscle it is); eqa_<equipment>: the other names of the equipment. Comma-separated, lower case is fine; write
+# what people type in your language, not a word-for-word translation, and leave out any word that is also the name
+# of a different muscle or equipment (no "biceps" for the hamstrings).
+musa_chest = грудные, грудные мышцы, большая грудная, большие грудные, грудак, грудаки, пекторалис, pecs, chest
+musa_shoulders = дельты, дельтовидные, дельтоиды, плечевой пояс, delts, shoulders
+musa_biceps = бицепсы, двуглавая, двуглавая мышца, бицепс плеча, руки, arms, biceps, bicep
+musa_triceps = трицепсы, трёхглавая, трёхглавая мышца плеча, трицепс плеча, руки, arms, triceps, tricep
+musa_forearms = предплечье, кисти, запястье, запястья, руки, сила хвата, grip, forearms, wrists, arms
+musa_abs = абс, abs, кубики, живот, мышцы живота, брюшной пресс, брюшные, прямая мышца живота, кор, core, six pack, пузо, абдоминальные
+musa_obliques = косые, косые мышцы живота, боковой пресс, боковые мышцы живота, бока, талия, oblique, obliques, core, кор
+musa_traps = трапеция, трапы, трапециевидные, трапециевидная мышца, спина, спину, traps, trapezius, back
+musa_lats = широчайший, широчайших, широчайшая, лэты, латы, крылья, спина, спину, lats, back
+musa_lower_back = поясницы, пояснице, поясничные, поясничный, поясничная, разгибатели спины, выпрямители спины, низ спины, нижняя часть спины, lower back, erectors
+musa_glutes = попа, попка, попу, ягодичные, ягодичные мышцы, ягодичная, ягодица, булки, булочки, задница, glutes, butt, booty
+musa_quads = ноги, квадры, четырёхглавая, ляжки, передняя поверхность бедра, бедро, бёдра, quads
+musa_hamstrings = ноги, задняя поверхность бедра, ляжки, подколенные сухожилия, хамстринги, хэмстринги, hamstrings, hams
+musa_adductors = ноги, пах, внутренняя поверхность бедра, внутренняя сторона бедра, внутренняя часть бедра, приводящая, приводящих, inner thigh
+musa_calves = ноги, икра, икроножные, икроножная, камбаловидная, голень, голени, calves, calf, soleus
+musa_neck = шейные, шейный, шеи, шею, шее, neck, cervical
+eqa_barbell = штанги, штангу, штангой, штанге, гриф, свободные веса, железо, barbell
+eqa_dumbbell = гантель, гантелей, гантелями, гантелью, гантелях, гантельки, dumbbell, dumbbells, db, свободные веса, железо, дамбелл
+eqa_kettlebell = гири, гирю, гирей, гире, гирь, гирька, гирьки, гиревая, гиревой, kettlebell, kettlebells, kb, кеттлбелл, свободные веса
+eqa_machine = тренажёры, тренажёре, тренажёра, тренажёров, тренажёрка, силовой тренажёр, силовые тренажёры, machine, machines, weight machine, selectorized
+eqa_cable = блоки, блоков, блоке, блоком, блочный, кроссовер, кроссовере, трос, тросовый, тросы, шкив, cable, cables, pulley
+eqa_smith = смита, смите, смит, смит машина, смит-машина, тренажёр смита, рама смита, smith, smith machine
+eqa_bodyweight = собственным весом, свой вес, своим весом, вес тела, весом тела, без веса, без отягощений, без оборудования, без инвентаря, дома, bodyweight, no equipment, at home
+eqa_band = резинки, резинку, резиной, резину, резинкой, резиновая, резиновый, эспандер, эспандеры, эспандера, эспандером, лента, ленты, лента сопротивления, мини-лента, мини бэнд, бэнд, band, bands, resistance band, loop band, mini band, tubing, трубчатый эспандер, фитнес резинка
+
+# Words the exercise search leaves out of what the user types: the articles, prepositions and conjunctions that go
+# between the words of an exercise name ("press DE banca CON barra"), so a name is found whichever of them is typed.
+# Comma-separated. A language that does not write such words apart keeps the English list (people type English names too).
+search_connectors = в, во, на, с, со, к, ко, и, а, но, или, от, из, за, над, под, у, по, до, для, при, о, об, между, a, an, the, of, with, on, in, at, to, and, for

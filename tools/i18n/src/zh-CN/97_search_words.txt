@@ -1,0 +1,35 @@
+# Search words of muscles and equipment (ui/training/TrainingLabels.kt). Never shown: the exercise search also looks
+# in them, like the exa_ words of 97_exercise_aliases.txt, so "espalda" finds the back exercises and "smith" the
+# Multipower ones. musa_<muscle>: the other names people type for that body part (it is added to the exercises whose
+# main muscle it is); eqa_<equipment>: the other names of the equipment. Comma-separated, lower case is fine; write
+# what people type in your language, not a word-for-word translation, and leave out any word that is also the name
+# of a different muscle or equipment (no "biceps" for the hamstrings).
+musa_chest = 大胸肌, 练胸, 胸大肌, pecs, chest
+musa_shoulders = 肩膀, 三角肌, 练肩, 肩肌, delts, shoulder
+musa_biceps = 胳膊, 练手臂, 大臂, 练二头, 上臂, 臂部, arms, biceps
+musa_triceps = 三头肌, 胳膊, 拜拜肉, 练手臂, 大臂, 后臂, 上臂, 臂部, 练三头, arms, triceps
+musa_forearms = 小臂, 手腕, 腕力, 握力, 前臂肌, 胳膊, 练手臂, arms, grip, wrists, forearm
+musa_abs = 腹部, 腹直肌, 马甲线, 人鱼线, 六块腹肌, 八块腹肌, 小肚子, 练腹, 核心, abs, core, six pack, abdominals
+musa_obliques = 侧腹, 腹外斜肌, 核心, 蜂腰, obliques, core, waist
+musa_traps = 背部, 后背, 练背, 上背, traps, trapezius, back
+musa_lats = 背部, 后背, 练背, 倒三角, 背宽, lats, latissimus, back
+musa_lower_back = 腰部, 腰背部, 竖脊肌, 腰椎, 下背, 护腰, 腰肌, 下腰, lower back, erectors
+musa_glutes = 屁股, 臀肌, 臀大肌, 练臀, 翘臀, 蜜桃臀, 美臀, glutes, butt, booty, hip
+musa_quads = 腿部, 大腿前侧, 练腿, 下肢, quads, quadriceps
+musa_hamstrings = 腿部, 大腿后侧, 腿后肌, 练腿, 下肢, hamstrings
+musa_adductors = 腿部, 大腿内侧, 内侧大腿, 夹腿肌, 腹股沟, 练腿, 下肢, inner thigh, groin
+musa_calves = 腿部, 练腿, 下肢, 小腿肚, 腓肠肌, 比目鱼肌, calves, calf
+musa_neck = 脖子, 颈椎, 颈肌, 脖颈, neck, cervical
+eqa_barbell = 杆铃, 奥杆, 奥林匹克杠, 直杠, 长杠, 自由重量, 杠铃杆, olympic bar, free weights, bb
+eqa_dumbbell = 哑玲, 自由重量, db, free weights
+eqa_kettlebell = 俄式壶铃, 自由重量, kb, free weights
+eqa_machine = 机器, 机械, 健身器械, 健身器材, 固定器械, 插销器械, weight machine, selectorized
+eqa_cable = 龙门架, 拉力器, 滑轮器械, 高位滑轮, 低位滑轮, 钢丝绳, 缆绳, 拉索, 双滑轮, 绳索器械, pulley
+eqa_smith = 史密斯架, 史密斯器械, 史密斯杠铃, 固定轨道杠铃, 导轨杠铃, 固定杠铃, smith machine, multipower
+eqa_bodyweight = 无器材, 家庭训练, 居家训练, 在家健身, 自身体重, 体重训练, 徒手训练, no equipment, at home, bodyweight
+eqa_band = 拉力带, 阻力带, 橡皮筋, 弹力绳, 拉力绳, 拉力圈, 弹力圈, 环形弹力带, 迷你弹力带, 臀圈, 管状弹力带, 阻力圈, elastic band, resistance band, rubber band, loop band, mini band, tubing
+
+# Words the exercise search leaves out of what the user types: the articles, prepositions and conjunctions that go
+# between the words of an exercise name ("press DE banca CON barra"), so a name is found whichever of them is typed.
+# Comma-separated. A language that does not write such words apart keeps the English list (people type English names too).
+search_connectors = a, an, the, of, with, on, in, at, to, and, for

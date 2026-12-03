@@ -1,0 +1,35 @@
+# Search words of muscles and equipment (ui/training/TrainingLabels.kt). Never shown: the exercise search also looks
+# in them, like the exa_ words of 97_exercise_aliases.txt, so "espalda" finds the back exercises and "smith" the
+# Multipower ones. musa_<muscle>: the other names people type for that body part (it is added to the exercises whose
+# main muscle it is); eqa_<equipment>: the other names of the equipment. Comma-separated, lower case is fine; write
+# what people type in your language, not a word-for-word translation, and leave out any word that is also the name
+# of a different muscle or equipment (no "biceps" for the hamstrings).
+musa_chest = सीना, चेस्ट, पेक्स, पेक्टोरल, पेक्टोरल्स, pecs, pectorals, chest
+musa_shoulders = कंधा, कंधों, शोल्डर, शोल्डर्स, डेल्ट, डेल्ट्स, डेल्टॉइड, deltoids, delts, shoulders
+musa_biceps = बाजू, बाजुओं, हाथ, भुजा, आर्म्स, बाइसेप, बाईसेप्स, arms, biceps
+musa_triceps = बाजू, बाजुओं, हाथ, भुजा, आर्म्स, ट्राइसेप, ट्राईसेप्स, arms, triceps
+musa_forearms = कलाई, अग्रबाहु, फ़ोरआर्म, फ़ोरआर्म्स, ग्रिप, पकड़, बाजू, हाथ, आर्म्स, wrists, grip, forearm, arms
+musa_abs = पेट, सिक्स पैक, सिक्सपैक, कोर, कोर मसल्स, तोंद, abs, core, six pack, abdominals, abdomen, stomach, belly
+musa_obliques = वेस्ट, ऑब्लिक, लव हैंडल्स, कोर, core, waist, obliques
+musa_traps = पीठ, ऊपरी पीठ, ट्रैप, ट्रेप्स, ट्रैपीज़ियस, traps, trapezius, back, upper back, बैक
+musa_lats = पीठ, चौड़ी पीठ, लैट, लैटिसिमस, विंग्स, lats, latissimus, back, wings, बैक
+musa_lower_back = कमर, निचली पीठ, लंबर, लम्बर, इरेक्टर, इरेक्टर्स, erectors, spinal erectors, lower back
+musa_glutes = कूल्हे, नितंब, ग्लूट, ग्लूटियस, पिछवाड़ा, butt, booty, glutes, buttocks
+musa_quads = जांघ, जांघें, टांग, टांगें, पैर, पैरों, लेग, लेग्स, क्वाड, क्वाडिसेप्स, क्वाड्रिसेप्स, quadriceps
+musa_hamstrings = जांघ, टांग, पैर, लेग, लेग्स, हैम, हैमस्ट्रिंग, hams, hamstring
+musa_adductors = जांघ, पैर, लेग, लेग्स, इनर थाई, एडक्टर, ग्रोइन, groin, inner thigh, adductor
+musa_calves = पिंडली, काफ, काल्व्स, सोलियस, calf, calves, soleus, पैर, लेग्स, टांग
+musa_neck = नेक, ग्रीवा, सर्वाइकल, neck, cervical
+eqa_barbell = बार, रॉड, ओलंपिक बार, ओलिंपिक बार, बार्बेल, बारबेल्स, फ़्री वेट, फ्री वेट्स, free weights
+eqa_dumbbell = डम्बल, डंबेल, डम्बेल, डंबल्स, डम्बल्स, dumbbells, dumbbell, dumbell, db, फ़्री वेट, free weights
+eqa_kettlebell = केटल बेल, केटलबेल्स, केबी, kettle bell, kettlebell, kb, फ़्री वेट, free weights
+eqa_machine = मशीनें, मशीन्स, वेट मशीन, जिम मशीन, machine, machines, weight machine, selectorized
+eqa_cable = केबल्स, पुली, पुल्ली, pulley, cable, cables
+eqa_smith = स्मिथ, स्मीथ, मल्टीपावर, मल्टी पावर, मल्टी-पावर, smith, smith machine, multipower
+eqa_bodyweight = बॉडीवेट, बिना सामान, बिना उपकरण, घर, होम वर्कआउट, bodyweight, no equipment, at home
+eqa_band = बैंड, रेसिस्टेंस बैंड, रेजिस्टेंस बैंड, रबर बैंड, लूप बैंड, मिनी बैंड, ट्यूब, रबर, ट्यूबिंग, इलास्टिक बैंड, एलास्टिक बैंड, elastic band, rubber band, resistance band, loop band, mini band, tubing, band
+
+# Words the exercise search leaves out of what the user types: the articles, prepositions and conjunctions that go
+# between the words of an exercise name ("press DE banca CON barra"), so a name is found whichever of them is typed.
+# Comma-separated. A language that does not write such words apart keeps the English list (people type English names too).
+search_connectors = का, की, के, को, से, पर, में, और, वाला, वाली, वाले, लिए, तक, a, an, the, of, with, on, in, at, to, and, for

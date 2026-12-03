@@ -1,0 +1,35 @@
+# Search words of muscles and equipment (ui/training/TrainingLabels.kt). Never shown: the exercise search also looks
+# in them, like the exa_ words of 97_exercise_aliases.txt, so "espalda" finds the back exercises and "smith" the
+# Multipower ones. musa_<muscle>: the other names people type for that body part (it is added to the exercises whose
+# main muscle it is); eqa_<equipment>: the other names of the equipment. Comma-separated, lower case is fine; write
+# what people type in your language, not a word-for-word translation, and leave out any word that is also the name
+# of a different muscle or equipment (no "biceps" for the hamstrings).
+musa_chest = otot dada, otot dada besar, pektoralis, pektoral, pecs, pec, chest
+musa_shoulders = otot bahu, pundak, otot pundak, deltoid, deltoids, deltoideus, delt, delts, shoulders
+musa_biceps = biseps, bicep, biceps, otot bisep, lengan, lengan atas, otot lengan, arms
+musa_triceps = trisep, triseps, tricep, triceps, otot trisep, lengan, lengan atas, lengan belakang, otot lengan, arms
+musa_forearms = otot lengan bawah, pergelangan tangan, pergelangan, genggaman, cengkeraman, grip, forearm, forearms, wrists, lengan, otot lengan, arms, kekuatan genggaman, kekuatan grip
+musa_abs = otot perut, abs, abdominal, abdomen, six pack, sixpack, six-pack, kotak-kotak, roti sobek, perut sixpack, perut kotak, perut kotak-kotak, core, otot inti, rectus abdominis, abdominis
+musa_obliques = otot oblik, obliques, oblique, perut samping, samping perut, pinggang, pinggang ramping, otot pinggang, waist, core
+musa_traps = trap, traps, trapesius, otot trapezius, trapes, punggung atas, otot punggung, punggung, back
+musa_lats = lat, lats, latissimus dorsi, otot sayap, sayap punggung, punggung, otot punggung, back, lat punggung
+musa_lower_back = otot punggung bawah, pinggang bawah, pinggang belakang, lumbal, tulang belakang bawah, erector, erector spinae, erektor spinae, lower back
+musa_glutes = otot bokong, pantat, pantat montok, glute, glutes, gluteus, glut, butt, booty, bootie
+musa_quads = paha, otot paha, otot paha depan, kaki, otot kaki, quad, quads, quadriceps, kuadrisep, kuadriseps
+musa_hamstrings = hamstring, hamstrings, hams, otot paha belakang, paha, kaki, otot kaki
+musa_adductors = adduktor, adductor, adduktor paha, otot paha dalam, selangkangan, paha bagian dalam, paha, kaki, otot kaki, inner thigh, groin
+musa_calves = otot betis, calf, calves, kalf, soleus, gastrocnemius, gastroknemius, kaki, otot kaki
+musa_neck = otot leher, neck, servikal, cervical, tengkuk, otot tengkuk
+eqa_barbell = barbell, barbells, barbel olimpik, bar olimpiade, batang barbel, olympic bar, free weights, beban bebas
+eqa_dumbbell = dumbbell, dumbbells, dumbell, dumbbel, dambel, dambell, dumble, halter, halter tangan, beban tangan, beban bebas, free weights, db
+eqa_kettlebell = kettlebells, kettlebel, ketlebel, kettle bell, kb, beban bebas, free weights, bola besi, bola beban
+eqa_machine = mesin gym, mesin fitness, alat, alat gym, alat fitness, machine, machines, weight machine, selectorized, pin loaded
+eqa_cable = katrol, katrol kabel, pulley, cable, cables
+eqa_smith = smith, smit, smit machine, multi press, multipress, multi power, multipower
+eqa_bodyweight = berat badan, berat badan sendiri, beban badan, beban badan sendiri, tanpa beban, tanpa equipment, di rumah, workout di rumah, bodyweight, no equipment, at home, home workout
+eqa_band = band, bands, karet, karet resistensi, karet elastis, karet gelang, karet olahraga, tali karet, tali elastis, tali resistance, tali resistensi, elastic band, elastis, resistance bands, loop band, mini band, tubing, rubber band
+
+# Words the exercise search leaves out of what the user types: the articles, prepositions and conjunctions that go
+# between the words of an exercise name ("press DE banca CON barra"), so a name is found whichever of them is typed.
+# Comma-separated. A language that does not write such words apart keeps the English list (people type English names too).
+search_connectors = di, ke, dari, dengan, dan, pada, untuk, atau, yang, serta, oleh, sambil, a, an, the, of, with, on, in, at, to, and, for

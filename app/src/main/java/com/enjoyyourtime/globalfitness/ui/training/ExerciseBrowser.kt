@@ -67,7 +67,6 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.compose.dropUnlessResumed
 import com.enjoyyourtime.globalfitness.R
-import com.enjoyyourtime.globalfitness.training.catalog.ExerciseAliases
 import com.enjoyyourtime.globalfitness.training.model.Equipment
 import com.enjoyyourtime.globalfitness.training.model.Exercise
 import com.enjoyyourtime.globalfitness.training.model.Muscle
@@ -92,8 +91,7 @@ private val Exercise.isMine: Boolean get() = !builtIn || photo != null || !notes
 
 /**
  * Every visible (not archived) exercise with its localized name, primary muscles and search text
- * (name, equipment, every muscle and a built-in exercise's search words, [ExerciseAliases], without
- * accents), sorted with the language's collation. A stretch says so first ("Stretching ·
+ * ([searchText]), sorted with the language's collation. A stretch says so first ("Stretching ·
  * Hamstrings") and is found by that word. Built off the main thread; null until ready.
  */
 @Composable
@@ -108,14 +106,12 @@ private fun rememberBrowseItems(exercises: Map<String, Exercise>): List<BrowseIt
                 val name = ex.name.resolve(context)
                 val equipment = context.getString(ex.equipment.labelRes)
                 val primary = ex.primary.sortedBy { it.ordinal }.map { context.getString(it.labelRes) }
-                val secondary = ex.secondary.sortedBy { it.ordinal }.map { context.getString(it.labelRes) }
                 val kind = listOfNotNull(stretching.takeIf { ex.mobility })
-                val aliases = listOfNotNull(ExerciseAliases[ex.id]?.takeIf { ex.builtIn }?.let(context::getString))
                 BrowseItem(
                     exercise = ex,
                     name = name,
                     subtitle = (kind + primary.ifEmpty { listOf(equipment) }).joinToString(" · "),
-                    haystack = TrainingFormat.normalize((listOf(name, equipment) + kind + primary + secondary + aliases).joinToString(" ")),
+                    haystack = ex.searchText(name, context::getString),
                 )
             }.sortedWith { a, b -> collator.compare(a.name, b.name) }
         }
@@ -123,14 +119,21 @@ private fun rememberBrowseItems(exercises: Map<String, Exercise>): List<BrowseIt
     return state.value
 }
 
+/** The connector words of the current language, which the search leaves out of what is typed ([TrainingFormat.searchTokens]). */
+@Composable
+private fun rememberSearchConnectors(): Set<String> {
+    val words = stringResource(R.string.search_connectors)
+    return remember(words) { TrainingFormat.connectors(words) }
+}
+
 /**
  * Search text and muscle / equipment filters shared by the picker and the catalog. A muscle lists
  * the exercises that train it, not the sports that move it (they have their own section).
  */
-private class BrowseFilter(val query: String, val muscle: Muscle?, val equipment: Equipment?) {
+private class BrowseFilter(val query: String, val muscle: Muscle?, val equipment: Equipment?, connectors: Set<String>) {
     val active: Boolean get() = query.isNotBlank() || muscle != null || equipment != null
 
-    private val tokens = TrainingFormat.searchTokens(query)
+    private val tokens = TrainingFormat.searchTokens(query, connectors)
 
     fun accepts(item: BrowseItem): Boolean =
         (muscle == null || (muscle in item.exercise.primary && item.exercise.equipment != Equipment.SPORT)) &&
@@ -278,7 +281,7 @@ fun ExercisePickerScreen(
     val selected = rememberSaveable(saver = listSaver(save = { it.toList() }, restore = { it.toMutableStateList() })) {
         mutableStateListOf<String>()
     }
-    val filter = BrowseFilter(query, muscle, equipment)
+    val filter = BrowseFilter(query, muscle, equipment, rememberSearchConnectors())
     val focusManager = LocalFocusManager.current
     LaunchedEffect(createdExerciseId) {
         if (createdExerciseId != null) {
@@ -413,8 +416,9 @@ fun CatalogScreen(onBack: () -> Unit, onOpenExercise: (String) -> Unit, onCreate
     var query by rememberSaveable { mutableStateOf("") }
     var muscle by rememberSaveable { mutableStateOf<Muscle?>(null) }
     var equipment by rememberSaveable { mutableStateOf<Equipment?>(null) }
-    val filter = BrowseFilter(query, muscle, equipment)
-    val list = remember(items, scope, query, muscle, equipment) {
+    val connectors = rememberSearchConnectors()
+    val filter = BrowseFilter(query, muscle, equipment, connectors)
+    val list = remember(items, scope, query, muscle, equipment, connectors) {
         items?.filter { item ->
             val ex = item.exercise
             filter.accepts(item) && when (scope) {

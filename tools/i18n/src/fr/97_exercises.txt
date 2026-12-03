@@ -482,3 +482,42 @@ ex_jumping_lunge = Fentes sautées
 ex_inchworm = Inchworm
 ex_burpee_pull_up = Burpee avec traction
 ex_lateral_shuffle = Déplacements latéraux
+
+# After 1.13: Chest, back, shoulders and arms [gym-upper]
+ex_machine_decline_chest_press = Presse pectorale déclinée
+ex_wide_push_up = Pompes prise large
+ex_behind_neck_lat_pulldown = Tirage vertical nuque
+ex_wide_grip_seated_cable_row = Tirage horizontal prise large
+ex_dumbbell_bent_over_row = Rowing buste penché aux haltères
+ex_reverse_grip_barbell_row = Rowing à la barre en supination
+ex_wide_grip_pull_up = Tractions prise large
+ex_iso_lateral_row = Rowing iso-latéral (disques)
+ex_iso_lateral_lat_pulldown = Tirage vertical iso-latéral (disques)
+ex_behind_neck_press = Développé nuque
+ex_barbell_front_raise = Élévation frontale à la barre
+ex_plate_front_raise = Élévation frontale au disque
+ex_cable_front_raise = Élévation frontale à la poulie
+ex_dumbbell_upright_row = Rowing menton aux haltères
+ex_cable_external_rotation = Rotation externe à la poulie
+ex_side_lying_external_rotation = Rotation externe allongé sur le côté à l'haltère
+ex_high_cable_curl = Curl poulie haute (double biceps)
+ex_reverse_grip_triceps_pushdown = Extension triceps à la poulie en supination
+ex_ez_bar_overhead_triceps_extension = Extension nuque à la barre EZ
+ex_cable_triceps_kickback = Kickback triceps à la poulie
+
+# After 1.13: Legs, glutes, core and grip [gym-lower]
+ex_single_leg_press = Presse à cuisses à une jambe
+ex_v_squat_machine = Squat machine V (V-squat)
+ex_dumbbell_squat = Squat aux haltères
+ex_dumbbell_split_squat = Split squat aux haltères
+ex_barbell_reverse_lunge = Fentes arrière à la barre
+ex_dumbbell_deadlift = Soulevé de terre aux haltères
+ex_dumbbell_hip_thrust = Hip thrust à l'haltère
+ex_captains_chair_leg_raise = Relevé de jambes à la chaise romaine
+ex_bench_knee_tuck = Relevé de genoux assis sur banc
+ex_oblique_crunch = Crunch oblique
+ex_roman_chair_side_bend = Flexion latérale au banc à lombaires
+ex_reverse_plank = Planche inversée
+ex_stomach_vacuum = Aspiration abdominale (vacuum)
+ex_wrist_roller = Wrist roller
+ex_hand_gripper = Pince de préhension (hand grip)

@@ -291,6 +291,20 @@ object TrainingFormat {
     fun searchTokens(query: String): List<String> = normalize(query).split(SEPARATORS).filter { it.isNotEmpty() }
 
     /**
+     * The words of a search query without the language's [connectors] (articles, prepositions and
+     * conjunctions: "de", "con", "en"; "the", "with"), which say nothing about the exercise and are not
+     * in every name: "elevaciones laterales con mancuernas" finds "Elevaciones laterales", "jalón de
+     * pecho" finds "Jalón al pecho". A query made only of connectors keeps them all.
+     */
+    fun searchTokens(query: String, connectors: Set<String>): List<String> {
+        val tokens = searchTokens(query)
+        return tokens.filterNot { it in connectors }.ifEmpty { tokens }
+    }
+
+    /** The connector words of a language from its comma-separated text (`search_connectors`), normalized. */
+    fun connectors(list: String): Set<String> = searchTokens(list).toSet()
+
+    /**
      * Every token is found in [normalizedHaystack] (name, equipment, muscles and search words,
      * normalized; see [tokenMatches]).
      */

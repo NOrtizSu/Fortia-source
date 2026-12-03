@@ -1,0 +1,35 @@
+# Search words of muscles and equipment (ui/training/TrainingLabels.kt). Never shown: the exercise search also looks
+# in them, like the exa_ words of 97_exercise_aliases.txt, so "espalda" finds the back exercises and "smith" the
+# Multipower ones. musa_<muscle>: the other names people type for that body part (it is added to the exercises whose
+# main muscle it is); eqa_<equipment>: the other names of the equipment. Comma-separated, lower case is fine; write
+# what people type in your language, not a word-for-word translation, and leave out any word that is also the name
+# of a different muscle or equipment (no "biceps" for the hamstrings).
+musa_chest = 가슴근, 대흉근, 펙, 체스트, pecs, chest
+musa_shoulders = 삼각근, 델트, 숄더, 어깨근, delts, shoulder
+musa_biceps = 알통, 바이셉스, 이두박근, 상완이두근, arms, biceps
+musa_triceps = 삼두박근, 상완삼두근, 트라이셉스, arms, triceps
+musa_forearms = 악력, 팔뚝 운동, arms, grip, wrists, forearm
+musa_abs = 복부, 배운동, 뱃살, 아랫배, 윗배, 복직근, 식스팩, 6팩, 코어, 앱스, abs, core, six pack, abdominals
+musa_obliques = 코어, 외복사근, obliques, core, waist
+musa_traps = 등 윗부분, 상부 등, traps, trapezius, back
+musa_lats = 광배, 넓은 등, 역삼각형, 활배근, lats, latissimus, back
+musa_lower_back = 요추, 척추기립근, 요부, 허리근육, lower back, erectors
+musa_glutes = 둔부, 대둔근, 글루트, 힙업, 히프, glutes, butt, booty, hip
+musa_quads = 허벅지 앞, 앞허벅지, 앞벅지, 대퇴사두, 사두근, quads, quadriceps
+musa_hamstrings = 허벅지 뒤, 뒷허벅지, 뒷벅지, 햄스트링스, hamstrings
+musa_adductors = 안쪽 허벅지, 허벅지 안쪽, 이너 타이, 이너타이, 사타구니, inner thigh, groin
+musa_calves = 종아리근, 장딴지, 가자미근, 카프, 까치발, calves, calf
+musa_neck = 경추, 목 운동, 목근육, 목덜미, 넥, neck, cervical
+eqa_barbell = 올림픽 바벨, 프리웨이트, 프리 웨이트, free weights, bb
+eqa_dumbbell = 아령, 덤블, 프리웨이트, 프리 웨이트, db, free weights
+eqa_kettlebell = 캐틀벨, 케틀 벨, 주전자, 프리웨이트, kb, free weights
+eqa_machine = 머쉰, 운동기구, 헬스 기구, 헬스 머신, 웨이트 머신, 중량 머신, 셀렉터라이즈드, weight machine, selectorized
+eqa_cable = 케이블머신, 도르래, 와이어, 케이블 기구, 케이블 풀리, pulley
+eqa_smith = 스미스머신, 멀티파워, 멀티 파워, smith machine, multipower
+eqa_bodyweight = 맨몸운동, 기구 없이, 도구 없이, 장비 없이, 장비 없음, 집에서, 홈 트레이닝, 홈트레이닝, 체중, 자체 중량, no equipment, at home, bodyweight
+eqa_band = 고무밴드, 고무 밴드, 탄성 밴드, 튜빙, 튜브, 저항밴드, 루프 밴드, 미니 밴드, 힙 밴드, 세라밴드, 세라 밴드, 라텍스 밴드, elastic band, resistance band, rubber band, loop band, mini band, tubing
+
+# Words the exercise search leaves out of what the user types: the articles, prepositions and conjunctions that go
+# between the words of an exercise name ("press DE banca CON barra"), so a name is found whichever of them is typed.
+# Comma-separated. A language that does not write such words apart keeps the English list (people type English names too).
+search_connectors = a, an, the, of, with, on, in, at, to, and, for

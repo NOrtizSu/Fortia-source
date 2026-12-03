@@ -1,0 +1,35 @@
+# Search words of muscles and equipment (ui/training/TrainingLabels.kt). Never shown: the exercise search also looks
+# in them, like the exa_ words of 97_exercise_aliases.txt, so "espalda" finds the back exercises and "smith" the
+# Multipower ones. musa_<muscle>: the other names people type for that body part (it is added to the exercises whose
+# main muscle it is); eqa_<equipment>: the other names of the equipment. Comma-separated, lower case is fine; write
+# what people type in your language, not a word-for-word translation, and leave out any word that is also the name
+# of a different muscle or equipment (no "biceps" for the hamstrings).
+musa_chest = عضلات الصدر, بكس, بكتورال, pecs, chest, pectorals
+musa_shoulders = كتف, اكتاف, شولدر, دلتا, دلتويد, deltoids, delts, shoulders
+musa_biceps = ذراع, ذراعين, بيسبس, بايسيبس, biceps, arms, عضلة الذراع
+musa_triceps = ذراع, ذراعين, تريسبس, ترايسيبس, تراي, triceps, arms
+musa_forearms = ساعد, ساعدين, قبضة, معصم, رسغ, grip, forearm, wrists, arms, ذراع
+musa_abs = عضلات البطن, ابس, ابز, سيكس باك, six pack, كور, core, abs, abdominals, كرش, معدة
+musa_obliques = خاصرة, وسط, خصر, كور, core, waist, oblique, أوبليك
+musa_traps = ظهر, ترابيس, تراب, trapezius, traps, back, شبه منحرف
+musa_lats = ظهر, ظهرية, لاتس, اجنحة, جناح, lats, latissimus, back
+musa_lower_back = قطنية, ظهر سفلي, lower back, erectors
+musa_glutes = ردف, مؤخرة, بوتي, جلوت, جلوتس, glutes, butt, booty
+musa_quads = ارجل, رجل, رجلين, ليج, كوادز, كواد, quads, quadriceps
+musa_hamstrings = ارجل, رجل, رجلين, ليج, هامسترينج, هامسترنج, hamstrings, hams
+musa_adductors = ارجل, رجل, ليج, اداكتور, اداكتورز, adductors, inner thigh, groin
+musa_calves = ارجل, رجل, ليج, ربلة الساق, كالف, كالفز, calves, calf, soleus
+musa_neck = عنق, رقبة, نك, neck, cervical
+eqa_barbell = بار حديد, بار اولمبي, حديد, باربل, بربل, اوزان حرة, free weights
+eqa_dumbbell = دمبلز, دمبلس, دامبل, دامبلز, دمبلات, اوزان حرة, اثقال, dumbbells, dumbbell, db, free weights
+eqa_kettlebell = كيتلبل, كيتل, كتلبل, كتل بيل, kettle bell, kettlebell, kb, اوزان حرة, free weights
+eqa_machine = ماشين, ماكينة, اجهزة, آلة, machine, machines, weight machine, selectorized
+eqa_cable = كيبل, كابلات, بولي, pulley, cable, cables
+eqa_smith = سمث, ماكينة سميث, smith, smith machine, multipower, مالتي باور, ملتي باور
+eqa_bodyweight = البيت, منزل, منزلي, bodyweight, no equipment, at home
+eqa_band = باند, باندات, استك, مطاط, حبل مطاطي, مطاطية, حلقة مقاومة, ميني باند, band, bands, resistance band, elastic band, rubber band, loop band, mini band, tubing
+
+# Words the exercise search leaves out of what the user types: the articles, prepositions and conjunctions that go
+# between the words of an exercise name ("press DE banca CON barra"), so a name is found whichever of them is typed.
+# Comma-separated. A language that does not write such words apart keeps the English list (people type English names too).
+search_connectors = على, علي, في, من, مع, الى, إلى, عن, ب, و, او, أو, a, an, the, of, with, on, in, at, to, and, for

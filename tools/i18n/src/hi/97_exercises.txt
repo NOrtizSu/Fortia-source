@@ -470,3 +470,42 @@ ex_jumping_lunge = जंपिंग लंज
 ex_inchworm = इंचवर्म
 ex_burpee_pull_up = बर्पी पुल-अप
 ex_lateral_shuffle = लेटरल शफ़ल
+
+# After 1.13: Chest, back, shoulders and arms [gym-upper]
+ex_machine_decline_chest_press = मशीन डिक्लाइन चेस्ट प्रेस
+ex_wide_push_up = वाइड पुश-अप
+ex_behind_neck_lat_pulldown = बिहाइंड-द-नेक लैट पुलडाउन
+ex_wide_grip_seated_cable_row = वाइड-ग्रिप सीटेड केबल रो
+ex_dumbbell_bent_over_row = बेंट-ओवर डंबल रो
+ex_reverse_grip_barbell_row = रिवर्स-ग्रिप बारबेल रो
+ex_wide_grip_pull_up = वाइड-ग्रिप पुल-अप
+ex_iso_lateral_row = आइसो-लेटरल रो (प्लेट-लोडेड)
+ex_iso_lateral_lat_pulldown = आइसो-लेटरल फ़्रंट पुलडाउन (प्लेट-लोडेड)
+ex_behind_neck_press = बिहाइंड-द-नेक प्रेस
+ex_barbell_front_raise = बारबेल फ़्रंट रेज़
+ex_plate_front_raise = प्लेट फ़्रंट रेज़
+ex_cable_front_raise = केबल फ़्रंट रेज़
+ex_dumbbell_upright_row = डंबल अपराइट रो
+ex_cable_external_rotation = केबल एक्सटर्नल रोटेशन
+ex_side_lying_external_rotation = साइड-लाइंग डंबल एक्सटर्नल रोटेशन
+ex_high_cable_curl = हाई केबल कर्ल (डबल बाइसेप्स)
+ex_reverse_grip_triceps_pushdown = रिवर्स-ग्रिप ट्राइसेप्स पुशडाउन
+ex_ez_bar_overhead_triceps_extension = EZ-बार ओवरहेड ट्राइसेप्स एक्सटेंशन
+ex_cable_triceps_kickback = केबल ट्राइसेप्स किकबैक
+
+# After 1.13: Legs, glutes, core and grip [gym-lower]
+ex_single_leg_press = सिंगल-लेग लेग प्रेस
+ex_v_squat_machine = वी-स्क्वाट मशीन
+ex_dumbbell_squat = डंबल स्क्वाट
+ex_dumbbell_split_squat = डंबल स्प्लिट स्क्वाट
+ex_barbell_reverse_lunge = बारबेल रिवर्स लंज
+ex_dumbbell_deadlift = डंबल डेडलिफ़्ट
+ex_dumbbell_hip_thrust = डंबल हिप थ्रस्ट
+ex_captains_chair_leg_raise = कैप्टन्स चेयर लेग रेज़
+ex_bench_knee_tuck = सीटेड नी टक
+ex_oblique_crunch = ऑब्लिक क्रंच
+ex_roman_chair_side_bend = रोमन चेयर साइड बेंड
+ex_reverse_plank = रिवर्स प्लैंक
+ex_stomach_vacuum = स्टमक वैक्यूम
+ex_wrist_roller = रिस्ट रोलर
+ex_hand_gripper = हैंड ग्रिपर

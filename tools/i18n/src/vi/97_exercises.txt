@@ -468,3 +468,42 @@ ex_jumping_lunge = Chùng chân bật nhảy
 ex_inchworm = Inchworm
 ex_burpee_pull_up = Burpee kèm hít xà
 ex_lateral_shuffle = Di chuyển ngang (lateral shuffle)
+
+# After 1.13: Chest, back, shoulders and arms [gym-upper]
+ex_machine_decline_chest_press = Đẩy ngực dốc xuống với máy
+ex_wide_push_up = Hít đất tay rộng
+ex_behind_neck_lat_pulldown = Kéo xô sau gáy
+ex_wide_grip_seated_cable_row = Kéo cáp ngồi tay rộng
+ex_dumbbell_bent_over_row = Kéo tạ đơn gập người
+ex_reverse_grip_barbell_row = Kéo tạ đòn tay ngửa
+ex_wide_grip_pull_up = Hít xà tay rộng
+ex_iso_lateral_row = Kéo iso-lateral (có gắn tạ bánh)
+ex_iso_lateral_lat_pulldown = Kéo xô trước iso-lateral (có gắn tạ bánh)
+ex_behind_neck_press = Đẩy tạ sau gáy
+ex_barbell_front_raise = Nâng tay trước với tạ đòn
+ex_plate_front_raise = Nâng tay trước với tạ bánh
+ex_cable_front_raise = Nâng tay trước với cáp
+ex_dumbbell_upright_row = Kéo tạ đơn lên cằm
+ex_cable_external_rotation = Xoay ngoài vai với cáp
+ex_side_lying_external_rotation = Xoay ngoài vai với tạ đơn nằm nghiêng
+ex_high_cable_curl = Cuốn cáp cao (hai tay trước)
+ex_reverse_grip_triceps_pushdown = Đẩy cáp tay sau tay ngửa
+ex_ez_bar_overhead_triceps_extension = Duỗi tay sau qua đầu với thanh EZ
+ex_cable_triceps_kickback = Kickback tay sau với cáp
+
+# After 1.13: Legs, glutes, core and grip [gym-lower]
+ex_single_leg_press = Đạp đùi một chân
+ex_v_squat_machine = Squat máy V (V-squat)
+ex_dumbbell_squat = Squat với tạ đơn
+ex_dumbbell_split_squat = Split squat với tạ đơn
+ex_barbell_reverse_lunge = Chùng chân lùi với tạ đòn
+ex_dumbbell_deadlift = Deadlift với tạ đơn
+ex_dumbbell_hip_thrust = Hip thrust với tạ đơn
+ex_captains_chair_leg_raise = Nâng chân trên ghế captain's chair
+ex_bench_knee_tuck = Gập gối ngồi trên ghế
+ex_oblique_crunch = Gập bụng chéo
+ex_roman_chair_side_bend = Nghiêng người trên ghế La Mã
+ex_reverse_plank = Plank ngửa
+ex_stomach_vacuum = Hút bụng (stomach vacuum)
+ex_wrist_roller = Cuộn cổ tay (wrist roller)
+ex_hand_gripper = Kìm bóp tay (hand gripper)

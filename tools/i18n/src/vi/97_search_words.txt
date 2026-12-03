@@ -1,0 +1,35 @@
+# Search words of muscles and equipment (ui/training/TrainingLabels.kt). Never shown: the exercise search also looks
+# in them, like the exa_ words of 97_exercise_aliases.txt, so "espalda" finds the back exercises and "smith" the
+# Multipower ones. musa_<muscle>: the other names people type for that body part (it is added to the exercises whose
+# main muscle it is); eqa_<equipment>: the other names of the equipment. Comma-separated, lower case is fine; write
+# what people type in your language, not a word-for-word translation, and leave out any word that is also the name
+# of a different muscle or equipment (no "biceps" for the hamstrings).
+musa_chest = pecs, pec, chest, pectoral, pectorals
+musa_shoulders = cơ vai, delts, delt, deltoid, deltoids, shoulders
+musa_biceps = tay, cánh tay, bắp tay, biceps, arms
+musa_triceps = tay, cánh tay, bắp tay, tam đầu, triceps, arms
+musa_forearms = tay, cánh tay, cổ tay, cơ cổ tay, lực nắm, căng tay, grip, forearm, forearms, wrists, arms
+musa_abs = bụng, six pack, sixpack, 6 múi, múi bụng, cơ lõi, core, abs, abdominals, abdomen, belly, stomach
+musa_obliques = eo, vòng eo, cơ lõi, core, waist, obliques
+musa_traps = lưng, thang, trap, traps, trapezius
+musa_lats = lưng, lưng xô, xô, lats, lat, latissimus
+musa_lower_back = thắt lưng, erectors, spinal erectors, lower back
+musa_glutes = glutes, glute, butt, booty, buttocks
+musa_quads = đùi, chân, cơ đùi, quads, quad, quadriceps
+musa_hamstrings = đùi, chân, gân kheo, cơ gân kheo
+musa_adductors = đùi, chân, cơ khép, bẹn, adductors, adductor, inner thigh, groin
+musa_calves = chân, bắp chuối, cơ bắp chân, calf, calves, soleus, cơ dép
+musa_neck = cơ cổ, cổ gáy, neck, cervical
+eqa_barbell = đòn, thanh đòn, thanh tạ, tạ tự do, free weights
+eqa_dumbbell = tạ tự do, dumbbell, dumbbells, db, free weights
+eqa_kettlebell = tạ chuông, tạ bình, tạ tự do, kettlebell, kettle bell, kb, free weights
+eqa_machine = máy, máy móc, máy gym, thiết bị, máy tạ, machine, machines, weight machine, selectorized
+eqa_cable = ròng rọc, cable, cables, pulley
+eqa_smith = smith, khung smith, giàn smith, smith machine, multipower, multi power
+eqa_bodyweight = ở nhà, bodyweight, no equipment, at home
+eqa_band = dây cao su, dây thun, dây đàn hồi, dây tập, vòng kháng lực, mini band, loop band, resistance band, elastic band, rubber band, tubing, band
+
+# Words the exercise search leaves out of what the user types: the articles, prepositions and conjunctions that go
+# between the words of an exercise name ("press DE banca CON barra"), so a name is found whichever of them is typed.
+# Comma-separated. A language that does not write such words apart keeps the English list (people type English names too).
+search_connectors = với, và, bằng, ở, cho, của, tới, đến, trong, a, an, the, of, with, on, in, at, to, and, for

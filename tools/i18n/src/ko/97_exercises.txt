@@ -465,3 +465,42 @@ ex_jumping_lunge = 점핑 런지
 ex_inchworm = 인치웜
 ex_burpee_pull_up = 버피 풀업
 ex_lateral_shuffle = 래터럴 셔플
+
+# After 1.13: Chest, back, shoulders and arms [gym-upper]
+ex_machine_decline_chest_press = 머신 디클라인 체스트 프레스
+ex_wide_push_up = 와이드 푸시업
+ex_behind_neck_lat_pulldown = 비하인드 넥 랫 풀다운
+ex_wide_grip_seated_cable_row = 와이드 그립 시티드 케이블 로우
+ex_dumbbell_bent_over_row = 벤트오버 덤벨 로우
+ex_reverse_grip_barbell_row = 리버스 그립 바벨 로우
+ex_wide_grip_pull_up = 와이드 그립 풀업
+ex_iso_lateral_row = 아이소 래터럴 로우 (플레이트 로디드)
+ex_iso_lateral_lat_pulldown = 아이소 래터럴 프론트 풀다운 (플레이트 로디드)
+ex_behind_neck_press = 비하인드 넥 프레스
+ex_barbell_front_raise = 바벨 프론트 레이즈
+ex_plate_front_raise = 플레이트 프론트 레이즈
+ex_cable_front_raise = 케이블 프론트 레이즈
+ex_dumbbell_upright_row = 덤벨 업라이트 로우
+ex_cable_external_rotation = 케이블 익스터널 로테이션
+ex_side_lying_external_rotation = 사이드 라잉 덤벨 익스터널 로테이션
+ex_high_cable_curl = 하이 케이블 컬 (더블 바이셉스)
+ex_reverse_grip_triceps_pushdown = 리버스 그립 트라이셉스 푸시다운
+ex_ez_bar_overhead_triceps_extension = EZ바 오버헤드 트라이셉스 익스텐션
+ex_cable_triceps_kickback = 케이블 트라이셉스 킥백
+
+# After 1.13: Legs, glutes, core and grip [gym-lower]
+ex_single_leg_press = 싱글 레그 레그 프레스
+ex_v_squat_machine = V 스쿼트 머신
+ex_dumbbell_squat = 덤벨 스쿼트
+ex_dumbbell_split_squat = 덤벨 스플릿 스쿼트
+ex_barbell_reverse_lunge = 바벨 리버스 런지
+ex_dumbbell_deadlift = 덤벨 데드리프트
+ex_dumbbell_hip_thrust = 덤벨 힙 쓰러스트
+ex_captains_chair_leg_raise = 캡틴스 체어 레그 레이즈
+ex_bench_knee_tuck = 시티드 니 턱
+ex_oblique_crunch = 오블리크 크런치
+ex_roman_chair_side_bend = 로만 체어 사이드 벤드
+ex_reverse_plank = 리버스 플랭크
+ex_stomach_vacuum = 스토마크 배큠
+ex_wrist_roller = 리스트 롤러
+ex_hand_gripper = 핸드 그리퍼
