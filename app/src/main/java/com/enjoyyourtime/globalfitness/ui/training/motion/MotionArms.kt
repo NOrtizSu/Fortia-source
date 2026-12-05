@@ -169,7 +169,8 @@ internal fun overheadExtension(grip: Grip) = Motion.rep(Tempo.lowerFirst(), Came
         val knot = hands - V3.X * 0.14f
         add(Cord(listOf(knot, body.handOf(Side.NEAR)), 0.026f, Ink.CABLE))
         add(Cord(listOf(knot, body.handOf(Side.FAR)), 0.026f, Ink.CABLE))
-        cable(v(-0.85f, 1.75f), knot, fit = false)
+        // A middle pulley behind, about chest height: the cable rises from it to the rope behind the head.
+        cable(v(-0.85f, 1.2f), knot, fit = false)
         add(Block(v(-1.0f, 1.05f), Basis.UPRIGHT, v(0.1f, 1.05f, 0.2f), Ink.FRAME, fit = false, bias = -0.6f))
     } else {
         val fore = (hands - (body.armOf(Side.NEAR).elbow + body.armOf(Side.FAR).elbow) * 0.5f).unit()
@@ -177,16 +178,22 @@ internal fun overheadExtension(grip: Grip) = Motion.rep(Tempo.lowerFirst(), Came
     }
 }
 
-/** Bent-over dumbbell kickback: upper arms along the trunk, forearms swing from hanging to straight back. */
+/**
+ * One-arm dumbbell kickback: far knee and hand on a bench, trunk flat (the one-arm row's stance); the
+ * near upper arm stays along the trunk, parallel to the floor, while the forearm swings from hanging
+ * to straight back.
+ */
 internal fun kickback() = Motion.rep(Tempo.liftFirst(), Camera(26f)) { p ->
-    val basis = Basis.UPRIGHT.pitch(62f)
-    body.torso(v(-0.18f, 0.84f), basis, nod = -30f)
-    body.standOn(0f, width = 0.3f, pole = v(1f, 0.1f, 0.15f))
-    for (side in Side.entries) {
-        body.armAngles(side, v(-0.95f, -0.3f, side.sign * 0.06f), lerp(92f, 6f, p), fold = -V3.Y)
-        val arm = body.armOf(side)
-        dumbbell(arm.hand, axis = orthogonal(V3.Y, (arm.hand - arm.elbow).unit()).let { orthogonal(it, V3.Z) })
-    }
+    body.torso(v(-0.12f, 0.9f), Basis.UPRIGHT.pitch(80f), nod = -30f)
+    val benchZ = -0.16f
+    body.leg(Side.FAR, v(-0.7f, 0.53f, -0.14f), v(0f, -1f, 0f), Foot(dirXY(205f), dirXY(295f)))
+    body.stand(Side.NEAR, -0.06f, z = 0.24f, out = 4f)
+    body.arm(Side.FAR, v(0.45f, 0.5f, -0.2f), v(-1f, 0f, -0.3f))
+    body.armAngles(Side.NEAR, v(-1f, -0.06f, 0.1f), lerp(92f, 6f, p), fold = -V3.Y)
+    val arm = body.armOf(Side.NEAR)
+    dumbbell(arm.hand, axis = orthogonal(V3.Y, (arm.hand - arm.elbow).unit()).let { orthogonal(it, V3.Z) })
+    add(Block(v(0.05f, Kit.BENCH_TOP - 0.04f, benchZ), Basis.UPRIGHT, v(0.62f, 0.04f, 0.15f), Ink.PAD, bias = -0.4f))
+    for (x in listOf(-0.42f, 0.52f)) add(Rod(v(x, 0.03f, benchZ), v(x, Kit.BENCH_TOP - 0.08f, benchZ), 0.028f, Ink.FRAME, bias = -0.45f))
 }
 
 /** Seated triceps machine: upper arms on the sloped pad, forearms pushing the handles from bent to straight. */

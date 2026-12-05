@@ -79,10 +79,11 @@ internal fun widePushUp() = Motion.rep(Tempo.lowerFirst(), Camera(40f, 18f)) { p
     val line = BodySize.THIGH + BodySize.SHIN - 0.01f + BodySize.LOWER_SPINE + BodySize.UPPER_SPINE - BodySize.SHOULDER_DROP
     val half = 0.42f
     val top = asin((BodySize.FIST_RADIUS + armReach(half - BodySize.SHOULDER_HALF) - ankle.y) / line)
-    val bottom = asin((0.25f - ankle.y) / line)
+    val bottom = asin((0.28f - ankle.y) / line)
     val angle = deg(lerp(top, bottom, p))
     val hands = ankle.x + line * cos(top)
-    plankBody(ankle, angle, nod = 8f)
+    // The head stays in line with the trunk as it lowers, the chin clear of the floor at the bottom.
+    plankBody(ankle, angle, nod = lerp(8f, -18f, p))
     for (side in Side.entries) body.arm(side, v(hands, BodySize.FIST_RADIUS, side.sign * half), v(-0.4f, 0.4f, side.sign * 1f))
 }
 
@@ -92,9 +93,10 @@ internal fun widePushUp() = Motion.rep(Tempo.lowerFirst(), Camera(40f, 18f)) { p
  * Behind-the-neck lat pulldown, seen from behind and to the side so the bar shows behind the head:
  * seated upright under the pulley with a wide grip, the bar comes from arm's length overhead straight
  * down behind the head to about ear height, the elbows driving down and out; the head stays in line,
- * tucked only a little. The stack stands in front, out of the way of the view.
+ * tucked only a little. The stack stands in front, out of the way of the view; the camera stays
+ * nearly level so the stack on the column's face shows in every frame, not only once lifted.
  */
-internal fun behindNeckLatPulldown() = Motion.rep(Tempo.liftFirst(), Camera(-40f, 10f)) { p ->
+internal fun behindNeckLatPulldown() = Motion.rep(Tempo.liftFirst(), Camera(-40f, 2f)) { p ->
     val seatTop = 0.44f
     seated(seatTop = seatTop, recline = 2f, footX = 0.42f, width = 0.3f, nod = lerp(0f, 8f, p))
     roller(v(0.3f, seatTop + SEAT_HIP + 0.135f), length = 0.42f)
@@ -121,14 +123,15 @@ internal fun behindNeckLatPulldown() = Motion.rep(Tempo.liftFirst(), Camera(-40f
 internal fun wideGripSeatedCableRow() = Motion.rep(Tempo.liftFirst(), Camera(44f, 10f)) { p ->
     val seatTop = 0.32f
     val footX = 0.8f
-    body.torso(v(0f, seatTop + SEAT_HIP), Basis.UPRIGHT.pitch(lerp(16f, -2f, p)), nod = lerp(-10f, 0f, p), protract = lerp(0.03f, -0.03f, p))
+    body.torso(v(0f, seatTop + SEAT_HIP), Basis.UPRIGHT.pitch(lerp(8f, -2f, p)), nod = lerp(-10f, 0f, p), protract = lerp(0.03f, -0.03f, p))
     for (side in Side.entries) body.leg(side, v(footX, 0.3f, side.sign * 0.12f), v(0.2f, 1f, 0f), Foot(dirXY(70f), dirXY(160f)))
     pad(v(-0.35f, seatTop - 0.04f), v(0.35f, seatTop - 0.04f), width = 0.3f, bias = -0.15f)
     add(Block(v(footX + 0.12f, 0.3f), Basis.UPRIGHT.pitch(-20f), v(0.03f, 0.2f, 0.22f), Ink.FRAME, bias = -0.2f))
     val shoulders = body.shoulders()
     val half = 0.34f
     val lateral = half - BodySize.SHOULDER_HALF
-    val start = v(shoulders.x + armReach(lateral, 0.12f) * 0.98f, shoulders.y - 0.12f)
+    // The arms start nearly straight, reaching out to the wide bar.
+    val start = v(shoulders.x + armReach(lateral, 0.12f, 0.995f), shoulders.y - 0.12f)
     val end = body.onChest(0.24f, -0.24f)
     val bar = lerp(start, end.withZ(0f), p)
     for (side in Side.entries) body.arm(side, bar.withZ(side.sign * half), v(-1f, 0.15f, side.sign * 1.3f))

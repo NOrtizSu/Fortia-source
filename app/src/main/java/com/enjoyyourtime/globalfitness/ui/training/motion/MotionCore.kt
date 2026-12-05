@@ -3,6 +3,7 @@ package com.enjoyyourtime.globalfitness.ui.training.motion
 import kotlin.math.PI
 import kotlin.math.asin
 import kotlin.math.cos
+import kotlin.math.pow
 import kotlin.math.sin
 import kotlin.math.sqrt
 
@@ -40,15 +41,16 @@ internal fun crunch(kind: Crunch) = Motion.rep(Tempo.liftFirst(), Camera(if (kin
         Crunch.CABLE -> {
             val knee = v(0f, BodySize.KNEE_RADIUS)
             val hip = knee + dirXY(76f) * BodySize.THIGH
-            body.torso(hip, Basis.UPRIGHT.pitch(lerp(28f, 42f, p)), bend = lerp(4f, 52f, p), nod = lerp(0f, 20f, p))
+            // Tall with a slight hinge at the start; the column an arm's length ahead, clear of the head at the bottom.
+            body.torso(hip, Basis.UPRIGHT.pitch(lerp(14f, 42f, p)), bend = lerp(2f, 52f, p), nod = lerp(0f, 20f, p))
             for (side in Side.entries) body.leg(side, v(-0.42f, 0.17f, side.sign * 0.11f), v(1f, -1.5f, 0f), Foot(dirXY(250f), dirXY(340f)))
-            val pulley = v(0.62f, 2.0f)
+            val pulley = v(0.86f, 2.0f)
             for (side in Side.entries) body.arm(side, body.onChest(0.13f, 0.2f, side.sign * 0.08f), body.chest.dir(0.2f, -1f, side.sign * 0.6f))
             val knot = (body.handOf(Side.NEAR) + body.handOf(Side.FAR)) * 0.5f + (pulley - body.neck).unit() * 0.12f
             add(Cord(listOf(knot, body.handOf(Side.NEAR)), 0.026f, Ink.CABLE))
             add(Cord(listOf(knot, body.handOf(Side.FAR)), 0.026f, Ink.CABLE))
             cable(pulley, knot, fit = false)
-            add(Block(v(0.75f, 1.05f), Basis.UPRIGHT, v(0.1f, 1.05f, 0.24f), Ink.FRAME, fit = false, bias = -0.6f))
+            add(Block(v(0.99f, 1.05f), Basis.UPRIGHT, v(0.1f, 1.05f, 0.24f), Ink.FRAME, fit = false, bias = -0.6f))
             mat()
         }
         Crunch.MACHINE -> {
@@ -163,8 +165,11 @@ private fun FrameBuilder.sidePlank(copenhagen: Boolean, breath: Float) {
     body.arm(Side.NEAR, pelvis + basis.l * 0.19f + basis.u * 0.05f, basis.l + basis.u * 0.6f - basis.f * 0.3f)
 }
 
-/** Russian twist: sitting back in a V with the feet up, rotating the trunk from side to side, hands together. */
-internal fun russianTwist() = Motion.cycle(2.6f, camera = Camera(62f, 16f)) { phase ->
+/**
+ * Russian twist: sitting back in a V with the feet up, rotating the trunk from side to side, hands
+ * together; seen from above the near side, so the knees do not hide the hands at the far hip.
+ */
+internal fun russianTwist() = Motion.cycle(2.6f, camera = Camera(34f, 34f)) { phase ->
     val s = sin(phase * TAU)
     val twist = 46f * s
     body.torso(v(0f, 0.12f), Basis.UPRIGHT.pitch(-38f), twist = twist, nod = 10f)
@@ -185,10 +190,11 @@ internal fun Rig.reachArm(side: Side, target: V3, pole: V3, reach: Float = 0.58f
 
 /** Cable woodchop, seen from the front: a diagonal pull from high on the near side to low past the far knee, the trunk turning with it. */
 internal fun woodchop() = Motion.rep(Tempo.liftFirst(), Camera(70f)) { p ->
-    val turn = lerp(42f, -34f, p)
-    body.torso(v(-0.03f, lerp(0.9f, 0.78f, p)), Basis.UPRIGHT.pitch(lerp(6f, 22f, p)), twist = turn)
+    val turn = lerp(42f, -40f, p)
+    // Down to just outside the far knee: the knees bend and the trunk hinges and turns into it.
+    body.torso(v(lerp(-0.03f, -0.05f, p), lerp(0.9f, 0.64f, p)), Basis.UPRIGHT.pitch(lerp(6f, 36f, p)), twist = turn)
     body.standOn(0f, width = 0.5f, out = 14f, pole = v(1f, 0.1f, 0.3f))
-    val hands = lerp(v(0.18f, 1.62f, 0.42f), v(0.3f, 0.76f, -0.2f), p)
+    val hands = lerp(v(0.18f, 1.62f, 0.42f), v(0.3f, 0.6f, -0.34f), p)
     for (side in Side.entries) body.arm(side, hands + V3.Z * (side.sign * 0.04f), v(-0.3f, -1f, side.sign * 0.5f))
     add(Rod(hands - V3.Y * 0.05f, hands + V3.Y * 0.05f, 0.02f, Ink.METAL))
     cable(v(-0.1f, 2.05f, 0.95f), hands, fit = false)
@@ -215,7 +221,8 @@ internal fun sideBend() = Motion.rep(Tempo.lowerFirst(), Camera(84f)) { p ->
     body.standOn(0f, width = 0.32f)
     body.armAngles(Side.NEAR, v(0.03f, -1f, 0.08f), 6f, fold = V3.X)
     dumbbell(body.handOf(Side.NEAR), axis = V3.X)
-    body.arm(Side.FAR, body.head(-0.04f, 0.02f, -0.08f), body.chest.dir(0f, 0.4f, -1f))
+    // The free hand on the waist, the elbow out to the side.
+    body.arm(Side.FAR, body.onHips(0f, 0.2f, -0.2f), body.chest.dir(-0.3f, 0f, -1f))
 }
 
 /** A point by the head in the head's own axes, from the head's centre. */
@@ -226,7 +233,7 @@ internal fun Rig.head(forward: Float, up: Float, lateral: Float): V3 =
  * Mountain climbers: from the top of a push-up, one knee is driven in to the chest while the other
  * leg is long behind on its toes; then they switch quickly, scissoring in the air with a little hop
  * of the hips: the knee coming in passes forward under the body, bent, while the leg going back
- * swings its thigh back first and straightens as the foot lands. The shoulders stay over the hands.
+ * extends long with the foot low and lands on its toes. The shoulders stay over the hands.
  */
 internal fun mountainClimber() = Motion.cycle(1.4f, camera = Camera(22f)) { phase ->
     val ankle = v(-0.86f, 0.185f)
@@ -237,7 +244,8 @@ internal fun mountainClimber() = Motion.cycle(1.4f, camera = Camera(22f)) { phas
     val drives = Side.entries.map { side -> climberDrive((phase + if (side == Side.NEAR) 0f else 0.5f) % 1f) }
     val toSwitch = minOf(phase, kotlin.math.abs(phase - 0.5f), 1f - phase)
     val hop = if (toSwitch < CLIMBER_SWITCH) 0.5f + 0.5f * cos(PI.toFloat() * toSwitch / CLIMBER_SWITCH) else 0f
-    val torso = angle - 8f * drives.max() - 14f * hop
+    // The hop lifts the hips at the switch so the knee passing under them stays off the floor.
+    val torso = angle - 8f * drives.max() - 24f * hop
     val spine = BodySize.LOWER_SPINE + BodySize.UPPER_SPINE - BodySize.SHOULDER_DROP
     body.torso(shoulders - dirXY(torso) * spine, Basis.UPRIGHT.pitch(90f - torso), nod = 10f)
     for (side in Side.entries) {
@@ -250,18 +258,26 @@ internal fun mountainClimber() = Motion.cycle(1.4f, camera = Camera(22f)) { phas
         if (drive < 0.01f) {
             body.leg(side, planted, v(0f, -1f, 0f), onToes)
         } else {
-            // Coming in, the knee bends first, kicking the foot up behind, and the thigh swings
-            // forward under the chest; going back, the thigh swings back first and the knee
-            // straightens as it goes, so the two legs scissor instead of kneeling together.
-            val back = planted - body.hip(side)
-            val from = angleXY(back).let { if (it < 0f) it + 360f else it }
-            val thigh = lerp(from, 335f, if (coming) drive else drive * drive * drive)
-            val flex = if (coming) 135f * sin(PI.toFloat() / 2 * (drive / 0.6f).coerceAtMost(1f)) else 135f * drive
-            val point = lerp(angle - 85f + 360f, thigh - flex + 40f, Ease.IN_OUT.apply((drive / 0.5f).coerceAtMost(1f)))
-            // A little out to the side as it passes under the hips.
-            val out = rad(12f * sin(PI.toFloat() * drive))
-            val dir = v(cos(rad(thigh)) * cos(out), sin(rad(thigh)) * cos(out), side.sign * sin(out))
-            body.legAngles(side, dir, flex, fold = dirXY(thigh - 90f), foot = Foot(dirXY(point), dirXY(point + 90f)))
+            // The foot travels low between its planted spot and the knee-in pose (the thigh
+            // forward under the chest, the knee bent 135°), the knee pointing forward and down:
+            // the leg going back extends long behind, skimming the floor, instead of kicking up,
+            // so the body stays in a plank. The foot going back reaches the back early and the
+            // one coming in leaves a little late, dipping so it never rises above its knee; at
+            // the switch one leg is always long, its knee well off the floor.
+            val hip = body.hip(side)
+            val knee = hip + dirXY(335f) * BodySize.THIGH
+            val tucked = knee + dirXY(200f) * BodySize.SHIN
+            val swing = sin(PI.toFloat() * drive)
+            val along = if (coming) drive.pow(1.3f) else drive * drive * drive * drive
+            val lift = if (coming) -0.03f * swing * swing else 0.02f * swing
+            // A little out to the side as it passes under the hips, coming in.
+            val out = if (coming) side.sign * 0.05f * swing else 0f
+            var at = lerp(planted, tucked.withZ(planted.z), along) + v(0f, lift, out)
+            // No further than the straight leg reaches while the hips hop.
+            val reach = BodySize.THIGH + BodySize.SHIN - 0.01f
+            if (at.distanceTo(hip) > reach) at = hip + (at - hip).unit() * reach
+            val point = lerp(angle - 85f + 360f, 240f, Ease.IN_OUT.apply((drive / 0.5f).coerceAtMost(1f)))
+            body.leg(side, at, knee - lerp(hip, tucked, 0.5f), Foot(dirXY(point), dirXY(point + 90f)))
         }
         body.arm(side, v(shoulders.x, BodySize.FIST_RADIUS, side.sign * 0.27f), v(-1f, 0.2f, side.sign * 0.8f))
     }

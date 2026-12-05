@@ -122,6 +122,9 @@ object AppMotion {
     fun <T> slowSpatial(): FiniteAnimationSpec<T> = spring(dampingRatio = 0.8f, stiffness = 200f)
 
     fun <T> effects(): FiniteAnimationSpec<T> = spring(dampingRatio = 1f, stiffness = 1600f)
+
+    /** For color and alpha changes of something large, which should be seen changing. */
+    fun <T> slowEffects(): FiniteAnimationSpec<T> = spring(dampingRatio = 1f, stiffness = 400f)
 }
 
 /** Expressive look on stable APIs: generously rounded containers. */

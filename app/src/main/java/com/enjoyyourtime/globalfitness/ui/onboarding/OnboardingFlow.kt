@@ -3,10 +3,9 @@ package com.enjoyyourtime.globalfitness.ui.onboarding
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.LocalActivity
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.AnimatedContentTransitionScope.SlideDirection
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.animation.slideInHorizontally
-import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -153,9 +152,10 @@ fun OnboardingFlow(
             AnimatedContent(
                 targetState = step,
                 transitionSpec = {
-                    val forward = targetState.ordinal > initialState.ordinal
-                    (slideInHorizontally(AppMotion.spatial()) { if (forward) it / 4 else -it / 4 } + fadeIn(AppMotion.effects())) togetherWith
-                        (slideOutHorizontally(AppMotion.spatial()) { if (forward) -it / 4 else it / 4 } + fadeOut(AppMotion.effects()))
+                    // Forward moves towards the start (the next step comes from the end), in any reading direction.
+                    val towards = if (targetState.ordinal > initialState.ordinal) SlideDirection.Start else SlideDirection.End
+                    (slideIntoContainer(towards, AppMotion.spatial()) { it / 4 } + fadeIn(AppMotion.effects())) togetherWith
+                        (slideOutOfContainer(towards, AppMotion.spatial()) { it / 4 } + fadeOut(AppMotion.effects()))
                 },
                 label = "onboarding",
                 modifier = Modifier.fillMaxSize(),

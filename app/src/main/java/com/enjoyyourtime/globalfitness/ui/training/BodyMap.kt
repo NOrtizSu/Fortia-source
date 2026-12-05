@@ -31,13 +31,16 @@ import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.asAndroidPath
+import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.vector.PathParser
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.Layout
@@ -80,9 +83,11 @@ enum class BodySide { FRONT, BACK }
 /**
  * One side of the human figure with every muscle filled with [fill] (null: the neutral body colour,
  * `MaterialTheme.colorScheme.surfaceVariant`, so "no data" legends can use that token). [selected]
- * gets a primary-coloured outline; [onMuscleClick] makes muscles tappable (the tap is tested against
- * the muscle's shape, with some tolerance around small ones). The figure keeps its own aspect ratio
- * inside [modifier]'s bounds and is centred there. Colour and selection changes animate.
+ * gets a primary-coloured outline with a soft glow while the other muscles step back a little;
+ * [onMuscleClick] makes muscles tappable (the tap is tested against the muscle's shape, with some
+ * tolerance around small ones). The figure keeps its own aspect ratio inside [modifier]'s bounds and
+ * is centred there. Colour and selection changes animate. Every part is shaded a little from top to
+ * bottom, so the figure has some volume, and it stands on a soft shadow.
  *
  * The figure never mirrors in right-to-left languages: anatomy has a fixed left and right (the
  * canvas, pointer coordinates and the placement of the accessibility nodes ignore layout direction).
@@ -119,17 +124,29 @@ fun BodyMap(
     val nonMuscle = lerp(neutral, scheme.surface, 0.4f)
     val ring = scheme.primary
 
+    val figures = rememberBodyFigures(female, shape)
+
     // Called for every muscle in a fixed order, so the animations keep their state when the side changes.
-    val fills = Muscle.entries.map { m -> animateColorAsState(fill(m) ?: neutral, AppMotion.effects(), label = "muscleFill") }
-    val rings = Muscle.entries.map { m ->
-        animateFloatAsState(if (m == selected) 1f else 0f, AppMotion.effects(), label = "muscleSelection")
+    // A whole figure changing colour (another mode, data arriving) takes long enough to be seen changing.
+    // Until the figure is there to be drawn the colours wait at the body colour, so they come in on it.
+    val fills = Muscle.entries.map { m ->
+        animateColorAsState(if (figures == null) neutral else fill(m) ?: neutral, AppMotion.slowEffects(), label = "muscleFill")
     }
+    // The ring and the focus move together: a muscle that stops being selected keeps its colour while
+    // the others come back to theirs.
+    val rings = Muscle.entries.map { m ->
+        animateFloatAsState(if (m == selected) 1f else 0f, AppMotion.slowEffects(), label = "muscleSelection")
+    }
+    // 1 while a muscle is selected: the others step back so the chosen one stands out.
+    val focus = animateFloatAsState(if (selected != null) 1f else 0f, AppMotion.slowEffects(), label = "muscleFocus")
 
     val density = LocalDensity.current
     val contourWidth = with(density) { CONTOUR_WIDTH.toPx() }
     val ringWidth = with(density) { RING_WIDTH.toPx() }
+    val strokes = with(density) { FigureStrokes(contourWidth, RING_STROKE.toPx(), GLOW_WIDTH.toPx()) }
     val touchTolerance = with(density) { TOUCH_TOLERANCE.toPx() }
-    // Room for the outline and the selection ring, which are drawn outside the muscles' shapes.
+    // Room for the outline and the selection ring, which are drawn outside the muscles' shapes (the
+    // ring's glow fades out a little past it, over the box's edge where a muscle touches it).
     val inset = ringWidth
 
     val click by rememberUpdatedState(onMuscleClick)
@@ -137,7 +154,6 @@ fun BodyMap(
     val figureLabel = stringResource(if (side == BodySide.FRONT) R.string.bodymap_figure_front else R.string.bodymap_figure_back)
     val separateNodes = tappable || describe != null
 
-    val figures = rememberBodyFigures(female, shape)
     if (figures == null) {
         // The path data is parsed off the main thread the first time: an empty box of the figure's
         // proportions (the shaped figures' shared frame when shaped) keeps the layout still until it is ready.
@@ -174,12 +190,16 @@ fun BodyMap(
     }
 
     val colors = FigureColors(
+        neutral = neutral,
         contour = contour,
         separation = { f -> lerp(neutral, scheme.onSurfaceVariant, separationMix(f.shape)) },
         nonMuscle = nonMuscle,
         ring = ring,
+        // Darker on a dark theme, where a shadow needs more to show on the card.
+        ground = Color.Black.copy(alpha = if (scheme.surface.luminance() < 0.5f) GROUND_ALPHA_DARK else GROUND_ALPHA_LIGHT),
         fill = { m -> fills[m.ordinal].value },
         ringAlpha = { m -> rings[m.ordinal].value },
+        focus = { focus.value },
     )
     Box(
         modifier
@@ -199,11 +219,11 @@ fun BodyMap(
             .then(a11y),
     ) {
         if (shape == null) {
-            FigureDrawing(figures, side, colors, contourWidth, ringWidth, inset, Modifier.matchParentSize())
+            FigureDrawing(figures, side, colors, strokes, inset, Modifier.matchParentSize())
         } else {
             // A new shape (another moment, or new data) fades in over the previous one.
             Crossfade(figures, Modifier.matchParentSize(), animationSpec = tween(SHAPE_FADE_MS), label = "bodyShape") { f ->
-                FigureDrawing(f, side, colors, contourWidth, ringWidth, inset, Modifier.fillMaxSize())
+                FigureDrawing(f, side, colors, strokes, inset, Modifier.fillMaxSize())
             }
         }
         if (separateNodes) {
@@ -257,13 +277,38 @@ fun BodyMapPair(
 }
 
 private val CONTOUR_WIDTH = 1.5.dp
+
+/** The room kept around the figure for the selection ring (see the inset). */
 private val RING_WIDTH = 2.dp
+
+/** The ring as stroked along the muscle's edge: the muscle is drawn over its inner half. */
+private val RING_STROKE = 3.dp
+
+/** The soft glow around the ring, stroked the same way. */
+private val GLOW_WIDTH = 9.dp
+private const val GLOW_ALPHA = 0.3f
 private val TOUCH_TOLERANCE = 12.dp
 
 /** Outline colour: this share of the way from the body colour to the text colour. */
 private const val CONTOUR_MIX = 0.22f
 
 private const val SHAPE_FADE_MS = 450
+
+/** How far the muscles that are not selected go towards the body colour while one is. */
+private const val FOCUS_DIM = 0.18f
+
+/** Volume: each part goes this far towards white at its top and towards black at its bottom. */
+private const val VOLUME_LIGHT = 0.16f
+private const val VOLUME_DARK = 0.1f
+
+/** Where, from top (0) to bottom (1), a part has exactly its own colour. */
+private const val VOLUME_MID = 0.55f
+
+/** The shadow under the feet: its half width as a share of the frame's width, and how flat it is. */
+private const val GROUND_HALF_WIDTH = 0.28f
+private const val GROUND_FLATNESS = 0.11f
+private const val GROUND_ALPHA_LIGHT = 0.16f
+private const val GROUND_ALPHA_DARK = 0.45f
 
 /**
  * The outline's share for a shaped figure: the lines between muscles stand out more on a muscular
@@ -276,24 +321,55 @@ internal fun separationMix(shape: BodyShape?): Float {
     return (CONTOUR_MIX * (1f + 0.55f * muscle - 0.4f * fat)).coerceIn(0.12f, 0.36f)
 }
 
-/** Colours of one figure; fills and rings are read when drawing, so their animations only redraw. */
+/**
+ * Colours of one figure; fills, rings and the focus are read when drawing, so their animations only
+ * redraw.
+ */
 private class FigureColors(
+    val neutral: Color,
     val contour: Color,
     val separation: (BodyFigures) -> Color,
     val nonMuscle: Color,
     val ring: Color,
+    val ground: Color,
     val fill: (Muscle) -> Color,
     val ringAlpha: (Muscle) -> Float,
+    val focus: () -> Float,
 )
 
-/** Draws [side] of [figures] fitted into the box (the outline first, then the parts, then the selection ring). */
+/** Stroke widths in pixels. */
+private class FigureStrokes(val contour: Float, val ring: Float, val glow: Float)
+
+/**
+ * A little volume between [top] and [bottom], painted over a part's flat colour: light above, shade
+ * below and nothing in between, so a muscle still reads as its legend swatch. It does not depend on
+ * the colour, so a colour that is animating builds nothing new.
+ */
+private fun volumeBrush(top: Float, bottom: Float): Brush = Brush.verticalGradient(
+    0f to Color.White.copy(alpha = VOLUME_LIGHT),
+    VOLUME_MID to Color.White.copy(alpha = 0f),
+    VOLUME_MID to Color.Black.copy(alpha = 0f),
+    1f to Color.Black.copy(alpha = VOLUME_DARK),
+    startY = top,
+    endY = bottom,
+)
+
+/** [part] in [color] with its volume (as strong as the colour is opaque). */
+private fun DrawScope.drawShaded(part: DrawnPart, color: Color) {
+    drawPath(part.path, color)
+    drawPath(part.path, part.volume, alpha = color.alpha)
+}
+
+/**
+ * Draws [side] of [figures] fitted into the box: the shadow on the floor, the outline, the parts and,
+ * over them, the selected muscle with its glow and ring.
+ */
 @Composable
 private fun FigureDrawing(
     figures: BodyFigures,
     side: BodySide,
     colors: FigureColors,
-    contourWidth: Float,
-    ringWidth: Float,
+    strokes: FigureStrokes,
     inset: Float,
     modifier: Modifier,
 ) {
@@ -303,27 +379,63 @@ private fun FigureDrawing(
     Spacer(
         modifier.drawWithCache {
             val fit = Fit(frame, size, inset)
-            val contourStroke = Stroke(width = contourWidth / fit.scale, join = StrokeJoin.Round)
-            val ringStroke = Stroke(width = ringWidth / fit.scale, join = StrokeJoin.Round)
+            val contourStroke = Stroke(width = strokes.contour / fit.scale, join = StrokeJoin.Round)
+            val ringStroke = Stroke(width = strokes.ring / fit.scale, join = StrokeJoin.Round)
+            val glowStroke = Stroke(width = strokes.glow / fit.scale, join = StrokeJoin.Round)
+            // An ellipse under the feet: a circle of this radius, flattened when drawn.
+            val groundRadius = frame.width * GROUND_HALF_WIDTH
+            val groundCenter = Offset(frame.center.x, figure.bounds.bottom - groundRadius * GROUND_FLATNESS / 2)
+            val ground = Brush.radialGradient(
+                0f to colors.ground,
+                1f to colors.ground.copy(alpha = 0f),
+                center = groundCenter,
+                radius = groundRadius,
+            )
             onDrawBehind {
                 withTransform({
                     translate(fit.dx, fit.dy)
                     scale(fit.scale, fit.scale, pivot = Offset.Zero)
                 }) {
+                    withTransform({ scale(1f, GROUND_FLATNESS, pivot = groundCenter) }) {
+                        drawCircle(ground, groundRadius, groundCenter)
+                    }
                     // Every part stroked first: the strokes merge into the silhouette's outline and
                     // fill the narrow gaps between muscles, which then read as thin separating lines.
                     for (part in figure.parts) drawPath(part.path, separation, style = contourStroke)
+                    val focus = colors.focus()
+                    // A muscle's colour, stepped back while another muscle is the selected one.
+                    fun colorOf(muscle: Muscle): Color {
+                        val dim = FOCUS_DIM * (focus - colors.ringAlpha(muscle)).coerceAtLeast(0f)
+                        return colors.fill(muscle).let { if (dim > 0f) lerp(it, colors.neutral, dim) else it }
+                    }
+                    var anySelected = false
                     for (part in figure.parts) {
+                        val muscle = part.muscle
                         val color = when {
-                            part.muscle != null -> colors.fill(part.muscle)
+                            muscle != null -> {
+                                if (colors.ringAlpha(muscle) > 0f) anySelected = true
+                                colorOf(muscle)
+                            }
                             part.isHair -> colors.contour
                             else -> colors.nonMuscle
                         }
-                        drawPath(part.path, color)
+                        drawShaded(part, color)
                     }
-                    for (part in figure.parts) {
-                        val alpha = part.muscle?.let(colors.ringAlpha) ?: 0f
-                        if (alpha > 0f) drawPath(part.path, colors.ring, alpha = alpha, style = ringStroke)
+                    if (anySelected) {
+                        // Glow, then ring, then the muscle again over the ring's inner half: the ring
+                        // goes round the muscle without covering its colour, however thin the muscle is.
+                        for (part in figure.parts) {
+                            val alpha = part.muscle?.let(colors.ringAlpha) ?: 0f
+                            if (alpha > 0f) drawPath(part.path, colors.ring, alpha = alpha * GLOW_ALPHA, style = glowStroke)
+                        }
+                        for (part in figure.parts) {
+                            val alpha = part.muscle?.let(colors.ringAlpha) ?: 0f
+                            if (alpha > 0f) drawPath(part.path, colors.ring, alpha = alpha, style = ringStroke)
+                        }
+                        for (part in figure.parts) {
+                            val muscle = part.muscle
+                            if (muscle != null && colors.ringAlpha(muscle) > 0f) drawShaded(part, colorOf(muscle))
+                        }
                     }
                 }
             }
@@ -400,7 +512,13 @@ private class Fit(frame: Rect, size: Size, inset: Float) {
     }
 }
 
-internal class DrawnPart(val muscle: Muscle?, val isHair: Boolean, val path: Path)
+internal class DrawnPart(val muscle: Muscle?, val isHair: Boolean, val path: Path) {
+    /** Its extent in figure units (the fill is shaded from its top to its bottom). */
+    val bounds: Rect = path.getBounds()
+
+    /** The light and shade painted over its colour. */
+    val volume: Brush = volumeBrush(bounds.top, bounds.bottom)
+}
 
 /**
  * One figure ready to draw and tap: the path data parsed once into Compose paths (never per frame)
@@ -408,16 +526,16 @@ internal class DrawnPart(val muscle: Muscle?, val isHair: Boolean, val path: Pat
  */
 internal class BodyFigure(val parts: List<DrawnPart>) {
     val muscles: Set<Muscle> = Muscle.entries.filterTo(LinkedHashSet()) { m -> parts.any { it.muscle == m } }
-    val bounds: Rect = parts.map { it.path.getBounds() }.reduce(::unionOf)
+    val bounds: Rect = parts.map { it.bounds }.reduce(::unionOf)
     val muscleBounds: Map<Muscle, Rect> = muscles.associateWith { m ->
-        parts.filter { it.muscle == m }.map { it.path.getBounds() }.reduce(::unionOf)
+        parts.filter { it.muscle == m }.map { it.bounds }.reduce(::unionOf)
     }
 
     /** Muscle shapes as regions in figure units, topmost first (built with the figure, not on the first tap). */
     private val regions: List<Pair<Muscle, Region>> =
         parts.asReversed().mapNotNull { part ->
             val muscle = part.muscle ?: return@mapNotNull null
-            val b = part.path.getBounds()
+            val b = part.bounds
             val clip = Region(floor(b.left).toInt() - 1, floor(b.top).toInt() - 1, ceil(b.right).toInt() + 1, ceil(b.bottom).toInt() + 1)
             muscle to Region().apply { setPath(part.path.asAndroidPath(), clip) }
         }

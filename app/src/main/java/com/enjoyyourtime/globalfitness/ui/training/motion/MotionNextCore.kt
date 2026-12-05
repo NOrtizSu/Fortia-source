@@ -262,13 +262,14 @@ internal fun scissorKicks() = Motion.cycle(2.0f, camera = Camera(-18f, 54f)) { p
  */
 internal fun heelTaps() = Motion.cycle(2.2f, camera = Camera(-14f, 58f)) { phase ->
     val s = sin(phase * TAU)
-    supine(curl = 24f, nod = 14f, sideways = 22f * s)
-    val ankleX = 0.46f
+    // A deep side bend brings the shoulder down towards the hip, so the hand reaches the heel.
+    supine(curl = 28f, nod = 14f, sideways = 36f * s)
+    val ankleX = 0.38f
     body.standOn(ankleX, width = 0.34f, out = 6f, pole = v(0.3f, 1f, 0.1f))
     for (side in Side.entries) {
         val reach = max(0f, s * side.sign)
-        // Beside the heel, outside the thigh.
-        val heel = body.legOf(side).heel + v(-0.04f, 0f, side.sign * 0.1f)
+        // The fingertips beside the heel, outside the thigh.
+        val heel = body.legOf(side).heel + v(-0.08f, 0f, side.sign * 0.1f)
         val shoulder = body.shoulder(side)
         val along = v(0.95f, 0.1f, side.sign * 0.3f)
         val dir = lerp(along.unit(), (heel - shoulder).unit(), Ease.IN_OUT.apply(reach)).unit()

@@ -6,6 +6,8 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.defaultMinSize
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
@@ -17,13 +19,16 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.enjoyyourtime.globalfitness.R
 import com.enjoyyourtime.globalfitness.training.data.MuscleMapMode
 import com.enjoyyourtime.globalfitness.ui.Fmt
 import com.enjoyyourtime.globalfitness.ui.theme.ChartTheme
+import com.enjoyyourtime.globalfitness.ui.theme.TabularNumbers
 
 /**
  * Colors of the body map. They come from the fixed chart palette (status colors mean the same as
@@ -100,19 +105,56 @@ fun ShadeSwatch(color: Color, modifier: Modifier = Modifier, size: Dp = 12.dp) {
     )
 }
 
-/** Swatch + meaning for every color of [mode]. */
+/**
+ * Swatch + meaning for every color of [mode]. With [counts] (how many muscles have each color; the
+ * null key is the mode's "nothing to show") each swatch carries its number, so the legend also sums
+ * the figure up: "7 below · 4 in range".
+ */
 @Composable
-fun MuscleLegend(mode: MuscleMapMode, colors: MuscleShadeColors, modifier: Modifier = Modifier) {
+fun MuscleLegend(
+    mode: MuscleMapMode,
+    colors: MuscleShadeColors,
+    modifier: Modifier = Modifier,
+    counts: Map<MuscleShade?, Int>? = null,
+) {
     FlowRow(
         modifier = modifier,
         horizontalArrangement = Arrangement.spacedBy(16.dp),
-        verticalArrangement = Arrangement.spacedBy(6.dp),
+        verticalArrangement = Arrangement.spacedBy(if (counts == null) 6.dp else 8.dp),
     ) {
         MuscleMapLogic.legend(mode).forEach { shade ->
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                ShadeSwatch(colors[shade] ?: colors.neutral)
+            val color = colors[shade] ?: colors.neutral
+            Row(
+                // Number and meaning are one thing to read: "7, below".
+                Modifier.semantics(mergeDescendants = true) { },
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
+                if (counts == null) ShadeSwatch(color) else CountSwatch(color, counts[shade] ?: 0)
                 Text(shadeLabel(mode, shade), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
     }
 }
+
+/** A swatch wide enough for [count] (a circle for one digit), with the number in the ink that reads best on [color]. */
+@Composable
+private fun CountSwatch(color: Color, count: Int) {
+    Box(
+        Modifier
+            .defaultMinSize(minWidth = COUNT_SWATCH, minHeight = COUNT_SWATCH)
+            .background(color, CircleShape)
+            .border(1.dp, MaterialTheme.colorScheme.outlineVariant, CircleShape)
+            .padding(horizontal = 6.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(
+            Fmt.count(count.toLong()),
+            style = MaterialTheme.typography.labelMedium.merge(TabularNumbers),
+            // Whichever of black and white contrasts more: they tie at this luminance, at 4.6:1.
+            color = if (color.luminance() > 0.18f) Color.Black else Color.White,
+        )
+    }
+}
+
+private val COUNT_SWATCH = 22.dp

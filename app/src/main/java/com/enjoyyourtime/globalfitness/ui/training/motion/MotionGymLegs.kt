@@ -382,7 +382,10 @@ internal fun reverseHyperextension() = Motion.rep(Tempo.liftFirst(), Camera(24f)
     val leg = body.legOf(Side.NEAR)
     val roller = leg.ankle + fold * 0.07f
     add(Rod(roller.withZ(-0.2f), roller.withZ(0.2f), 0.045f, Ink.PAD))
-    add(Rod(roller.withZ(0.24f), v(-0.1f, 0.42f, 0.24f), 0.025f, Ink.FRAME, bias = 0.1f))
+    // The pendulum: a rigid arm hinged beside the pad on the line of the hip joints, so it swings with the legs.
+    val pivot = leg.hip.withZ(-0.24f)
+    add(Disc(pivot, V3.Z, 0.035f, 0.03f, Ink.FRAME, bias = -0.25f))
+    add(Rod(pivot, roller.withZ(-0.24f), 0.025f, Ink.FRAME, bias = -0.25f))
     add(Rod(v(-0.6f, 0.03f), v(0.7f, 0.03f), 0.03f, Ink.FRAME, bias = -0.4f))
 }
 

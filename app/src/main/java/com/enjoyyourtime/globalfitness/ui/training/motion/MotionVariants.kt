@@ -48,7 +48,7 @@ internal fun isoLateralChestPress() = Motion.cycle(4.4f, camera = Camera(28f)) {
  * High row machine: seated, thighs under the pad and the chest against the chest pad, the handles
  * pulled from high in front down and back to the ribs, elbows driving down.
  */
-internal fun highRowMachine() = Motion.rep(Tempo.liftFirst(), Camera(30f)) { p ->
+internal fun highRowMachine() = Motion.rep(Tempo.liftFirst(), Camera(18f)) { p ->
     val seatTop = 0.5f
     seated(seatTop = seatTop, recline = -6f, footX = 0.45f, width = 0.32f, drawSeat = false)
     machineSeat(0f, seatTop)
@@ -58,11 +58,13 @@ internal fun highRowMachine() = Motion.rep(Tempo.liftFirst(), Camera(30f)) { p -
     for (side in Side.entries) {
         val start = (shoulders + dirXY(52f) * 0.55f).withZ(side.sign * 0.24f)
         val end = body.onChest(0.04f, -0.22f, side.sign * 0.27f)
-        val hand = lerp(start, end, p)
+        // Down first, then back: the handles stay in front of the face instead of crossing it. The
+        // levers pivot low and far enough in front that they pass clear of the head at the bottom.
+        val hand = V3(lerp(start.x, end.x, p * p), lerp(start.y, end.y, p), lerp(start.z, end.z, p))
         body.arm(side, hand, v(-1f, -0.6f, side.sign * 0.5f))
-        machineHandle(hand, pivot = v(0.85f, 1.95f, side.sign * 0.3f))
+        machineHandle(hand, pivot = v(1.05f, 1.8f, side.sign * 0.3f))
     }
-    add(Rod(v(0.85f, 0f), v(0.85f, 2.0f), 0.04f, Ink.FRAME, fit = false, bias = -0.5f))
+    add(Rod(v(1.05f, 0f), v(1.05f, 1.85f), 0.04f, Ink.FRAME, fit = false, bias = -0.5f))
 }
 
 /**
@@ -196,7 +198,7 @@ internal fun cableUprightRow() = Motion.rep(Tempo.liftFirst(), Camera(36f)) { p 
     val shoulders = body.shoulders()
     val half = 0.14f
     val bottom = v(shoulders.x + 0.08f, shoulders.y - armReach(abs(half - BodySize.SHOULDER_HALF), 0.08f))
-    val top = v(shoulders.x + 0.13f, shoulders.y + 0.02f)
+    val top = v(shoulders.x + 0.12f, shoulders.y - 0.12f)
     val bar = lerp(bottom, top, p)
     for (side in Side.entries) body.arm(side, bar.withZ(side.sign * half), v(-0.2f, 1f, side.sign * 1f))
     handleBar(bar, 0.4f)

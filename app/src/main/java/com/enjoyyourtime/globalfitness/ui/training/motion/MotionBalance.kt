@@ -69,9 +69,10 @@ internal fun suspensionYRaise() = Motion.rep(Tempo.liftFirst(), Camera(-30f, 6f)
     val anchor = v(0.65f, 2.45f)
     leanBack(v(0.34f, 0.1f), lerp(50f, 64f, p))
     val hands = Side.entries.associateWith { side ->
+        // At full arm's length all the way: the arms stay straight.
         val s = body.shoulder(side)
-        val start = s + (anchor.withZ(side.sign * 0.12f) - s).unit() * 0.555f
-        val end = s + limbDir(body.chest, side, 162f, 30f) * 0.555f
+        val start = s + (anchor.withZ(side.sign * 0.12f) - s).unit() * 0.585f
+        val end = s + limbDir(body.chest, side, 162f, 30f) * 0.585f
         lerp(start, end, Ease.IN_OUT.apply(p))
     }
     for (side in Side.entries) body.arm(side, hands.getValue(side), v(0.2f, -1f, side.sign * 0.6f))
@@ -96,7 +97,8 @@ internal fun suspensionTricepsExtension() = Motion.rep(Tempo.lowerFirst(), Camer
     val chest = body.chest
     val hands = Side.entries.associateWith { side ->
         val s = body.shoulder(side)
-        val top = s + (chest.u * 0.55f + chest.f * 0.3f).unit() * 0.555f
+        // Locked out at full arm's length.
+        val top = s + (chest.u * 0.55f + chest.f * 0.3f).unit() * 0.585f
         val bottom = body.head(0.17f, 0.04f, side.sign * 0.07f)
         lerp(top, bottom, Ease.IN_OUT.apply(p)).withZ(side.sign * 0.15f)
     }
@@ -428,13 +430,14 @@ internal fun pilatesHundred() = Motion.cycle(2f, camera = Camera(-30f, 8f)) { ph
 
 /** Pilates roll-up: from lying with the arms overhead, curling up one vertebra at a time to reach past the toes, and rolling back down. */
 internal fun pilatesRollUp() = Motion.rep(Track.rep(go = 2.2f, hold = 0.4f, back = 2.2f, rest = 0.5f), Camera(-34f, 10f)) { p ->
-    val curl = sin(PI.toFloat() * p)
-    body.torso(v(0f, lerp(0.115f, 0.125f, p)), Basis.SUPINE.pitch(104f * Ease.IN_OUT.apply(p)), bend = 40f * curl + 22f * p, nod = 10f + 15f * curl)
+    // The back rounds early and stays rounded; the deepest fold, over the legs, is at the end.
+    val curl = sin(PI.toFloat() / 2 * p)
+    body.torso(v(0f, lerp(0.115f, 0.125f, p)), Basis.SUPINE.pitch(116f * Ease.IN_OUT.apply(p)), bend = 50f * curl, nod = 10f + 20f * curl)
     for (side in Side.entries) {
         val toes = dirXY(80f)
         body.leg(side, v(0.855f, 0.085f, side.sign * 0.08f), v(0f, 1f, 0f), Foot(toes, rotate(toes, V3.Z, rad(90f))))
     }
-    val angle = lerp(172f, -6f, Ease.IN_OUT.apply(p))
+    val angle = lerp(172f, -14f, Ease.IN_OUT.apply(p))
     for (side in Side.entries) body.armAngles(side, (dirXY(angle) + V3.Z * (side.sign * 0.12f)).unit(), 4f, fold = body.chest.f)
     mat()
 }

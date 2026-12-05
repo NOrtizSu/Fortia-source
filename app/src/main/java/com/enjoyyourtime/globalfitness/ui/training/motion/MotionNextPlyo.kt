@@ -42,28 +42,28 @@ private fun between(t: Float, a: Float, b: Float): Float = ((t - a) / (b - a)).c
 
 /** The channels of [broadJump]: the jump forward (take-off at [OFF], touchdown at [LAND]) and the walk back. */
 private object Broad {
-    const val LOOP = 4.6f
-    const val X1 = 0.95f
+    const val LOOP = 4.75f
+    const val X1 = 1.5f
     const val OFF = 1.0f
-    const val LAND = 1.42f
-    const val WALK = 2.35f
+    const val LAND = 1.55f
+    const val WALK = 2.48f
 
-    fun lean(t: Float) = ramp(t, 0.3f to 4f, 0.75f to 42f, 1.0f to 14f, 1.2f to 18f, 1.42f to 30f, 1.65f to 42f, 1.95f to 40f, WALK to 4f)
+    fun lean(t: Float) = ramp(t, 0.3f to 4f, 0.75f to 42f, 1.0f to 14f, 1.27f to 18f, LAND to 30f, 1.78f to 42f, 2.08f to 40f, WALK to 4f)
     fun pelvisY(t: Float) = if (t < WALK) {
-        ramp(t, 0.3f to 0.915f, 0.75f to 0.66f, 1.0f to 0.93f, 1.2f to 1.08f, 1.42f to 0.84f, 1.65f to 0.6f, 1.95f to 0.62f, WALK to 0.915f)
+        ramp(t, 0.3f to 0.915f, 0.75f to 0.66f, 1.0f to 0.93f, 1.27f to 1.12f, LAND to 0.84f, 1.78f to 0.6f, 2.08f to 0.62f, WALK to 0.915f)
     } else {
-        ramp(t, WALK to 0.915f, 2.5f to 0.885f, 4.15f to 0.885f, 4.35f to 0.915f)
+        ramp(t, WALK to 0.915f, 2.63f to 0.885f, 4.28f to 0.885f, 4.48f to 0.915f)
     }
 
     /** The middle of the feet, which the pelvis stays over (hips back as the trunk leans). */
     fun base(t: Float) = if (t < WALK) ramp(t, 0.75f to 0.05f, LAND to X1 + 0.05f) else (foot(Side.NEAR, t).x + foot(Side.FAR, t).x) / 2 + 0.05f
     fun pelvis(t: Float) = v(base(t) - 0.36f * sin(rad(lean(t))), pelvisY(t))
-    fun arms(t: Float) = ramp(t, 0.25f to 8f, 0.72f to -30f, 1.25f to 92f, 1.6f to 55f, WALK to 8f)
+    fun arms(t: Float) = ramp(t, 0.25f to 8f, 0.72f to -30f, 1.3f to 92f, 1.73f to 55f, WALK to 8f)
 
-    /** Walking back: each foot's steps (from, to, start time) of 0.45 s. */
+    /** Walking back: each foot's steps (from, to, start time) of 0.45 s, the feet passing each other. */
     private val steps = mapOf(
-        Side.FAR to listOf(Triple(X1, X1 - 0.45f, 2.4f), Triple(X1 - 0.45f, 0f, 3.3f)),
-        Side.NEAR to listOf(Triple(X1, X1 - 0.75f, 2.85f), Triple(X1 - 0.75f, 0f, 3.75f)),
+        Side.FAR to listOf(Triple(X1, X1 - 0.5f, 2.53f), Triple(X1 - 0.5f, 0f, 3.43f)),
+        Side.NEAR to listOf(Triple(X1, X1 - 1.0f, 2.98f), Triple(X1 - 1.0f, 0f, 3.88f)),
     )
 
     /** A foot on the floor when walking or standing: ankle x, heel lift and how high it is in a step. */
@@ -104,7 +104,7 @@ internal fun broadJump() = Motion.cycle(Broad.LOOP, camera = Camera(20f, 4f)) { 
                 val foot = footAngle(lerp(-45f, -4f, Ease.IN_OUT.apply(s)))
                 body.leg(side, footAbove(ankle, foot), v(1f, 0.3f, side.sign * 0.15f), foot)
             }
-            t < Broad.WALK -> body.footDown(side, Broad.X1, z, ramp(t, Broad.LAND to 4f, 1.55f to 0f))
+            t < Broad.WALK -> body.footDown(side, Broad.X1, z, ramp(t, Broad.LAND to 4f, Broad.LAND + 0.13f to 0f))
             else -> {
                 val f = Broad.foot(side, t)
                 body.leg(side, (v(f.x, BodySize.ANKLE) + V3.Y * f.y).withZ(z), v(1f, 0.15f, side.sign * 0.15f), footAngle(-f.z))

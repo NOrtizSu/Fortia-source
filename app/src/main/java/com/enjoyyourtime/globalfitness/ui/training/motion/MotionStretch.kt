@@ -165,9 +165,9 @@ internal fun tricepsStretch() = Motion.cycle(5f, camera = Camera(56f, 8f)) { pha
     body.torso(v(0f, BodySize.STAND), nod = 8f)
     body.standOn(0f, width = 0.3f)
     body.armAngles(Side.NEAR, limbDir(body.chest, Side.NEAR, lerp(166f, 173f, b), 6f), 146f, fold = -V3.X)
-    // The far hand reaches behind the head to hold the elbow from the back, its own elbow out and
-    // back, so the forearm passes behind the head (bowed a little), not through it.
-    body.arm(Side.FAR, body.armOf(Side.NEAR).elbow + v(-0.1f, 0f, -0.02f), v(-1f, 0.3f, -0.6f))
+    // The far hand comes over the top of the head and rests on the raised elbow, its own elbow up
+    // and out, so the forearm passes above the head, not through it.
+    body.arm(Side.FAR, body.armOf(Side.NEAR).elbow + v(0f, 0.07f, -0.04f), v(0.2f, 1f, -0.8f))
 }
 
 /** Band shoulder dislocates: a wide grip on a band, straight arms sweep from in front of the hips over the head to behind the back and return. */
@@ -190,5 +190,6 @@ internal fun neckStretch() = Motion.cycle(5f, camera = Camera(80f, 4f)) { phase 
     // The hand over the top of the head rests above the far ear, the elbow up and out so the
     // forearm lies over the head.
     body.arm(Side.NEAR, center + head.dir(0f, 0.1f, -0.125f), head.dir(0.1f, 1f, 0.7f))
-    body.arm(Side.FAR, v(0f, Kit.BENCH_TOP + 0.02f, -0.24f), v(-0.3f, 0f, -1f))
+    // The far arm hangs straight down beside the hip, the hand holding the edge of the seat.
+    body.arm(Side.FAR, v(-0.04f, Kit.BENCH_TOP - 0.01f, -0.2f), v(-0.3f, 0f, -1f))
 }

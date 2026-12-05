@@ -1,6 +1,13 @@
 package com.enjoyyourtime.globalfitness.ui.progress
 
 import androidx.annotation.StringRes
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.SizeTransform
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -36,6 +43,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -67,6 +75,7 @@ import com.enjoyyourtime.globalfitness.ui.components.AppCard
 import com.enjoyyourtime.globalfitness.ui.components.AppIcons
 import com.enjoyyourtime.globalfitness.ui.components.NoticeCard
 import com.enjoyyourtime.globalfitness.ui.components.SectionTitle
+import com.enjoyyourtime.globalfitness.ui.theme.AppMotion
 import com.enjoyyourtime.globalfitness.ui.theme.ChartTheme
 import com.enjoyyourtime.globalfitness.ui.theme.TabularNumbers
 import com.enjoyyourtime.globalfitness.ui.training.BodyMapPair
@@ -103,6 +112,22 @@ fun MusclesPage(
     val state by vm.state.collectAsStateWithLifecycle()
     val mode by vm.mode.collectAsStateWithLifecycle()
     val unit by vm.loadUnit.collectAsStateWithLifecycle()
+    MusclesContent(state, mode, unit, female, listState, onMode = vm::setMode, onPeriod = vm::setPeriod, onOpenTraining, onOpen)
+}
+
+/** The page for a given [state], without the view model (so it can be drawn with any data). */
+@Composable
+internal fun MusclesContent(
+    state: MusclesUiState,
+    mode: MuscleMapMode,
+    unit: LoadUnit,
+    female: Boolean,
+    listState: LazyListState,
+    onMode: (MuscleMapMode) -> Unit,
+    onPeriod: (StrengthPeriod) -> Unit,
+    onOpenTraining: () -> Unit,
+    onOpen: (route: String) -> Unit,
+) {
     var selectedCode by rememberSaveable { mutableStateOf<String?>(null) }
     // The figure as it was some time ago instead of now (only its shape: the colours stay current).
     var showPast by rememberSaveable { mutableStateOf(false) }
@@ -117,6 +142,12 @@ fun MusclesPage(
     val snapshots = state.snapshots
     val texts = snapshots.mapValues { (_, s) -> muscleTexts(mode, s, state.now) }
     val toggle = { m: Muscle -> selectedCode = if (m == selected) null else m.code }
+    // The figure lights up when the page opens: the bare body first, then its colours fade in.
+    var lit by rememberSaveable { mutableStateOf(false) }
+    val showsFigure = state.loaded && state.hasWorkouts
+    LaunchedEffect(showsFigure) {
+        if (showsFigure) lit = true
+    }
 
     ProgressTabContent(listState) {
         val error = state.loadError
@@ -146,8 +177,8 @@ fun MusclesPage(
             else -> {
                 item(key = "controls") {
                     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        ModeSelector(mode, onMode = vm::setMode)
-                        if (mode == MuscleMapMode.STRENGTH) PeriodChips(state.period, onPeriod = vm::setPeriod)
+                        ModeSelector(mode, onMode = onMode)
+                        if (mode == MuscleMapMode.STRENGTH) PeriodChips(state.period, onPeriod = onPeriod)
                     }
                 }
                 item(key = "figure") {
@@ -164,7 +195,7 @@ fun MusclesPage(
                             }
                             BodyMapPair(
                                 female = female,
-                                fill = { m -> colors[snapshots[m]?.let { MuscleMapLogic.shade(mode, it) }] },
+                                fill = { m -> if (lit) colors[snapshots[m]?.let { MuscleMapLogic.shade(mode, it) }] else null },
                                 modifier = Modifier.fillMaxWidth(),
                                 selected = selected,
                                 onMuscleClick = toggle,
@@ -172,7 +203,11 @@ fun MusclesPage(
                                 shape = shown.shape,
                                 stateDescription = moment,
                             )
-                            MuscleLegend(mode, colors)
+                            MuscleLegend(
+                                mode,
+                                colors,
+                                counts = snapshots.values.groupingBy { MuscleMapLogic.shade(mode, it) }.eachCount(),
+                            )
                             Text(
                                 stringResource(mode.captionRes),
                                 style = MaterialTheme.typography.bodySmall,
@@ -187,24 +222,37 @@ fun MusclesPage(
                     }
                 }
                 item(key = "detail") {
-                    val snapshot = selected?.let { snapshots[it] }
-                    if (snapshot == null) {
-                        Text(
-                            stringResource(R.string.progress_tap_hint),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier.padding(horizontal = 4.dp),
-                        )
-                    } else {
-                        MuscleDetailCard(
-                            snapshot = snapshot,
-                            period = state.period,
-                            now = state.now,
-                            unit = unit,
-                            colors = colors,
-                            onClose = { selectedCode = null },
-                            onOpenExercise = { id -> onOpen(TrainingRoutes.exercise(id)) },
-                        )
+                    // The hint and each muscle's card fade into one another while the room they take
+                    // grows or shrinks, so the list under them moves instead of jumping.
+                    AnimatedContent(
+                        targetState = selected?.takeIf { it in snapshots },
+                        modifier = Modifier.fillMaxWidth(),
+                        transitionSpec = {
+                            (fadeIn(AppMotion.slowEffects()) togetherWith fadeOut(AppMotion.effects()))
+                                // No bounce: the rows below follow this size.
+                                .using(SizeTransform(clip = false) { _, _ -> AppMotion.slowEffects() })
+                        },
+                        label = "muscleDetail",
+                    ) { muscle ->
+                        val snapshot = muscle?.let { snapshots[it] }
+                        if (snapshot == null) {
+                            Text(
+                                stringResource(R.string.progress_tap_hint),
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp),
+                            )
+                        } else {
+                            MuscleDetailCard(
+                                snapshot = snapshot,
+                                period = state.period,
+                                now = state.now,
+                                unit = unit,
+                                colors = colors,
+                                onClose = { selectedCode = null },
+                                onOpenExercise = { id -> onOpen(TrainingRoutes.exercise(id)) },
+                            )
+                        }
                     }
                 }
                 item(key = "list-title") { SectionTitle(stringResource(R.string.progress_all_muscles)) }
@@ -409,10 +457,15 @@ private fun MuscleRow(
         bottomEnd = if (index == count - 1) outer else inner,
     )
     val scheme = MaterialTheme.colorScheme
+    val container by animateColorAsState(
+        if (selected) scheme.secondaryContainer else scheme.surfaceContainerLow,
+        AppMotion.effects(),
+        label = "muscleRow",
+    )
     Surface(
         onClick = onClick,
         shape = shape,
-        color = if (selected) scheme.secondaryContainer else scheme.surfaceContainerLow,
+        color = container,
         modifier = Modifier
             .fillMaxWidth()
             .padding(top = if (index == 0) 0.dp else 2.dp)
@@ -530,12 +583,14 @@ private fun DetailBlock(title: String, content: @Composable () -> Unit) {
 
 /**
  * This week's sets on a track from 0 to a bit past the range's top, with the range highlighted.
- * Decorative: the text above says the same.
+ * The bar grows from 0 when it appears. Decorative: the text above says the same.
  */
 @Composable
 private fun RangeBar(sets: Double, range: IntRange, valueColor: Color, modifier: Modifier = Modifier) {
     val track = MaterialTheme.colorScheme.surfaceContainerHighest
     val band = ChartTheme.colors.good.copy(alpha = 0.35f)
+    val grown = remember { Animatable(0f) }
+    LaunchedEffect(sets) { grown.animateTo(sets.toFloat(), AppMotion.slowEffects()) }
     Canvas(
         modifier
             .fillMaxWidth()
@@ -554,7 +609,7 @@ private fun RangeBar(sets: Double, range: IntRange, valueColor: Color, modifier:
         }
         drawRoundRect(track, cornerRadius = radius)
         bar(range.first.toFloat(), range.last.toFloat(), band, h)
-        if (sets > 0) bar(0f, sets.toFloat(), valueColor, h * 0.5f)
+        if (grown.value > 0f) bar(0f, grown.value, valueColor, h * 0.5f)
     }
 }
 

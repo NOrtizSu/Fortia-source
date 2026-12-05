@@ -3,12 +3,18 @@
 package com.enjoyyourtime.globalfitness.ui.progress
 
 import androidx.annotation.StringRes
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.AnimatedContentTransitionScope.SlideDirection
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.LazyListState
@@ -67,7 +73,8 @@ fun rememberProgressLists(): ProgressLists {
  * Progreso: one title bar and the Músculos | Cuerpo | Actividad tabs over the selected page.
  * [tab] is hoisted so Hoy can open a given tab. Tabs only, no swiping: the charts below use
  * horizontal drags. Each page keeps its saved state (dialogs, chip choices) while another one is
- * shown. The bar and the tabs take the scrolled color together once the page leaves its top.
+ * shown; the page of the chosen tab fades in with a short slide from that tab's side. The bar and
+ * the tabs take the scrolled color together once the page leaves its top.
  */
 @Composable
 fun ProgressScreen(
@@ -97,11 +104,23 @@ fun ProgressScreen(
                 )
             }
         }
-        pages.SaveableStateProvider(tab.name) {
-            when (tab) {
-                ProgressTab.MUSCLES -> muscles()
-                ProgressTab.BODY -> body()
-                ProgressTab.ACTIVITY -> activity()
+        AnimatedContent(
+            targetState = tab,
+            modifier = Modifier.weight(1f).fillMaxWidth(),
+            transitionSpec = {
+                // A later tab comes from the end, an earlier one from the start (mirrored in right-to-left).
+                val towards = if (targetState.ordinal > initialState.ordinal) SlideDirection.Start else SlideDirection.End
+                (slideIntoContainer(towards, AppMotion.spatial()) { it / 8 } + fadeIn(AppMotion.effects())) togetherWith
+                    fadeOut(AppMotion.effects())
+            },
+            label = "progressTab",
+        ) { shown ->
+            pages.SaveableStateProvider(shown.name) {
+                when (shown) {
+                    ProgressTab.MUSCLES -> muscles()
+                    ProgressTab.BODY -> body()
+                    ProgressTab.ACTIVITY -> activity()
+                }
             }
         }
     }

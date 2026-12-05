@@ -20,7 +20,7 @@ internal fun pulldown(close: Boolean) = Motion.rep(Tempo.liftFirst(), Camera(if 
     val handZ = if (close) 0.07f else 0.4f
     val lateral = handZ - BodySize.SHOULDER_HALF
     val top = v(shoulders.x + 0.06f, shoulders.y + armReach(abs(lateral), 0.06f))
-    val bottom = body.onChest(if (close) 0.2f else 0.17f, if (close) -0.12f else 0.02f)
+    val bottom = body.onChest(if (close) 0.2f else 0.18f, if (close) -0.12f else -0.08f)
     val bar = if (close) {
         // The handle swings down round the shoulders (direction and reach blended), in front of the
         // face rather than through it, the elbows driving down by the sides.
@@ -44,6 +44,8 @@ internal fun pulldown(close: Boolean) = Motion.rep(Tempo.liftFirst(), Camera(if 
     val pulley = v(top.x, 2.3f)
     cableStack(-0.5f, pulley, attach, lift = p * 0.22f)
     add(Rod(v(-0.5f, 2.3f), pulley, 0.035f, Ink.FRAME, fit = false, bias = -0.5f))
+    // The cable's first stretch above the wide bar counts in the fitted view, leaving headroom over the bar.
+    if (!close) add(Cord(listOf(attach, attach + (pulley - attach).unit() * 0.15f), 0.012f, Ink.CABLE, bias = -0.15f))
 }
 
 /**

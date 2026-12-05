@@ -140,10 +140,11 @@ private fun FrameBuilder.floorBridge(shoulders: V3, angle: Float) {
 }
 
 /**
- * Frog pump, seen from the feet: lying on the back with the soles of the feet together close to the
- * glutes and the knees fallen out, the hips push up until they are in line with the thighs.
+ * Frog pump, seen three-quarter from beside the head, so both the hip lift and the knees fallen out
+ * show: lying on the back with the soles of the feet together close to the glutes, the hips push up
+ * until they are in line with the thighs.
  */
-internal fun frogPump() = Motion.rep(Track.rep(go = 0.6f, hold = 0.3f, back = 0.7f, rest = 0.3f), Camera(80f, 24f)) { p ->
+internal fun frogPump() = Motion.rep(Track.rep(go = 0.6f, hold = 0.3f, back = 0.7f, rest = 0.3f), Camera(-38f, 18f)) { p ->
     floorBridge(v(-0.47f, 0.145f), lerp(3f, 24f, p))
     for (side in Side.entries) {
         // On the outer edges of the feet, the soles together.

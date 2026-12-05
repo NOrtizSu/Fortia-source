@@ -19,16 +19,16 @@ private fun FrameBuilder.dHandle(hand: V3, axis: V3) {
 
 /**
  * Lying face down on an incline bench, the trunk leaning [lean] degrees, feet on the floor behind;
- * the pad ends under the chest so the arms hang straight down past its top edge. The head [nod]s
- * and the shoulders [protract] as in [Rig.torso].
+ * the pad runs along the trunk from the hips to the upper chest, so the arms hang straight down past
+ * its top edge. The head [nod]s and the shoulders [protract] as in [Rig.torso].
  */
 private fun FrameBuilder.proneIncline(lean: Float, nod: Float, protract: Float = 0f) {
     val basis = Basis.UPRIGHT.pitch(lean)
     body.torso(v(-0.32f, 0.78f), basis, nod = nod, protract = protract)
     body.standOn(-0.62f, width = 0.32f, out = 8f, lift = 20f, pole = v(1f, 0.1f, 0.2f))
-    val padStart = body.onHips(0.17f, -0.12f)
-    pad(padStart, padStart + basis.u * 0.36f, width = 0.32f, thick = 0.08f, up = -basis.f, bias = -0.15f)
-    add(Rod(v(padStart.x + 0.05f, 0.02f), padStart + basis.u * 0.2f + basis.f * 0.05f, 0.03f, Ink.FRAME, bias = -0.3f))
+    val padStart = body.onHips(0.17f, -0.2f)
+    pad(padStart, padStart + basis.u * 0.56f, width = 0.32f, thick = 0.08f, up = -basis.f, bias = -0.15f)
+    add(Rod(v(padStart.x + 0.05f, 0.02f), padStart + basis.u * 0.25f + basis.f * 0.05f, 0.03f, Ink.FRAME, bias = -0.3f))
     add(Rod(v(padStart.x - 0.25f, 0.02f), v(padStart.x + 0.6f, 0.02f), 0.025f, Ink.FRAME, bias = -0.3f))
 }
 
@@ -51,7 +51,8 @@ internal fun dumbbellPreacherCurl() = Motion.rep(Tempo.liftFirst(), Camera(32f))
     seated(seatTop = seatTop, recline = -14f, footX = 0.38f, width = 0.32f, drawSeat = false, nod = 8f)
     machineSeat(-0.02f, seatTop)
     val armDir = limbDir(Basis.UPRIGHT, Side.NEAR, 44f, -2f)
-    body.armAngles(Side.NEAR, armDir, lerp(16f, 132f, p), fold = V3.Y)
+    // The curl stops with the forearm short of vertical, the dumbbell in front of the shoulder, clear of the face.
+    body.armAngles(Side.NEAR, armDir, lerp(16f, 88f, p), fold = V3.Y)
     dumbbell(body.handOf(Side.NEAR))
     val padDir = limbDir(Basis.UPRIGHT, Side.NEAR, 44f)
     val top = body.shoulders() + padDir * 0.06f - dirXY(44f) * 0.08f

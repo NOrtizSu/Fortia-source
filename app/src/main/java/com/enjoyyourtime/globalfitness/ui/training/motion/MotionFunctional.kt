@@ -126,12 +126,13 @@ private fun FrameBuilder.frontRackPress(depth: Float, press: Float, toes: Float 
 
 /**
  * Where the elbows point as a load goes from the front rack ([press] 0) to locked out overhead (1):
- * forward under it in the rack, out to the sides as it passes the face (never through the line from
- * the shoulder to the hand), and down and out under it at lockout.
+ * forward under it in the rack, still forward and down, a little out, as it passes the face (the
+ * forearms near vertical under the bar, never along the line from the shoulder to the hand), and
+ * down and out under it at lockout.
  */
 private fun FrameBuilder.pressPole(side: Side, press: Float): V3 {
     val rack = body.rackPole(side)
-    val out = v(0.3f, 0.3f, side.sign * 1f)
+    val out = v(1f, -0.3f, side.sign * 0.6f)
     val lockout = v(0.6f, -1f, side.sign * 1f)
     return when {
         press < 0.05f -> rack
@@ -598,7 +599,12 @@ private object WallBall {
     const val LOOP = 2.6f
     const val RELEASE = 1.25f
     const val CATCH = 1.95f
-    const val TARGET = 2.95f
+
+    /** The height of the target's centre, kept low enough that the view still shows the figure large. */
+    const val TARGET = 2.6f
+
+    /** The face of the wall. */
+    const val WALL = 0.78f
     fun depth(t: Float) = ramp(t, 0.2f to 0f, 0.85f to 1f, 1.2f to 0f)
 }
 
@@ -623,15 +629,19 @@ internal fun wallBall() = Motion.cycle(WallBall.LOOP, camera = Camera(26f)) { ph
     val up = ramp(t, 0.95f to 0f, WallBall.RELEASE to 1f, WallBall.CATCH to 1f, 2.35f to 0f)
     val hands = lerp(chest, overhead, up)
     body.holdBall(hands, 0.13f)
+    // In flight the ball rises to touch the wall at the target and drops back to the hands; the
+    // flight and the target count in the fitted view, so the throw stays in the picture.
+    val r = 0.13f
     val ball = if (t > WallBall.RELEASE && t < WallBall.CATCH) {
         val mid = (WallBall.RELEASE + WallBall.CATCH) / 2
         val k = (t - mid) / (mid - WallBall.RELEASE)
-        v(hands.x + 0.12f * sin(PI.toFloat() * (t - WallBall.RELEASE) / (WallBall.CATCH - WallBall.RELEASE)), WallBall.TARGET - (WallBall.TARGET - hands.y) * k * k)
+        v(lerp(hands.x, WallBall.WALL - r, 1 - k * k), WallBall.TARGET - (WallBall.TARGET - hands.y) * k * k)
     } else {
         hands
     }
-    medicineBall(ball, fit = false)
-    box(v(0.78f, 0f, -0.7f), v(0.9f, 3.2f, 0.7f), Ink.FRAME, fit = false, bias = BEHIND)
+    medicineBall(ball, r)
+    box(v(WallBall.WALL, 0f, -0.7f), v(0.9f, 3.2f, 0.7f), Ink.FRAME, fit = false, bias = BEHIND)
+    add(Disc(v(WallBall.WALL - 0.005f, WallBall.TARGET, 0f), V3.X, 0.16f, 0.01f, Ink.PLATE_DARK, hub = 0.08f, bias = BEHIND + 0.2f))
 }
 
 /** The channels of [medicineBallSlam] over its 3.0 s loop. */

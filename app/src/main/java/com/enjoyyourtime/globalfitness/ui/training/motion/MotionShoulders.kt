@@ -9,9 +9,10 @@ import kotlin.math.sin
 
 /**
  * Standing barbell overhead press: from the front of the shoulders to locked out over the crown,
- * the bar curving around the face while the head moves back out of its way.
+ * the bar curving around the face while the head moves back out of its way. Seen from three
+ * quarters, so the near plates pass beside the head instead of over it.
  */
-internal fun barbellOverheadPress() = Motion.rep(Tempo.liftFirst(), Camera(22f)) { p ->
+internal fun barbellOverheadPress() = Motion.rep(Tempo.liftFirst(), Camera(42f)) { p ->
     val dodge = sin(PI.toFloat() * p)
     body.torso(v(0f, BodySize.STAND), Basis.UPRIGHT.pitch(-3f), nod = -16f * dodge)
     body.standOn(0f, width = 0.3f)
@@ -24,8 +25,11 @@ internal fun barbellOverheadPress() = Motion.rep(Tempo.liftFirst(), Camera(22f))
     for (side in Side.entries) body.arm(side, bar.withZ(side.sign * half), v(0.6f, -1f, side.sign * lerp(0.4f, 1f, p)))
 }
 
-/** Seated overhead press with dumbbells, a machine or a Smith bar; seen from the front except on the Smith machine. */
-internal fun seatedPress(grip: Grip) = Motion.rep(Tempo.liftFirst(), Camera(if (grip == Grip.SMITH) 24f else 66f)) { p ->
+/**
+ * Seated overhead press with dumbbells, a machine or a Smith bar; seen from the front, the Smith
+ * machine from three quarters so its near plates pass beside the head instead of over it.
+ */
+internal fun seatedPress(grip: Grip) = Motion.rep(Tempo.liftFirst(), Camera(if (grip == Grip.SMITH) 42f else 66f)) { p ->
     val seatTop = 0.47f
     seated(seatTop = seatTop, recline = 6f, footX = 0.42f, width = 0.36f, drawSeat = grip != Grip.MACHINE)
     if (grip == Grip.MACHINE) machineSeat(0f, seatTop)
@@ -126,9 +130,10 @@ internal enum class RearDelt { DUMBBELLS_BENT_OVER, MACHINE, BAND }
 
 /**
  * Rear-delt fly: arms sweep from in front of the body out to the sides with soft elbows — bent
- * over with dumbbells, seated facing a reverse pec deck, or standing pulling a band apart.
+ * over with dumbbells, seated facing a reverse pec deck, or standing pulling a band apart (seen from
+ * the front and above, so both arms sweep from forward to out to the sides).
  */
-internal fun rearDeltFly(kind: RearDelt) = Motion.rep(Tempo.liftFirst(), if (kind == RearDelt.BAND) Camera(62f) else Camera(48f, 18f)) { p ->
+internal fun rearDeltFly(kind: RearDelt) = Motion.rep(Tempo.liftFirst(), if (kind == RearDelt.BAND) Camera(76f, 32f) else Camera(48f, 18f)) { p ->
     when (kind) {
         RearDelt.DUMBBELLS_BENT_OVER -> {
             val basis = Basis.UPRIGHT.pitch(72f)
@@ -189,14 +194,14 @@ internal fun facePull() = Motion.rep(Tempo.liftFirst(), Camera(36f)) { p ->
     add(Block(v(1.2f, 1.05f), Basis.UPRIGHT, v(0.1f, 1.05f, 0.2f), Ink.FRAME, fit = false, bias = -0.6f))
 }
 
-/** Barbell upright row: from the thighs to the chin, elbows leading up and out. */
+/** Barbell upright row: from the thighs to the chest, elbows leading up and out to about shoulder height. */
 internal fun uprightRow() = Motion.rep(Tempo.liftFirst(), Camera(36f)) { p ->
     body.torso(v(0f, BodySize.STAND), nod = 4f)
     body.standOn(0f, width = 0.28f)
     val shoulders = body.shoulders()
     val half = 0.14f
     val bottom = v(shoulders.x + 0.08f, shoulders.y - armReach(abs(half - BodySize.SHOULDER_HALF), 0.08f))
-    val top = v(shoulders.x + 0.13f, shoulders.y + 0.02f)
+    val top = v(shoulders.x + 0.12f, shoulders.y - 0.12f)
     val bar = lerp(bottom, top, p)
     barbell(bar, length = 1.6f, plateRadius = 0.16f, plates = 1)
     for (side in Side.entries) body.arm(side, bar.withZ(side.sign * half), v(-0.2f, 1f, side.sign * 1f))

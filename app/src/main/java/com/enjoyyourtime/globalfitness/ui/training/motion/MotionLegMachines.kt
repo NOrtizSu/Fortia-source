@@ -44,8 +44,11 @@ internal enum class LegPress {
     CALF,
 }
 
-/** Leg press: feet on the platform, knees bending towards the chest and pressing back to nearly straight. */
-internal fun legPress(kind: LegPress) = Motion.rep(if (kind == LegPress.CALF) Tempo.short() else Tempo.lowerFirst(), Camera(22f)) { p ->
+/**
+ * Leg press: feet on the platform, knees bending towards the chest and pressing back to nearly
+ * straight. The calf press is seen from the seat's side of the sled, so the feet are in front of it.
+ */
+internal fun legPress(kind: LegPress) = Motion.rep(if (kind == LegPress.CALF) Tempo.short() else Tempo.lowerFirst(), Camera(if (kind == LegPress.CALF) -22f else 22f)) { p ->
     val horizontal = kind == LegPress.HORIZONTAL
     val hip = if (horizontal) v(0f, 0.7f) else v(0f, 0.52f)
     val recline = if (horizontal) 24f else 52f
@@ -57,7 +60,7 @@ internal fun legPress(kind: LegPress) = Motion.rep(if (kind == LegPress.CALF) Te
     val foot: Foot
     if (kind == LegPress.CALF) {
         ankle = hip + rail * 0.8f + toes * 0.05f
-        val point = lerp(18f, -32f, p)
+        val point = lerp(32f, -55f, p)
         val dir = rotate(toes, V3.Z, rad(point))
         foot = Foot(dir, rotate(-rail, V3.Z, rad(point)))
     } else {
@@ -65,11 +68,30 @@ internal fun legPress(kind: LegPress) = Motion.rep(if (kind == LegPress.CALF) Te
         foot = Foot(toes, -rail)
     }
     for (side in Side.entries) body.leg(side, ankle.withZ(side.sign * 0.14f), toes + V3.Z * (side.sign * 0.2f), foot)
-    // The platform rests against the balls of the feet.
     val leg = body.legOf(Side.NEAR)
-    val sole = ((leg.heel + leg.toe) * 0.5f).withZ(0f)
-    val plate = sole + rail * (BodySize.FOOT_RADIUS + 0.025f) + toes * 0.04f
-    add(Block(plate, Basis(rail, toes, V3.Z), v(0.025f, 0.26f, 0.24f), Ink.FRAME, bias = -0.1f))
+    if (kind == LegPress.CALF) {
+        // The sled only slides along the rails: its bottom edge stays just above the ankles, under
+        // the balls of the feet, and its face rests against the forefoot wherever that is (the foot
+        // rolls on the edge), so the heels drop past the edge and rise again. Runners join it to the rails.
+        val edge = ((ankle - hip) dot toes) + 0.02f
+        var reach = -Float.MAX_VALUE
+        for (i in 0..20) {
+            val q = lerp(leg.heel, leg.toe, i / 20f) - hip
+            if ((q dot toes) >= edge) reach = maxOf(reach, q dot rail)
+        }
+        val face = reach + BodySize.FOOT_RADIUS
+        val half = 0.16f
+        add(Block(hip + rail * (face + 0.025f) + toes * (edge + half), Basis(rail, toes, V3.Z), v(0.025f, half, 0.24f), Ink.FRAME, bias = -0.1f))
+        for (s in listOf(-1f, 1f)) {
+            val shoe = hip + rail * (face + 0.05f) - toes * 0.1f + V3.Z * (s * 0.38f)
+            add(Rod(shoe - rail * 0.06f, shoe + rail * 0.1f, 0.035f, Ink.FRAME, fit = false, bias = -0.35f))
+            add(Rod(shoe, hip + rail * (face + 0.05f) + toes * (edge + 0.06f) + V3.Z * (s * 0.24f), 0.022f, Ink.FRAME, fit = false, bias = -0.15f))
+        }
+    } else {
+        // The platform rests against the balls of the feet.
+        val sole = ((leg.heel + leg.toe) * 0.5f).withZ(0f) + toes * 0.04f
+        add(Block(sole + rail * (BodySize.FOOT_RADIUS + 0.025f), Basis(rail, toes, V3.Z), v(0.025f, 0.26f, 0.24f), Ink.FRAME, bias = -0.1f))
+    }
     // Seat and back pad, rails, handles.
     pad(hip + basis.dir(-0.12f, -0.2f, 0f), hip + basis.dir(-0.14f, 0.62f, 0f), width = 0.38f, thick = 0.08f, up = basis.f, bias = -0.25f)
     pad(hip - V3.Y * 0.13f - rail * 0.2f, hip - V3.Y * 0.13f + rail * 0.15f, width = 0.38f, thick = 0.08f, up = toes, bias = -0.25f)
@@ -249,7 +271,14 @@ internal fun gluteKickback(machine: Boolean) = Motion.rep(Tempo.liftFirst(), Cam
         for (side in Side.entries) body.arm(side, chestPad + v(0.1f, -0.2f, side.sign * 0.2f), v(0f, -1f, side.sign * 0.5f))
         add(Rod(v(0.45f, 0f), chestPad + v(0.12f, 0f), 0.04f, Ink.FRAME, bias = -0.3f))
     } else {
-        body.legAngles(Side.NEAR, limbDir(Basis.UPRIGHT, Side.NEAR, lerp(20f, -36f, p), 4f), lerp(72f, 14f, p), fold = -V3.X)
+        // From the foot right under the hip (thigh a little forward, shin as far back, the foot
+        // flexed so the toes stay off the floor) to the thigh well behind the body; the knee bends
+        // a little more on the way so the toes clear the floor as the foot passes under the body.
+        val thigh = limbDir(Basis.UPRIGHT, Side.NEAR, lerp(28f, -50f, p), 4f)
+        val knee = lerp(56f, 14f, p) + 15f * sin(PI.toFloat() * p)
+        body.legAngles(Side.NEAR, thigh, knee, fold = -V3.X)
+        val shin = body.legOf(Side.NEAR).let { angleXY(it.knee - it.ankle) }
+        body.legAngles(Side.NEAR, thigh, knee, fold = -V3.X, foot = Foot(dirXY(shin - 70f), dirXY(shin + 20f)))
         for (side in Side.entries) body.arm(side, v(0.62f, 1.12f, side.sign * 0.18f), v(0f, -1f, side.sign * 0.6f))
         cable(v(0.62f, 0.12f), body.legOf(Side.NEAR).ankle)
         add(Block(v(0.75f, 1.05f), Basis.UPRIGHT, v(0.1f, 1.05f, 0.24f), Ink.FRAME, fit = false, bias = -0.6f))

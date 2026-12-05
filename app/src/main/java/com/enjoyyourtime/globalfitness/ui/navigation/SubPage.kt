@@ -1,9 +1,8 @@
 package com.enjoyyourtime.globalfitness.ui.navigation
 
+import androidx.compose.animation.AnimatedContentTransitionScope.SlideDirection
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.animation.slideInHorizontally
-import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.unit.Dp
@@ -20,7 +19,8 @@ import com.enjoyyourtime.globalfitness.ui.components.pageMargin
 import com.enjoyyourtime.globalfitness.ui.theme.AppMotion
 
 /**
- * Sub-pages slide in from the end and back out (also with the predictive back gesture). [content]
+ * Sub-pages slide in from the end and back out (also with the predictive back gesture; the end is
+ * the left in right-to-left languages). [content]
  * gets a back action that ignores repeated taps during the exit animation, and the back stack
  * entry (for route arguments).
  *
@@ -41,10 +41,10 @@ fun NavGraphBuilder.subPageWithArgs(
     composable(
         route,
         arguments = arguments,
-        enterTransition = { slideInHorizontally(AppMotion.spatial()) { it / 3 } + fadeIn(AppMotion.effects()) },
+        enterTransition = { slideIntoContainer(SlideDirection.Start, AppMotion.spatial()) { it / 3 } + fadeIn(AppMotion.effects()) },
         exitTransition = { fadeOut(AppMotion.effects()) },
         popEnterTransition = { fadeIn(AppMotion.effects()) },
-        popExitTransition = { slideOutHorizontally(AppMotion.spatial()) { it / 3 } + fadeOut(AppMotion.effects()) },
+        popExitTransition = { slideOutOfContainer(SlideDirection.End, AppMotion.spatial()) { it / 3 } + fadeOut(AppMotion.effects()) },
     ) { entry ->
         // LocalLifecycleOwner is this back stack entry: a second tap after it started leaving is dropped.
         val back = dropUnlessResumed { navController.popBackStack() }

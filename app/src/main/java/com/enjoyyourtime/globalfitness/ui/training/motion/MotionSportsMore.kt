@@ -112,7 +112,8 @@ internal fun surfing() = Motion.cycle(3.0f, camera = Camera(30f, 8f)) { phase ->
     body.torso(v(0f, center.y + 0.71f + pump, -0.06f), Basis.UPRIGHT.turn(90f).pitch(16f), nod = 6f, twist = 20f)
     for (side in Side.entries) {
         val x = if (side == Side.NEAR) -0.32f else 0.3f
-        val on = center + board.f * x + board.u * 0.03f
+        // The ankle a little behind the centre line, so the foot (toes towards +Z) lies across the middle of the board.
+        val on = center + board.f * x + board.u * 0.03f - V3.Z * 0.05f
         val dir = rotate(V3.Z, board.u, rad(side.sign * 12f))
         body.leg(side, on + board.u * BodySize.ANKLE, v(-side.sign * 0.4f, 0.1f, 1f), Foot(dir, board.u))
     }
@@ -128,7 +129,7 @@ internal fun surfing() = Motion.cycle(3.0f, camera = Camera(30f, 8f)) { phase ->
  * handles to the ribs, the blades sweeping through the water; then the slow recovery with the
  * blades out of it.
  */
-internal fun rowingBoat() = Motion.rep(Track.rep(go = 0.8f, hold = 0.1f, back = 1.3f, rest = 0.15f), Camera(34f, 16f)) { r ->
+internal fun rowingBoat() = Motion.rep(Track.rep(go = 0.8f, hold = 0.1f, back = 1.3f, rest = 0.15f), Camera(14f, 8f)) { r ->
     val legs = Ease.IN_OUT.apply((r / 0.6f).coerceIn(0f, 1f))
     val swing = Ease.IN_OUT.apply(((r - 0.3f) / 0.4f).coerceIn(0f, 1f))
     val arms = Ease.IN_OUT.apply(((r - 0.55f) / 0.45f).coerceIn(0f, 1f))
@@ -143,10 +144,12 @@ internal fun rowingBoat() = Motion.rep(Track.rep(go = 0.8f, hold = 0.1f, back = 
     for (side in Side.entries) {
         val hand = handle.withZ(side.sign * 0.13f)
         body.arm(side, hand, v(-1f, -0.3f, side.sign * 0.5f))
-        val pin = v(0.18f, 0.5f, side.sign * 0.8f)
+        // The oarlock below the hands, so each oar slopes down to its blade at the water; the oars are
+        // drawn short and the blades kept in the fitted view, so they stay in the picture.
+        val pin = v(0.18f, 0.31f, side.sign * 0.8f)
         val out = (pin - hand).unit()
-        add(Rod(hand, pin + out * 1.55f, 0.014f, Ink.METAL, fit = false, bias = -0.05f))
-        add(Disc(pin + out * 1.7f, v(1f, 0f, 0f), 0.11f, 0.02f, Ink.BAND, fit = false, bias = -0.05f))
+        add(Rod(hand, pin + out * 0.72f, 0.014f, Ink.METAL, fit = false, bias = -0.05f))
+        add(Disc(pin + out * 0.8f, v(1f, 0f, 0f), 0.11f, 0.02f, Ink.BAND, bias = -0.05f))
         add(Rod(v(0.1f, 0.24f, side.sign * 0.2f), pin, 0.012f, Ink.FRAME, fit = false, bias = -0.15f))
     }
     pad(v(seatX - 0.14f, seatTop - 0.04f), v(seatX + 0.14f, seatTop - 0.04f), width = 0.26f, bias = -0.2f)

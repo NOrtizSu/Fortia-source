@@ -68,7 +68,18 @@ internal fun birdDog() = Motion.rep(Track.rep(go = 1.1f, hold = 0.6f, back = 1.0
 /** Cat-cow: on all fours, the spine rounds up with the head down, then arches with the chest and head up. */
 internal fun catCow() = Motion.cycle(5.2f, camera = Camera(24f)) { phase ->
     val s = sin(phase * TAU)
-    allFours(bend = 26f * s, tilt = -10f * s, nod = 24f * s)
+    val bend = 36f * s
+    val tilt = -16f * s
+    // The hands stay planted under the neutral shoulders; the chest rises and sinks with the curve
+    // of the spine so the arms stay long, nearly straight.
+    val spine = BodySize.LOWER_SPINE + BodySize.UPPER_SPINE - BodySize.SHOULDER_DROP
+    val hand = v(0.445f, BodySize.FIST_RADIUS, 0.18f)
+    val reach = solve(0.4f, 0.75f) { r ->
+        val rise = deg(asin((BodySize.FIST_RADIUS + r - ALL_FOURS_HIP) / spine))
+        val trial = Rig().apply { torso(v(0f, ALL_FOURS_HIP), Basis.UPRIGHT.pitch(90f - rise + tilt), bend = bend) }
+        trial.shoulder(Side.NEAR).distanceTo(hand) - 0.584f
+    }
+    allFours(bend = bend, tilt = tilt, nod = 26f * s, reach = reach, handX = hand.x)
 }
 
 /**
@@ -137,8 +148,9 @@ internal fun FrameBuilder.handsBehindHead() {
 /** Bicycle crunch: shoulders curled up, hands behind the head; each elbow turns towards the opposite knee as that knee comes in. */
 internal fun bicycleCrunch() = Motion.cycle(2.8f, camera = Camera(-34f, 14f)) { phase ->
     val s = sin(phase * TAU)
-    // A full turn of the shoulders: the far elbow comes up and across to meet the near knee.
-    body.torso(v(0f, 0.115f), Basis.SUPINE, bend = 38f, twist = 50f * s, nod = 16f)
+    // A turn of the shoulders: the far elbow comes up and across towards the near knee. Kept
+    // moderate: the torso outline turns jagged when the chest twists much further from the hips.
+    body.torso(v(0f, 0.115f), Basis.SUPINE, bend = 38f, twist = 36f * s, nod = 16f)
     handsBehindHead()
     for (side in Side.entries) {
         val drive = (side.sign * s + 1f) / 2f

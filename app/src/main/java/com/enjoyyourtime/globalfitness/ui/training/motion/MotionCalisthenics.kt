@@ -204,7 +204,8 @@ internal fun backLever(tuck: Boolean) = Motion.cycle(4f, camera = Camera(24f)) {
     for (side in Side.entries) body.arm(side, v(0f, BAR, side.sign * half), v(0f, 0f, side.sign * 1f))
     for (side in Side.entries) {
         if (tuck) {
-            bentLeg(side, 112f, 122f, out = 4f)
+            // Knees tight under the chest, heels to the glutes.
+            bentLeg(side, 140f, 140f, out = 4f)
         } else {
             bentLeg(side, 0f, 3f, out = 2f, foot = pointedAlong(-body.hips.u, body.hips.f))
         }
@@ -445,11 +446,13 @@ internal fun hollowBodyRock() = Motion.cycle(1.8f, camera = Camera(-26f, 8f)) { 
 internal fun pseudoPlanchePushUp() = Motion.rep(Tempo.lowerFirst(), Camera(24f)) { p ->
     val ankle = v(-0.85f, 0.185f)
     val line = LEGS + SPINE
-    val top = asin((0.56f - ankle.y) / line)
+    // The shoulders lower than in a push-up and 0.41 m ahead of the hands at the top, so the
+    // nearly straight arms slant back to beside the hips (shoulder to fist 0.584 m of 0.59).
+    val top = asin((0.46f - ankle.y) / line)
     val bottom = asin((0.28f - ankle.y) / line)
     val angle = deg(lerp(top, bottom, p))
     plankBody(ankle, angle, nod = 4f)
-    val handX = ankle.x + line * cos(top) - 0.24f
+    val handX = ankle.x + line * cos(top) - 0.41f
     for (side in Side.entries) body.arm(side, v(handX, BodySize.FIST_RADIUS, side.sign * 0.22f), v(-1f, 0.6f, side.sign * 0.25f))
 }
 

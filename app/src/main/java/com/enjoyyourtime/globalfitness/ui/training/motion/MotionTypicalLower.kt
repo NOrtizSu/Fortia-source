@@ -330,7 +330,7 @@ internal fun wristRoller() = Motion.rep(Track.rep(go = 2.4f, hold = 0.25f, back 
  * Hand gripper: standing, the near forearm raised in front of the chest with the gripper in the
  * fist, thumb up; the handles squeeze together until they touch and open again slowly.
  */
-internal fun handGripper() = Motion.rep(Track.rep(go = 0.5f, hold = 0.4f, back = 0.8f, rest = 0.35f), Camera(34f, 4f)) { p ->
+internal fun handGripper() = Motion.rep(Track.rep(go = 0.5f, hold = 0.4f, back = 0.8f, rest = 0.35f), Camera(12f, 4f)) { p ->
     body.torso(v(0f, BodySize.STAND), nod = 10f)
     body.standOn(0f, width = 0.3f, out = 8f)
     body.armAngles(Side.NEAR, v(0.12f, -1f, 0.08f), 90f, fold = V3.X)
@@ -340,12 +340,13 @@ internal fun handGripper() = Motion.rep(Track.rep(go = 0.5f, hold = 0.4f, back =
     val forearm = (a.hand - a.elbow).unit()
     val up = orthogonal(V3.Y, forearm)
     val across = (forearm cross up).unit()
-    // The spring above the thumb; the palm handle stays, the finger handle closes onto it.
+    // The spring above the thumb; the palm handle stays, the finger handle closes onto it. Drawn a
+    // little large and opening wide, seen nearly side on, so the squeeze reads at a small size.
     val coil = fist + up * 0.07f
-    add(Disc(coil, across, 0.024f, 0.02f, Ink.METAL, bias = 0.06f))
-    val length = 0.16f
+    add(Disc(coil, across, 0.03f, 0.02f, Ink.METAL, bias = 0.06f))
+    val length = 0.2f
     val palm = rotate(-up, across, rad(-6f))
-    add(Rod(coil, coil + palm * length, 0.013f, Ink.PLATE, bias = 0.05f))
-    val fingers = rotate(-up, across, rad(lerp(32f, 1f, p) - 6f))
-    add(Rod(coil, coil + fingers * length, 0.013f, Ink.PLATE, bias = 0.07f))
+    add(Rod(coil, coil + palm * length, 0.016f, Ink.PLATE, bias = 0.05f))
+    val fingers = rotate(-up, across, rad(lerp(46f, 1f, p) - 6f))
+    add(Rod(coil, coil + fingers * length, 0.016f, Ink.PLATE, bias = 0.07f))
 }

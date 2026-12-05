@@ -17,9 +17,10 @@ private const val MID_FOOT = 0.05f
 /**
  * A squat: hips back and down to thighs about parallel, feet planted shoulder-width and turned
  * out, knees tracking the toes. The pelvis is placed so the load (or the trunk, without one) stays
- * over the middle of the feet, which sets how far the hips travel back.
+ * over the middle of the feet, which sets how far the hips travel back. The front squat is seen
+ * more from the front, so the near plate clears the head and the racked bar.
  */
-internal fun squat(load: SquatLoad) = Motion.rep(Tempo.lowerFirst(), Camera(22f)) { p ->
+internal fun squat(load: SquatLoad) = Motion.rep(Tempo.lowerFirst(), Camera(if (load == SquatLoad.FRONT_BAR) 45f else 22f)) { p ->
     val upright = load == SquatLoad.FRONT_BAR || load == SquatLoad.GOBLET_DUMBBELL || load == SquatLoad.GOBLET_KETTLEBELL
     val lean = lerp(4f, if (upright) 24f else if (load == SquatLoad.BODYWEIGHT) 36f else 44f, p)
     val basis = Basis.UPRIGHT.pitch(lean)
@@ -354,8 +355,8 @@ internal fun lunge(kind: Lunge, grip: Grip) = Motion.rep(
 }
 
 /**
- * Dumbbell step-up: the near foot on a box drives the body up until standing on it, the far knee
- * rising; then back down.
+ * Dumbbell step-up: the near foot on a box drives the body up until standing on it, the far foot
+ * following onto the box beside it; then back down, the far foot first.
  */
 internal fun stepUp() = Motion.rep(Track.rep(go = 1.1f, hold = 0.25f, back = 1.1f, rest = 0.35f), Camera(24f)) { p ->
     val boxTop = 0.45f
@@ -363,12 +364,21 @@ internal fun stepUp() = Motion.rep(Track.rep(go = 1.1f, hold = 0.25f, back = 1.1
     val pelvis = v(lerp(-0.08f, 0.27f, Ease.IN_OUT.apply(p)), lerp(0.85f, boxTop + 0.88f, Ease.IN_OUT.apply(((p - 0.1f) / 0.9f).coerceIn(0f, 1f))))
     body.torso(pelvis, Basis.UPRIGHT.pitch(lerp(16f, 3f, p)))
     body.stand(Side.NEAR, 0.3f, z = 0.11f, floor = boxTop)
-    // The far foot pushes off, then its knee drives up beside the box.
-    val lift = Ease.IN_OUT.apply(((p - 0.12f) / 0.7f).coerceIn(0f, 1f))
+    // The far foot pushes off and trails low behind the hip, the leg nearly straight, while the
+    // near leg lifts the body (far enough back for the toes to stay clear of the edge of the box);
+    // once the body is high enough it swings forward, knee leading, and lands flat beside the near one.
     val floorAnkle = v(-0.2f, BodySize.ANKLE, -0.11f)
-    val kneeUp = pelvis + v(0.16f, -0.6f, -0.11f)
-    val ankle = lerp(floorAnkle, kneeUp, lift) + V3.Y * (0.08f * sin(PI.toFloat() * lift))
-    body.leg(Side.FAR, ankle, v(1f, 0.2f, 0f), Foot(dirXY(lerp(0f, -35f, lift)), dirXY(lerp(90f, 55f, lift))))
+    val boxAnkle = v(0.3f, boxTop + BodySize.ANKLE, -0.11f)
+    val carried = v(pelvis.x - 0.35f, pelvis.y - 0.76f, -0.11f)
+    val off = Ease.IN_OUT.apply(((p - 0.15f) / 0.3f).coerceIn(0f, 1f))
+    val swing = ((p - 0.78f) / 0.17f).coerceIn(0f, 1f)
+    val ankle = lerp(lerp(floorAnkle, carried, off), boxAnkle, Ease.IN_OUT.apply(swing)) + V3.Y * (0.06f * sin(PI.toFloat() * swing))
+    body.leg(Side.FAR, ankle, v(1f, 0.2f, 0f), Foot.flat(Side.FAR, 0f))
+    // In the air the toes tip down as far as the shin leans forward over them, keeping the ankle
+    // within its range; flat again before the foot lands.
+    val far = body.legOf(Side.FAR)
+    val pitch = (45f - angleXY(far.knee - far.ankle)).coerceAtLeast(0f)
+    if (pitch > 0f) body.leg(Side.FAR, ankle, v(1f, 0.2f, 0f), Foot(dirXY(-pitch), dirXY(90f - pitch)))
     for (side in Side.entries) {
         body.hang(side, forward = 2f, out = 8f)
         dumbbell(body.handOf(side), axis = V3.X)

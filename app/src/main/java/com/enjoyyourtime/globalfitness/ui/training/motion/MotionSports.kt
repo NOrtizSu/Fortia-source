@@ -143,7 +143,7 @@ private fun nordicWalk() = Motion.cycle(2.2f, cycles = 2, camera = Camera(24f)) 
  * Climbing stairs: the staircase moves down and back one step per half loop while the figure climbs
  * in place, one step per foot, the near hand sliding along the rail and the far arm swinging.
  */
-private fun stairClimbing() = Motion.cycle(1.8f, camera = Camera(24f)) { phase ->
+private fun stairClimbing() = Motion.cycle(1.8f, camera = Camera(12f)) { phase ->
     val rise = 0.17f
     val depth = 0.28f
     fun level(l: Float) = v(depth * l, rise * l)
@@ -156,18 +156,21 @@ private fun stairClimbing() = Motion.cycle(1.8f, camera = Camera(24f)) { phase -
             val s = Ease.IN_OUT.apply(2 * psi - 1f)
             level(s) + V3.Y * (0.12f * sin(PI.toFloat() * s))
         }
-        body.leg(side, foot + V3.Y * BodySize.ANKLE + V3.Z * (side.sign * 0.11f), v(1f, 0.2f, 0f), Foot.flat(side, 4f))
+        // The whole foot on the tread, its toes short of the next riser.
+        body.leg(side, foot + v(-0.07f, BodySize.ANKLE, side.sign * 0.11f), v(1f, 0.2f, 0f), Foot.flat(side, 4f))
     }
     // The near hand on the rail (a line along the stairs, so the hand stays put while they move); the far arm swings.
     val rail = { x: Float -> 0.95f + x * rise / depth }
-    body.arm(Side.NEAR, v(0.28f, rail(0.28f), 0.42f), v(-0.3f, -1f, 0.6f))
+    body.arm(Side.NEAR, v(0.28f, rail(0.28f), 0.22f), v(-0.3f, -1f, 0.6f))
     body.swingArm(Side.FAR, 20f * sin(phase * TAU * 2), out = 8f, elbow = 30f)
     val sigma = (2 * phase) % 1f
+    // The stairs end just past the near foot, so from this nearly side-on view no higher step hides
+    // the far foot standing on its tread.
     for (j in -2..4) {
         val top = level(j - sigma)
-        if (top.y > 0f) box(v(top.x - depth / 2, 0f, -0.4f), v(top.x + depth / 2, top.y, 0.4f), Ink.PAD, fit = false, bias = -0.3f)
+        if (top.y > 0f) box(v(top.x - depth / 2, 0f, -0.4f), v(top.x + depth / 2, top.y, 0.16f), Ink.PAD, fit = false, bias = -0.3f)
     }
-    add(Rod(v(-0.6f, rail(-0.6f), 0.46f), v(1.2f, rail(1.2f), 0.46f), 0.02f, Ink.METAL, fit = false, bias = -0.2f))
+    add(Rod(v(-0.6f, rail(-0.6f), 0.26f), v(1.2f, rail(1.2f), 0.26f), 0.02f, Ink.METAL, fit = false, bias = -0.2f))
 }
 
 /** Running outdoors: two strides per loop with a flight phase, arms bent and swinging, the ground going by. */
@@ -480,7 +483,13 @@ private fun racketStroke(kind: Racket): Motion {
     val overhead = kind == Racket.BADMINTON
     // Table tennis and squash are played lower, leaning further over the ball.
     val low = kind == Racket.TABLE_TENNIS || kind == Racket.SQUASH
-    return Motion.cycle(s.loop, camera = Camera(if (overhead) 40f else 56f, 6f)) { phase ->
+    // Table tennis nearer side-on, so the table shows in front of the player, not across the hips.
+    val yaw = when (kind) {
+        Racket.BADMINTON -> 40f
+        Racket.TABLE_TENNIS -> 30f
+        else -> 56f
+    }
+    return Motion.cycle(s.loop, camera = Camera(yaw, 6f)) { phase ->
         val t = phase * s.loop
         val lean = when (kind) {
             Racket.BADMINTON -> 4f

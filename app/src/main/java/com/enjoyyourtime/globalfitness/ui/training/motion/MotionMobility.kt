@@ -104,11 +104,12 @@ internal fun foamRollGlutes() = Motion.cycle(4f, camera = Camera(-30f, 14f)) { p
 }
 
 /**
- * Foam rolling lying on the far side, propped on the far forearm and seen from the front: the roller
+ * Foam rolling lying on the far side, propped on the far forearm and seen from the front (the IT band
+ * from the front and the feet, so the roller shows along its length beside the top leg): the roller
  * under the outer thigh ([lats] false: the IT band, the top leg crossed in front with its foot down)
  * or under the armpit (the lats, the bottom arm overhead), sliding along the roller.
  */
-internal fun foamRollSide(lats: Boolean) = Motion.cycle(4.4f, camera = Camera(84f, 12f)) { phase ->
+internal fun foamRollSide(lats: Boolean) = Motion.cycle(4.4f, camera = if (lats) Camera(84f, 12f) else Camera(40f, 20f)) { phase ->
     val r = roll(phase)
     // The body slides along its length over the roller, which rolls half as far the same way
     // (so the contact moves along the body by the other half); the top foot stays planted.
@@ -270,12 +271,12 @@ internal fun shoulderCars() = Motion.cycle(5.6f, camera = Camera(44f, 6f)) { pha
  * the side of the head sinking towards the floor while the far arm bends; then back.
  */
 internal fun threadTheNeedle() = Motion.rep(Track.rep(go = 1.6f, hold = 1.2f, back = 1.4f, rest = 0.6f), Camera(30f, 14f)) { p ->
-    // The far hand stays planted while its elbow bends and the chest sinks and turns, until the near
-    // shoulder and the side of the head are down by the floor; the near arm slides straight across
-    // under the body, behind the far hand, palm up.
-    val hands = allFours(twist = lerp(0f, -62f, p), nod = lerp(8f, 14f, p), reach = lerp(0.55f, 0.21f, p), free = Side.NEAR, handX = 0.453f)
+    // The far hand stays planted, its arm nearly straight, while the chest sinks and turns side-on
+    // until the near shoulder and the side of the head are down by the floor; the near arm slides
+    // straight across under the body, well behind the far arm, palm up.
+    val hands = allFours(twist = lerp(0f, -82f, p), nod = lerp(8f, 14f, p), reach = lerp(0.55f, 0.27f, p), free = Side.NEAR, handX = 0.453f)
     val planted = hands.getValue(Side.NEAR)
-    val threaded = v(0.22f, BodySize.FIST_RADIUS + 0.01f, -0.45f)
+    val threaded = v(0.16f, BodySize.FIST_RADIUS + 0.01f, -0.45f)
     body.arm(Side.NEAR, lerp(planted, threaded, Ease.IN_OUT.apply(p)), lerp(v(-1f, 0.2f, 0.5f), v(-0.3f, 1f, 0f), p))
 }
 
@@ -381,17 +382,24 @@ internal fun figureFourStretch() = Motion.cycle(5f, camera = Camera(-26f, 12f)) 
 internal fun wristMobility() = Motion.cycle(4f, camera = Camera(30f, 8f)) { phase ->
     val rock = roll(phase)
     val knee = v(-0.02f, BodySize.KNEE_RADIUS + 0.004f)
-    val tilt = lerp(0f, 16f, rock)
+    val tilt = lerp(0f, 36f, rock)
     val hip = knee + dirXY(90f - tilt) * BodySize.THIGH
-    val wristX = 0.47f
-    val shoulderY = BodySize.FIST_RADIUS + 0.5f
-    val dx = sqrt((SPINE * SPINE - (shoulderY - hip.y) * (shoulderY - hip.y)).coerceAtLeast(0f))
-    val rise = deg(atan2(shoulderY - hip.y, dx))
-    body.torso(hip, Basis.UPRIGHT.pitch(90f - rise), nod = 10f)
+    // The hands tipped 40° (fingers forward and down), so the wrists stay within their bend with
+    // the shoulders some 20 cm past them.
+    val wrist = v(0.47f, BodySize.FIST_RADIUS + BodySize.HAND * sin(rad(40f)))
+    // The arms stay straight (elbows only just soft): the shoulders swing on them about the wrists,
+    // from just behind the hands to well past them, as far from the hips as the spine is long.
+    val arm = (BodySize.UPPER_ARM + BodySize.WRIST) * 0.985f
+    val toWrist = wrist - hip
+    val d = toWrist.length
+    val along = toWrist * (1f / d)
+    val a = (SPINE * SPINE - arm * arm + d * d) / (2 * d)
+    val shoulders = hip + along * a + v(-along.y, along.x) * sqrt((SPINE * SPINE - a * a).coerceAtLeast(0f))
+    val up = shoulders - hip
+    body.torso(hip, Basis.UPRIGHT.pitch(deg(atan2(up.x, up.y))), nod = 10f)
     for (side in Side.entries) {
         body.leg(side, knee.withZ(side.sign * BodySize.HIP_HALF) + v(-0.42f, 0.11f, 0f), v(1f, -1.5f, 0f), Foot(dirXY(195f), dirXY(285f)))
-        val wrist = v(wristX, BodySize.FIST_RADIUS + BodySize.HAND * sin(rad(30f)), side.sign * 0.18f)
-        body.armWrist(side, wrist, v(-1f, 0.2f, side.sign * 0.5f), dirXY(-30f))
+        body.armWrist(side, wrist.withZ(side.sign * 0.18f), v(-1f, 0.2f, side.sign * 0.5f), dirXY(-40f))
     }
     mat()
 }
